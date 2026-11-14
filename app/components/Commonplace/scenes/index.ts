@@ -37,6 +37,8 @@ export const sceneRegistry: Record<string, () => Promise<Component>> = {
     import('./SceneBlazingWorld.vue').then((m) => m.default),
   'paradise-lost-book-1': () =>
     import('./SceneParadiseLostBook1.vue').then((m) => m.default),
+  'paradise-lost-book-9': () =>
+    import('./SceneParadiseLostBook9.vue').then((m) => m.default),
   oroonoko: () => import('./SceneOroonoko.vue').then((m) => m.default),
 }
 
