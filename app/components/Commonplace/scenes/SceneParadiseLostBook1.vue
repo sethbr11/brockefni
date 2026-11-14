@@ -13,6 +13,12 @@
         <stop offset="0.55" :stop-color="c('red')" stop-opacity="0.22" />
         <stop offset="0.75" :stop-color="c('glow-2')" stop-opacity="0.4" />
       </linearGradient>
+      <!-- everything above the lava's surface: he plunges below it and rises out of it -->
+      <clipPath :id="surfaceId">
+        <path
+          d="M 0 0 L 1600 0 L 1600 770 C 1450 796 1350 744 1200 770 C 1050 796 950 744 800 770 C 650 796 550 744 400 770 C 250 796 150 744 0 770 Z"
+        />
+      </clipPath>
       <clipPath :id="riseId">
         <rect x="560" y="0" width="900" height="650" />
       </clipPath>
@@ -113,6 +119,11 @@
         d="M 0 770 C 150 744 250 796 400 770 C 550 744 650 796 800 770 C 950 744 1050 796 1200 770 C 1350 744 1450 796 1600 770 L 1600 820 L 0 820 Z"
         :fill="c('glow-2')"
       />
+      <path
+        d="M 0 830 C 200 810 300 850 500 830 C 700 810 800 850 1000 830 C 1200 810 1300 850 1600 830 L 1600 900 L 0 900 Z"
+        :fill="c('red')"
+        opacity="0.8"
+      />
     </g>
     <path
       v-for="(f, i) in flames"
@@ -139,30 +150,26 @@
       />
     </g>
 
-    <Figure
-      part="satan"
-      :x="300"
-      :y="760"
-      :scale="1.15"
-      body="robe"
-      skin="skin-2"
-      robe="ink"
-      trim="cloth-a"
-      hair="long"
-      hair-color="ink"
-      wings
-      wing-color="glow-2"
-      mood="stern"
-      :look="1"
-      :arm-l="20"
-    />
-    <Burst part="splash" :x="300" :y="770" :scale="1.1" color="glow" />
-
-    <!-- the lake's near wave, in front of him so he can sink below it -->
-    <path
-      d="M 0 830 C 200 810 300 850 500 830 C 700 810 800 850 1000 830 C 1200 810 1300 850 1600 830 L 1600 900 L 0 900 Z"
-      :fill="c('red')"
-    />
+    <g :clip-path="`url(#${surfaceId})`">
+      <Figure
+        part="satan"
+        :x="300"
+        :y="760"
+        :scale="1.15"
+        body="robe"
+        skin="skin-2"
+        robe="ink"
+        trim="cloth-a"
+        hair="long"
+        hair-color="ink"
+        wings
+        wing-color="glow-2"
+        mood="stern"
+        :look="1"
+        :arm-l="20"
+      />
+      <Burst part="splash" :x="300" :y="770" :scale="1.1" color="glow" />
+    </g>
   </SceneStage>
 </template>
 
@@ -173,6 +180,7 @@ import { Burst, Figure, KitPlace, SceneStage, c, type SceneApi } from './kit'
 defineProps<{ period: string; title: string; initial?: string }>()
 const glowId = `cp-hell-glow-${useId()}`
 const riseId = `cp-hell-rise-${useId()}`
+const surfaceId = `cp-hell-surface-${useId()}`
 const flames = [60, 420, 1500]
 /** drifting smoke under the vault */
 const smoke = [
@@ -218,10 +226,11 @@ function build({ tl, p, establish, flicker, shake, pop, turn }: SceneApi) {
     0.2
   )
   tl.to(p('heaven'), { opacity: 0.4, duration: 0.65 }, 0.2)
-  pop(p('splash'), 0.78)
+  // short pop, so it is done before the fade-out begins
+  pop(p('splash'), 0.78, 0.15)
   shake(0.85, 18)
   tl.to(p('satan'), { y: 1000, duration: 0.12, ease: 'power2.in' }, 0.85)
-  tl.to(p('splash'), { opacity: 0, scale: 1.5, duration: 0.25 }, 1.1)
+  tl.to(p('splash'), { opacity: 0, scale: 1.5, duration: 0.2 }, 0.95)
 
   // he rises from the lake on burning wings as the host flies in
   tl.set(p('satan', 'pose'), { rotation: 0 }, 1.0)
@@ -248,7 +257,17 @@ function build({ tl, p, establish, flicker, shake, pop, turn }: SceneApi) {
   shake(2.35, 5)
 
   // the cressets kindle and the door glows
-  pop(p('lamp'), 2.9, 0.08)
+  tl.to(
+    p('lamp'),
+    {
+      scale: 1,
+      opacity: 1,
+      duration: 0.3,
+      stagger: 0.06,
+      ease: 'back.out(2.2)',
+    },
+    2.9
+  )
   tl.to(p('palace', 'door'), { opacity: 1, duration: 0.3 }, 3.0)
 
   // the host shrinks to the smallest forms and streams in at the door
