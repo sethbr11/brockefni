@@ -269,8 +269,8 @@ export const devices: Device[] = [
       'Unrhymed lines of iambic pentameter (ten syllables, alternating unstressed and stressed). Used by Marlowe, Shakespeare and Milton.',
     example: {
       text: "Of Man's first disobedience, and the fruit\nOf that forbidden tree whose mortal taste",
-      work: 'Paradise Lost',
-      entryId: 'paradise-lost',
+      work: 'Paradise Lost, Book 1',
+      entryId: 'paradise-lost-book-1',
       citation: 'I.1–2',
     },
   },

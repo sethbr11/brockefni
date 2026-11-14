@@ -50,7 +50,8 @@ const order = [
   'the-altar',
   'eves-apology',
   'blazing-world',
-  'paradise-lost',
+  'paradise-lost-book-1',
+  'paradise-lost-book-9',
   'oroonoko',
 ]
 
