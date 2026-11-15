@@ -4,6 +4,25 @@ import { useState } from '#app'
 const STORAGE_KEY = 'cp-scenes'
 
 /**
+ * Class put on <html> before first paint while an intro scene is due, so the reader shows a
+ * plain cover instead of flashing its content until the scene mounts.
+ */
+export const SCENE_PENDING_CLASS = 'cp-scene-pending'
+
+/**
+ * Inline head script: adds SCENE_PENDING_CLASS unless scenes are turned off. Only while the
+ * page is first parsing (head scripts also run on client-side navigation, after the scene has
+ * already mounted), and never for more than 8 s, so a failed load can't leave the cover up.
+ */
+export const scenePendingScript = `try{if(document.readyState==='loading'&&localStorage.getItem('${STORAGE_KEY}')!=='off'){var h=document.documentElement;h.classList.add('${SCENE_PENDING_CLASS}');setTimeout(function(){h.classList.remove('${SCENE_PENDING_CLASS}')},8000)}}catch(e){}`
+
+/** The scene (or the decision not to play one) has taken over: drop the cover. */
+export function clearScenePending() {
+  if (typeof document !== 'undefined')
+    document.documentElement.classList.remove(SCENE_PENDING_CLASS)
+}
+
+/**
  * Whether intro scenes play when entering a work. Persisted in localStorage
  * ('on' | 'off'). Read on mount only, so SSR and first client render agree.
  */

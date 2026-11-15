@@ -43,6 +43,7 @@ import {
 } from 'vue'
 import type { gsap } from 'gsap'
 import type { PeriodId } from '@/assets/data/commonplaceData'
+import { clearScenePending } from '../useScenePref'
 import { sceneLoader } from './index'
 import { SCENE_CONTROLLER, SCENE_DEBUG } from './kit/useSceneTimeline'
 import './kit/scene-tokens.css'
@@ -134,6 +135,8 @@ function onKey(e: KeyboardEvent) {
 }
 
 onMounted(() => {
+  // this overlay now covers the reader, so the pre-paint cover can go
+  clearScenePending()
   window.addEventListener('keydown', onKey)
   if (!debug?.hold) later(WATCHDOG_MS, () => !tl && leave())
 })
@@ -153,16 +156,10 @@ onBeforeUnmount(() => {
   cursor: pointer;
   opacity: 1;
   transition: opacity 0.4s ease;
-  animation: cp-scene-in 0.25s ease-out both;
 }
 .cp-scene-overlay.is-leaving {
   opacity: 0;
   pointer-events: none;
-}
-@keyframes cp-scene-in {
-  from {
-    opacity: 0;
-  }
 }
 
 /* viewport-tall box that sticks while the (possibly tall) container scrolls */

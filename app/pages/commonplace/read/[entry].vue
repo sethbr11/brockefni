@@ -56,6 +56,8 @@
         </article>
       </div>
 
+      <!-- plain cover shown from first paint until the scene mounts (see useScenePref) -->
+      <div class="cp-scene cp-reader__cover" aria-hidden="true" />
       <SceneOverlay
         v-if="sceneKey"
         :key="sceneKey"
@@ -106,6 +108,8 @@ import ReaderPager from '@/components/Commonplace/reader/ReaderPager.vue'
 import '@/components/Commonplace/reader/reader-shared.css'
 import SceneOverlay from '@/components/Commonplace/scenes/SceneOverlay.vue'
 import {
+  clearScenePending,
+  scenePendingScript,
   useScenePref,
   useSceneReplay,
 } from '@/components/Commonplace/useScenePref'
@@ -183,7 +187,11 @@ const tagChips = computed(() =>
   })
 )
 
-useHead({ title: computed(() => `${entry.value.title} | Commonplace Book`) })
+useHead({
+  title: computed(() => `${entry.value.title} | Commonplace Book`),
+  // runs before the page paints, so a due scene never shows the content first
+  script: [{ innerHTML: scenePendingScript, tagPosition: 'head' }],
+})
 
 /* ── intro scene ── */
 const scenes = useScenePref()
@@ -204,6 +212,8 @@ watch(
   }
 )
 watch(replay, () => playScene())
+// a finished or skipped scene never leaves the pre-paint cover behind
+watch(sceneKey, (key) => key || clearScenePending())
 
 /* ── keyboard ── */
 const viewer = ref<InstanceType<typeof PassageViewer> | null>(null)
@@ -236,9 +246,13 @@ function onKey(e: KeyboardEvent) {
 onMounted(() => {
   scenes.load()
   if (scenes.enabled.value) playScene()
+  else clearScenePending()
   window.addEventListener('keydown', onKey)
 })
-onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  clearScenePending()
+})
 </script>
 
 <style scoped>
@@ -254,6 +268,17 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   flex: 1;
   min-height: 0;
   display: flex;
+}
+.cp-reader__cover {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 39;
+  background: var(--scene-scrim);
+}
+/* whole selector inside :global() — `:global(x) .y` would compile to just `x` */
+:global(html.cp-scene-pending .cp-reader__cover) {
+  display: block;
 }
 
 .cp-reader__grid {
