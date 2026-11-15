@@ -67,25 +67,28 @@
           <blockquote
             :key="showTranslation ? 't' : 'o'"
             class="cp-pv__text"
-            :class="{ 'cp-pv__text--numbered': current?.startLine != null }"
+            :class="{ 'cp-pv__text--numbered': numbered }"
             :lang="showTranslation ? 'en' : undefined"
           >
-            <template v-if="current?.startLine != null">
-              <div
-                v-for="(line, i) in renderedLines"
-                :key="i"
-                class="cp-pv__line"
+            <div
+              v-for="(line, i) in renderedLines"
+              :key="i"
+              class="cp-pv__line"
+            >
+              <span v-if="numbered" class="cp-pv__linenum" aria-hidden="true">{{
+                line.number != null ? line.number : ''
+              }}</span>
+              <span class="cp-pv__linetext"
+                ><span
+                  v-for="(part, j) in line.parts"
+                  :key="j"
+                  :class="{ 'cp-pv__context': part.context }"
+                  >{{ part.text }}</span
+                ><template v-if="!line.parts.length">{{
+                  '\u200B'
+                }}</template></span
               >
-                <span class="cp-pv__linenum" aria-hidden="true">{{
-                  line.number != null ? line.number : ''
-                }}</span>
-                <span class="cp-pv__linetext">{{ line.text || '\u200B' }}</span>
-              </div>
-            </template>
-            <span
-              v-else
-              v-text="showTranslation ? current.translation : current.text"
-            />
+            </div>
           </blockquote>
         </Transition>
         <figcaption class="cp-pv__cite">{{ current.citation }}</figcaption>
@@ -110,35 +113,48 @@ const showTranslation = computed(
   () => !!current.value?.translation && !!translated.value[index.value]
 )
 
-interface FormattedLine {
+/** a run of text on one line; `context` marks the lines around the quote (before/after) */
+interface LinePart {
   text: string
+  context: boolean
+}
+interface FormattedLine {
+  parts: LinePart[]
   number?: number
 }
+
+const numbered = computed(() => current.value?.startLine != null)
 
 const renderedLines = computed<FormattedLine[]>(() => {
   const p = current.value
   if (!p) return []
-  const rawText = showTranslation.value ? p.translation : p.text
-  if (!rawText) return []
-  const lines = rawText.split('\n')
-  if (p.startLine == null) {
-    return lines.map((text) => ({ text }))
+  // the translation is shown on its own; the original carries its context
+  const chunks: [string, boolean][] = showTranslation.value
+    ? [[p.translation ?? '', false]]
+    : [
+        [p.before ?? '', true],
+        [p.text, false],
+        [p.after ?? '', true],
+      ]
+
+  // split every chunk on its line breaks, keeping runs that share a line together
+  const lines: LinePart[][] = [[]]
+  for (const [chunk, context] of chunks) {
+    chunk.split('\n').forEach((text, i) => {
+      if (i > 0) lines.push([])
+      if (text) lines[lines.length - 1]!.push({ text, context })
+    })
   }
 
   const start = p.startLine
+  if (start == null) return lines.map((parts) => ({ parts }))
   const step = p.lineStep ?? 1
   let lineCount = start
-
-  return lines.map((text) => {
-    if (text.trim() === '') {
-      return { text }
-    }
+  return lines.map((parts) => {
+    if (parts.every((part) => part.text.trim() === '')) return { parts }
     const currentNum = lineCount++
     const show = step <= 1 || currentNum === start || currentNum % step === 0
-    return {
-      text,
-      number: show ? currentNum : undefined,
-    }
+    return { parts, number: show ? currentNum : undefined }
   })
 })
 
@@ -266,14 +282,16 @@ defineExpose({
   font-size: clamp(1.15rem, 1.6vw, 1.4rem);
   line-height: 1.62;
   color: var(--cp-ink);
-  /* keep line breaks and poetic spacing */
-  white-space: pre-wrap;
   hanging-punctuation: first;
 }
 
 .cp-pv__text--numbered {
-  white-space: normal;
   padding-left: 0.75rem;
+}
+
+/* the lines around the quote, there only to set it in place */
+.cp-pv__context {
+  color: var(--cp-text-faint);
 }
 
 .cp-pv__line {
@@ -302,6 +320,11 @@ defineExpose({
   /* a line that wraps continues indented, so it never reads as a new line */
   padding-left: 1.5em;
   text-indent: -1.5em;
+}
+/* unnumbered passages (often prose) wrap flush, as before */
+.cp-pv__text:not(.cp-pv__text--numbered) .cp-pv__linetext {
+  padding-left: 0;
+  text-indent: 0;
 }
 
 @media (max-width: 640px) {

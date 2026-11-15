@@ -9,7 +9,7 @@ export default {
   language: '',
   assigned: '... – ...',
   tags: [],
-  passages: [],
+  passages: [], // { text, citation, before?, after?, startLine? } — before/after: lines around the quote, shown light gray
   summary: '',
   commentary: '',
   link: { url: '', label: '', kind: 'free' }, // free online text, or kind: 'purchase'

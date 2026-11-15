@@ -42,11 +42,13 @@ export const periods: Record<PeriodId, Period> = {
 
 export interface Passage {
   text: string // the quoted lines; use \n for line breaks
+  before?: string // lines leading into the quote, shown light gray (no trailing \n: the quote starts mid-line)
+  after?: string // lines following the quote, shown light gray (no leading \n: it continues the quote's last line)
   citation: string // e.g. 'lines 1–9'
   translation?: string // optional modern translation; enables a toggle in the UI
   note?: string // optional short gloss for this passage
   tags?: string[] // optional theme ids specific to this passage
-  startLine?: number // optional starting line number; enables dynamic line numbering
+  startLine?: number // optional number of the first line shown (counting `before`); enables line numbering
   lineStep?: number // optional line numbering step/interval (default 1: every line; e.g. 5 for every 5th)
 }
 

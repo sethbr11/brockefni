@@ -10,7 +10,23 @@ export default {
   assigned: 'Nov 5',
   tags: [],
   // TODO: your passages, summary, commentary
-  passages: [],
+  passages: [
+    {
+      before: 'Above his equals. ',
+      text:
+        'Farewel happy Fields\n' +
+        'Where Joy for ever dwells: Hail horrours, hail\n' +
+        'Infernal world, and thou profoundest Hell\n' +
+        'Receive they new Possessor: One who brings\n' +
+        "A mind not to be chang'd by Place or Time.\n" +
+        'The mind is its own place, and in it self\n' +
+        "Can make a Heav'n of Hell, a Hell of Heav'n",
+      citation: 'lines 249–55',
+      startLine: 249,
+      note: '',
+      tags: [],
+    },
+  ],
   summary: '',
   commentary: '',
   link: {
