@@ -20,9 +20,10 @@ export default {
         'Receive they new Possessor: One who brings\n' +
         "A mind not to be chang'd by Place or Time.\n" +
         'The mind is its own place, and in it self\n' +
-        "Can make a Heav'n of Hell, a Hell of Heav'n",
+        "Can make a Heav'n of Hell, a Hell of Heav'n.",
       citation: 'lines 249–55',
       startLine: 249,
+      highlights: ["a Heav'n of Hell, a Hell of Heav'n"],
       note: '',
       tags: [],
     },

@@ -24,6 +24,27 @@ export default {
         `firum foldan${caesura}Frea ælmihtig.`,
       citation: 'lines 1–9',
       startLine: 1,
+      // the nine epithets for God (see the commentary)
+      highlights: [
+        { text: 'heofonrices weard', note: '1 · Heaven-kingdom’s guardian' },
+        { text: 'Metodes', note: '2 · the Maker, the Measurer' },
+        { text: 'wuldorfæder', note: '3 · Glory-father' },
+        { text: 'ece Drihten', note: '4 & 7 · Eternal Lord' },
+        { text: 'halig Scieppend', note: '5 · Holy Creator, Shaper' },
+        { text: 'manncynnes weard', note: '6 · Mankind’s guardian' },
+        { text: 'Frea', note: '8 · Lord, master' },
+        { text: 'ælmihtig', note: '9 · Almighty' },
+      ],
+      translationHighlights: [
+        { text: "Heaven-kingdom's guardian", note: '1 · heofonrices weard' },
+        { text: 'Maker', note: '2 · Metod' },
+        { text: 'glory-father', note: '3 · wuldorfæder' },
+        { text: 'eternal Lord', note: '4 & 7 · ece Drihten' },
+        { text: 'holy Creator', note: '5 · halig Scieppend' },
+        { text: "mankind's guardian", note: '6 · manncynnes weard' },
+        { text: 'Lord', note: '8 · Frea' },
+        { text: 'almighty', note: '9 · ælmihtig' },
+      ],
       translation:
         "Now (we) ought to praise Heaven-kingdom's guardian,\n" +
         "the Maker's might and his mind's thoughts,\n" +
