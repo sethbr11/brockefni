@@ -79,11 +79,44 @@
                 line.number != null ? line.number : ''
               }}</span>
               <span class="cp-pv__linetext"
-                ><span
-                  v-for="(part, j) in line.parts"
-                  :key="j"
-                  :class="{ 'cp-pv__context': part.context }"
-                  >{{ part.text }}</span
+                ><template v-for="(part, j) in line.parts" :key="j"
+                  ><mark
+                    v-if="part.mark"
+                    class="cp-hl"
+                    :class="{
+                      'is-gilding': gilding.has(markKey(part.mark.id)),
+                      'is-gilt': gilt.has(markKey(part.mark.id)),
+                    }"
+                    tabindex="0"
+                    :aria-describedby="
+                      part.mark.note && part.mark.first
+                        ? noteId(part.mark.id)
+                        : undefined
+                    "
+                    @mouseenter="gild(part.mark.id)"
+                    @focus="gild(part.mark.id)"
+                    @click="gild(part.mark.id)"
+                    ><span class="cp-hl__text">{{ part.text }}</span
+                    ><template
+                      v-if="
+                        part.mark.first && gilding.has(markKey(part.mark.id))
+                      "
+                      ><span
+                        v-for="f in 7"
+                        :key="f"
+                        class="cp-hl__fleck"
+                        :style="{ '--f': f }"
+                        aria-hidden="true" /></template
+                    ><span
+                      v-if="part.mark.note && part.mark.first"
+                      :id="noteId(part.mark.id)"
+                      class="cp-hl__note"
+                      role="tooltip"
+                      >{{ part.mark.note }}</span
+                    ></mark
+                  ><span v-else :class="{ 'cp-pv__context': part.context }">{{
+                    part.text
+                  }}</span></template
                 ><template v-if="!line.parts.length">{{
                   '\u200B'
                 }}</template></span
@@ -101,6 +134,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import type { Passage } from '@/assets/data/commonplaceData'
+import { passageLines } from './passageLines'
 
 const props = defineProps<{ passages: Passage[] }>()
 
@@ -113,50 +147,35 @@ const showTranslation = computed(
   () => !!current.value?.translation && !!translated.value[index.value]
 )
 
-/** a run of text on one line; `context` marks the lines around the quote (before/after) */
-interface LinePart {
-  text: string
-  context: boolean
-}
-interface FormattedLine {
-  parts: LinePart[]
-  number?: number
-}
-
 const numbered = computed(() => current.value?.startLine != null)
+const renderedLines = computed(() =>
+  current.value ? passageLines(current.value, showTranslation.value) : []
+)
 
-const renderedLines = computed<FormattedLine[]>(() => {
-  const p = current.value
-  if (!p) return []
-  // the translation is shown on its own; the original carries its context
-  const chunks: [string, boolean][] = showTranslation.value
-    ? [[p.translation ?? '', false]]
-    : [
-        [p.before ?? '', true],
-        [p.text, false],
-        [p.after ?? '', true],
-      ]
+/* ── emphasized phrases: gilt on first hover / focus / tap, and stay gilt ── */
+const GILD_MS = 950
+const gilding = ref(new Set<string>())
+const gilt = ref(new Set<string>())
+/** state is kept per passage and version, so it survives the Original/Translation toggle */
+const markKey = (id: string) =>
+  `${index.value}|${showTranslation.value ? 't' : 'o'}|${id}`
+const noteId = (id: string) => `cp-hl-note-${markKey(id).replace(/\W/g, '-')}`
 
-  // split every chunk on its line breaks, keeping runs that share a line together
-  const lines: LinePart[][] = [[]]
-  for (const [chunk, context] of chunks) {
-    chunk.split('\n').forEach((text, i) => {
-      if (i > 0) lines.push([])
-      if (text) lines[lines.length - 1]!.push({ text, context })
-    })
+function gild(id: string) {
+  const key = markKey(id)
+  if (gilt.value.has(key) || gilding.value.has(key)) return
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    gilt.value = new Set(gilt.value).add(key)
+    return
   }
-
-  const start = p.startLine
-  if (start == null) return lines.map((parts) => ({ parts }))
-  const step = p.lineStep ?? 1
-  let lineCount = start
-  return lines.map((parts) => {
-    if (parts.every((part) => part.text.trim() === '')) return { parts }
-    const currentNum = lineCount++
-    const show = step <= 1 || currentNum === start || currentNum % step === 0
-    return { parts, number: show ? currentNum : undefined }
-  })
-})
+  gilding.value = new Set(gilding.value).add(key)
+  setTimeout(() => {
+    const next = new Set(gilding.value)
+    next.delete(key)
+    gilding.value = next
+    gilt.value = new Set(gilt.value).add(key)
+  }, GILD_MS)
+}
 
 watch(
   () => props.passages,
@@ -292,6 +311,161 @@ defineExpose({
 /* the lines around the quote, there only to set it in place */
 .cp-pv__context {
   color: var(--cp-text-faint);
+}
+
+/* ── emphasized phrases: an illuminator laying gold leaf ── */
+.cp-hl {
+  position: relative;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 2px;
+  /* a faint dotted gold rule hints there is something to find */
+  text-decoration: underline dotted
+    color-mix(in srgb, var(--cp-gilt) 55%, transparent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.24em;
+}
+.cp-hl:focus-visible {
+  outline: 2px solid var(--cp-focus);
+  outline-offset: 2px;
+}
+.cp-hl.is-gilding,
+.cp-hl.is-gilt {
+  /* gone outright: the text stroke below would otherwise trace it too */
+  text-decoration: none;
+}
+
+/* a shine sweeps across the letters, leaving them gold */
+.cp-hl.is-gilding .cp-hl__text {
+  background: linear-gradient(
+    100deg,
+    var(--cp-ink) 0 38%,
+    var(--cp-gilt-shine) 48%,
+    var(--cp-gilt) 58% 100%
+  );
+  background-size: 320% 100%;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cp-gild-sweep 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+/* settled: gilt and a little heavier (a stroke, so the line never reflows) */
+.cp-hl.is-gilt .cp-hl__text,
+.cp-hl.is-gilding .cp-hl__text {
+  -webkit-text-stroke: 0.028em var(--cp-gilt);
+}
+.cp-hl.is-gilt .cp-hl__text {
+  color: var(--cp-gilt);
+}
+/* the quill stroke beneath, drawn once */
+.cp-hl.is-gilding::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+  height: 0.09em;
+  border-radius: 1em;
+  background: var(--cp-gilt);
+  transform-origin: left;
+  animation: cp-gild-stroke 0.95s ease-out forwards;
+  pointer-events: none;
+}
+/* flecks of gold leaf flung from the start of the phrase */
+.cp-hl__fleck {
+  position: absolute;
+  left: 0.4em;
+  top: 50%;
+  width: 0.42em;
+  height: 0.42em;
+  background: var(--cp-gilt-shine);
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+  pointer-events: none;
+  opacity: 0;
+  --angle: calc(var(--f) * 51deg - 160deg);
+  animation: cp-gild-fleck 0.75s ease-out calc(var(--f) * 40ms) forwards;
+}
+
+/* its gloss, once gilt */
+.cp-hl__note {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.35em);
+  z-index: 2;
+  width: max-content;
+  max-width: min(18rem, 70vw);
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-rule-strong);
+  box-shadow: var(--cp-shadow);
+  font-family: var(--cp-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: normal;
+  text-indent: 0;
+  color: var(--cp-text);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--cp-dur) ease,
+    transform var(--cp-dur) ease;
+  pointer-events: none;
+}
+.cp-hl.is-gilt:hover .cp-hl__note,
+.cp-hl.is-gilt:focus .cp-hl__note {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes cp-gild-sweep {
+  to {
+    background-position: 100% 0;
+  }
+}
+@keyframes cp-gild-stroke {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  55% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes cp-gild-fleck {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateX(0) scale(0.4);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(2.1em) scale(1) rotate(90deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-hl__text {
+    transition: color var(--cp-dur) ease;
+  }
 }
 
 .cp-pv__line {

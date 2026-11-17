@@ -35,6 +35,9 @@
   --cp-accent: var(--primary-color);
   --cp-accent-ink: #a4501a; /* AA on paper */
   --cp-accent-soft: rgba(216, 118, 40, 0.1);
+  /* gilt: emphasized phrases in a passage, once revealed */
+  --cp-gilt: #94650f; /* AA on paper */
+  --cp-gilt-shine: #f2c94c;
   --cp-on-accent: #ffffff;
   --cp-focus: #a4501a;
 
@@ -86,6 +89,8 @@ html.darkmode .cp-root {
   --cp-accent: var(--primary-color);
   --cp-accent-ink: #f2a05e;
   --cp-accent-soft: rgba(216, 118, 40, 0.16);
+  --cp-gilt: #e4b95a;
+  --cp-gilt-shine: #fff1c4;
   --cp-on-accent: #ffffff;
   --cp-focus: #f2a05e;
 

@@ -40,6 +40,13 @@ export const periods: Record<PeriodId, Period> = {
   },
 }
 
+/**
+ * A phrase to emphasize in a passage, matched as whole words: every occurrence is marked.
+ * Phrases claim text in the order listed, so list a longer phrase before a shorter one inside it
+ * (e.g. 'eternal Lord' before 'Lord'). Use { text, note } to show a short gloss once it is gilt.
+ */
+export type Highlight = string | { text: string; note?: string }
+
 export interface Passage {
   text: string // the quoted lines; use \n for line breaks
   before?: string // lines leading into the quote, shown light gray (no trailing \n: the quote starts mid-line)
@@ -49,6 +56,8 @@ export interface Passage {
   note?: string // optional short gloss for this passage
   tags?: string[] // optional theme ids specific to this passage
   startLine?: number // optional number of the first line shown (counting `before`); enables line numbering
+  highlights?: Highlight[] // phrases in `text` to emphasize (gilt on hover); see Highlight
+  translationHighlights?: Highlight[] // the same, for `translation`
   lineStep?: number // optional line numbering step/interval (default 1: every line; e.g. 5 for every 5th)
 }
 
