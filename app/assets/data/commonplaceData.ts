@@ -58,6 +58,8 @@ export interface Passage {
   startLine?: number // optional number of the first line shown (counting `before`); enables line numbering
   highlights?: Highlight[] // phrases in `text` to emphasize (gilt on hover); see Highlight
   translationHighlights?: Highlight[] // the same, for `translation`
+  translationBefore?: string // `before`, for `translation` (cover the same lines so numbering lines up)
+  translationAfter?: string // `after`, for `translation`
   lineStep?: number // optional line numbering step/interval (default 1: every line; e.g. 5 for every 5th)
 }
 

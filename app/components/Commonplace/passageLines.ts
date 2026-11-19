@@ -57,13 +57,13 @@ function findRanges(
 }
 
 /**
- * Lay a passage out as lines of styled parts: the quote, its light-gray context (original only)
+ * Lay a passage out as lines of styled parts: the quote, its light-gray context
  * and its emphasized phrases, with line numbers when the passage has a startLine.
  */
 export function passageLines(p: Passage, translation: boolean): PassageLine[] {
-  const before = translation ? '' : (p.before ?? '')
+  const before = (translation ? p.translationBefore : p.before) ?? ''
   const text = (translation ? p.translation : p.text) ?? ''
-  const after = translation ? '' : (p.after ?? '')
+  const after = (translation ? p.translationAfter : p.after) ?? ''
   const full = before + text + after
   const quoteStart = before.length
   const quoteEnd = quoteStart + text.length

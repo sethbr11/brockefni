@@ -14,6 +14,7 @@ import { orderedEntries } from '../entries'
 // picked up automatically. To fill one in, edit its file:
 //   passages:   [{ text: 'line one\nline two', citation: 'lines 1–2', translation?, note?, tags? }]
 //               before? / after?: lines around the quote, shown light gray (text keeps only the quote)
+//               translationBefore? / translationAfter?: the same lines, for `translation`
 //               highlights? / translationHighlights?: phrases to gild on hover, e.g. ['a Hell of Heav\'n']
 //                 or [{ text: 'ece Drihten', note: 'Eternal Lord' }] (whole words; every occurrence)
 //   summary:    a short plain-language summary of the work
