@@ -5,7 +5,6 @@
 <template>
   <KitPlace v-bind="place(props)">
     <g v-if="glow" data-part="rays" data-pivot transform="translate(0 -300)">
-      <circle r="210" :fill="c('glow')" opacity="0.18" />
       <path
         v-for="i in 12"
         :key="i"
@@ -22,13 +21,15 @@
       :fill="c('ink')"
       opacity="0.14"
     />
+    <!-- "fife wæron uppe on þam eaxlgespanne": five gems on the crossbeam, more down the tree -->
     <g v-if="glow" data-part="gems">
       <circle cx="0" cy="-300" r="16" :fill="c('red')" />
+      <circle cx="-66" cy="-300" r="10" :fill="c('green')" />
+      <circle cx="66" cy="-300" r="10" :fill="c('green')" />
       <circle cx="-122" cy="-300" r="10" :fill="c('cloth-b')" />
       <circle cx="122" cy="-300" r="10" :fill="c('cloth-b')" />
       <circle cx="0" cy="-392" r="10" :fill="c('cloth-b')" />
-      <circle cx="0" cy="-160" r="10" :fill="c('green')" />
-      <circle cx="0" cy="-80" r="10" :fill="c('red')" />
+      <circle cx="0" cy="-90" r="10" :fill="c('cloth-b')" />
     </g>
   </KitPlace>
 </template>
