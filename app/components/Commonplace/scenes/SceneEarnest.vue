@@ -1,124 +1,78 @@
 <!--
-  The Importance of Being Earnest — Algernon's flat in Half Moon Street, 1895. Lady Bracknell
-  interviews Jack as a suitor and raises her lorgnette; Jack sheepishly holds up the handbag he was
-  found in. Lady Bracknell recoils — "A handbag?" — and all but swoons, while Algernon, by the
-  tea table, works steadily through the cucumber sandwiches.
+  The Importance of Being Earnest — the garden at the Manor House, Woolton, Act II. Both deceptions
+  exposed, Jack (in deep mourning for his invented brother Ernest) is aghast that Algernon can sit
+  "calmly eating muffins". He drags the dish away; Algernon calmly drags it back; they tug it to and
+  fro, and Algernon ends with the last muffin while Jack is left holding the empty plate.
 -->
 <template>
   <SceneStage :build="build">
-    <Backdrop
-      variant="parlor"
-      time="day"
-      wall="cloth-c"
-      curtain="red"
-      parlor-window="right"
-    />
+    <Backdrop variant="garden" time="day" :celestial="[1300, 140]" />
 
-    <!-- a gilt-framed landscape and the tea table -->
-    <rect x="160" y="170" width="220" height="160" :fill="c('gold')" />
-    <rect x="172" y="182" width="196" height="136" :fill="c('sky')" />
-    <path
-      d="M 172 318 L 172 280 C 220 260 280 290 368 262 L 368 318 Z"
-      :fill="c('mid')"
-    />
-    <Table :x="1230" :y="800" :width="300" cloth="highlight" :items="false" />
-    <g transform="translate(1230 670)">
-      <ellipse cx="-70" cy="0" rx="56" ry="10" :fill="c('highlight')" />
+    <!-- the tea table on the lawn -->
+    <Table :x="800" :y="800" :width="380" cloth="highlight" :items="false" />
+    <KitPlace part="dish" :x="800" :y="670" :scale="1.5">
+      <ellipse cx="0" cy="0" rx="70" ry="12" :fill="c('highlight')" />
+      <ellipse cx="0" cy="-2" rx="58" ry="8" :fill="c('stone-3')" />
+      <g
+        v-for="(m, i) in muffins"
+        :key="i"
+        :data-part="`muffin-${i}`"
+        :transform="`translate(${m[0]} ${m[1]})`"
+      >
+        <path d="M -18 0 C -18 -22 18 -22 18 0 Z" :fill="c('gold-2')" />
+        <path d="M -18 0 L 18 0 L 14 8 L -14 8 Z" :fill="c('wood-3')" />
+      </g>
+    </KitPlace>
+    <g transform="translate(940 664)">
       <path
-        data-part="sandwiches"
-        d="M -110 -4 L -80 -26 L -60 -4 Z M -84 -4 L -54 -24 L -34 -4 Z"
-        :fill="c('paper')"
-      />
-      <path
-        d="M 40 -2 L 40 -42 C 40 -60 90 -60 90 -42 L 90 -2 Z"
+        d="M -20 0 L -20 -40 C -20 -58 30 -58 30 -40 L 30 0 Z"
         :fill="c('metal')"
       />
       <path
-        d="M 90 -34 C 112 -34 112 -14 90 -14"
+        d="M 30 -32 C 52 -32 52 -12 30 -12"
         fill="none"
         :stroke="c('metal')"
         stroke-width="6"
       />
-      <ellipse cx="0" cy="-4" rx="22" ry="6" :fill="c('highlight')" />
     </g>
 
-    <!-- Lady Bracknell, with lorgnette -->
-    <Figure
-      part="bracknell"
-      :x="480"
-      :y="810"
-      robe="cloth-d"
-      trim="gold"
-      ornament="gold"
-      hair="long"
-      hair-color="metal"
-      hat="brim"
-      hat-color="cloth-d"
-      :look="0.6"
-      mood="stern"
-      mood-to="alarmed"
-    >
-      <template #hand-r>
-        <g>
-          <path d="M 0 30 L 0 -30" :stroke="c('gold')" stroke-width="5" />
-          <circle
-            cx="-14"
-            cy="-40"
-            r="13"
-            fill="none"
-            :stroke="c('gold')"
-            stroke-width="5"
-          />
-          <circle
-            cx="14"
-            cy="-40"
-            r="13"
-            fill="none"
-            :stroke="c('gold')"
-            stroke-width="5"
-          />
-        </g>
-      </template>
-    </Figure>
-
-    <!-- Jack, in his frock coat, with the handbag -->
+    <!-- Jack, in deep mourning -->
     <Figure
       part="jack"
-      :x="830"
+      :x="560"
       :y="810"
-      :scale="0.95"
       body="coat"
       robe="ink"
-      trim="cloth-b"
-      legs="stone-2"
+      trim="ink"
+      shirt="highlight"
+      legs="ink"
+      hat="top-hat"
       hair-color="hair"
-      :look="-0.5"
-      mood="neutral"
-      mood-to="sad"
-    >
-      <template #hand-r>
-        <g data-part="bag" opacity="0">
-          <Tools kind="handbag" color="ink" :y="40" />
-        </g>
-      </template>
-    </Figure>
+      :look="0.6"
+      mood="stern"
+      :mood-to="['alarmed', 'sad']"
+    />
 
-    <!-- Algernon, by the sandwiches -->
+    <!-- Algernon, in a summer suit and boater, with a muffin -->
     <Figure
       part="algy"
-      :x="1100"
+      :x="1050"
       :y="810"
-      :scale="0.9"
+      :scale="0.96"
       body="coat"
-      robe="wood-2"
+      robe="cloth-c"
       trim="cloth-a"
-      legs="stone-2"
+      legs="cloth-c"
+      hat="brim"
+      hat-color="wood-3"
       hair-color="gold-2"
       :look="-0.5"
       mood="happy"
     >
       <template #hand-r>
-        <path d="M -16 0 L 0 -20 L 16 0 Z" :fill="c('paper')" />
+        <g data-part="algy-muffin">
+          <path d="M -14 4 C -14 -14 14 -14 14 4 Z" :fill="c('gold-2')" />
+        </g>
       </template>
     </Figure>
   </SceneStage>
@@ -128,51 +82,67 @@
 import {
   Backdrop,
   Figure,
+  KitPlace,
   SceneStage,
   Table,
-  Tools,
   c,
   type SceneApi,
 } from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 
-function build({ tl, p, establish, turn, shake, blink }: SceneApi) {
+const muffins: [number, number][] = [
+  [-30, -6],
+  [8, -8],
+  [42, -4],
+  [-8, -24],
+]
+
+function build({ tl, p, establish, turn, blink }: SceneApi) {
   establish()
 
-  // Algernon, munching steadily throughout
-  for (const at of [0.2, 1.1, 1.95]) {
-    turn(p('algy', 'arm-r'), at, 125, 0.22, 'power2.out')
-    turn(p('algy', 'arm-r'), at + 0.35, 20, 0.22, 'power2.in')
-  }
+  // Algernon eats a muffin, calmly
+  turn(p('algy', 'arm-r'), 0.15, 125, 0.25, 'power2.out')
+  tl.to(p('algy', 'algy-muffin'), { scale: 0.5, duration: 0.1 }, 0.4)
+  turn(p('algy', 'arm-r'), 0.5, 20, 0.2)
+  tl.set(p('algy', 'algy-muffin'), { opacity: 0 }, 0.7)
 
-  // Lady Bracknell raises her lorgnette and examines the suitor
-  turn(p('bracknell', 'arm-r'), 0.2, 125, 0.35, 'power2.out')
-  tl.to(p('bracknell', 'head'), { rotation: 5, duration: 0.3 }, 0.3)
+  // Jack, outraged, drags the dish away from him
+  tl.to(p('jack', 'face'), { opacity: 0, duration: 0.1 }, 0.4)
+  tl.to(p('jack', 'face-alt'), { opacity: 1, duration: 0.1 }, 0.4)
+  turn(p('jack', 'arm-r'), 0.45, -70, 0.2, 'power2.out')
+  tl.to(p('dish'), { x: 680, duration: 0.25, ease: 'power2.out' }, 0.6)
+  turn(p('jack', 'arm-r'), 0.62, -45, 0.25)
 
-  // Jack, found in a handbag, holds up the handbag
-  blink('jack', 0.45)
-  tl.to(p('jack', 'bag'), { opacity: 1, duration: 0.1 }, 0.6)
-  turn(p('jack', 'arm-r'), 0.6, -95, 0.35, 'back.out(1.6)')
+  // Algernon calmly draws it back and takes another
+  turn(p('algy', 'arm-l'), 0.95, 72, 0.2, 'power2.out')
+  tl.to(p('dish'), { x: 860, duration: 0.3, ease: 'power1.inOut' }, 1.1)
+  turn(p('algy', 'arm-l'), 1.15, 40, 0.25)
+  tl.set(p('muffin-3'), { opacity: 0 }, 1.35)
+  blink('algy', 1.3)
 
-  // "A handbag?"
-  tl.to(p('bracknell', 'face'), { opacity: 0, duration: 0.1 }, 1.05)
-  tl.to(p('bracknell', 'face-alt'), { opacity: 1, duration: 0.1 }, 1.05)
+  // a tug of war over the plate
+  turn(p('jack', 'arm-r'), 1.4, -72, 0.15)
+  turn(p('algy', 'arm-l'), 1.4, 72, 0.15)
   tl.to(
-    p('bracknell', 'pose'),
-    { rotation: -9, duration: 0.2, ease: 'back.out(2)' },
-    1.05
+    p('dish'),
+    { x: 780, duration: 0.09, yoyo: true, repeat: 5, ease: 'sine.inOut' },
+    1.5
   )
-  shake(1.08, 7, 0.25)
-  // she all but swoons
-  turn(p('bracknell', 'arm-r'), 1.4, 20, 0.3)
-  turn(p('bracknell', 'arm-l'), 1.45, 160, 0.35, 'power2.out')
-  tl.to(p('bracknell', 'pose'), { rotation: -14, duration: 0.4 }, 1.45)
-  tl.to(p('bracknell', 'head'), { rotation: -10, duration: 0.4 }, 1.45)
+  tl.to(p('dish'), { rotation: 5, duration: 0.09, yoyo: true, repeat: 5 }, 1.5)
 
-  // and Jack lowers the bag, crestfallen
-  tl.to(p('jack', 'face'), { opacity: 0, duration: 0.15 }, 1.8)
-  tl.to(p('jack', 'face-alt'), { opacity: 1, duration: 0.15 }, 1.8)
-  turn(p('jack', 'arm-r'), 1.9, -35, 0.35, 'power1.inOut')
+  // Jack wins the plate — but Algernon has the last muffins
+  tl.set(
+    [p('muffin-0'), p('muffin-1'), p('muffin-2')].join(', '),
+    { opacity: 0 },
+    2.0
+  )
+  tl.set(p('algy', 'algy-muffin'), { opacity: 1, scale: 1 }, 2.0)
+  tl.to(p('dish'), { x: 690, duration: 0.2, ease: 'power2.out' }, 2.0)
+  turn(p('algy', 'arm-l'), 2.0, 0, 0.2)
+  turn(p('algy', 'arm-r'), 2.05, 125, 0.25, 'power2.out')
+  tl.to(p('jack', 'face-alt'), { opacity: 0, duration: 0.12 }, 2.2)
+  tl.to(p('jack', 'face-alt-2'), { opacity: 1, duration: 0.12 }, 2.2)
+  tl.to(p('jack', 'head'), { rotation: 8, duration: 0.25 }, 2.2)
 }
 </script>

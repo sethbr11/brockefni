@@ -13,8 +13,17 @@
       time="day"
       :celestial="[1350, 1200]"
     />
-    <!-- the grey, sunless cold -->
-    <rect width="1600" height="900" :fill="c('stone-2')" opacity="0.3" />
+    <!-- the grey-blue, sunless cold -->
+    <rect width="1600" height="900" :fill="c('stone-2')" opacity="0.22" />
+    <rect width="1600" height="900" :fill="c('night-2')" opacity="0.14" />
+    <!-- ice crystals glinting in the frozen air -->
+    <g data-part="glints" :fill="c('highlight')">
+      <path
+        v-for="(g, i) in glints"
+        :key="i"
+        :d="`M ${g[0]} ${g[1] - 9} L ${g[0] + 2} ${g[1] - 2} L ${g[0] + 9} ${g[1]} L ${g[0] + 2} ${g[1] + 2} L ${g[0]} ${g[1] + 9} L ${g[0] - 2} ${g[1] + 2} L ${g[0] - 9} ${g[1]} L ${g[0] - 2} ${g[1] - 2} Z`"
+      />
+    </g>
     <Particles part="snowfall" kind="snow" :count="45" :seed="11" />
 
     <!-- the big spruce, and the bough over the fire heavy with snow -->
@@ -39,6 +48,10 @@
         :stroke="c('green-4')"
         stroke-width="12"
         stroke-linecap="round"
+      />
+      <path
+        d="M -40 4 l 5 26 l 5 -26 M -100 10 l 4 22 l 4 -22 M -170 18 l 5 28 l 5 -28 M -220 26 l 4 20 l 4 -20"
+        :fill="c('snow')"
       />
       <path
         data-part="load"
@@ -93,7 +106,7 @@
       hat="fur-cap"
       hat-color="wood-2"
       beard
-      beard-color="snow"
+      beard-color="hair"
       :look="0.7"
       :lean="10"
       :arm-r="-55"
@@ -101,9 +114,24 @@
       mood-to="alarmed"
     />
     <g data-part="breath" :fill="c('snow')" opacity="0">
-      <circle cx="660" cy="560" r="10" />
-      <circle cx="690" cy="545" r="14" />
+      <circle cx="660" cy="566" r="14" />
+      <circle cx="696" cy="548" r="20" />
+      <circle cx="736" cy="526" r="26" />
     </g>
+    <g data-part="dog-breath" :fill="c('snow')" opacity="0">
+      <circle cx="440" cy="690" r="10" />
+      <circle cx="466" cy="676" r="14" />
+    </g>
+    <!-- spit crackling in mid-air before it can fall -->
+    <circle
+      data-part="spit"
+      cx="690"
+      cy="575"
+      r="5"
+      :fill="c('highlight')"
+      opacity="0"
+    />
+    <Burst part="crackle" :x="704" :y="600" :scale="0.18" color="highlight" />
   </SceneStage>
 </template>
 
@@ -111,6 +139,7 @@
 import Wolf from './kit/props/Wolf.vue'
 import {
   Backdrop,
+  Burst,
   Figure,
   Fire,
   Particles,
@@ -121,6 +150,16 @@ import {
 } from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
+
+const glints: [number, number][] = [
+  [180, 220],
+  [420, 140],
+  [640, 300],
+  [860, 180],
+  [1180, 120],
+  [1400, 260],
+  [300, 420],
+]
 
 function build({
   tl,
@@ -138,19 +177,68 @@ function build({
   flicker(p('fire', 'flame'), 0, 1.5)
   flicker(p('fire', 'glow'), 0.05, 1.45)
 
-  // his breath smokes in the cold as he warms his hands
-  for (const at of [0.2, 0.9]) {
+  tl.set(
+    `${p('glints')} path`,
+    { opacity: 0, scale: 0.3, transformOrigin: '50% 50%' },
+    0
+  )
+  tl.set(p('crackle'), { opacity: 0 }, 0)
+  // ice crystals twinkle in the frozen air
+  tl.to(
+    `${p('glints')} path`,
+    {
+      opacity: 1,
+      scale: 1,
+      duration: 0.25,
+      stagger: { each: 0.2, yoyo: true, repeat: 1 },
+    },
+    0.1
+  )
+
+  // he shivers, and his breath smokes thick in the cold
+  tl.fromTo(
+    p('man'),
+    { x: 588 },
+    { x: 592, duration: 0.05, yoyo: true, repeat: 23, ease: 'none' },
+    0
+  )
+  for (const at of [0.1, 0.65, 1.2]) {
     tl.fromTo(
       p('breath'),
-      { opacity: 0.8, x: 0, y: 0 },
-      { opacity: 0, x: 30, y: -30, duration: 0.6, ease: 'power1.out' },
+      { opacity: 0.85, x: 0, y: 0, scale: 0.7, transformOrigin: '0% 100%' },
+      {
+        opacity: 0,
+        x: 40,
+        y: -40,
+        scale: 1.2,
+        duration: 0.6,
+        ease: 'power1.out',
+      },
       at
     )
   }
+  for (const at of [0.35, 1.0]) {
+    tl.fromTo(
+      p('dog-breath'),
+      { opacity: 0.8, x: 0, y: 0 },
+      { opacity: 0, x: 26, y: -26, duration: 0.5, ease: 'power1.out' },
+      at
+    )
+  }
+
+  // he spits: it crackles in the air before it reaches the snow
+  tl.set(p('spit'), { opacity: 1 }, 0.4)
+  tl.to(p('spit'), { y: 25, duration: 0.15, ease: 'power1.in' }, 0.4)
+  tl.set(p('spit'), { opacity: 0 }, 0.55)
+  tl.set(p('crackle'), { opacity: 1 }, 0.55)
+  pop(p('crackle'), 0.55, 0.15)
+  tl.to(p('crackle'), { opacity: 0, duration: 0.15 }, 0.7)
+
+  // warming his hands at the little fire
   tl.to(
     p('man', 'arm-r'),
-    { rotation: -62, duration: 0.25, yoyo: true, repeat: 3 },
-    0.2
+    { rotation: -62, duration: 0.25, yoyo: true, repeat: 1 },
+    0.65
   )
 
   // the laden bough above him shudders…

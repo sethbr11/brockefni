@@ -6,13 +6,6 @@
 <template>
   <SceneStage :build="build">
     <Backdrop variant="sea" time="day" :celestial="[1300, 430]" />
-    <rect
-      data-part="sunset"
-      width="1600"
-      height="900"
-      :fill="c('glow-2')"
-      opacity="0.22"
-    />
 
     <KitPlace part="vessel" :x="0" :y="0">
       <!-- a Greek galley: square sail, curling stern, ram and a painted eye at the bow -->
@@ -120,6 +113,37 @@
         />
       </g>
     </KitPlace>
+
+    <!-- the sea in front of the hull, so the galley sits down in the water -->
+    <path
+      d="M 0 632 C 80 624 160 640 240 632 S 400 624 480 632 S 640 640 720 632 S 880 624 960 632 S 1120 640 1200 632 S 1360 624 1440 632 S 1560 640 1600 632 L 1600 900 L 0 900 Z"
+      :fill="c('water')"
+    />
+    <rect
+      x="1240"
+      y="632"
+      width="120"
+      height="268"
+      :fill="c('sun')"
+      opacity="0.14"
+    />
+    <path
+      d="M 300 664 q 40 -10 80 0 M 620 690 q 50 -12 100 0 M 980 670 q 40 -10 80 0 M 1180 720 q 60 -14 120 0 M 820 760 q 60 -14 120 0 M 480 740 q 50 -12 100 0"
+      fill="none"
+      :stroke="c('foam')"
+      stroke-width="6"
+      stroke-linecap="round"
+      opacity="0.6"
+    />
+
+    <!-- the evening light over sea and ship -->
+    <rect
+      data-part="sunset"
+      width="1600"
+      height="900"
+      :fill="c('glow-2')"
+      opacity="0.22"
+    />
 
     <!-- the rocky shore of Ithaca -->
     <path

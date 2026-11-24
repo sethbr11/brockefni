@@ -1,56 +1,69 @@
 <!--
   An Occurrence at Owl Creek Bridge — a railroad bridge in northern Alabama, 1862. Peyton Farquhar
-  stands bound on a loose plank under a rope, Union soldiers at either side. The plank tips; in
-  his mind the rope breaks and he plunges into the creek, surfaces, swims for the far bank where
-  his wife waits with open arms… a white flash, and we are back on the bridge: only the taut,
-  swaying rope and its shadow on the water. (The body is never shown.)
+  stands bound on a loose plank under a rope, Union soldiers on either side. The plank tips — and
+  the rope snaps. He plunges into the creek, surfaces with his hands free and swims for it while
+  the astonished soldiers lean over the rail and fire after him; he scrambles up the far bank and
+  runs for the woods and home. (The escape as he lives it in the story's long middle section.)
 -->
 <template>
   <SceneStage :build="build">
     <Backdrop variant="river" time="day" :celestial="[520, 130]" />
 
-    <!-- the swimmer's head, and his wife on the far bank (his imagined escape) -->
-    <g data-part="dream">
-      <g data-part="wife-glow">
-        <circle cx="1440" cy="600" r="150" :fill="c('glow')" opacity="0.35" />
-      </g>
-      <Figure
-        part="wife"
-        :x="1440"
-        :y="700"
-        :scale="0.48"
-        robe="highlight"
-        trim="cloth-c"
-        hair="long"
-        hair-color="hair"
-        :look="-0.8"
-        mood="happy"
+    <!-- the woods on the far bank -->
+    <Tree
+      v-for="(t, i) in farWoods"
+      :key="i"
+      kind="pine"
+      :x="t[0]"
+      :y="t[1]"
+      :scale="t[2]"
+      :leaves="i % 2 ? 'green-4' : 'green-2'"
+    />
+
+    <!-- in the creek: splash, the swimmer, the soldiers' shots falling short -->
+    <Burst part="splash" :x="830" :y="740" :scale="0.75" color="foam" />
+    <g data-part="swimmer" transform="translate(830 744)">
+      <circle cx="0" cy="-14" r="20" :fill="c('skin')" />
+      <path
+        d="M -20 -18 C -20 -40 20 -40 20 -18 C 10 -28 -10 -28 -20 -18 Z"
+        :fill="c('hair')"
       />
-      <g data-part="swimmer" transform="translate(830 744)">
-        <circle cx="0" cy="-14" r="20" :fill="c('skin')" />
-        <path
-          d="M -20 -18 C -20 -40 20 -40 20 -18 C 10 -28 -10 -28 -20 -18 Z"
-          :fill="c('hair')"
-        />
-        <path
-          d="M -40 2 C -20 -6 20 -6 40 2"
-          fill="none"
-          :stroke="c('foam')"
-          stroke-width="5"
-          stroke-linecap="round"
-        />
-      </g>
+      <path
+        d="M -20 -2 L -44 -24 M 20 -2 L 44 -24"
+        :stroke="c('skin')"
+        stroke-width="8"
+        stroke-linecap="round"
+      />
+      <path
+        d="M -46 4 C -20 -6 20 -6 46 4"
+        fill="none"
+        :stroke="c('foam')"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
     </g>
-    <Burst part="splash" :x="830" :y="740" :scale="0.7" color="foam" />
-    <!-- the rope's shadow on the water, after -->
-    <ellipse
-      data-part="shadow"
-      cx="830"
-      cy="760"
-      rx="12"
-      ry="46"
-      :fill="c('ink')"
-      opacity="0"
+    <g
+      v-for="(s, i) in shots"
+      :key="i"
+      :data-part="`shot-${i}`"
+      :transform="`translate(${s[0]} ${s[1]})`"
+    >
+      <path d="M -8 0 L -4 -26 L 0 -8 L 4 -30 L 8 0 Z" :fill="c('foam')" />
+    </g>
+    <!-- out on the far bank and away -->
+    <Figure
+      part="runner"
+      :x="1290"
+      :y="700"
+      :scale="0.36"
+      body="coat"
+      robe="cloth-c"
+      shirt="highlight"
+      trim="ink"
+      legs="ink"
+      hair-color="hair"
+      beard
+      :look="0.8"
     />
 
     <!-- the trestle: timber bents down to the creek -->
@@ -62,25 +75,21 @@
       />
     </g>
 
-    <!-- the frame above the plank, the rope -->
+    <!-- the frame above the plank, and the rope -->
     <path
       d="M 740 470 L 740 210 M 920 470 L 920 210 M 720 210 L 940 210"
       :stroke="c('wood-2')"
       stroke-width="18"
       stroke-linecap="square"
     />
-    <path
-      data-part="rope"
-      d="M 830 212 L 830 300"
-      :stroke="c('wood-3')"
-      stroke-width="6"
-    />
+    <path d="M 830 212 L 830 262" :stroke="c('wood-3')" stroke-width="6" />
     <path
       data-part="rope-end"
-      d="M 830 300 L 830 330"
+      d="M 830 262 L 830 304"
       :stroke="c('wood-3')"
       stroke-width="6"
     />
+    <Burst part="snap" :x="830" :y="262" :scale="0.28" color="highlight" />
 
     <!-- Farquhar, a planter, bound -->
     <Figure
@@ -95,14 +104,9 @@
       legs="ink"
       hair-color="hair"
       beard
-      :look="0"
       mood="neutral"
-      mood-to="sad"
+      mood-to="alarmed"
     />
-    <!-- after: the rope, taut, running down past the deck -->
-    <g data-part="taut" opacity="0">
-      <path d="M 830 212 L 830 490" :stroke="c('wood-3')" stroke-width="6" />
-    </g>
 
     <!-- the deck, rails and ties, and the plank -->
     <rect x="0" y="470" width="1600" height="24" :fill="c('wood')" />
@@ -112,7 +116,7 @@
       <rect x="0" y="-6" width="140" height="10" :fill="c('wood-3')" />
     </KitPlace>
 
-    <!-- Union soldiers at either side, and their captain -->
+    <!-- the soldiers -->
     <Figure
       v-for="s in soldiers"
       :key="s.part"
@@ -128,19 +132,22 @@
       hat-color="cloth-b"
       :look="s.look"
       :beard="s.beard"
+      mood="stern"
+      mood-to="alarmed"
     >
       <template #hand-r>
         <Tools kind="rifle" :scale="0.8" />
       </template>
     </Figure>
-
-    <rect
-      data-part="flash"
-      width="1600"
-      height="900"
+    <g
+      v-for="s in soldiers"
+      :key="`smoke-${s.part}`"
+      :data-part="`smoke-${s.part}`"
       :fill="c('highlight')"
-      opacity="0"
-    />
+    >
+      <circle :cx="s.x + 70" cy="380" r="14" />
+      <circle :cx="s.x + 92" cy="366" r="18" />
+    </g>
   </SceneStage>
 </template>
 
@@ -152,6 +159,7 @@ import {
   KitPlace,
   SceneStage,
   Tools,
+  Tree,
   c,
   type SceneApi,
 } from './kit'
@@ -163,68 +171,102 @@ const soldiers = [
   { part: 's2', x: 1040, look: -0.6, beard: true },
   { part: 's3', x: 1180, look: -0.6, beard: false },
 ]
+const farWoods: [number, number, number][] = [
+  [1330, 690, 0.5],
+  [1420, 700, 0.62],
+  [1520, 690, 0.55],
+  [1590, 705, 0.66],
+]
+/** where the soldiers' shots strike the water behind him */
+const shots: [number, number][] = [
+  [960, 752],
+  [1080, 760],
+  [1170, 748],
+]
 const ties = Array.from(
   { length: 41 },
   (_, i) => `M ${i * 40} 470 L ${i * 40} 494`
 ).join(' ')
 
 function build({ tl, p, establish, bob, pop, blink }: SceneApi) {
-  tl.set(`${p('dream')}, ${p('splash')}`, { opacity: 0 }, 0)
+  const smokes = soldiers.map((s) => p(`smoke-${s.part}`))
+  const shotParts = shots.map((_, i) => p(`shot-${i}`))
+  tl.set(
+    [
+      p('splash'),
+      p('snap'),
+      p('swimmer'),
+      p('runner'),
+      ...smokes,
+      ...shotParts,
+    ].join(', '),
+    { opacity: 0 },
+    0
+  )
   establish()
   bob(p('ripples'), 0, undefined, 4, 1.2)
-  blink('farquhar', 0.3)
+  blink('farquhar', 0.25)
 
   // the sergeant steps off; the plank tips…
-  tl.to(p('s1'), { x: 560, duration: 0.25 }, 0.45)
-  tl.to(p('plank'), { rotation: 28, duration: 0.18, ease: 'power2.in' }, 0.6)
+  tl.to(p('s1'), { x: 570, duration: 0.25 }, 0.35)
+  tl.to(p('plank'), { rotation: 28, duration: 0.16, ease: 'power2.in' }, 0.5)
 
-  // …and in his mind the rope breaks and he plunges into the creek
-  tl.to(p('rope-end'), { opacity: 0, duration: 0.05 }, 0.66)
-  tl.to(p('farquhar'), { y: 760, duration: 0.3, ease: 'power2.in' }, 0.66)
+  // …and the rope snaps
+  tl.set(p('snap'), { opacity: 1 }, 0.62)
+  pop(p('snap'), 0.62, 0.2)
+  tl.to(p('snap'), { opacity: 0, duration: 0.15 }, 0.8)
+  tl.to(
+    p('rope-end'),
+    { y: 320, rotation: 30, opacity: 0, duration: 0.45, ease: 'power2.in' },
+    0.62
+  )
+  tl.to(p('farquhar', 'face'), { opacity: 0, duration: 0.08 }, 0.62)
+  tl.to(p('farquhar', 'face-alt'), { opacity: 1, duration: 0.08 }, 0.62)
+  tl.to(p('farquhar'), { y: 770, duration: 0.32, ease: 'power2.in' }, 0.64)
   tl.set(p('farquhar'), { opacity: 0 }, 0.96)
   tl.set(p('splash'), { opacity: 1 }, 0.96)
   pop(p('splash'), 0.96, 0.25)
   tl.to(p('splash'), { opacity: 0, scale: 1.3, duration: 0.3 }, 1.15)
 
-  // he surfaces and swims downstream toward home; his wife waits with open arms
-  tl.to(p('dream'), { opacity: 1, duration: 0.2 }, 1.1)
-  tl.from(p('swimmer'), { y: '+=30', duration: 0.2 }, 1.1)
-  tl.to(p('swimmer'), { x: 1280, duration: 0.95, ease: 'power1.inOut' }, 1.15)
-  bob(p('swimmer'), 1.15, 0.95, 5, 0.25)
-  tl.to(
-    `${p('s2', 'eyes')}, ${p('s3', 'eyes')}`,
-    { x: 10, y: 6, duration: 0.25 },
-    1.2
-  )
-  tl.from(
-    p('wife-glow'),
-    { opacity: 0, scale: 0.6, transformOrigin: '50% 50%', duration: 0.5 },
-    1.4
-  )
-  tl.to(
-    p('wife', 'arm-l'),
-    { rotation: 110, duration: 0.35, ease: 'back.out(1.6)' },
-    1.6
-  )
-  tl.to(
-    p('wife', 'arm-r'),
-    { rotation: -110, duration: 0.35, ease: 'back.out(1.6)' },
-    1.6
-  )
+  // the soldiers lean over the rail, astonished
+  soldiers.forEach((s, i) => {
+    const at = 0.98 + i * 0.05
+    tl.to(p(s.part, 'face'), { opacity: 0, duration: 0.1 }, at)
+    tl.to(p(s.part, 'face-alt'), { opacity: 1, duration: 0.1 }, at)
+    tl.to(
+      p(s.part, 'pose'),
+      { rotation: s.x < 830 ? 8 : -8, duration: 0.2 },
+      at
+    )
+    tl.to(p(s.part, 'eyes'), { y: 8, x: s.x < 830 ? 6 : -6, duration: 0.2 }, at)
+  })
 
-  // a white flash — and only the rope on the bridge, taut and swaying, and its shadow
-  tl.to(p('flash'), { opacity: 1, duration: 0.07 }, 2.1)
-  tl.set(`${p('dream')}`, { opacity: 0 }, 2.17)
-  tl.set(`${p('taut')}`, { opacity: 1 }, 2.17)
-  tl.set(`${p('rope')}`, { opacity: 0 }, 2.17)
-  tl.set(p('shadow'), { opacity: 0.35 }, 2.17)
-  tl.set(`${p('s1')}`, { x: 620 }, 2.17)
-  tl.to(p('flash'), { opacity: 0, duration: 0.4 }, 2.2)
-  tl.fromTo(
-    `${p('taut')}, ${p('shadow')}`,
-    { rotation: -2, transformOrigin: '50% 0%' },
-    { rotation: 2, duration: 0.25, yoyo: true, repeat: 1, ease: 'sine.inOut' },
-    2.2
-  )
+  // he comes up, hands free, and swims hard downstream
+  tl.set(p('swimmer'), { opacity: 1 }, 1.15)
+  tl.from(p('swimmer'), { y: '+=30', duration: 0.2 }, 1.15)
+  tl.to(p('swimmer'), { x: 1250, duration: 0.85, ease: 'power1.in' }, 1.2)
+  bob(p('swimmer'), 1.2, 0.85, 5, 0.22)
+
+  // they raise their rifles and fire after him; the shots fall short
+  soldiers.forEach((s, i) => {
+    const at = 1.3 + i * 0.12
+    tl.to(p(s.part, 'arm-r'), { rotation: -70, duration: 0.15 }, at - 0.1)
+    tl.fromTo(
+      smokes[i]!,
+      { opacity: 0.9, scale: 0.4, transformOrigin: '30% 70%' },
+      { opacity: 0, scale: 1.4, duration: 0.5 },
+      at
+    )
+    tl.set(shotParts[i]!, { opacity: 1 }, at + 0.1)
+    pop(shotParts[i]!, at + 0.1, 0.15)
+    tl.to(shotParts[i]!, { opacity: 0, duration: 0.2 }, at + 0.3)
+  })
+
+  // he scrambles out on the far bank and runs for the woods
+  tl.set(p('swimmer'), { opacity: 0 }, 2.05)
+  tl.set(p('runner'), { opacity: 1 }, 2.05)
+  tl.from(p('runner'), { y: '+=40', duration: 0.15 }, 2.05)
+  tl.to(p('runner'), { x: 1390, duration: 0.5, ease: 'power1.in' }, 2.15)
+  bob(p('runner', 'pose'), 2.15, 0.5, 6, 0.18)
 }
 </script>
