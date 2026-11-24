@@ -1,6 +1,6 @@
 <!--
   Franklin's Autobiography — his own printing house in Philadelphia, c. 1730. In shirtsleeves and
-  leather apron, Franklin beats ink onto the type with a pair of ink balls, folds the sheet down,
+  leather apron, Franklin beats ink onto the type with an ink ball, folds the sheet down,
   runs the carriage in under the platen and hauls on the bar; the carriage rolls back out and the
   sheet comes up printed. Fresh sheets hang drying overhead; the type cases stand by the window.
 -->
@@ -73,7 +73,7 @@
     />
 
     <!-- young Franklin, in shirtsleeves and a leather apron -->
-    <KitPlace part="ben" :x="1310" :y="800" :scale="0.9">
+    <KitPlace part="ben" :x="1290" :y="800" :scale="0.9">
       <Figure
         part="printer"
         body="coat"
@@ -89,15 +89,23 @@
         mood-to="happy"
       >
         <template #hand-l>
-          <g>
+          <!-- the ink ball: leather pad on a wooden handle, kept pointing down -->
+          <g data-part="ink-ball" data-pivot>
             <rect x="-5" y="-4" width="10" height="26" :fill="c('wood-3')" />
-            <path d="M -22 40 C -22 18 22 18 22 40 Z" :fill="c('wood-2')" />
-          </g>
-        </template>
-        <template #hand-r>
-          <g>
-            <rect x="-5" y="-4" width="10" height="26" :fill="c('wood-3')" />
-            <path d="M -22 40 C -22 18 22 18 22 40 Z" :fill="c('wood-2')" />
+            <path d="M -28 46 C -28 18 28 18 28 46 Z" :fill="c('wood-3')" />
+            <path
+              d="M -28 46 C -28 30 -10 22 0 22 C -14 26 -20 34 -20 46 Z"
+              :fill="c('highlight')"
+              opacity="0.3"
+            />
+            <rect
+              x="-28"
+              y="42"
+              width="56"
+              height="6"
+              rx="3"
+              :fill="c('ink')"
+            />
           </g>
         </template>
       </Figure>
@@ -125,7 +133,7 @@
         :fill="c('ink')"
         opacity="0"
       />
-      <!-- the sheet: standing up on its frame, folds down over the type -->
+      <!-- the sheet on its frame: laid flat over the type to print, lifted to show the page -->
       <g data-part="tympan">
         <rect x="1080" y="456" width="140" height="170" :fill="c('wood-3')" />
         <rect x="1090" y="466" width="120" height="150" :fill="c('paper')" />
@@ -183,29 +191,37 @@ const caseGrid = (() => {
 })()
 
 function build({ tl, p, establish, shake, turn }: SceneApi) {
+  // the type starts bare; the sheet is laid on it after inking
+  tl.set(
+    p('tympan'),
+    { scaleY: 0.06, transformOrigin: '50% 100%', opacity: 0 },
+    0
+  )
   establish()
 
-  // he beats ink onto the type with the ink balls
-  for (let i = 0; i < 3; i++) {
-    const at = 0.2 + i * 0.22
-    turn(p('printer', 'arm-l'), at, 46, 0.1, 'power1.out')
-    turn(p('printer', 'arm-l'), at + 0.11, 20, 0.1, 'power1.in')
-    turn(p('printer', 'arm-r'), at + 0.11, -40, 0.1, 'power1.out')
-    turn(p('printer', 'arm-r'), at + 0.22, -20, 0.1, 'power1.in')
+  // he reaches over the type and beats ink onto it with the ink ball
+  const reach = (
+    at: number,
+    angle: number,
+    dur: number,
+    ease = 'power1.inOut'
+  ) => {
+    turn(p('printer', 'arm-l'), at, angle, dur, ease)
+    turn(p('printer', 'ink-ball'), at, -angle, dur, ease)
   }
-  tl.to(p('inked'), { opacity: 0.85, duration: 0.5 }, 0.25)
+  reach(0.1, 126, 0.25)
+  for (let i = 0; i < 3; i++) {
+    const at = 0.38 + i * 0.18
+    reach(at, 140, 0.08, 'power2.in')
+    reach(at + 0.09, 126, 0.08, 'power2.out')
+  }
+  tl.to(p('inked'), { opacity: 0.85, duration: 0.45 }, 0.42)
+  // then sets the ball aside
+  reach(0.95, 20, 0.25)
+  tl.to(p('printer', 'ink-ball'), { opacity: 0, duration: 0.15 }, 1.05)
 
-  // folds the sheet down over the type…
-  tl.to(
-    p('tympan'),
-    {
-      scaleY: 0.06,
-      transformOrigin: '50% 100%',
-      duration: 0.25,
-      ease: 'power2.in',
-    },
-    0.95
-  )
+  // lays the sheet down over the inked type
+  tl.to(p('tympan'), { opacity: 1, duration: 0.15 }, 1.0)
   // …runs the carriage in under the platen…
   tl.to(p('carriage'), { x: -250, duration: 0.3, ease: 'power2.inOut' }, 1.2)
 
