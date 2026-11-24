@@ -18,6 +18,7 @@
       <!-- the boy, hanging from his hands (the group's origin), rides the bend -->
       <KitPlace part="hang" :x="0" :y="HANG_START">
         <Figure
+          part="boy"
           :x="0"
           :y="BOY_DROP / TREE.s"
           :scale="BOY.s / TREE.s"
@@ -94,38 +95,64 @@ const LAND = (() => {
   }
 })()
 
-function build({ tl, p, establish, bob, turn }: SceneApi) {
+function build({ tl, p, establish, turn }: SceneApi) {
   tl.set(p('landed'), { opacity: 0 }, 0)
   establish()
 
-  // he climbs carefully to the top branches
+  // he climbs hand over hand, one hitch at a time, up to the crown
+  const hitches = 5
+  const step = (HANG_START - HANG_TOP) / hitches
+  for (let i = 0; i < hitches; i++) {
+    const at = 0.15 + i * 0.19
+    const left = i % 2 === 0
+    turn(p('boy', 'arm-l'), at - 0.06, left ? 178 : 150, 0.1)
+    turn(p('boy', 'arm-r'), at - 0.06, left ? -150 : -178, 0.1)
+    tl.to(
+      p('birch', 'hang'),
+      { y: HANG_START - step * (i + 1), duration: 0.13, ease: 'power2.out' },
+      at
+    )
+    tl.to(
+      p('boy', 'pose'),
+      { rotation: left ? 5 : -5, duration: 0.13, ease: 'sine.inOut' },
+      at
+    )
+  }
+  turn(p('boy', 'arm-l'), 1.05, 172, 0.08)
+  turn(p('boy', 'arm-r'), 1.05, -172, 0.08)
+  tl.to(p('boy', 'pose'), { rotation: 0, duration: 0.1 }, 1.05)
+
+  // near the top the slim crown starts to give under his weight
+  turn(p('birch', 'trunk-top'), 0.7, 9, 0.4, 'sine.inOut')
+  turn(p('birch', 'trunk-mid'), 0.8, 4, 0.35, 'sine.inOut')
+
+  // he flings out, feet first…
   tl.to(
     p('birch', 'hang'),
-    { y: HANG_TOP, duration: 0.8, ease: 'power1.inOut' },
-    0.2
+    { rotation: -22, duration: 0.15, ease: 'power2.out' },
+    1.1
   )
-  bob(p('birch', 'hang'), 0.2, 0.8, 10, 0.2)
 
-  // flings outward, feet first, and the birch bows him down to the ground
-  turn(p('birch', 'trunk'), 1.1, BEND.low, 0.7, 'power2.inOut')
-  turn(p('birch', 'trunk-mid'), 1.13, BEND.mid, 0.7, 'power2.inOut')
-  turn(p('birch', 'trunk-top'), 1.16, BEND.top, 0.7, 'power2.inOut')
+  // …and the birch bows him slowly down to the ground
+  turn(p('birch', 'trunk'), 1.22, BEND.low, 0.75, 'power2.inOut')
+  turn(p('birch', 'trunk-mid'), 1.25, BEND.mid, 0.75, 'power2.inOut')
+  turn(p('birch', 'trunk-top'), 1.28, BEND.top, 0.75, 'power2.inOut')
   turn(
     p('birch', 'hang'),
-    1.1,
+    1.25,
     -(BEND.low + BEND.mid + BEND.top),
-    0.76,
+    0.78,
     'power2.inOut'
   )
 
   // he lets go — and the tree springs back up
-  tl.set(p('birch', 'hang'), { opacity: 0 }, 1.9)
-  tl.set(p('landed'), { opacity: 1 }, 1.9)
-  tl.from(p('landed'), { y: '-=20', duration: 0.25, ease: 'bounce.out' }, 1.9)
-  turn(p('birch', 'trunk'), 1.92, 0, 0.8, 'elastic.out(1, 0.4)')
-  turn(p('birch', 'trunk-mid'), 1.92, 0, 0.8, 'elastic.out(1, 0.38)')
-  turn(p('birch', 'trunk-top'), 1.92, 0, 0.8, 'elastic.out(1, 0.35)')
-  turn(p('landed', 'arm-l'), 2.1, 170, 0.25, 'back.out(2)')
-  turn(p('landed', 'arm-r'), 2.1, -170, 0.25, 'back.out(2)')
+  tl.set(p('birch', 'hang'), { opacity: 0 }, 2.03)
+  tl.set(p('landed'), { opacity: 1 }, 2.03)
+  tl.from(p('landed'), { y: '-=20', duration: 0.22, ease: 'bounce.out' }, 2.03)
+  turn(p('birch', 'trunk'), 2.05, 0, 0.7, 'elastic.out(1, 0.4)')
+  turn(p('birch', 'trunk-mid'), 2.05, 0, 0.7, 'elastic.out(1, 0.38)')
+  turn(p('birch', 'trunk-top'), 2.05, 0, 0.7, 'elastic.out(1, 0.35)')
+  turn(p('landed', 'arm-l'), 2.2, 170, 0.22, 'back.out(2)')
+  turn(p('landed', 'arm-r'), 2.2, -170, 0.22, 'back.out(2)')
 }
 </script>

@@ -29,8 +29,6 @@
       </template>
     </Figure>
 
-    <Serpent part="snake" :x="980" :y="800" :scale="0.3" color="green-3" />
-
     <!-- standing grass -->
     <g
       v-for="(b, i) in blades"
@@ -63,6 +61,41 @@
       stroke-linecap="round"
       opacity="0.8"
     />
+    <!-- the bright green snake, slithering flat along the ground -->
+    <KitPlace part="snake" :x="760" :y="852">
+      <g data-part="wave" data-pivot>
+        <path
+          :d="snakeBody"
+          fill="none"
+          :stroke="c('green-2')"
+          stroke-width="22"
+          stroke-linecap="round"
+        />
+        <path
+          :d="snakeBody"
+          fill="none"
+          :stroke="c('green-3')"
+          stroke-width="15"
+          stroke-linecap="round"
+        />
+      </g>
+      <ellipse
+        cx="226"
+        cy="0"
+        rx="22"
+        ry="14"
+        :fill="c('green-3')"
+        :stroke="c('green-2')"
+        stroke-width="3"
+      />
+      <circle cx="236" cy="-5" r="3.5" :fill="c('ink')" />
+      <path
+        d="M 248 2 L 266 0 M 258 1 L 266 6"
+        :stroke="c('red')"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      />
+    </KitPlace>
   </SceneStage>
 </template>
 
@@ -70,8 +103,8 @@
 import {
   Backdrop,
   Figure,
+  KitPlace,
   SceneStage,
-  Serpent,
   Tools,
   Tree,
   c,
@@ -81,6 +114,10 @@ import {
 import { rng } from './kit/util'
 
 defineProps<{ period: string; title: string; initial?: string }>()
+
+/** a flat S-wave, tail at 0, ending at the head (x ≈ 210) */
+const snakeBody =
+  'M 0 0 C 18 -16 36 -16 54 0 S 90 16 108 0 S 144 -16 162 0 S 192 12 208 0'
 
 const r = rng(14)
 const blades = Array.from({ length: 70 }, (_, i) => {
@@ -121,11 +158,15 @@ function build({ tl, p, establish, sway, draw, turn }: SceneApi) {
     0.85
   )
 
-  // a bright green snake slips away through the stubble
-  tl.from(p('snake'), { opacity: 0, duration: 0.2 }, 1.2)
-  sway(p('snake', 'body'), 1.2, 1.2, 10, 0.4)
-  tl.to(p('snake'), { x: '+=420', duration: 1.2, ease: 'power1.in' }, 1.3)
-  tl.to(p('snake'), { opacity: 0, duration: 0.3 }, 2.2)
+  // a bright green snake darts out of the cut grass and slithers off
+  tl.from(p('snake'), { opacity: 0, x: '-=60', duration: 0.25 }, 1.15)
+  tl.fromTo(
+    p('snake', 'wave'),
+    { scaleY: 1 },
+    { scaleY: -1, duration: 0.14, yoyo: true, repeat: 8, ease: 'sine.inOut' },
+    1.15
+  )
+  tl.to(p('snake'), { x: 1330, duration: 1.3, ease: 'power1.in' }, 1.2)
 
   // Frost steps forward into the new swath, ready for the next stroke
   turn(p('frost', 'arm-r'), 1.8, 25, 0.5, 'power1.inOut')

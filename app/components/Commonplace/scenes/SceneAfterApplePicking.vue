@@ -1,7 +1,8 @@
 <!--
   After Apple-Picking — "My long two-pointed ladder's sticking through a tree / Toward heaven
   still." Barrels full, Frost holds up the pane of ice he skimmed from the trough; the world goes
-  hoary through it, an apple drops, and he drifts off into winter sleep.
+  hoary through it (frost on the grass, frost ferns over everything); the ice melts and drips
+  away, an apple drops, and he drifts off into winter sleep.
 -->
 <template>
   <SceneStage :build="build">
@@ -30,6 +31,23 @@
 
     <Apple part="drop" :x="1150" :y="480" :scale="1.1" />
 
+    <!-- the world seen through the ice: a cold wash and hoary grass -->
+    <g data-part="hoar" opacity="0">
+      <rect width="1600" height="900" :fill="c('snow-2')" opacity="0.45" />
+      <path
+        d="M 0 760 C 300 748 700 770 1100 756 C 1300 750 1500 760 1600 756 L 1600 900 L 0 900 Z"
+        :fill="c('snow')"
+        opacity="0.85"
+      />
+      <path
+        :d="tufts"
+        fill="none"
+        :stroke="c('highlight')"
+        stroke-width="4"
+        stroke-linecap="round"
+      />
+    </g>
+
     <Figure
       part="frost"
       v-bind="cast.frost"
@@ -57,17 +75,32 @@
             opacity="0.8"
           />
         </g>
+        <!-- meltwater dripping off the pane once the arm is down -->
+        <g data-part="drips" opacity="0" :fill="c('water-2')">
+          <ellipse cx="-14" cy="60" rx="5" ry="8" />
+          <ellipse cx="12" cy="74" rx="4" ry="7" />
+          <ellipse cx="0" cy="92" rx="5" ry="8" />
+        </g>
       </template>
     </Figure>
 
-    <!-- the world seen through the ice: hoary grass -->
-    <rect
-      data-part="frost-wash"
-      width="1600"
-      height="900"
-      :fill="c('snow')"
+    <!-- frost ferns creeping in from the corners, as if over glass -->
+    <g
+      data-part="ferns"
+      fill="none"
+      :stroke="c('highlight')"
+      stroke-width="5"
+      stroke-linecap="round"
       opacity="0"
-    />
+    >
+      <path
+        v-for="(t, i) in corners"
+        :key="i"
+        :d="fern"
+        pathLength="1"
+        :transform="t"
+      />
+    </g>
   </SceneStage>
 </template>
 
@@ -86,7 +119,24 @@ import {
 
 defineProps<{ period: string; title: string; initial?: string }>()
 
-function build({ tl, p, establish, turn, sway }: SceneApi) {
+/** one branching frost fern, drawn from a corner (0, 0) inward */
+const fern =
+  'M 0 0 L 170 130 M 40 30 L 30 90 M 40 30 L 100 18 M 85 65 L 70 130 M 85 65 L 150 52 ' +
+  'M 125 96 L 118 150 M 125 96 L 180 92 M 60 46 L 48 70 M 60 46 L 84 40'
+const corners = [
+  'translate(0 0)',
+  'translate(1600 0) scale(-1 1)',
+  'translate(0 900) scale(1 -1)',
+  'translate(1600 900) scale(-1 -1)',
+]
+/** frosted grass tufts along the ground */
+const tufts = Array.from({ length: 30 }, (_, i) => {
+  const x = (i * 59) % 1600
+  const y = 790 + ((i * 37) % 90)
+  return `M ${x} ${y} l -7 -18 M ${x} ${y} l 2 -22 M ${x} ${y} l 9 -16`
+}).join(' ')
+
+function build({ tl, p, establish, turn, sway, draw }: SceneApi) {
   establish()
   sway(p('canopy'), 0, undefined, 1.5, 1.6)
 
@@ -95,35 +145,46 @@ function build({ tl, p, establish, turn, sway }: SceneApi) {
   tl.to(p('frost', 'pane'), { opacity: 1, duration: 0.15 }, 0.35)
   tl.to(p('frost', 'head'), { rotation: -8, duration: 0.4 }, 0.5)
 
-  // and the world goes hoary
-  tl.to(p('frost-wash'), { opacity: 0.35, duration: 0.6 }, 0.8)
+  // and through it the world goes hoary
+  tl.to(p('hoar'), { opacity: 1, duration: 0.5 }, 0.65)
+  tl.to(p('ferns'), { opacity: 0.9, duration: 0.1 }, 0.65)
+  draw(p('ferns') + ' path', 0.65, 0.6)
 
-  // an apple lets go of the bough
-  tl.to(p('drop'), { y: 800, duration: 0.45, ease: 'power2.in' }, 1.2)
+  // the ice melts: he lowers it, it drips away, the frost thins
+  turn(p('frost', 'arm-r'), 1.3, -15, 0.35, 'power1.inOut')
+  tl.to(p('frost', 'head'), { rotation: 0, duration: 0.3 }, 1.3)
   tl.to(
-    p('drop'),
-    { y: 760, duration: 0.15, ease: 'power1.out', yoyo: true, repeat: 1 },
+    p('frost', 'pane'),
+    { scaleY: 0.2, opacity: 0, duration: 0.45, ease: 'power1.in' },
+    1.55
+  )
+  tl.to(p('frost', 'drips'), { opacity: 1, duration: 0.1 }, 1.6)
+  tl.to(
+    p('frost', 'drips'),
+    { y: '+=70', opacity: 0, duration: 0.45, ease: 'power2.in' },
     1.65
   )
+  tl.to(p('hoar'), { opacity: 0.25, duration: 0.6 }, 1.55)
+  tl.to(p('ferns'), { opacity: 0.35, duration: 0.6 }, 1.55)
 
-  // the ice melts away; he lowers it, yawns, and drifts off
-  tl.to(p('frost', 'pane'), { opacity: 0, duration: 0.3 }, 1.5)
-  tl.to(p('frost-wash'), { opacity: 0.15, duration: 0.5 }, 1.5)
-  turn(p('frost', 'arm-r'), 1.55, 0, 0.5, 'power1.inOut')
-  tl.to(p('frost', 'face'), { opacity: 0, duration: 0.2 }, 1.7)
-  tl.to(p('frost', 'face-alt'), { opacity: 1, duration: 0.2 }, 1.7)
-  tl.to(p('frost', 'eyes'), { scaleY: 0.1, duration: 0.35 }, 1.85)
+  // an apple lets go of the bough
+  tl.to(p('drop'), { y: 800, duration: 0.4, ease: 'power2.in' }, 1.7)
+  tl.to(
+    p('drop'),
+    { y: 765, duration: 0.12, ease: 'power1.out', yoyo: true, repeat: 1 },
+    2.1
+  )
+
+  // and he drifts off into winter sleep
+  turn(p('frost', 'arm-r'), 1.85, 0, 0.3)
+  tl.to(p('frost', 'face'), { opacity: 0, duration: 0.2 }, 1.9)
+  tl.to(p('frost', 'face-alt'), { opacity: 1, duration: 0.2 }, 1.9)
+  tl.to(p('frost', 'eyes'), { scaleY: 0.1, duration: 0.3 }, 2.0)
   tl.to(
     p('frost', 'head'),
-    { rotation: 14, duration: 0.6, ease: 'sine.inOut' },
-    1.85
+    { rotation: 16, duration: 0.5, ease: 'sine.inOut' },
+    2.0
   )
-  tl.to(p('frost', 'pose'), { rotation: 4, duration: 0.6 }, 1.9)
-  // a slow sleeper's breath
-  tl.to(
-    p('frost', 'head'),
-    { rotation: 18, duration: 0.25, yoyo: true, repeat: 1, ease: 'sine.inOut' },
-    2.2
-  )
+  tl.to(p('frost', 'pose'), { rotation: 4, duration: 0.5 }, 2.05)
 }
 </script>

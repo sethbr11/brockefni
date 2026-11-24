@@ -40,8 +40,10 @@
       :fill="c('foam')"
       opacity="0.6"
     />
-    <Goblet part="grail" :x="1260" :y="800" :scale="0.8" color="gold" />
-    <Burst part="glint" :x="1260" :y="760" :scale="0.25" color="highlight" />
+    <!-- a flat stone at the spring's edge, the goblet hidden on it -->
+    <ellipse cx="1213" cy="786" rx="38" ry="9" :fill="c('stone-2')" />
+    <Goblet part="grail" :x="1213" :y="778" :scale="0.8" color="gold" />
+    <Burst part="glint" :x="1213" :y="738" :scale="0.25" color="highlight" />
 
     <Figure
       part="frost"
@@ -53,7 +55,7 @@
       mood-to="happy"
     >
       <template #hand-r>
-        <g data-part="cup" opacity="0">
+        <g data-part="cup" data-pivot opacity="0">
           <Goblet :scale="0.8" color="gold" :y="10" />
         </g>
       </template>
@@ -93,17 +95,25 @@ function build({ tl, p, establish, bob, pop, turn, blink }: SceneApi) {
   blink('frost', 1.0)
 
   // he stoops and takes up the goblet
-  tl.to(p('frost', 'pose'), { rotation: 18, duration: 0.3 }, 1.15)
-  turn(p('frost', 'arm-r'), 1.2, -40, 0.25)
-  tl.to(p('grail'), { opacity: 0, duration: 0.05 }, 1.45)
-  tl.to(p('frost', 'cup'), { opacity: 1, duration: 0.05 }, 1.45)
-  tl.to(p('frost', 'pose'), { rotation: 0, duration: 0.3 }, 1.5)
+  tl.to(p('frost', 'pose'), { rotation: 28, duration: 0.3 }, 1.15)
+  turn(p('frost', 'arm-r'), 1.2, -25, 0.25)
+  tl.set(p('grail'), { opacity: 0 }, 1.45)
+  tl.set(p('frost', 'cup'), { opacity: 1 }, 1.45)
 
-  // and drinks: the cup comes across to his lips, head tipped back
-  turn(p('frost', 'arm-r'), 1.65, 125, 0.4, 'power2.inOut')
-  tl.to(p('frost', 'head'), { rotation: -10, duration: 0.3 }, 1.85)
-  tl.to(p('frost', 'eyes'), { scaleY: 0.1, duration: 0.15 }, 1.9)
-  tl.to(p('frost', 'face'), { opacity: 0, duration: 0.15 }, 1.95)
-  tl.to(p('frost', 'face-alt'), { opacity: 1, duration: 0.15 }, 1.95)
+  // straightens with it held upright at his side…
+  tl.to(p('frost', 'pose'), { rotation: 0, duration: 0.3 }, 1.5)
+  turn(p('frost', 'arm-r'), 1.5, 0, 0.3)
+
+  // …then brings it across to his lips, tipped to drink, head back
+  turn(p('frost', 'arm-r'), 1.8, 125, 0.45, 'power2.inOut')
+  tl.to(
+    p('frost', 'cup'),
+    { rotation: -100, duration: 0.45, ease: 'power2.inOut' },
+    1.8
+  )
+  tl.to(p('frost', 'head'), { rotation: -10, duration: 0.3 }, 2.05)
+  tl.to(p('frost', 'eyes'), { scaleY: 0.1, duration: 0.15 }, 2.1)
+  tl.to(p('frost', 'face'), { opacity: 0, duration: 0.15 }, 2.1)
+  tl.to(p('frost', 'face-alt'), { opacity: 1, duration: 0.15 }, 2.1)
 }
 </script>
