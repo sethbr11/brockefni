@@ -1,0 +1,21 @@
+import type { Entry } from '../../commonplaceData'
+
+export default {
+  id: 'mowing',
+  title: 'Mowing',
+  author: 'Robert Frost',
+  period: 'modernism',
+  composed: '1913',
+  language: 'English',
+  assigned: 'Oct 20 – Oct 22',
+  tags: [],
+  // TODO: your passages, summary, commentary
+  passages: [],
+  summary: '',
+  commentary: '',
+  link: {
+    url: 'https://rpo.library.utoronto.ca/poets/frost-robert',
+    label: 'Representative Poetry Online',
+    kind: 'free',
+  },
+} satisfies Entry

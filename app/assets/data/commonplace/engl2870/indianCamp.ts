@@ -1,0 +1,16 @@
+import type { Entry } from '../../commonplaceData'
+
+export default {
+  id: 'indian-camp',
+  title: 'Indian Camp',
+  author: 'Ernest Hemingway',
+  period: 'modernism',
+  composed: '1924',
+  language: 'English',
+  assigned: 'Oct 13 – Oct 20',
+  tags: [],
+  // TODO: your passages, summary, commentary
+  passages: [],
+  summary: '',
+  commentary: '',
+} satisfies Entry

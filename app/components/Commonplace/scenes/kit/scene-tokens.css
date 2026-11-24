@@ -76,6 +76,12 @@
   --scene-period-middle-english: #2c4f93;
   --scene-period-early-modern: #2b7a6a;
   --scene-period-restoration: #b37a22;
+  --scene-period-revolutionary: #244e75;
+  --scene-period-american-renaissance: #7a532d;
+  --scene-period-victorian: #77407e;
+  --scene-period-realism-naturalism: #55626d;
+  --scene-period-modernism: #b04a2e;
+  --scene-period-contemporary: #5f7022;
   --scene-period: var(--scene-period-old-english);
 }
 
@@ -158,4 +164,10 @@ html.darkmode .cp-scene {
   --scene-period-middle-english: #3c63b3;
   --scene-period-early-modern: #2f8f7b;
   --scene-period-restoration: #c88c2c;
+  --scene-period-revolutionary: #3a6c9a;
+  --scene-period-american-renaissance: #9a6c3c;
+  --scene-period-victorian: #985aa0;
+  --scene-period-realism-naturalism: #74828e;
+  --scene-period-modernism: #cc5d3c;
+  --scene-period-contemporary: #7c8f30;
 }

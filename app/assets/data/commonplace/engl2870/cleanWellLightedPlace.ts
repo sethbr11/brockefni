@@ -1,0 +1,16 @@
+import type { Entry } from '../../commonplaceData'
+
+export default {
+  id: 'clean-well-lighted-place',
+  title: 'A Clean, Well-Lighted Place',
+  author: 'Ernest Hemingway',
+  period: 'modernism',
+  composed: '1933',
+  language: 'English',
+  assigned: 'Oct 13 – Oct 20',
+  tags: [],
+  // TODO: your passages, summary, commentary
+  passages: [],
+  summary: '',
+  commentary: '',
+} satisfies Entry

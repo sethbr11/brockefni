@@ -1,0 +1,21 @@
+import type { Entry } from '../../commonplaceData'
+
+export default {
+  id: 'criticism-and-fiction',
+  title: 'Criticism and Fiction',
+  author: 'William Dean Howells',
+  period: 'realism-naturalism',
+  composed: '1891',
+  language: 'English',
+  assigned: 'Sep 22 – Sep 24',
+  tags: [],
+  // TODO: your passages, summary, commentary
+  passages: [],
+  summary: '',
+  commentary: '',
+  link: {
+    url: 'https://www.gutenberg.org/ebooks/search/?query=criticism+and+fiction+howells',
+    label: 'Project Gutenberg',
+    kind: 'free',
+  },
+} satisfies Entry

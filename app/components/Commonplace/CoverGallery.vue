@@ -46,6 +46,7 @@
             <span class="cp-sr-only">(opens its source in a new tab)</span>
           </a>
           <p class="cp-gallery__name">{{ c.title }}</p>
+          <p v-if="c.note" class="cp-gallery__note">{{ c.note }}</p>
           <p v-if="c.artist || c.date" class="cp-gallery__meta">
             {{ [c.artist, c.date].filter(Boolean).join(', ') }}
           </p>
@@ -199,6 +200,12 @@ function onBackdrop(e: MouseEvent) {
   font-family: var(--cp-serif);
   font-size: 1rem;
   line-height: 1.3;
+}
+.cp-gallery__note {
+  margin: 0.3rem 0 0.4rem;
+  font-size: 0.76rem;
+  font-style: italic;
+  line-height: 1.45;
 }
 .cp-gallery__meta {
   margin: 0.25rem 0 0;

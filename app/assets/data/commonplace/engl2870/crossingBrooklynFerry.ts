@@ -1,0 +1,21 @@
+import type { Entry } from '../../commonplaceData'
+
+export default {
+  id: 'crossing-brooklyn-ferry',
+  title: 'Crossing Brooklyn Ferry',
+  author: 'Walt Whitman',
+  period: 'american-renaissance',
+  composed: '1856',
+  language: 'English',
+  assigned: 'Sep 15',
+  tags: [],
+  // TODO: your passages, summary, commentary
+  passages: [],
+  summary: '',
+  commentary: '',
+  link: {
+    url: 'https://rpo.library.utoronto.ca/poems/crossing-brooklyn-ferry',
+    label: 'Representative Poetry Online',
+    kind: 'free',
+  },
+} satisfies Entry

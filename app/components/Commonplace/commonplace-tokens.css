@@ -55,6 +55,12 @@
   --cp-period-middle-english: #2d4f8b; /* lapis */
   --cp-period-early-modern: #33705c; /* verdigris */
   --cp-period-restoration: #8f6418; /* ochre */
+  --cp-period-revolutionary: #22496b; /* prussian blue */
+  --cp-period-american-renaissance: #6e4a28; /* sepia */
+  --cp-period-victorian: #6d3a73; /* mauveine */
+  --cp-period-realism-naturalism: #4c5862; /* slate */
+  --cp-period-modernism: #a3432a; /* cadmium red-orange */
+  --cp-period-contemporary: #56661f; /* olive */
 
   /* default period for anything without one */
   --cp-period: var(--cp-accent-ink);
@@ -105,6 +111,12 @@ html.darkmode .cp-root {
   --cp-period-middle-english: #94b4ea;
   --cp-period-early-modern: #86c4aa;
   --cp-period-restoration: #dcb460;
+  --cp-period-revolutionary: #8fb8d8;
+  --cp-period-american-renaissance: #d2aa7e;
+  --cp-period-victorian: #c99ad2;
+  --cp-period-realism-naturalism: #aeb9c3;
+  --cp-period-modernism: #f09a7c;
+  --cp-period-contemporary: #bccb72;
 
   --cp-pattern-line: rgba(238, 231, 218, 0.06);
 }

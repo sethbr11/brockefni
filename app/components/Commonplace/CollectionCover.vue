@@ -12,7 +12,7 @@
       <img
         :src="cover.src"
         :alt="describeCover(cover)"
-        :title="describeCover(cover)"
+        :title="coverTooltip(cover)"
         class="cp-cover__img"
         :class="{ 'cp-cover__img--waiting': !ready }"
       />
@@ -32,7 +32,11 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { describeCover, type Collection } from '@/assets/data/commonplaceData'
+import {
+  coverTooltip,
+  describeCover,
+  type Collection,
+} from '@/assets/data/commonplaceData'
 import IlluminatedInitial from './IlluminatedInitial.vue'
 import { useCollectionCover, useCoversReady } from './useCollectionCover'
 

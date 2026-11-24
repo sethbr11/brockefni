@@ -1,10 +1,17 @@
 import { engl2850 } from './commonplace/engl2850'
+import { engl2870 } from './commonplace/engl2870'
 
 export type PeriodId =
   | 'old-english'
   | 'middle-english'
   | 'early-modern'
   | 'restoration'
+  | 'revolutionary'
+  | 'american-renaissance'
+  | 'victorian'
+  | 'realism-naturalism'
+  | 'modernism'
+  | 'contemporary'
 
 export interface Period {
   id: PeriodId
@@ -37,6 +44,42 @@ export const periods: Record<PeriodId, Period> = {
     label: 'Restoration & 18th Century',
     range: '1660–1800',
     order: 4,
+  },
+  revolutionary: {
+    id: 'revolutionary',
+    label: 'Revolutionary Republic',
+    range: '1765–1820',
+    order: 5,
+  },
+  'american-renaissance': {
+    id: 'american-renaissance',
+    label: 'American Renaissance',
+    range: '1830–1865',
+    order: 6,
+  },
+  victorian: {
+    id: 'victorian',
+    label: 'Victorian & Decadent',
+    range: '1837–1901',
+    order: 7,
+  },
+  'realism-naturalism': {
+    id: 'realism-naturalism',
+    label: 'Realism & Naturalism',
+    range: '1865–1915',
+    order: 8,
+  },
+  modernism: {
+    id: 'modernism',
+    label: 'Modernism & Harlem Renaissance',
+    range: '1914–1945',
+    order: 9,
+  },
+  contemporary: {
+    id: 'contemporary',
+    label: 'Postwar & Contemporary',
+    range: '1945–present',
+    order: 10,
   },
 }
 
@@ -100,6 +143,7 @@ export interface CoverImage {
   license?: string // e.g. 'Public domain', 'CC BY 2.0'
   source: string // page the image was downloaded from (the cover gallery links here)
   tint?: string // CSS colour: render as a two-tone print in this colour (for black-ink pages)
+  note?: string // why it belongs: the work it ties to and how (shown in the tooltip and the cover gallery)
 }
 
 export interface Collection {
@@ -149,7 +193,7 @@ export const themes: Theme[] = [
   },
 ]
 
-export const collections: Collection[] = [engl2850]
+export const collections: Collection[] = [engl2850, engl2870]
 
 export type SequenceSource = { type: 'collection' | 'tag'; id: string }
 
@@ -163,6 +207,11 @@ export function describeCover(cover: CoverImage): string {
   return [cover.title, made, cover.holder, cover.license]
     .filter(Boolean)
     .join(' · ')
+}
+
+/** a cover's hover tooltip: its description, then its note */
+export function coverTooltip(cover: CoverImage): string {
+  return [describeCover(cover), cover.note].filter(Boolean).join('\n\n')
 }
 
 export function allEntries(): Entry[] {

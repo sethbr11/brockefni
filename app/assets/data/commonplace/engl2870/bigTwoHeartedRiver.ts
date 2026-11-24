@@ -1,0 +1,16 @@
+import type { Entry } from '../../commonplaceData'
+
+export default {
+  id: 'big-two-hearted-river',
+  title: 'Big Two-Hearted River (Parts I and II)',
+  author: 'Ernest Hemingway',
+  period: 'modernism',
+  composed: '1925',
+  language: 'English',
+  assigned: 'Oct 13 – Oct 20',
+  tags: [],
+  // TODO: your passages, summary, commentary
+  passages: [],
+  summary: '',
+  commentary: '',
+} satisfies Entry

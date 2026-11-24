@@ -1,0 +1,21 @@
+import type { Entry } from '../../commonplaceData'
+
+export default {
+  id: 'birches',
+  title: 'Birches',
+  author: 'Robert Frost',
+  period: 'modernism',
+  composed: '1916',
+  language: 'English',
+  assigned: 'Oct 20 – Oct 22',
+  tags: [],
+  // TODO: your passages, summary, commentary
+  passages: [],
+  summary: '',
+  commentary: '',
+  link: {
+    url: 'https://rpo.library.utoronto.ca/poems/birches',
+    label: 'Representative Poetry Online',
+    kind: 'free',
+  },
+} satisfies Entry
