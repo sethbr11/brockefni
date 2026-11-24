@@ -82,6 +82,8 @@ export default {
     'Alliterative verse',
     'Medial caesura',
     'Poetic variation (apposition)',
+    'Epithet (nine names for God)',
+    'Diction (heroic vocabulary for God)',
     'Heroic-Christian syncretism',
     'Architectural kenning (heofon to hrofe)',
   ],

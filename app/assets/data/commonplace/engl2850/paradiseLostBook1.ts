@@ -17,7 +17,7 @@ export default {
         'Farewel happy Fields\n' +
         'Where Joy for ever dwells: Hail horrours, hail\n' +
         'Infernal world, and thou profoundest Hell\n' +
-        'Receive they new Possessor: One who brings\n' +
+        'Receive thy new Possessor: One who brings\n' +
         "A mind not to be chang'd by Place or Time.\n" +
         'The mind is its own place, and in it self\n' +
         "Can make a Heav'n of Hell, a Hell of Heav'n.",

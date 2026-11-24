@@ -25,7 +25,6 @@ export const devices: Device[] = [
   {
     id: 'alliterative-verse',
     label: 'Alliterative verse',
-    aliases: ['alliteration'],
     definition:
       'Lines held together by repeating the first sound of the stressed words, instead of by rhyme. It is the basic pattern of Old English poetry and returns in fourteenth-century poems like Sir Gawain.',
     example: {
@@ -272,6 +271,151 @@ export const devices: Device[] = [
       work: 'Paradise Lost, Book 1',
       entryId: 'paradise-lost-book-1',
       citation: 'I.1–2',
+    },
+  },
+  {
+    id: 'alliteration',
+    label: 'Alliteration',
+    definition:
+      'Repeating the first consonant sound in nearby words. Old English verse is built on it; later poets use it for emphasis and music.',
+    example: {
+      text: "Him the Almighty Power\nHurld headlong flaming from th' Ethereal Skie",
+      work: 'Paradise Lost, Book 1',
+      entryId: 'paradise-lost-book-1',
+      citation: 'I.44–45',
+    },
+  },
+  {
+    id: 'allusion',
+    label: 'Allusion',
+    definition:
+      'A brief, unexplained reference to a person, place, story or text the reader is expected to know, such as the Bible or classical myth.',
+    example: {
+      text: 'Was this the face that launched a thousand ships,\nAnd burnt the topless towers of Ilium?',
+      work: 'Doctor Faustus',
+      entryId: 'doctor-faustus',
+      citation: 'scene 13',
+    },
+  },
+  {
+    id: 'anaphora',
+    label: 'Anaphora',
+    definition:
+      'Repeating the same word or phrase at the start of successive lines or clauses, building rhythm and emphasis.',
+    example: {
+      text: 'If snow be white, why then her breasts are dun;\nIf hairs be wires, black wires grow on her head.',
+      work: 'Sonnet 130',
+      entryId: 'shakespeare-sonnets',
+      citation: 'lines 3–4',
+    },
+  },
+  {
+    id: 'enjambment',
+    label: 'Enjambment',
+    aliases: ['enjambement', 'run-on line'],
+    definition:
+      'Letting a sentence run past the end of a line without a pause, so the thought spills into the next line. The opposite is an end-stopped line.',
+    example: {
+      text: 'Hail horrours, hail\nInfernal world, and thou profoundest Hell\nReceive thy new Possessor',
+      work: 'Paradise Lost, Book 1',
+      entryId: 'paradise-lost-book-1',
+      citation: 'I.250–52',
+    },
+  },
+  {
+    id: 'imagery',
+    label: 'Imagery',
+    aliases: ['image'],
+    definition:
+      'Language that appeals to the senses (sight, sound, touch, taste, smell) so the reader can picture or feel what is described.',
+    example: {
+      text: 'Upon those boughs which shake against the cold,\nBare ruined choirs, where late the sweet birds sang.',
+      work: 'Sonnet 73',
+      entryId: 'shakespeare-sonnets',
+      citation: 'lines 3–4',
+    },
+  },
+  {
+    id: 'invocation',
+    label: 'Invocation',
+    aliases: ['invocation of the muse', 'invocation of a higher power'],
+    definition:
+      'A call to a higher power (a muse, a god, the Holy Spirit) for inspiration or aid, traditionally at the opening of an epic.',
+    example: {
+      text: "Sing Heav'nly Muse, that on the secret top\nOf Oreb, or of Sinai, didst inspire",
+      work: 'Paradise Lost, Book 1',
+      entryId: 'paradise-lost-book-1',
+      citation: 'I.6–7',
+    },
+  },
+  {
+    id: 'rhyme-scheme',
+    label: 'Rhyme scheme',
+    aliases: ['rhyme', 'rhyme/rhyme scheme', 'end rhyme'],
+    definition:
+      'The pattern of rhyming line endings in a stanza or poem, marked with letters: a quatrain rhyming abab pairs lines 1 and 3, 2 and 4.',
+    example: {
+      text: 'A Gentle Knight was pricking on the plaine,\nYcladd in mightie armes and siluer shielde,\nWherein old dints of deepe wounds did remaine,\nThe cruell markes of many’ a bloudy fielde;',
+      work: 'The Faerie Queene',
+      entryId: 'faerie-queene',
+      citation: 'I.i.1, lines 1–4 (abab)',
+    },
+  },
+  {
+    id: 'simile',
+    label: 'Simile',
+    aliases: ['epic simile', 'homeric simile'],
+    definition:
+      'An explicit comparison using "like" or "as." An epic simile stretches the comparison over several lines.',
+    example: {
+      text: 'Thick as Autumnal Leaves that strow the Brooks\nIn Vallombrosa',
+      work: 'Paradise Lost, Book 1',
+      entryId: 'paradise-lost-book-1',
+      citation: 'I.302–3',
+    },
+  },
+  {
+    id: 'sonnet',
+    label: 'Sonnet',
+    aliases: [
+      'shakespearean sonnet',
+      'english sonnet',
+      'petrarchan sonnet',
+      'italian sonnet',
+    ],
+    definition:
+      'A fourteen-line poem, usually in iambic pentameter. The Italian (Petrarchan) sonnet divides into an octave and sestet; the English (Shakespearean) into three quatrains and a closing couplet, rhyming abab cdcd efef gg.',
+    example: {
+      text: "Shall I compare thee to a summer's day?\nThou art more lovely and more temperate:\nRough winds do shake the darling buds of May,\nAnd summer's lease hath all too short a date;",
+      work: 'Sonnet 18',
+      entryId: 'shakespeare-sonnets',
+      citation: 'lines 1–4',
+    },
+  },
+  {
+    id: 'syntax',
+    label: 'Syntax',
+    aliases: ['word order', 'inversion'],
+    definition:
+      'The order and arrangement of words in a sentence. Poets often invert ordinary word order to stress a word, hold back meaning or fit the meter.',
+    example: {
+      text: 'Let me not to the marriage of true minds\nAdmit impediments.',
+      work: 'Sonnet 116',
+      entryId: 'shakespeare-sonnets',
+      citation: 'lines 1–2',
+    },
+  },
+  {
+    id: 'diction',
+    label: 'Diction',
+    aliases: ['word choice'],
+    definition:
+      'The poet’s choice of words: plain or ornate, formal or blunt, Latinate or native. A single unexpected word can change the tone of a line.',
+    example: {
+      text: 'And in some perfumes is there more delight\nThan in the breath that from my mistress reeks.',
+      work: 'Sonnet 130',
+      entryId: 'shakespeare-sonnets',
+      citation: 'lines 7–8',
     },
   },
 ]
