@@ -115,7 +115,7 @@
     <!-- Wilson, who stands -->
     <Figure
       part="wilson"
-      :x="880"
+      :x="1010"
       :y="820"
       :scale="0.84"
       body="coat"
