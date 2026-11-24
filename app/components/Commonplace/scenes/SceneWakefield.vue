@@ -1,21 +1,17 @@
 <!--
-  Wakefield — London, night, some years into his strange absence. We stand behind Wakefield in
+  Wakefield — London, some years into his strange absence (day in light mode, night in dark). We stand behind Wakefield in
   the mouth of a dark alley and look out with him across the street to his own lit front door.
   It opens; Mrs. Wakefield steps out and walks along the pavement. He shrinks back into the
   shadow of the wall as she passes, then leans out again to watch her go.
 -->
 <template>
   <SceneStage :build="build">
-    <Backdrop
-      variant="city"
-      time="night"
-      :skyline="false"
-      :celestial="[800, 110]"
-    />
+    <Backdrop variant="city" :skyline="false" :celestial="[640, 160]" />
 
     <!-- his own front door across the street -->
     <rect x="758" y="558" width="84" height="202" :fill="c('ink')" />
     <rect
+      class="cp-night"
       x="766"
       y="566"
       width="68"
@@ -40,7 +36,8 @@
       <rect width="84" height="202" rx="6" :fill="c('ink')" opacity="0.4" />
       <circle cx="70" cy="110" r="5" :fill="c('gold')" />
     </KitPlace>
-    <Lamp part="lamp" :x="1000" :y="790" :scale="0.7" />
+    <g class="cp-day"><Lamp :x="1000" :y="790" :scale="0.7" :on="false" /></g>
+    <g class="cp-night"><Lamp part="lamp" :x="1000" :y="790" :scale="0.7" /></g>
 
     <!-- the alley: brick walls receding toward the street, cobbles underfoot -->
     <g
@@ -57,10 +54,18 @@
         stroke-width="3"
         opacity="0.35"
       />
+      <!-- shadow in the alley: deep at night, lighter by day -->
       <path
+        class="cp-night"
         d="M 0 0 L 470 130 L 470 820 L 0 900 Z"
         :fill="c('ink')"
         opacity="0.55"
+      />
+      <path
+        class="cp-day"
+        d="M 0 0 L 470 130 L 470 820 L 0 900 Z"
+        :fill="c('ink')"
+        opacity="0.3"
       />
       <rect
         x="440"
@@ -75,7 +80,14 @@
     <path
       d="M 0 900 L 470 820 L 1130 820 L 1600 900 Z"
       :fill="c('ink')"
+      class="cp-night"
       opacity="0.6"
+    />
+    <path
+      d="M 0 900 L 470 820 L 1130 820 L 1600 900 Z"
+      :fill="c('ink')"
+      class="cp-day"
+      opacity="0.3"
     />
     <!-- a barrel against the far wall -->
     <g transform="translate(1250 860)">

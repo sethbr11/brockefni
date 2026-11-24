@@ -1,8 +1,8 @@
 <!--
-  Out of the Cradle Endlessly Rocking — Paumanok (Long Island), a moonlit shore. Two mockingbirds
-  share a nest in the briers; one night the she-bird is gone, flown off into the dark. The he-bird
-  sings to the moon for her while a barefoot boy on the sand listens, and the sea rolls in to his
-  feet, whispering its own low word.
+  Out of the Cradle Endlessly Rocking — Paumanok (Long Island), a moonlit shore. A boy watches two
+  mockingbirds on their nest of eggs in the briers. One night the she-bird is gone, flown off over
+  the water; the he-bird, left alone, sings out over the sea for her. The boy listens, and the sea
+  answers, a wave sliding up the sand to his feet: the low word "death" that makes him a poet.
 -->
 <template>
   <SceneStage :build="build">
@@ -21,7 +21,7 @@
     <!-- a wave sliding up the sand -->
     <path
       data-part="wave"
-      d="M 1600 700 C 1400 704 1250 720 1100 716 C 1000 714 950 730 900 744 C 1000 760 1300 740 1600 760 Z"
+      d="M 1600 700 C 1300 704 1000 724 800 730 C 700 734 640 752 610 776 C 800 790 1200 760 1600 770 Z"
       :fill="c('foam')"
       opacity="0.7"
     />
@@ -37,41 +37,57 @@
       <circle cx="340" cy="610" r="90" />
       <circle cx="420" cy="660" r="70" />
     </g>
-    <ellipse cx="335" cy="540" rx="46" ry="16" :fill="c('wood-2')" />
     <Bird
       part="he-bird"
-      :x="310"
-      :y="532"
-      :scale="1.15"
+      :x="262"
+      :y="534"
+      :scale="1.7"
       color="stone-2"
       breast="paper"
     />
     <Bird
       part="she-bird"
-      :x="362"
-      :y="530"
-      :scale="1.1"
+      :x="412"
+      :y="532"
+      :scale="1.6"
       flip
       color="stone-2"
       breast="paper"
     />
 
+    <!-- the nest in the briers, with its eggs -->
+    <g :fill="c('green-3')">
+      <ellipse cx="322" cy="528" rx="9" ry="12" />
+      <ellipse cx="340" cy="526" rx="9" ry="12" />
+      <ellipse cx="357" cy="529" rx="9" ry="12" />
+    </g>
+    <path
+      d="M 286 530 Q 338 566 392 530 L 386 546 Q 338 576 292 546 Z"
+      :fill="c('wood-2')"
+    />
+    <path
+      d="M 296 538 Q 338 560 382 538"
+      fill="none"
+      :stroke="c('wood-3')"
+      stroke-width="3"
+    />
+
     <Note
-      v-for="i in 3"
+      v-for="i in 5"
       :key="i"
       :part="`note-${i}`"
-      :x="330"
+      :x="300"
       :y="470"
-      :scale="0.8"
+      :scale="1.05"
       color="star"
     />
 
     <!-- the boy, barefoot on the sand -->
     <Figure
       part="boy"
-      :x="900"
-      :y="790"
-      :scale="0.55"
+      :x="660"
+      :y="800"
+      :scale="0.62"
       body="coat"
       robe="cloth-c"
       shirt="highlight"
@@ -91,82 +107,94 @@ import { Backdrop, Bird, Figure, SceneStage, c, type SceneApi } from './kit'
 defineProps<{ period: string; title: string; initial?: string }>()
 
 function build({ tl, p, establish, bob, blink }: SceneApi) {
-  const notes = [1, 2, 3].map((i) => p(`note-${i}`))
+  const notes = [1, 2, 3, 4, 5].map((i) => p(`note-${i}`))
   tl.set(notes, { opacity: 0 }, 0)
-  tl.set(p('wave'), { x: 700 }, 0)
+  tl.set(p('wave'), { x: 1000 }, 0)
   establish()
   bob(p('waves-2'), 0, undefined, 4, 1.4)
 
-  // two together, heads close
+  // two together on the nest, the boy watching them from the sand
   tl.to(
     p('he-bird', 'head'),
     { rotation: 14, duration: 0.2, yoyo: true, repeat: 1 },
-    0.2
+    0.15
   )
   tl.to(
     p('she-bird', 'head'),
     { rotation: 14, duration: 0.2, yoyo: true, repeat: 1 },
-    0.3
+    0.25
   )
+  blink('boy', 0.4)
 
-  // and then she is gone: she turns, spreads her wings and flies off over the water
+  // then one night she is gone: she turns and flies off over the water
   tl.to(
     p('she-bird'),
     { scaleX: -1, duration: 0.12, ease: 'power1.inOut' },
-    0.65
+    0.6
   )
   tl.fromTo(
     `${p('she-bird')} [data-part^="wing-"]`,
     { scaleY: 1 },
     { scaleY: -1.6, duration: 0.09, yoyo: true, repeat: 9, ease: 'sine.inOut' },
-    0.75
+    0.7
   )
   tl.to(
     p('she-bird'),
     {
-      x: 900,
-      y: 220,
+      x: 1000,
+      y: 230,
       scaleX: -0.35,
       scaleY: 0.35,
       duration: 0.9,
       ease: 'power1.in',
     },
-    0.78
+    0.72
   )
-  tl.to(p('she-bird'), { opacity: 0, duration: 0.3 }, 1.4)
+  tl.to(p('she-bird'), { opacity: 0, duration: 0.3 }, 1.35)
+  tl.to(p('he-bird', 'head'), { rotation: -12, duration: 0.25 }, 0.85)
 
-  // he sings to the moon for her
-  tl.to(p('he-bird', 'head'), { rotation: -30, duration: 0.2 }, 1.2)
+  // the he-bird, left alone, sings out over the sea for her
+  tl.to(p('he-bird', 'head'), { rotation: -32, duration: 0.2 }, 1.2)
+  tl.to(
+    p('he-bird', 'head'),
+    {
+      rotation: -22,
+      duration: 0.12,
+      yoyo: true,
+      repeat: 5,
+      ease: 'sine.inOut',
+    },
+    1.4
+  )
   notes.forEach((n, i) => {
-    const at = 1.25 + i * 0.22
+    const at = 1.2 + i * 0.16
     tl.to(n, { opacity: 1, duration: 0.1 }, at)
     tl.to(
       n,
       {
-        x: `+=${180 + i * 40}`,
-        y: `-=${200 + i * 30}`,
+        x: `+=${260 + i * 70}`,
+        y: `-=${150 + i * 25}`,
         rotation: 15,
-        duration: 1.0,
+        duration: 0.95,
         ease: 'sine.out',
       },
       at
     )
-    tl.to(n, { opacity: 0, duration: 0.3 }, at + 0.7)
+    tl.to(n, { opacity: 0, duration: 0.3 }, at + 0.65)
   })
 
-  // the sea slides up the sand to the boy's feet and draws back
-  tl.to(p('wave'), { x: 0, duration: 0.9, ease: 'power2.out' }, 1.1)
+  // and the sea answers: a wave slides up the sand to the boy's feet
+  tl.to(p('wave'), { x: 0, duration: 0.9, ease: 'power2.out' }, 1.3)
   tl.to(
     p('wave'),
-    { x: 300, opacity: 0.4, duration: 0.6, ease: 'power1.in' },
-    2.0
+    { x: 260, opacity: 0.45, duration: 0.5, ease: 'power1.in' },
+    2.2
   )
 
-  // the boy listens: to the bird, then to the sea
-  blink('boy', 0.9)
-  tl.to(p('boy', 'eyes'), { x: 10, duration: 0.3 }, 1.6)
-  tl.to(p('boy', 'head'), { rotation: 8, duration: 0.4 }, 1.6)
-  tl.to(p('boy', 'face'), { opacity: 0, duration: 0.2 }, 1.9)
-  tl.to(p('boy', 'face-alt'), { opacity: 1, duration: 0.2 }, 1.9)
+  // the boy turns from the bird to the sea
+  tl.to(p('boy', 'eyes'), { x: 10, duration: 0.3 }, 1.75)
+  tl.to(p('boy', 'head'), { rotation: 8, duration: 0.4 }, 1.75)
+  tl.to(p('boy', 'face'), { opacity: 0, duration: 0.2 }, 2.0)
+  tl.to(p('boy', 'face-alt'), { opacity: 1, duration: 0.2 }, 2.0)
 }
 </script>

@@ -2,7 +2,7 @@
   Song of Myself (1855) — "I lean and loafe at my ease observing a spear of summer grass." Whitman
   lies in the long grass above Brooklyn chewing a stalk of summer grass, then springs up into his
   frontispiece pose, hat cocked, and sounds his barbaric yawp over the roofs of the world: the
-  shout rolls out over the rooftops and the birds scatter.
+  shout rolls out over the rooftops and the flock wheeling above them scatters.
 -->
 <template>
   <SceneStage :build="build">
@@ -13,10 +13,15 @@
       <path
         v-for="(h, i) in roofs"
         :key="i"
-        :d="`M ${h[0]} 600 L ${h[0]} ${600 - h[1]} L ${h[0] + 30} ${570 - h[1]} L ${h[0] + 60} ${600 - h[1]} L ${h[0] + 60} 600 Z`"
+        :d="`M ${h[0]} 620 L ${h[0]} ${612 - h[1]} L ${h[0] + 30} ${582 - h[1]} L ${h[0] + 60} ${612 - h[1]} L ${h[0] + 60} 620 Z`"
       />
-      <path d="M 1150 600 L 1150 470 L 1170 400 L 1190 470 L 1190 600 Z" />
+      <path d="M 1150 620 L 1150 482 L 1170 412 L 1190 482 L 1190 620 Z" />
     </g>
+    <!-- the rise the town stands on -->
+    <path
+      d="M 820 690 L 820 620 C 950 606 1250 602 1420 614 L 1420 690 Z"
+      :fill="c('mid')"
+    />
     <Bird
       v-for="(b, i) in birds"
       :key="i"
@@ -24,7 +29,7 @@
       kind="gull"
       :x="b[0]"
       :y="b[1]"
-      :scale="0.55"
+      :scale="0.42"
       color="ink"
     />
 
@@ -111,10 +116,12 @@ const roofs: [number, number][] = [
   [1290, 62],
   [1360, 38],
 ]
+/** a small flock wheeling over the town */
 const birds: [number, number][] = [
-  [960, 520],
-  [1100, 500],
-  [1260, 520],
+  [980, 400],
+  [1080, 370],
+  [1180, 410],
+  [1270, 380],
 ]
 const grass = Array.from({ length: 46 }, (_, i) => {
   const x = (i * 37) % 1600
@@ -166,24 +173,40 @@ function build({ tl, p, root, establish, bob, blink, turn, shake }: SceneApi) {
       at
     )
   })
-  // the birds on the roofs take off
-  for (let i = 0; i < 3; i++) {
-    const at = 1.85 + i * 0.06
+  // the flock wheels over the town, wings beating, until the yawp scatters it
+  for (let i = 0; i < 4; i++) {
+    const wings = `${p(`bird-${i}`)} [data-part^="wing-"]`
+    tl.fromTo(
+      wings,
+      { scaleY: 1 },
+      {
+        scaleY: -0.5,
+        duration: 0.17,
+        yoyo: true,
+        repeat: 13,
+        ease: 'sine.inOut',
+      },
+      i * 0.05
+    )
     tl.to(
       p(`bird-${i}`),
       {
-        x: `+=${120 + i * 60}`,
-        y: `-=${200 + i * 50}`,
-        duration: 0.7,
-        ease: 'power1.out',
+        x: `+=${50 - i * 20}`,
+        y: `${i % 2 ? '+' : '-'}=18`,
+        duration: 1.8,
+        ease: 'sine.inOut',
       },
-      at
+      0
     )
-    tl.fromTo(
-      `${p(`bird-${i}`)} [data-part^="wing-"]`,
-      { scaleY: 1 },
-      { scaleY: -0.4, duration: 0.1, yoyo: true, repeat: 6 },
-      at
+    tl.to(
+      p(`bird-${i}`),
+      {
+        x: `+=${140 + i * 50}`,
+        y: `-=${170 + i * 30}`,
+        duration: 0.65,
+        ease: 'power2.out',
+      },
+      1.85 + i * 0.04
     )
   }
   bob(p('walt', 'pose'), 1.7, 0.6, 4, 0.2)
