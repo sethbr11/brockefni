@@ -13,7 +13,7 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
-  contentNote: 'Frank sexual language, and the Tale opens with a rape.',
+  contentNote: 'Frank sexual language and sexual violence.',
   link: {
     url: 'https://www.gutenberg.org/ebooks/22120',
     label: 'Project Gutenberg · Middle English, ed. Skeat',

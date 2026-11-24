@@ -33,8 +33,8 @@
           class="cp-warn__btn cp-warn__btn--go"
           @click="onContinue"
         >
-          Continue to {{ link.label }}<span aria-hidden="true"> ↗</span>
-          <span class="cp-sr-only">(opens in a new tab)</span>
+          Continue to the text<span aria-hidden="true"> ↗</span>
+          <span class="cp-sr-only">(opens {{ link.label }} in a new tab)</span>
         </a>
       </div>
     </div>
@@ -133,6 +133,7 @@ function onBackdrop(e: MouseEvent) {
   font-size: 0.85rem;
   line-height: 1.3;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 .cp-warn__btn--back {
