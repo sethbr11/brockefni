@@ -49,61 +49,78 @@
       opacity="0.55"
     />
 
-    <!-- the briers and the nest -->
-    <g :fill="c('green-4')">
-      <circle cx="250" cy="640" r="80" />
-      <circle cx="340" cy="610" r="90" />
-      <circle cx="420" cy="660" r="70" />
-    </g>
-    <g :fill="c('ink')" opacity="0.3">
-      <circle cx="250" cy="640" r="80" />
-      <circle cx="340" cy="610" r="90" />
-      <circle cx="420" cy="660" r="70" />
-    </g>
-    <Bird
-      part="he-bird"
-      :x="262"
-      :y="534"
-      :scale="1.7"
-      color="stone-2"
-      breast="paper"
-    />
-    <Bird
-      part="she-bird"
-      :x="412"
-      :y="532"
-      :scale="1.6"
-      flip
-      color="stone-2"
-      breast="paper"
-    />
+    <!-- the briers, rooted on a low dune up the beach from the tide, with the nest on top -->
+    <g transform="translate(-30 92)">
+      <ellipse cx="330" cy="740" rx="230" ry="34" :fill="c('paper-2')" />
+      <ellipse
+        cx="330"
+        cy="740"
+        rx="230"
+        ry="34"
+        :fill="c('ink')"
+        opacity="0.4"
+      />
+      <path
+        d="M 180 690 L 150 640 M 200 670 L 176 652 M 470 690 L 506 646 M 455 676 L 482 664 M 300 560 L 290 520 M 380 556 L 396 516"
+        :stroke="c('green-4')"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
+      <g :fill="c('green-4')">
+        <circle cx="250" cy="640" r="80" />
+        <circle cx="340" cy="610" r="90" />
+        <circle cx="420" cy="660" r="70" />
+      </g>
+      <g :fill="c('ink')" opacity="0.3">
+        <circle cx="250" cy="640" r="80" />
+        <circle cx="340" cy="610" r="90" />
+        <circle cx="420" cy="660" r="70" />
+      </g>
+      <Bird
+        part="he-bird"
+        :x="262"
+        :y="534"
+        :scale="1.7"
+        color="stone-2"
+        breast="paper"
+      />
+      <Bird
+        part="she-bird"
+        :x="412"
+        :y="532"
+        :scale="1.6"
+        flip
+        color="stone-2"
+        breast="paper"
+      />
 
-    <!-- the nest in the briers, with its eggs -->
-    <g :fill="c('green-3')">
-      <ellipse cx="322" cy="528" rx="9" ry="12" />
-      <ellipse cx="340" cy="526" rx="9" ry="12" />
-      <ellipse cx="357" cy="529" rx="9" ry="12" />
-    </g>
-    <path
-      d="M 286 530 Q 338 566 392 530 L 386 546 Q 338 576 292 546 Z"
-      :fill="c('wood-2')"
-    />
-    <path
-      d="M 296 538 Q 338 560 382 538"
-      fill="none"
-      :stroke="c('wood-3')"
-      stroke-width="3"
-    />
+      <!-- the nest in the briers, with its eggs -->
+      <g :fill="c('green-3')">
+        <ellipse cx="322" cy="528" rx="9" ry="12" />
+        <ellipse cx="340" cy="526" rx="9" ry="12" />
+        <ellipse cx="357" cy="529" rx="9" ry="12" />
+      </g>
+      <path
+        d="M 286 530 Q 338 566 392 530 L 386 546 Q 338 576 292 546 Z"
+        :fill="c('wood-2')"
+      />
+      <path
+        d="M 296 538 Q 338 560 382 538"
+        fill="none"
+        :stroke="c('wood-3')"
+        stroke-width="3"
+      />
 
-    <Note
-      v-for="i in 5"
-      :key="i"
-      :part="`note-${i}`"
-      :x="300"
-      :y="470"
-      :scale="1.05"
-      color="star"
-    />
+      <Note
+        v-for="i in 5"
+        :key="i"
+        :part="`note-${i}`"
+        :x="300"
+        :y="470"
+        :scale="1.05"
+        color="star"
+      />
+    </g>
 
     <!-- the boy, barefoot on the sand -->
     <Figure
