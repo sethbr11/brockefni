@@ -9,15 +9,10 @@
   <SceneStage :build="build">
     <Backdrop variant="river" time="day" :celestial="[520, 130]" />
 
-    <!-- the woods on the far bank -->
-    <Tree
-      v-for="(t, i) in farWoods"
-      :key="i"
-      kind="pine"
-      :x="t[0]"
-      :y="t[1]"
-      :scale="t[2]"
-      :leaves="i % 2 ? 'green-4' : 'green-2'"
+    <!-- the muddy far bank -->
+    <path
+      d="M 1120 690 C 1200 672 1300 666 1400 664 C 1480 663 1560 662 1600 662 L 1600 680 C 1500 682 1400 684 1300 688 C 1220 692 1160 696 1120 690 Z"
+      :fill="c('ground')"
     />
 
     <!-- in the creek: splash, the swimmer, the soldiers' shots falling short -->
@@ -53,9 +48,9 @@
     <!-- out on the far bank and away -->
     <Figure
       part="runner"
-      :x="1290"
-      :y="700"
-      :scale="0.36"
+      :x="1300"
+      :y="676"
+      :scale="0.34"
       body="coat"
       robe="cloth-c"
       shirt="highlight"
@@ -64,6 +59,17 @@
       hair-color="hair"
       beard
       :look="0.8"
+    />
+
+    <!-- the woods on the far bank, in front of him as he runs into them -->
+    <Tree
+      v-for="(t, i) in farWoods"
+      :key="i"
+      kind="pine"
+      :x="t[0]"
+      :y="t[1]"
+      :scale="t[2]"
+      :leaves="i % 2 ? 'green-4' : 'green-2'"
     />
 
     <!-- the trestle: timber bents down to the creek -->
@@ -136,18 +142,18 @@
       mood-to="alarmed"
     >
       <template #hand-r>
-        <Tools kind="rifle" :scale="0.8" />
+        <!-- at order arms -->
+        <g data-part="rest"><Tools kind="rifle" :scale="0.8" /></g>
+        <!-- aimed: muzzle out along the arm, smoke at the muzzle when it fires -->
+        <g data-part="aim" opacity="0">
+          <Tools kind="rifle" :scale="0.8" :rotate="180" />
+          <g data-part="muzzle" :fill="c('highlight')" opacity="0">
+            <circle cx="0" cy="176" r="16" />
+            <circle cx="10" cy="198" r="20" />
+          </g>
+        </g>
       </template>
     </Figure>
-    <g
-      v-for="s in soldiers"
-      :key="`smoke-${s.part}`"
-      :data-part="`smoke-${s.part}`"
-      :fill="c('highlight')"
-    >
-      <circle :cx="s.x + 70" cy="380" r="14" />
-      <circle :cx="s.x + 92" cy="366" r="18" />
-    </g>
   </SceneStage>
 </template>
 
@@ -166,16 +172,16 @@ import {
 
 defineProps<{ period: string; title: string; initial?: string }>()
 
+/** aim: arm angle that points each rifle down at the swimmer in the creek */
 const soldiers = [
-  { part: 's1', x: 620, look: 0.6, beard: false },
-  { part: 's2', x: 1040, look: -0.6, beard: true },
-  { part: 's3', x: 1180, look: -0.6, beard: false },
+  { part: 's1', x: 620, look: 0.6, beard: false, aim: -55 },
+  { part: 's2', x: 1040, look: -0.6, beard: true, aim: -18 },
+  { part: 's3', x: 1180, look: -0.6, beard: false, aim: 14 },
 ]
 const farWoods: [number, number, number][] = [
-  [1330, 690, 0.5],
-  [1420, 700, 0.62],
-  [1520, 690, 0.55],
-  [1590, 705, 0.66],
+  [1460, 668, 0.5],
+  [1540, 670, 0.62],
+  [1600, 666, 0.55],
 ]
 /** where the soldiers' shots strike the water behind him */
 const shots: [number, number][] = [
@@ -189,17 +195,11 @@ const ties = Array.from(
 ).join(' ')
 
 function build({ tl, p, establish, bob, pop, blink }: SceneApi) {
-  const smokes = soldiers.map((s) => p(`smoke-${s.part}`))
   const shotParts = shots.map((_, i) => p(`shot-${i}`))
   tl.set(
-    [
-      p('splash'),
-      p('snap'),
-      p('swimmer'),
-      p('runner'),
-      ...smokes,
-      ...shotParts,
-    ].join(', '),
+    [p('splash'), p('snap'), p('swimmer'), p('runner'), ...shotParts].join(
+      ', '
+    ),
     { opacity: 0 },
     0
   )
@@ -244,17 +244,33 @@ function build({ tl, p, establish, bob, pop, blink }: SceneApi) {
   // he comes up, hands free, and swims hard downstream
   tl.set(p('swimmer'), { opacity: 1 }, 1.15)
   tl.from(p('swimmer'), { y: '+=30', duration: 0.2 }, 1.15)
-  tl.to(p('swimmer'), { x: 1250, duration: 0.85, ease: 'power1.in' }, 1.2)
+  tl.to(
+    p('swimmer'),
+    { x: 1270, y: 712, duration: 0.85, ease: 'power1.in' },
+    1.2
+  )
   bob(p('swimmer'), 1.2, 0.85, 5, 0.22)
 
-  // they raise their rifles and fire after him; the shots fall short
+  // they bring their rifles up, aim down at the water and fire; the shots fall short
   soldiers.forEach((s, i) => {
     const at = 1.3 + i * 0.12
-    tl.to(p(s.part, 'arm-r'), { rotation: -70, duration: 0.15 }, at - 0.1)
+    tl.set(p(s.part, 'rest'), { opacity: 0 }, at - 0.12)
+    tl.set(p(s.part, 'aim'), { opacity: 1 }, at - 0.12)
+    tl.to(p(s.part, 'arm-r'), { rotation: s.aim, duration: 0.12 }, at - 0.12)
+    tl.to(
+      p(s.part, 'arm-r'),
+      {
+        rotation: s.aim + (s.aim < 0 ? -6 : 6),
+        duration: 0.05,
+        yoyo: true,
+        repeat: 1,
+      },
+      at
+    )
     tl.fromTo(
-      smokes[i]!,
-      { opacity: 0.9, scale: 0.4, transformOrigin: '30% 70%' },
-      { opacity: 0, scale: 1.4, duration: 0.5 },
+      p(s.part, 'muzzle'),
+      { opacity: 0.95, scale: 0.4, transformOrigin: '50% 30%' },
+      { opacity: 0, scale: 1.5, duration: 0.5 },
       at
     )
     tl.set(shotParts[i]!, { opacity: 1 }, at + 0.1)
@@ -266,7 +282,7 @@ function build({ tl, p, establish, bob, pop, blink }: SceneApi) {
   tl.set(p('swimmer'), { opacity: 0 }, 2.05)
   tl.set(p('runner'), { opacity: 1 }, 2.05)
   tl.from(p('runner'), { y: '+=40', duration: 0.15 }, 2.05)
-  tl.to(p('runner'), { x: 1390, duration: 0.5, ease: 'power1.in' }, 2.15)
+  tl.to(p('runner'), { x: 1470, duration: 0.55, ease: 'power1.in' }, 2.15)
   bob(p('runner', 'pose'), 2.15, 0.5, 6, 0.18)
 }
 </script>

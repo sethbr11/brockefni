@@ -36,15 +36,42 @@
         stroke-width="4"
       />
     </g>
-    <g data-part="paint-real" transform="translate(560 430)" opacity="0">
-      <path :d="hopperBody" :fill="c('green-5')" />
+    <g
+      data-part="paint-real"
+      transform="translate(556 452) scale(1.25)"
+      opacity="0"
+    >
+      <path :d="HOPPER.wing" :fill="c('green-2')" />
+      <path :d="HOPPER.body" :fill="c('green-5')" />
       <path
-        :d="hopperLegs"
+        :d="HOPPER.femur"
+        fill="none"
+        :stroke="c('green-5')"
+        stroke-width="10"
+        stroke-linecap="round"
+      />
+      <path
+        :d="HOPPER.shin"
         fill="none"
         :stroke="c('green-2')"
         stroke-width="5"
         stroke-linecap="round"
       />
+      <path
+        :d="HOPPER.legs"
+        fill="none"
+        :stroke="c('green-2')"
+        stroke-width="4"
+        stroke-linecap="round"
+      />
+      <path
+        :d="HOPPER.feelers"
+        fill="none"
+        :stroke="c('green-2')"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      />
+      <circle cx="51" cy="-24" r="3.5" :fill="c('ink')" />
     </g>
 
     <!-- the pasteboard-and-wire model on its stand -->
@@ -68,16 +95,38 @@
     </KitPlace>
 
     <!-- the real grasshopper -->
-    <KitPlace part="hopper" :x="1210" :y="486" :scale="0.75">
-      <path :d="hopperBody" :fill="c('green-5')" />
+    <KitPlace part="hopper" :x="1210" :y="490" :scale="0.8">
+      <path :d="HOPPER.wing" :fill="c('green-2')" />
+      <path :d="HOPPER.body" :fill="c('green-5')" />
       <path
-        :d="hopperLegs"
+        :d="HOPPER.femur"
+        fill="none"
+        :stroke="c('green-5')"
+        stroke-width="10"
+        stroke-linecap="round"
+      />
+      <path
+        :d="HOPPER.shin"
         fill="none"
         :stroke="c('green-2')"
         stroke-width="5"
         stroke-linecap="round"
       />
-      <circle cx="44" cy="-14" r="3.5" :fill="c('ink')" />
+      <path
+        :d="HOPPER.legs"
+        fill="none"
+        :stroke="c('green-2')"
+        stroke-width="4"
+        stroke-linecap="round"
+      />
+      <path
+        :d="HOPPER.feelers"
+        fill="none"
+        :stroke="c('green-2')"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      />
+      <circle cx="51" cy="-24" r="3.5" :fill="c('ink')" />
     </KitPlace>
 
     <!-- the artist, in smock and beret -->
@@ -116,12 +165,19 @@ import { Backdrop, Figure, KitPlace, SceneStage, c, type SceneApi } from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 
-/** a real grasshopper, facing right: body, head, wing */
-const hopperBody =
-  'M -60 0 C -50 -18 10 -24 40 -18 C 56 -16 62 -4 54 4 C 30 10 -30 10 -60 0 Z M -40 -10 C -10 -30 30 -26 40 -18 C 10 -16 -20 -8 -40 -10 Z'
-/** its big folded hind leg and the short front legs */
-const hopperLegs =
-  'M -10 -4 L 20 -40 L -40 8 M 30 6 L 36 22 M 44 4 L 54 20 M 0 -36 C 30 -60 60 -56 80 -40'
+/**
+ * A real grasshopper, facing right, standing on y = 0: a long abdomen, thorax and head; a folded
+ * wing over the back; the big jumping hind leg (thigh up and back, shin down to the ground);
+ * short front and middle legs; long antennae.
+ */
+const HOPPER = {
+  body: 'M -70 -18 C -70 -30 -20 -32 6 -30 C 20 -36 40 -38 52 -34 C 62 -30 62 -14 52 -10 C 40 -6 20 -8 6 -8 C -20 -6 -70 -6 -70 -18 Z',
+  wing: 'M 22 -34 C 0 -46 -50 -42 -76 -24 C -50 -30 -10 -32 22 -28 Z',
+  femur: 'M 8 -14 C -6 -32 -22 -46 -34 -50',
+  shin: 'M -34 -50 L -46 0 L -58 2',
+  legs: 'M 28 -10 L 34 0 L 40 2 M 40 -10 L 50 0 L 56 2 M 16 -10 L 12 0 L 6 2',
+  feelers: 'M 54 -34 C 64 -60 78 -68 92 -72 M 50 -36 C 56 -62 64 -72 74 -80',
+}
 
 function build({ tl, p, establish, turn, blink }: SceneApi) {
   tl.set(p('hopper'), { opacity: 0 }, 0)
@@ -137,7 +193,7 @@ function build({ tl, p, establish, turn, blink }: SceneApi) {
   tl.to(p('hopper'), { opacity: 1, duration: 0.1 }, 0.6)
   tl.to(p('hopper'), { x: 1110, duration: 0.45, ease: 'none' }, 0.65)
   tl.to(p('hopper'), { y: 420, duration: 0.22, ease: 'power2.out' }, 0.65)
-  tl.to(p('hopper'), { y: 560, duration: 0.23, ease: 'power2.in' }, 0.87)
+  tl.to(p('hopper'), { y: 575, duration: 0.23, ease: 'power2.in' }, 0.87)
 
   // …and bumps the pasteboard model off its stand
   tl.to(
