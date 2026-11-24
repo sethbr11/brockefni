@@ -12,49 +12,41 @@
       wall="paper-2"
       curtain="cloth-b"
       parlor-window="right"
-    />
-
-    <!-- the view: Harlem roofs below, the college on the hill above -->
-    <clipPath id="english-b-window"
-      ><rect x="1080" y="170" width="260" height="300"
-    /></clipPath>
-    <g clip-path="url(#english-b-window)">
-      <rect x="1080" y="170" width="260" height="300" :fill="c('night')" />
-      <circle cx="1120" cy="200" r="3" :fill="c('star')" />
-      <circle cx="1300" cy="230" r="2.5" :fill="c('star')" />
-      <path
-        d="M 1080 330 C 1150 290 1260 280 1340 310 L 1340 470 L 1080 470 Z"
-        :fill="c('night-2')"
-      />
-      <!-- the college: a domed library with columns, lit -->
-      <g transform="translate(1230 300)">
-        <rect x="-50" y="-30" width="100" height="34" :fill="c('stone-3')" />
-        <path d="M -30 -30 C -30 -64 30 -64 30 -30 Z" :fill="c('stone-3')" />
+    >
+      <!-- the view: Harlem roofs below, the college on the hill above -->
+      <template #view>
+        <rect x="1080" y="170" width="260" height="300" :fill="c('night')" />
+        <circle cx="1120" cy="200" r="3" :fill="c('star')" />
+        <circle cx="1300" cy="230" r="2.5" :fill="c('star')" />
         <path
-          d="M -40 -26 L -40 2 M -24 -26 L -24 2 M -8 -26 L -8 2 M 8 -26 L 8 2 M 24 -26 L 24 2 M 40 -26 L 40 2"
-          :stroke="c('stone-2')"
-          stroke-width="4"
+          d="M 1080 330 C 1150 290 1260 280 1340 310 L 1340 470 L 1080 470 Z"
+          :fill="c('night-2')"
         />
-        <circle cx="0" cy="-44" r="40" :fill="c('glow')" opacity="0.15" />
-      </g>
-      <g :fill="c('ink')" opacity="0.8">
-        <rect x="1080" y="400" width="70" height="70" />
-        <rect x="1150" y="380" width="60" height="90" />
-        <rect x="1210" y="410" width="80" height="60" />
-        <rect x="1290" y="390" width="50" height="80" />
-      </g>
-      <g :fill="c('glow')">
-        <rect x="1094" y="416" width="10" height="12" />
-        <rect x="1170" y="400" width="10" height="12" />
-        <rect x="1240" y="426" width="10" height="12" />
-        <rect x="1306" y="410" width="10" height="12" />
-      </g>
-      <path
-        d="M 1210 170 L 1210 470 M 1080 320 L 1340 320"
-        :stroke="c('wood-3')"
-        stroke-width="10"
-      />
-    </g>
+        <!-- the college: a domed library with columns, lit -->
+        <g transform="translate(1272 300)">
+          <rect x="-50" y="-30" width="100" height="34" :fill="c('stone-3')" />
+          <path d="M -30 -30 C -30 -64 30 -64 30 -30 Z" :fill="c('stone-3')" />
+          <path
+            d="M -40 -26 L -40 2 M -24 -26 L -24 2 M -8 -26 L -8 2 M 8 -26 L 8 2 M 24 -26 L 24 2 M 40 -26 L 40 2"
+            :stroke="c('stone-2')"
+            stroke-width="4"
+          />
+          <circle cx="0" cy="-44" r="40" :fill="c('glow')" opacity="0.15" />
+        </g>
+        <g :fill="c('ink')" opacity="0.8">
+          <rect x="1080" y="400" width="70" height="70" />
+          <rect x="1150" y="380" width="60" height="90" />
+          <rect x="1210" y="410" width="80" height="60" />
+          <rect x="1290" y="390" width="50" height="80" />
+        </g>
+        <g :fill="c('glow')">
+          <rect x="1094" y="416" width="10" height="12" />
+          <rect x="1170" y="400" width="10" height="12" />
+          <rect x="1240" y="426" width="10" height="12" />
+          <rect x="1306" y="410" width="10" height="12" />
+        </g>
+      </template>
+    </Backdrop>
 
     <!-- his narrow bed and a shelf of books -->
     <rect x="80" y="640" width="320" height="60" rx="8" :fill="c('cloth-b')" />

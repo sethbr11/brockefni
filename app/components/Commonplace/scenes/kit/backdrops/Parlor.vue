@@ -2,7 +2,9 @@
   19th–20th c. interior: papered wall, wainscot, floorboards. Floor line 760.
   wall: colour role of the wallpaper (cream 'cloth-c' by default; 'red' for a red room, 'green-4'…).
   window: 'right' (default) | 'left' | 'none'. The pane is x 1080–1340 (right) or 260–520 (left),
-  y 170–470; scenes can draw their own view over it (it shows day sky / night sky by itself).
+  y 170–470; it shows day sky / night sky by itself. To draw a scene's own view, use the `view`
+  slot (via Backdrop's `#view`), in stage coordinates: it is clipped to the pane and drawn under
+  the glazing bars and curtains.
   Parts: wall, window.
 -->
 <template>
@@ -62,6 +64,12 @@
           />
         </template>
       </g>
+      <clipPath :id="clipId"
+        ><rect y="170" width="260" height="300"
+      /></clipPath>
+      <g :clip-path="`url(#${clipId})`">
+        <g :transform="`translate(${-wx} 0)`"><slot name="view" /></g>
+      </g>
       <path
         d="M 130 170 L 130 470 M 0 320 L 260 320"
         :stroke="c('wood-3')"
@@ -86,7 +94,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { c } from '../util'
 import { cloud } from './shared'
 import { useBackdropTime, type Time } from './useBackdropTime'
@@ -111,6 +119,7 @@ const props = withDefaults(
 )
 
 const { modes, cls } = useBackdropTime(props)
+const clipId = `parlor-view-${useId()}`
 const wx = computed(() => (props.window === 'left' ? 260 : 1080))
 const stripes = Array.from(
   { length: 27 },

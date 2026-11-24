@@ -1,8 +1,9 @@
 <!--
   We Real Cool (Brooks) — "The Pool Players. Seven at the Golden Shovel." A smoky Chicago pool hall
   at night, a golden-shovel sign glowing on the brick. Seven young men knock their cues on the
-  floor in a jazz rhythm; one breaks and the balls scatter; they lean back, real cool. Then the
-  lamp over the table swings and dies, and they are left as shadows: "We / Die soon."
+  floor in a jazz rhythm; one bends over the table, strikes the cue ball and breaks the rack; they
+  settle back on their cues, heavy-lidded, real cool. Then the lamp over the table swings and
+  dies, and they are left as shadows: "We / Die soon."
 -->
 <template>
   <SceneStage :build="build">
@@ -53,17 +54,32 @@
       :arm-r="-12"
       :look="pl.lookDir"
       mood="neutral"
-      mood-to="happy"
+      mood-to="cool"
     >
       <template #hand-r>
         <path
           d="M 0 30 L 0 -230"
+          transform="rotate(16)"
           :stroke="c('wood-3')"
           stroke-width="6"
           stroke-linecap="round"
         />
       </template>
     </Figure>
+    <!-- the shooter, bent over the left end of the table -->
+    <Figure
+      part="shooter"
+      v-bind="looks[1]"
+      :x="436"
+      :y="742"
+      :scale="0.66"
+      :lean="14"
+      :arm-r="-62"
+      :arm-l="20"
+      :look="0.6"
+      mood="neutral"
+      mood-to="cool"
+    />
     <path d="M 500 650 L 1100 650 L 1180 760 L 420 760 Z" :fill="c('wood-2')" />
     <path
       d="M 520 660 L 1080 660 L 1148 748 L 452 748 Z"
@@ -82,6 +98,21 @@
     >
       <ellipse rx="13" ry="9" :fill="c(b[2])" />
     </g>
+    <!-- his cue, laid along the felt toward the cue ball -->
+    <g data-part="cue">
+      <path
+        d="M 440 676 L 604 708"
+        :stroke="c('wood-3')"
+        stroke-width="7"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 440 676 L 486 685"
+        :stroke="c('ink')"
+        stroke-width="8"
+        stroke-linecap="round"
+      />
+    </g>
     <g data-part="cue-ball" transform="translate(620 712)"
       ><ellipse rx="13" ry="9" :fill="c('highlight')"
     /></g>
@@ -98,11 +129,12 @@
       :arm-r="-12"
       :look="pl.lookDir"
       mood="neutral"
-      mood-to="happy"
+      mood-to="cool"
     >
       <template #hand-r>
         <path
           d="M 0 30 L 0 -230"
+          transform="rotate(16)"
           :stroke="c('wood-3')"
           stroke-width="6"
           stroke-linecap="round"
@@ -202,11 +234,11 @@ const looks = [
     hairColor: 'ink',
   },
 ] as const
-const back = [560, 700, 900, 1040].map((x, i) => ({
+const back = [640, 830, 1020].map((x, i) => ({
   part: `p${i}`,
   x,
-  look: looks[i]!,
-  lookDir: x < 800 ? 0.5 : -0.5,
+  look: looks[[0, 2, 3][i]!]!,
+  lookDir: x < 800 ? 0.4 : -0.4,
 }))
 const front = [
   { part: 'p4', x: 260, look: looks[4], lookDir: 0.7 },
@@ -214,6 +246,7 @@ const front = [
   { part: 'p6', x: 1420, look: looks[6], lookDir: -0.7 },
 ]
 const players = [...back, ...front]
+const everyone = [...players.map((pl) => pl.part), 'shooter']
 
 const SHOVEL =
   'M 0 -110 L 0 20 M -18 -110 L 18 -110 M -40 20 C -40 60 -20 90 0 100 C 20 90 40 60 40 20 Z'
@@ -228,20 +261,21 @@ const bricks = (() => {
 })()
 /** the rack, and where each ball goes on the break */
 const balls: [number, number, string][] = [
-  [900, 700, 'gold'],
-  [918, 692, 'cloth-b'],
-  [918, 708, 'cloth-a'],
-  [936, 684, 'cloth-d'],
-  [936, 700, 'ink'],
-  [936, 716, 'green'],
+  [940, 704, 'gold'],
+  [958, 696, 'cloth-b'],
+  [958, 712, 'cloth-a'],
+  [976, 688, 'cloth-d'],
+  [976, 704, 'ink'],
+  [976, 720, 'green'],
 ]
+/** where each ball rolls on the break: all of them stay on the felt */
 const breakTo: [number, number][] = [
-  [140, -30],
-  [190, -12],
-  [90, 36],
-  [210, -44],
-  [40, 4],
-  [160, 34],
+  [-170, -22],
+  [96, -20],
+  [60, 26],
+  [-70, -12],
+  [100, 16],
+  [-116, 18],
 ]
 
 function build({ tl, p, establish, turn, sway }: SceneApi) {
@@ -250,7 +284,7 @@ function build({ tl, p, establish, turn, sway }: SceneApi) {
   // they knock their cues on the floor, in rhythm
   players.forEach((pl, i) => {
     for (let k = 0; k < 3; k++) {
-      const at = 0.15 + k * 0.32 + (i % 2) * 0.16
+      const at = 0.15 + k * 0.3 + (i % 2) * 0.15
       tl.to(
         p(pl.part, 'pose'),
         { y: -10, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.out' },
@@ -259,38 +293,57 @@ function build({ tl, p, establish, turn, sway }: SceneApi) {
     }
   })
 
-  // one leans in and breaks: the balls scatter
-  turn(p('p1', 'arm-r'), 0.95, -70, 0.2, 'power2.out')
-  turn(p('p1', 'arm-r'), 1.15, -40, 0.08, 'power3.in')
-  tl.to(p('cue-ball'), { x: 880, duration: 0.15, ease: 'power2.in' }, 1.2)
+  // the shooter lines up — two practice strokes — and strikes the cue ball
+  for (const at of [0.3, 0.62]) {
+    tl.to(p('cue'), { x: -18, y: -3.5, duration: 0.14, ease: 'sine.inOut' }, at)
+    tl.to(
+      p('cue'),
+      { x: 0, y: 0, duration: 0.14, ease: 'sine.inOut' },
+      at + 0.14
+    )
+  }
+  tl.to(p('cue'), { x: -34, y: -6.6, duration: 0.2, ease: 'power1.out' }, 0.95)
+  turn(p('shooter', 'arm-r'), 0.95, -50, 0.2)
+  tl.to(p('cue'), { x: 10, y: 2, duration: 0.07, ease: 'power3.in' }, 1.15)
+  turn(p('shooter', 'arm-r'), 1.15, -70, 0.07, 'power3.in')
+  // the cue ball runs into the rack…
+  tl.to(p('cue-ball'), { x: 924, y: 705, duration: 0.18, ease: 'none' }, 1.22)
+  // …and the break: every ball rolls away across the felt
   balls.forEach((_, i) => {
     tl.to(
       p(`ball-${i}`),
       {
         x: `+=${breakTo[i]![0]}`,
         y: `+=${breakTo[i]![1]}`,
-        duration: 0.45,
+        duration: 0.55,
         ease: 'power2.out',
       },
-      1.33
+      1.4
     )
   })
-  tl.to(p('cue-ball'), { x: 830, duration: 0.3, ease: 'power2.out' }, 1.35)
+  tl.to(
+    p('cue-ball'),
+    { x: 880, y: 712, duration: 0.4, ease: 'power2.out' },
+    1.4
+  )
 
-  // and they lean back, real cool
-  players.forEach((pl, i) => {
-    tl.to(p(pl.part, 'face'), { opacity: 0, duration: 0.12 }, 1.6 + i * 0.03)
-    tl.to(
-      p(pl.part, 'face-alt'),
-      { opacity: 1, duration: 0.12 },
-      1.6 + i * 0.03
-    )
-    tl.to(
-      p(pl.part, 'pose'),
-      { rotation: i % 2 ? -5 : 5, duration: 0.25 },
-      1.6 + i * 0.03
-    )
+  // and they settle back on their cues: heavy-lidded, chins up, real cool
+  everyone.forEach((part, i) => {
+    const at = 1.6 + i * 0.04
+    tl.to(p(part, 'face'), { opacity: 0, duration: 0.12 }, at)
+    tl.to(p(part, 'face-alt'), { opacity: 1, duration: 0.12 }, at)
+    tl.to(p(part, 'head'), { rotation: i % 2 ? 6 : -6, duration: 0.3 }, at)
+    if (part !== 'shooter')
+      tl.to(p(part, 'pose'), { rotation: i % 2 ? -4 : 4, duration: 0.3 }, at)
   })
+  tl.to(
+    p('shooter', 'pose'),
+    { rotation: -18, duration: 0.35, ease: 'power2.out' },
+    1.6
+  )
+  turn(p('shooter', 'arm-r'), 1.6, -14, 0.3)
+  turn(p('shooter', 'arm-l'), 1.6, 34, 0.3)
+  tl.to(p('cue'), { opacity: 0, duration: 0.2 }, 1.6)
 
   // then the lamp swings, and dies
   sway(p('lamp'), 1.9, 0.5, 10, 0.5)

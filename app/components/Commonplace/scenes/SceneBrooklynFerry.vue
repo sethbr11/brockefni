@@ -53,7 +53,7 @@
           <Figure
             part="ghost-1"
             :x="-60"
-            :y="-150"
+            :y="-120"
             :scale="0.55"
             body="coat"
             robe="metal-2"
@@ -64,7 +64,7 @@
           <Figure
             part="ghost-2"
             :x="40"
-            :y="-150"
+            :y="-120"
             :scale="0.5"
             robe="cloth-b"
             hair="short"
@@ -76,7 +76,7 @@
           <Figure
             part="ghost-3"
             :x="120"
-            :y="-150"
+            :y="-120"
             :scale="0.4"
             body="coat"
             robe="cloth-a"
@@ -90,7 +90,7 @@
           part="walt"
           v-bind="cast.whitman"
           :x="-180"
-          :y="-150"
+          :y="-120"
           :scale="0.58"
           :look="0.6"
           mood="neutral"

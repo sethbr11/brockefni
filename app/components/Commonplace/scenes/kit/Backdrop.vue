@@ -4,7 +4,8 @@
            'study' | 'stable' | 'garden' | 'parchment' |
            'city' | 'river' | 'mountains' | 'savanna' | 'parlor'
   season:  outdoor only: 'summer' (default) | 'autumn' (gold leaves) | 'winter' (snow).
-  wall / curtain / parlorWindow: parlor only (see backdrops/Parlor.vue).
+  wall / curtain / parlorWindow: parlor only (see backdrops/Parlor.vue); slot #view draws
+  a scene's own view through the parlor window.
   time:    'auto' (default) | 'day' | 'night'. Which sky the backdrop (and any window/doorway in it) shows.
            'auto' draws BOTH a sunny day and a moonlit night version and lets CSS pick one from the site
            theme (day in light mode, night under `html.darkmode`) -- no JS, so SSR / seek / reduced-motion
@@ -60,7 +61,9 @@
       :wall="wall"
       :curtain="curtain"
       :window="parlorWindow"
-    />
+    >
+      <template #view><slot name="view" /></template>
+    </Parlor>
 
     <slot />
   </g>

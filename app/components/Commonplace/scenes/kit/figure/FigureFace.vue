@@ -62,6 +62,11 @@
           stroke="none"
         />
         <path v-if="f.mood === 'sad'" d="M -12 32 Q 0 24 12 32" />
+        <!-- cool: heavy lids half over the eyes, a one-sided smirk -->
+        <template v-if="f.mood === 'cool'">
+          <path d="M -31 -3 L -9 -3 M 9 -3 L 31 -3" stroke-width="7" />
+          <path d="M -8 28 Q 6 30 16 22" />
+        </template>
       </g>
     </template>
   </g>
@@ -71,7 +76,7 @@
 import { computed } from 'vue'
 import { c } from '../util'
 
-export type Mood = 'neutral' | 'happy' | 'stern' | 'alarmed' | 'sad'
+export type Mood = 'neutral' | 'happy' | 'stern' | 'alarmed' | 'sad' | 'cool'
 
 const props = defineProps<{
   mood: Mood

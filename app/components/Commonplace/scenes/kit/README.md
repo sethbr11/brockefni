@@ -53,7 +53,7 @@ All import from `./kit`: `import { SceneStage, Backdrop, Figure, Sword, c, type 
 `variant`: `mead-hall` · `castle-hall` · `night-sky` · `hills` · `sea` · `forest` · `chapel` · `study` · `stable` · `garden` · `parchment`,
 and for the 19th–20th c.: `city` (brick townhouses on a pavement, floor 780; windows light up at night; `:skyline="false"` drops the modern far skyline for pre-1900 towns) · `river` (near bank 840,
 wade at ~760; parts `river` `ripples`) · `mountains` (granite + snowcaps, ~780) · `savanna` (~780) · `parlor` (interior, floor 760:
-`wall` / `curtain` colour roles, `parlorWindow` `right`/`left`/`none`; the pane is x 1080–1340, y 170–470 when on the right).
+`wall` / `curtain` colour roles, `parlorWindow` `right`/`left`/`none`; the pane is x 1080–1340, y 170–470 when on the right). Draw a custom view through the window in `<template #view>` inside `<Backdrop>` (stage coordinates, clipped to the pane, under the glazing bars and curtains) — never on top of the backdrop, or it covers the curtains.
 **`season`** (outdoor variants): `summer` (default) · `autumn` (gold leaves; the forest turns broadleaf) · `winter` (snowy ground,
 snow on the pines; add `<Particles kind="snow">` + `fall()` for falling snow).
 **`time`**: `'auto'` (default) · `'day'` · `'night'` — which sky the backdrop (and the windows / doorway / chapel glass in it) shows.
@@ -85,7 +85,7 @@ Pure CSS, no JS: `scene-tokens.css` hides `.cp-night` in light mode and `.cp-day
 - **Recurring characters** (`cast` from `./kit`): `<Figure v-bind="cast.frost" …/>` — `frost`, `whitman`, `nick`, `nickBoy`, `hughes`. Same costume in every scene.
 - `cape` / `belt`: `true` or a role · `wings` · `arms` (default true)
 - `armL` / `armR`: static degrees. **arm-r: negative raises** (-90 straight out, -180 overhead);
-  **arm-l: positive raises**. `tilt` (head), `lean` (body), `look` (-1…1 eyes), `mood`: `neutral` `happy` `stern` `alarmed` `sad`, `eyes`: `open` | `closed`
+  **arm-l: positive raises**. `tilt` (head), `lean` (body), `look` (-1…1 eyes), `mood`: `neutral` `happy` `stern` `alarmed` `sad` `cool` (heavy lids, smirk), `eyes`: `open` | `closed`
 - **Changing expression mid-scene**: add `mood-to="sad"` (any mood) next to `mood="happy"`. The figure then draws a
   second brows+mouth layer as the hidden part `face-alt` (opacity 0) beside the normal `face` layer. For a sequence pass
   an array, `:mood-to="['alarmed', 'happy']"`, which adds `face-alt` and `face-alt-2`. Crossfade them:

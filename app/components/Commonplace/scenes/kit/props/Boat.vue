@@ -5,8 +5,8 @@
   kind="ferry": side-wheel steam ferry, ~720 long, ~330 tall. Parts: hull, smoke (puffs: scale /
     opacity / y), wheel (paddle wheel: rotation).
   Slot #crew: drawn inside the boat, behind the gunwale / ferry rail, in boat coordinates (y 0 =
-  waterline). A figure at scale ~0.6 standing at y ≈ -20 (dinghy) or y ≈ -150 (ferry deck) shows
-  from the waist up.
+  waterline). Dinghy: a figure at scale ~0.6 at y ≈ -20 shows from the waist up. Ferry: stand figures on
+  the deck at y = -120; the open rail (balusters, top bar at -156) is drawn in front of them.
 -->
 <template>
   <KitPlace v-bind="place(props)">
