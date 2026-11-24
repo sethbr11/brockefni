@@ -7,6 +7,7 @@ export default {
   period: 'victorian',
   composed: '1895',
   language: 'English',
+  scene: 'importance-of-being-earnest',
   assigned: 'Oct 6',
   tags: [],
   // TODO: your passages, summary, commentary

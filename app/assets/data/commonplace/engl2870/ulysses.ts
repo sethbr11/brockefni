@@ -7,6 +7,7 @@ export default {
   period: 'victorian',
   composed: '1833 (pub. 1842)',
   language: 'English',
+  scene: 'ulysses',
   assigned: 'Sep 17',
   tags: [],
   // TODO: your passages, summary, commentary

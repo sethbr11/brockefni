@@ -7,6 +7,7 @@ export default {
   period: 'realism-naturalism',
   composed: '1891',
   language: 'English',
+  scene: 'criticism-and-fiction',
   assigned: 'Sep 22 – Sep 24',
   tags: [],
   // TODO: your passages, summary, commentary

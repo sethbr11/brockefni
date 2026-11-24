@@ -7,6 +7,7 @@ export default {
   period: 'victorian',
   composed: '1842',
   language: 'English',
+  scene: 'my-last-duchess',
   assigned: 'Sep 17',
   tags: [],
   // TODO: your passages, summary, commentary

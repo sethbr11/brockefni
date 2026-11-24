@@ -7,6 +7,7 @@ export default {
   period: 'realism-naturalism',
   composed: '1902',
   language: 'English',
+  scene: 'deal-in-wheat',
   assigned: 'Sep 29 – Oct 1',
   tags: [],
   // TODO: your passages, summary, commentary

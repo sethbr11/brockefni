@@ -81,7 +81,7 @@ Pure CSS, no JS: `scene-tokens.css` hides `.cp-night` in light mode and `.cp-day
 
 - `body`: `robe` | `tunic` (shows `legs`) | `coat` (19th–20th c. coat over trousers: `robe` = coat, `legs` = trousers, `shirt` = the V under the lapels, `trim` = tie; ink tie by default). Colors: `skin` `skin2` (neck; set it when recolouring skin) `robe` `sleeve` `trim` `legs` `hairColor` `beardColor` `hatColor` `wingColor` `ornament` (gold-work down the front + cuffs).
 - `hair`: `short` | `long` | `bald` · `beard`: `true` | `'long'` · `hat`: `none` `crown` `helmet` `hood` `wimple` `hat` (Puritan, gold band) `cap`,
-  and `top-hat` `bowler` `fedora` `brim` (wide farm / safari hat) `fur-cap` (ear flaps) `bonnet` `veil` (top hat + black crape over the face; part `veil`) `tricorn` (18th c.)
+  and `top-hat` `bowler` `fedora` `brim` (wide farm / safari hat) `fur-cap` (ear flaps) `bonnet` `veil` (top hat + black crape over the face; part `veil`) `tricorn` (18th c.) `kepi` (Civil War)
 - **Recurring characters** (`cast` from `./kit`): `<Figure v-bind="cast.frost" …/>` — `frost`, `whitman`, `nick`, `nickBoy`, `hughes`. Same costume in every scene.
 - `cape` / `belt`: `true` or a role · `wings` · `arms` (default true)
 - `armL` / `armR`: static degrees. **arm-r: negative raises** (-90 straight out, -180 overhead);
@@ -138,6 +138,13 @@ Parts: `pose` `head` `eyes` `jaw` `arm-l` `arm-r`.
 | `Meadow`    | left end of the ground line              | foreground field: `width` `depth` `grass` `long`/`short`, `flowers`, `season`, `seed` (summer uses landscape roles so it darkens with the hills) | —                                                         |
 | `Farmhouse` | bottom centre                            | `kind` `house` (white clapboard) / `barn` (red, gambrel roof), `walls` `roof`; windows glow at night                                             | —                                                         |
 | `KitPlace`  | —                                        | plain group with placement props (`part`, `x`, `y`…) — group a rider + horse, etc.                                                               | —                                                         |
+
+## Reserved part names
+
+`p('name')` matches every element with that `data-part` on the stage, including the stage's and
+backdrop's own. Don't reuse these for your own shapes: `camera`, `curtain` (the opening fade),
+`dim`, `caption*`, and the backdrop parts `sky` `sun` `moon` `stars` `clouds` `trees` `waves-*`
+`window` `door` `ripples` (use e.g. `drape`, `evening-stars` instead).
 
 ## Timeline API (`build(api)`)
 

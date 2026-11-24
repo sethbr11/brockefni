@@ -7,6 +7,7 @@ export default {
   period: 'realism-naturalism',
   composed: '1897',
   language: 'English',
+  scene: 'open-boat',
   assigned: 'Sep 29 – Oct 1',
   tags: [],
   // TODO: your passages, summary, commentary

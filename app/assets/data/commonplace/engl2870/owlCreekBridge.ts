@@ -7,6 +7,7 @@ export default {
   period: 'realism-naturalism',
   composed: '1890',
   language: 'English',
+  scene: 'owl-creek-bridge',
   assigned: 'Sep 22 – Sep 24',
   tags: [],
   // TODO: your passages, summary, commentary

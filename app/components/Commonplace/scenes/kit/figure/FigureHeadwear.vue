@@ -199,6 +199,22 @@
       opacity="0.7"
     />
   </g>
+  <!-- Civil War kepi: a flat-topped cap tipped forward, with a short visor -->
+  <g v-if="hat === 'kepi'">
+    <path
+      d="M -50 -104 L -44 -160 L 40 -152 L 52 -104 Z"
+      :fill="col(hatColor ?? 'cloth-b')"
+    />
+    <rect
+      x="-50"
+      y="-118"
+      width="102"
+      height="10"
+      :fill="col('ink')"
+      opacity="0.35"
+    />
+    <path d="M 10 -104 L 74 -98 L 70 -90 L 6 -96 Z" :fill="col('ink')" />
+  </g>
   <g v-if="hat === 'cap'">
     <ellipse
       cx="12"
@@ -235,6 +251,7 @@ export type Hat =
   | 'bonnet'
   | 'veil'
   | 'tricorn'
+  | 'kepi'
 
 const props = defineProps<{
   hat: Hat

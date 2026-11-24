@@ -54,6 +54,23 @@ export const sceneRegistry: Record<string, () => Promise<Component>> = {
     import('./SceneBrooklynFerry.vue').then((m) => m.default),
   'out-of-the-cradle': () =>
     import('./SceneOutOfTheCradle.vue').then((m) => m.default),
+  // ENGL 2870 — Victorian & Realism
+  ulysses: () => import('./SceneUlysses.vue').then((m) => m.default),
+  'my-last-duchess': () =>
+    import('./SceneMyLastDuchess.vue').then((m) => m.default),
+  'importance-of-being-earnest': () =>
+    import('./SceneEarnest.vue').then((m) => m.default),
+  'owl-creek-bridge': () =>
+    import('./SceneOwlCreek.vue').then((m) => m.default),
+  'mrs-spring-fragrance': () =>
+    import('./SceneSpringFragrance.vue').then((m) => m.default),
+  'criticism-and-fiction': () =>
+    import('./SceneCriticismAndFiction.vue').then((m) => m.default),
+  'open-boat': () => import('./SceneOpenBoat.vue').then((m) => m.default),
+  'to-build-a-fire': () =>
+    import('./SceneBuildAFire.vue').then((m) => m.default),
+  'deal-in-wheat': () =>
+    import('./SceneDealInWheat.vue').then((m) => m.default),
   // ENGL 2870 — Frost
   'road-not-taken': () =>
     import('./SceneRoadNotTaken.vue').then((m) => m.default),

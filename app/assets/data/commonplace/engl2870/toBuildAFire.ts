@@ -7,6 +7,7 @@ export default {
   period: 'realism-naturalism',
   composed: '1908',
   language: 'English',
+  scene: 'to-build-a-fire',
   assigned: 'Sep 29 – Oct 1',
   tags: [],
   // TODO: your passages, summary, commentary

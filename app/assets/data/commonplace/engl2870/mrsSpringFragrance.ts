@@ -7,6 +7,7 @@ export default {
   period: 'realism-naturalism',
   composed: '1910',
   language: 'English',
+  scene: 'mrs-spring-fragrance',
   assigned: 'Sep 22 – Sep 24',
   tags: [],
   // TODO: your passages, summary, commentary
