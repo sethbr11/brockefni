@@ -53,7 +53,7 @@
       :mood-to="['alarmed', 'sad']"
     />
 
-    <!-- Algernon, in a summer suit and boater, with a muffin -->
+    <!-- Algernon, in a light summer suit and bowler, with a muffin -->
     <Figure
       part="algy"
       :x="1050"
@@ -63,15 +63,16 @@
       robe="cloth-c"
       trim="cloth-a"
       legs="cloth-c"
-      hat="brim"
-      hat-color="wood-3"
+      hat="bowler"
+      hat-color="wood-2"
       hair-color="gold-2"
       :look="-0.5"
       mood="happy"
     >
-      <template #hand-r>
-        <g data-part="algy-muffin">
+      <template #held-r>
+        <g data-part="algy-muffin" transform="translate(0 16) rotate(180)">
           <path d="M -14 4 C -14 -14 14 -14 14 4 Z" :fill="c('gold-2')" />
+          <path d="M -14 4 L 14 4 L 11 10 L -11 10 Z" :fill="c('wood-3')" />
         </g>
       </template>
     </Figure>
@@ -102,7 +103,7 @@ function build({ tl, p, establish, turn, blink }: SceneApi) {
   establish()
 
   // Algernon eats a muffin, calmly
-  turn(p('algy', 'arm-r'), 0.15, 125, 0.25, 'power2.out')
+  turn(p('algy', 'arm-r'), 0.15, 112, 0.25, 'power2.out')
   tl.to(p('algy', 'algy-muffin'), { scale: 0.5, duration: 0.1 }, 0.4)
   turn(p('algy', 'arm-r'), 0.5, 20, 0.2)
   tl.set(p('algy', 'algy-muffin'), { opacity: 0 }, 0.7)
@@ -140,7 +141,7 @@ function build({ tl, p, establish, turn, blink }: SceneApi) {
   tl.set(p('algy', 'algy-muffin'), { opacity: 1, scale: 1 }, 2.0)
   tl.to(p('dish'), { x: 690, duration: 0.2, ease: 'power2.out' }, 2.0)
   turn(p('algy', 'arm-l'), 2.0, 0, 0.2)
-  turn(p('algy', 'arm-r'), 2.05, 125, 0.25, 'power2.out')
+  turn(p('algy', 'arm-r'), 2.05, 112, 0.25, 'power2.out')
   tl.to(p('jack', 'face-alt'), { opacity: 0, duration: 0.12 }, 2.2)
   tl.to(p('jack', 'face-alt-2'), { opacity: 1, duration: 0.12 }, 2.2)
   tl.to(p('jack', 'head'), { rotation: 8, duration: 0.25 }, 2.2)

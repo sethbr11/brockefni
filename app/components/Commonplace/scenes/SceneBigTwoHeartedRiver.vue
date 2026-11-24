@@ -153,11 +153,13 @@ function build({ tl, p, root, establish, bob, turn, blink }: SceneApi) {
     new DOMPoint(x, y).matrixTransform(
       space!.getScreenCTM()!.inverse().multiply(el.getScreenCTM()!)
     )
+  const LINE_DUR = 2.6
+  const lineState = { t: 0 }
   const drawLine = () => {
     if (!line || !rod || !trout || !space) return
     const end = rod.getPointAtLength(rod.getTotalLength())
     const tip = toSpace(rod, end.x, end.y)
-    if (tl.time() < 1.0) {
+    if (lineState.t * LINE_DUR < 1.0) {
       // slack, curving down to the fly on the water
       line.setAttribute(
         'd',
@@ -169,7 +171,23 @@ function build({ tl, p, root, establish, bob, turn, blink }: SceneApi) {
       line.setAttribute('d', `M ${tip.x} ${tip.y} L ${fish.x} ${fish.y}`)
     }
   }
-  tl.to({ t: 0 }, { t: 1, duration: 2.2, ease: 'none', onUpdate: drawLine }, 0)
+  // seeks suppress onUpdate, so redraw from a setter (it also fires when the preview scrubs);
+  // the microtask runs after GSAP has written every transform for this frame
+  let queued = false
+  const lineDriver = new Proxy(lineState, {
+    set(target, key, value) {
+      ;(target as unknown as Record<string | symbol, unknown>)[key] = value
+      if (!queued) {
+        queued = true
+        queueMicrotask(() => {
+          queued = false
+          drawLine()
+        })
+      }
+      return true
+    },
+  })
+  tl.to(lineDriver, { t: 1, duration: LINE_DUR, ease: 'none' }, 0)
 
   tl.set(`${p('trout')}, ${p('splash')}`, { opacity: 0 }, 0)
   establish()
@@ -220,5 +238,13 @@ function build({ tl, p, root, establish, bob, turn, blink }: SceneApi) {
   tl.to(p('nick', 'face-alt'), { opacity: 1, duration: 0.15 }, 1.6)
   turn(p('nick', 'arm-l'), 1.7, 30, 0.3)
   tl.to(p('nick', 'pose'), { rotation: -3, duration: 0.4 }, 1.8)
+
+  // and lifts the rod high, playing the fish as it bores against the current
+  turn(p('nick', 'arm-r'), 2.05, -58, 0.4, 'power2.out')
+  tl.to(
+    p('nick', 'rod'),
+    { rotation: 12, duration: 0.1, yoyo: true, repeat: 3 },
+    2.1
+  )
 }
 </script>

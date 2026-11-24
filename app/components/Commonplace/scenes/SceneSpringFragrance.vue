@@ -10,7 +10,8 @@
     <Backdrop variant="hills" time="day" :celestial="[1240, 140]" />
 
     <!-- the two bungalows close by on either side, a low fence between the gardens -->
-    <Tree kind="round" :x="820" :y="660" :scale="0.6" />
+    <!-- the garden tree stands clear of Mrs. Spring Fragrance's waving arm (behind it, her hand looked to grip the trunk) -->
+    <Tree kind="round" :x="548" :y="660" :scale="0.6" />
     <path
       :d="fence"
       :stroke="c('highlight')"
@@ -62,12 +63,22 @@
       legs="ink"
       hair-color="ink"
       :look="0.4"
-      :arm-r="120"
+      :arm-r="60"
+      :arm-l="-60"
       mood="neutral"
       mood-to="happy"
     >
+      <!-- the open letter held in both hands at his chest, well below the chin (counter-rotated upright against the arm) -->
       <template #hand-r>
-        <rect x="-18" y="-30" width="36" height="46" :fill="c('paper')" />
+        <g transform="rotate(-60)">
+          <rect x="-6" y="-46" width="72" height="58" :fill="c('paper')" />
+          <path
+            d="M -6 -17 L 66 -17"
+            :stroke="c('ink')"
+            stroke-width="2"
+            opacity="0.15"
+          />
+        </g>
       </template>
     </Figure>
 
@@ -141,6 +152,7 @@ const fence = Array.from(
 ).join(' ')
 
 function build({ tl, p, establish, bob, blink, turn }: SceneApi) {
+  tl.set(p('husband', 'eyes'), { x: -2, y: 4 }, 0) // reading, eyes down on the letter
   establish()
 
   // Kai Tzu comes up the street
@@ -172,8 +184,9 @@ function build({ tl, p, establish, bob, blink, turn }: SceneApi) {
   turn(p('laura', 'arm-r'), 1.45, -55, 0.3)
 
   // she clasps her hands in delight
-  turn(p('jade', 'arm-r'), 1.75, 125, 0.3, 'power2.out')
-  turn(p('jade', 'arm-l'), 1.75, -125, 0.3, 'power2.out')
+  // (hands meet in front of her waist; higher angles land them on her mouth instead)
+  turn(p('jade', 'arm-r'), 1.75, 38, 0.3, 'power2.out')
+  turn(p('jade', 'arm-l'), 1.75, -38, 0.3, 'power2.out')
   tl.to(
     p('jade', 'pose'),
     { y: -8, duration: 0.12, yoyo: true, repeat: 1 },
@@ -181,9 +194,28 @@ function build({ tl, p, establish, bob, blink, turn }: SceneApi) {
   )
 
   // on the porch, her husband looks up from his letter, puzzled… then smiles
-  tl.to(p('husband', 'eyes'), { x: 10, duration: 0.2 }, 1.7)
-  turn(p('husband', 'arm-r'), 1.8, 40, 0.3)
+  tl.to(p('husband', 'eyes'), { x: 10, y: 0, duration: 0.2 }, 1.7)
+  turn(p('husband', 'arm-r'), 1.8, 35, 0.3)
+  turn(p('husband', 'arm-l'), 1.8, -35, 0.3)
   tl.to(p('husband', 'face'), { opacity: 0, duration: 0.15 }, 2.1)
   tl.to(p('husband', 'face-alt'), { opacity: 1, duration: 0.15 }, 2.1)
+
+  // a last happy beat: the couple bob, she blinks at him, the husband chuckles
+  tl.to(
+    p('laura', 'pose'),
+    { y: -6, duration: 0.14, yoyo: true, repeat: 1 },
+    2.3
+  )
+  tl.to(
+    p('kai', 'pose'),
+    { y: -6, duration: 0.14, yoyo: true, repeat: 1 },
+    2.36
+  )
+  blink('laura', 2.5)
+  tl.to(
+    p('husband', 'pose'),
+    { y: -4, duration: 0.1, yoyo: true, repeat: 3 },
+    2.3
+  )
 }
 </script>

@@ -46,19 +46,37 @@
     <!-- Neptune taming a sea-horse, in bronze -->
     <rect x="1320" y="640" width="200" height="120" :fill="c('stone-3')" />
     <rect x="1306" y="626" width="228" height="18" :fill="c('stone')" />
-    <g :fill="c('gold-2')">
-      <!-- the sea-horse: a rearing horse's head and neck ending in a curling fish tail -->
+    <g transform="translate(-16 0)">
+      <g :fill="c('gold-2')">
+        <!-- the sea-horse: a rearing horse's head and neck ending in a curling fish tail -->
+        <path
+          d="M 1340 626 C 1330 590 1350 560 1378 552 C 1372 524 1384 498 1404 490 L 1446 512 C 1450 518 1446 526 1438 526 L 1422 524 C 1428 540 1424 556 1410 566 C 1440 580 1450 610 1440 626 Z"
+        />
+        <path
+          d="M 1340 626 C 1316 610 1312 586 1330 574 C 1326 596 1334 608 1350 614 Z"
+        />
+      </g>
+      <!-- shade the sea-horse a little darker than the god, and give it an eye, ear and mane -->
       <path
-        d="M 1340 626 C 1330 590 1350 560 1380 556 C 1372 530 1386 500 1410 498 L 1432 508 L 1420 520 C 1430 536 1426 556 1410 566 C 1440 580 1450 610 1440 626 Z"
+        d="M 1340 626 C 1330 590 1350 560 1378 552 C 1372 524 1384 498 1404 490 L 1446 512 C 1450 518 1446 526 1438 526 L 1422 524 C 1428 540 1424 556 1410 566 C 1440 580 1450 610 1440 626 Z"
+        :fill="c('ink')"
+        opacity="0.18"
       />
+      <path d="M 1398 494 L 1394 474 L 1410 490 Z" :fill="c('gold-2')" />
+      <circle cx="1420" cy="504" r="3.5" :fill="c('ink')" opacity="0.7" />
       <path
-        d="M 1340 626 C 1316 610 1312 586 1330 574 C 1326 596 1334 608 1350 614 Z"
+        d="M 1394 498 C 1380 516 1378 540 1384 556 M 1384 516 L 1374 522 M 1381 530 L 1371 535 M 1380 544 L 1370 548 M 1336 600 C 1342 606 1350 606 1356 600 M 1344 588 C 1350 594 1358 594 1364 588"
+        fill="none"
+        :stroke="c('ink')"
+        stroke-width="3"
+        stroke-linecap="round"
+        opacity="0.35"
       />
     </g>
     <Figure
-      :x="1460"
+      :x="1482"
       :y="626"
-      :scale="0.62"
+      :scale="0.56"
       skin="gold-2"
       skin2="gold-2"
       robe="gold-2"
@@ -73,6 +91,7 @@
     >
       <template #hand-r>
         <g
+          transform="rotate(180)"
           :stroke="c('gold-2')"
           stroke-width="6"
           stroke-linecap="round"

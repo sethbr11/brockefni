@@ -124,16 +124,25 @@
       :items="false"
       top="wood"
     />
+    <!-- the leaf shadow, dappling the tabletop only (clipped to its top, y 680–702) -->
+    <clipPath id="cwlp-tabletop">
+      <rect x="620" y="680" width="240" height="22" rx="4" />
+    </clipPath>
+    <g
+      data-part="leaf-shadow"
+      clip-path="url(#cwlp-tabletop)"
+      :fill="c('ink')"
+      opacity="0.18"
+    >
+      <ellipse cx="664" cy="688" rx="20" ry="7" />
+      <ellipse cx="702" cy="694" rx="26" ry="8" />
+      <ellipse cx="744" cy="686" rx="16" ry="6" />
+      <ellipse cx="818" cy="696" rx="18" ry="6" />
+    </g>
     <g :fill="c('highlight')">
       <ellipse cx="780" cy="686" rx="26" ry="6" />
       <ellipse cx="780" cy="678" rx="24" ry="6" />
       <ellipse cx="780" cy="670" rx="22" ry="6" />
-    </g>
-    <!-- the leaf shadow -->
-    <g :fill="c('ink')" opacity="0.18">
-      <circle cx="700" cy="700" r="22" />
-      <circle cx="740" cy="694" r="16" />
-      <circle cx="660" cy="708" r="14" />
     </g>
 
     <!-- the two waiters -->
@@ -235,15 +244,14 @@ function build({ tl, p, establish, flicker, turn, blink }: SceneApi) {
   tl.to(p('older', 'eyes'), { x: -12, duration: 0.25 }, 1.2)
 
   // the young waiter goes home; the older one, alone, puts out the light
-  tl.to(
-    p('young'),
-    { x: 270, opacity: 0, duration: 0.6, ease: 'power1.in' },
-    1.5
-  )
+  // (he leaves off the right edge, passing behind the older waiter, rather than fading out
+  // while walking through him and the table)
+  tl.to(p('young'), { x: 1760, duration: 0.65, ease: 'power1.in' }, 1.45)
   tl.to(p('older'), { x: 880, duration: 0.45, ease: 'power1.inOut' }, 1.4)
   turn(p('older', 'arm-l'), 1.85, 150, 0.3, 'power2.out')
   tl.to(p('light', 'halo'), { opacity: 0, duration: 0.1 }, 2.1)
   tl.to(p('light', 'light'), { opacity: 0.2, duration: 0.1 }, 2.1)
+  tl.to(p('leaf-shadow'), { opacity: 0, duration: 0.1 }, 2.1)
   tl.to(p('dark'), { opacity: 0.45, duration: 0.25 }, 2.1)
   turn(p('older', 'arm-l'), 2.2, 0, 0.3)
   tl.to(p('older', 'head'), { rotation: 8, duration: 0.4 }, 2.2)

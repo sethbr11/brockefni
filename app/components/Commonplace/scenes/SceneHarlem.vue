@@ -71,7 +71,8 @@
         </g>
       </g>
     </g>
-    <Burst part="boom" :x="800" :y="420" :scale="1.3" color="glow" />
+    <!-- centred on the top of the sack, so his face stays visible under the blast -->
+    <Burst part="boom" :x="800" :y="330" :scale="1.3" color="glow" />
   </SceneStage>
 </template>
 

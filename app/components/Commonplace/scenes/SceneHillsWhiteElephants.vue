@@ -97,7 +97,7 @@
       mood-to="happy"
     />
     <Table :x="920" :y="830" :width="330" cloth="cloth-c" :items="false" />
-    <g v-for="x in [860, 980]" :key="x" :transform="`translate(${x} 700)`">
+    <g v-for="x in [840, 1012]" :key="x" :transform="`translate(${x} 700)`">
       <ellipse cx="0" cy="0" rx="26" ry="6" :fill="c('cloth-a')" />
       <path
         d="M -14 -2 L -12 -60 L 12 -60 L 14 -2 Z"
@@ -149,14 +149,15 @@ function build({ tl, p, establish, sway, blink, turn }: SceneApi) {
   tl.to(p('american', 'face'), { opacity: 0, duration: 0.15 }, 1.3)
   tl.to(p('american', 'face-alt'), { opacity: 1, duration: 0.15 }, 1.3)
   tl.to(p('american', 'head'), { rotation: -6, duration: 0.3 }, 1.35)
-  turn(p('american', 'arm-l'), 1.4, 62, 0.35, 'power2.out')
+  // (high enough that the hand shows above the tabletop, reaching across toward hers)
+  turn(p('american', 'arm-l'), 1.4, 80, 0.35, 'power2.out')
 
   // she looks away, and they are only hills again
-  tl.to(p('elephants'), { opacity: 0, duration: 0.45 }, 1.85)
-  tl.to(p('white-hills'), { opacity: 1, duration: 0.45 }, 1.85)
-  tl.to(p('jig', 'head'), { rotation: 6, duration: 0.4 }, 1.9)
-  tl.to(p('jig', 'eyes'), { x: 0, y: 4, duration: 0.3 }, 1.9)
-  tl.to(p('jig', 'face-alt'), { opacity: 0, duration: 0.15 }, 2.05)
-  tl.to(p('jig', 'face-alt-2'), { opacity: 1, duration: 0.15 }, 2.05)
+  tl.to(p('elephants'), { opacity: 0, duration: 0.45 }, 2.1)
+  tl.to(p('white-hills'), { opacity: 1, duration: 0.45 }, 2.1)
+  tl.to(p('jig', 'head'), { rotation: 6, duration: 0.4 }, 2.15)
+  tl.to(p('jig', 'eyes'), { x: 0, y: 4, duration: 0.3 }, 2.15)
+  tl.to(p('jig', 'face-alt'), { opacity: 0, duration: 0.15 }, 2.3)
+  tl.to(p('jig', 'face-alt-2'), { opacity: 1, duration: 0.15 }, 2.3)
 }
 </script>

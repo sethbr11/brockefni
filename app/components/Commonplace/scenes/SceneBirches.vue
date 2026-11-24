@@ -24,7 +24,7 @@
     <Tree kind="pine" :x="1520" :y="740" :scale="0.85" leaves="green-4" />
     <Tree kind="birch" :x="180" :y="760" :scale="0.8" :rotate="-22" />
     <Tree kind="birch" :x="470" :y="770" :scale="0.9" :rotate="26" />
-    <Tree kind="birch" :x="640" :y="760" :scale="0.75" :rotate="-18" />
+    <Tree kind="birch" :x="640" :y="760" :scale="0.75" :rotate="16" />
 
     <Meadow :x="0" :y="780" :width="1600" :depth="120" flowers :seed="27" />
 

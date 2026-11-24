@@ -24,7 +24,8 @@
         :d="`M ${b[0]} 542 L ${b[0]} ${542 - b[1]} L ${b[0] + 46} ${542 - b[1]} L ${b[0] + 46} 542 Z`"
       />
       <path d="M 520 542 L 520 440 L 534 360 L 548 440 L 548 542 Z" />
-      <path d="M 980 542 L 980 450 L 992 384 L 1004 450 L 1004 542 Z" />
+      <!-- kept clear of where the ferry stops, so it never sprouts from a passenger's head -->
+      <path d="M 1150 542 L 1150 450 L 1162 384 L 1174 450 L 1174 542 Z" />
     </g>
     <path :d="masts" :stroke="c('wood-2')" stroke-width="4" opacity="0.8" />
 

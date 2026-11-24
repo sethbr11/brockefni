@@ -180,7 +180,14 @@ function build({ tl, p, establish, turn, fall, bob }: SceneApi) {
     tl.to(n, { opacity: 1, duration: 0.1 }, at)
     tl.to(
       n,
-      { x: 60 + i * 30, y: -160, rotation: 12, duration: 1, ease: 'sine.out' },
+      // relative drift up from her (tween x / y are absolute stage positions)
+      {
+        x: `+=${60 + i * 30}`,
+        y: '-=160',
+        rotation: 12,
+        duration: 1,
+        ease: 'sine.out',
+      },
       at
     )
     tl.to(n, { opacity: 0, duration: 0.3 }, at + 0.7)

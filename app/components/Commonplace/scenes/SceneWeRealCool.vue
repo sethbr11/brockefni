@@ -34,13 +34,15 @@
     </g>
 
     <!-- the pool table under its lamp -->
-    <Lamp
-      part="lamp"
-      kind="hanging"
-      :x="800"
-      :y="200"
-      :scale="1.15"
-      shade="green-2"
+    <!-- hung from the ceiling trim (y 26): the drop rod swings from its ceiling plate -->
+    <KitPlace part="lamp" :x="800" :y="26">
+      <rect x="-2.3" y="0" width="4.6" height="176" :fill="c('ink')" />
+      <Lamp kind="hanging" :y="174" :scale="1.15" shade="green-2" />
+    </KitPlace>
+    <path
+      d="M -22 0 L 22 0 L 14 10 L -14 10 Z"
+      transform="translate(800 26)"
+      :fill="c('ink')"
     />
     <!-- the players behind the table -->
     <Figure
@@ -79,7 +81,20 @@
       :look="0.6"
       mood="neutral"
       mood-to="cool"
-    />
+    >
+      <!-- once he straightens up he leans on his cue like the rest (it takes over from the one laid on the felt) -->
+      <template #hand-r>
+        <path
+          data-part="shooter-cue"
+          d="M 0 30 L 0 -230"
+          transform="rotate(18)"
+          :stroke="c('wood-3')"
+          stroke-width="6"
+          stroke-linecap="round"
+          opacity="0"
+        />
+      </template>
+    </Figure>
     <path d="M 500 650 L 1100 650 L 1180 760 L 420 760 Z" :fill="c('wood-2')" />
     <path
       d="M 520 660 L 1080 660 L 1148 748 L 452 748 Z"
@@ -155,7 +170,15 @@
 </template>
 
 <script setup lang="ts">
-import { Backdrop, Figure, Lamp, SceneStage, c, type SceneApi } from './kit'
+import {
+  Backdrop,
+  Figure,
+  KitPlace,
+  Lamp,
+  SceneStage,
+  c,
+  type SceneApi,
+} from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 
@@ -344,6 +367,7 @@ function build({ tl, p, establish, turn, sway }: SceneApi) {
   turn(p('shooter', 'arm-r'), 1.6, -14, 0.3)
   turn(p('shooter', 'arm-l'), 1.6, 34, 0.3)
   tl.to(p('cue'), { opacity: 0, duration: 0.2 }, 1.6)
+  tl.to(p('shooter-cue'), { opacity: 1, duration: 0.2 }, 1.65)
 
   // then the lamp swings, and dies
   sway(p('lamp'), 1.9, 0.5, 10, 0.5)

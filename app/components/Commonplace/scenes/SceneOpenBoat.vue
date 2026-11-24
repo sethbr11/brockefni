@@ -35,72 +35,79 @@
       opacity="0.7"
     />
 
-    <Boat
-      part="dinghy"
-      kind="dinghy"
-      :x="760"
-      :y="660"
-      :scale="1.25"
-      hull="wood-3"
-      stripe="cloth-c"
-    >
-      <template #crew>
-        <!-- the captain at the stern, the cook, the correspondent and the oiler at the oars -->
-        <Figure
-          part="captain"
-          :x="-120"
-          :y="-24"
-          :scale="0.4"
-          body="coat"
-          robe="ink"
-          trim="highlight"
-          hat="cap"
-          hat-color="ink"
-          beard
-          hair-color="hair"
-          :look="0.4"
-          mood="neutral"
-          mood-to="alarmed"
-        />
-        <Figure
-          part="cook"
-          :x="-50"
-          :y="-22"
-          :scale="0.42"
-          body="coat"
-          robe="cloth-c"
-          trim="cloth-c"
-          hair="bald"
-          :look="0.3"
-        />
-        <Figure
-          part="correspondent"
-          :x="20"
-          :y="-22"
-          :scale="0.4"
-          body="coat"
-          robe="cloth-b"
-          shirt="highlight"
-          trim="cloth-b"
-          hair-color="ink"
-          :look="-0.3"
-        />
-        <Figure
-          part="oiler"
-          :x="90"
-          :y="-22"
-          :scale="0.4"
-          body="coat"
-          robe="stone-2"
-          shirt="highlight"
-          trim="stone-2"
-          hair-color="gold-2"
-          :look="-0.3"
-        />
-        <!-- the gull -->
-        <Bird part="gull" kind="gull" :x="-420" :y="-360" :scale="0.6" />
-      </template>
-    </Boat>
+    <!-- the dinghy rides the swell, sitting down in the water (the band of sea at its waterline moves with it) -->
+    <KitPlace part="afloat" :x="760" :y="660" :scale="1.25">
+      <Boat part="dinghy" kind="dinghy" hull="wood-3" stripe="cloth-c">
+        <template #crew>
+          <!-- the captain at the stern, the cook, the correspondent and the oiler at the oars -->
+          <Figure
+            part="captain"
+            :x="-120"
+            :y="-24"
+            :scale="0.4"
+            body="coat"
+            robe="ink"
+            trim="highlight"
+            hat="cap"
+            hat-color="ink"
+            beard
+            hair-color="hair"
+            :look="0.4"
+            mood="neutral"
+            mood-to="alarmed"
+          />
+          <Figure
+            part="cook"
+            :x="-50"
+            :y="-22"
+            :scale="0.42"
+            body="coat"
+            robe="cloth-c"
+            trim="cloth-c"
+            hair="bald"
+            :look="0.3"
+          />
+          <Figure
+            part="correspondent"
+            :x="20"
+            :y="-22"
+            :scale="0.4"
+            body="coat"
+            robe="cloth-b"
+            shirt="highlight"
+            trim="cloth-b"
+            hair-color="ink"
+            :look="-0.3"
+          />
+          <Figure
+            part="oiler"
+            :x="90"
+            :y="-22"
+            :scale="0.4"
+            body="coat"
+            robe="stone-2"
+            shirt="highlight"
+            trim="stone-2"
+            hair-color="gold-2"
+            :look="-0.3"
+          />
+          <!-- the gull -->
+          <Bird part="gull" kind="gull" :x="-420" :y="-360" :scale="0.6" />
+        </template>
+      </Boat>
+      <path
+        d="M -215 -10 C -170 -16 -130 -4 -80 -12 S 20 -4 80 -12 S 170 -4 215 -11 L 215 60 L -215 60 Z"
+        :fill="c('water')"
+      />
+      <path
+        d="M -200 -12 C -150 -6 -110 -6 -70 -11 M 40 -8 C 90 -4 130 -6 180 -11"
+        fill="none"
+        :stroke="c('foam')"
+        stroke-width="4"
+        stroke-linecap="round"
+        opacity="0.7"
+      />
+    </KitPlace>
 
     <!-- the big swell in front -->
     <path data-part="swell-front" :d="swell(770, 120)" :fill="c('water')" />
@@ -127,6 +134,7 @@ import {
   Bird,
   Boat,
   Figure,
+  KitPlace,
   SceneStage,
   c,
   type SceneApi,
@@ -153,7 +161,7 @@ function build({ tl, p, establish, bob, blink }: SceneApi) {
     { rotation: 7, duration: 0.65, yoyo: true, repeat: 3, ease: 'sine.inOut' },
     0
   )
-  bob(p('dinghy'), 0, undefined, 18, 1.3)
+  bob(p('afloat'), 0, undefined, 18, 1.3)
   tl.to(p('swell-front'), { x: -260, duration: 2.6, ease: 'none' }, 0)
   tl.to(p('swell-back'), { x: 160, duration: 2.6, ease: 'none' }, 0)
   bob(p('swell-front'), 0, undefined, 10, 1.3)

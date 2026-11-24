@@ -11,14 +11,14 @@
     <!-- an old dark trunk with a low bough over the road -->
     <path d="M 1010 800 L 1030 150 L 1080 150 L 1100 800 Z" :fill="c('ink')" />
     <path
-      d="M 1040 470 C 960 470 860 450 760 430"
+      d="M 1040 500 C 960 500 860 485 760 470"
       fill="none"
       :stroke="c('ink')"
       stroke-width="18"
       stroke-linecap="round"
     />
     <path
-      d="M 860 450 L 830 410 M 920 462 L 900 500"
+      d="M 860 487 L 830 447 M 920 496 L 900 534"
       :stroke="c('ink')"
       stroke-width="9"
       stroke-linecap="round"
@@ -53,7 +53,15 @@
           />
         </g>
         <g data-part="serpent" opacity="0">
-          <Serpent :y="110" :scale="0.85" color="ink" pattern="green-2" />
+          <!-- head turned outward, clear of his face, against the night -->
+          <Serpent
+            :x="-10"
+            :y="110"
+            :scale="0.85"
+            flip
+            color="ink"
+            pattern="green-2"
+          />
         </g>
       </template>
     </Figure>
@@ -76,7 +84,7 @@
     />
 
     <!-- Faith's pink ribbon -->
-    <KitPlace part="ribbon" :x="800" :y="440">
+    <KitPlace part="ribbon" :x="800" :y="478">
       <path
         d="M -6 -4 C -20 10 -14 40 -24 62 M 6 -4 C 18 14 12 46 22 70"
         fill="none"
@@ -122,7 +130,7 @@ function build({ tl, p, establish, bob, sway, blink, turn }: SceneApi) {
 
   // something flutters down out of the dark and catches on the bough
   tl.to(p('ribbon'), { opacity: 1, duration: 0.15 }, 1.35)
-  tl.to(p('ribbon'), { y: 440, duration: 0.7, ease: 'sine.out' }, 1.35)
+  tl.to(p('ribbon'), { y: 478, duration: 0.7, ease: 'sine.out' }, 1.35)
   tl.fromTo(
     p('ribbon'),
     { rotation: -25 },
@@ -135,7 +143,7 @@ function build({ tl, p, establish, bob, sway, blink, turn }: SceneApi) {
   tl.to(p('brown', 'pose'), { rotation: 0, duration: 0.2 }, 1.9)
   tl.to(p('brown', 'head'), { rotation: 10, duration: 0.25 }, 1.9)
   tl.to(p('brown', 'eyes'), { x: 8, y: -8, duration: 0.2 }, 1.9)
-  turn(p('brown', 'arm-r'), 2.0, -150, 0.35, 'back.out(1.6)')
+  turn(p('brown', 'arm-r'), 2.0, -158, 0.35, 'back.out(1.6)')
   tl.to(p('brown', 'face-alt'), { opacity: 0, duration: 0.15 }, 2.15)
   tl.to(p('brown', 'face-alt-2'), { opacity: 1, duration: 0.15 }, 2.15)
 }

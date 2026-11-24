@@ -55,7 +55,7 @@
       <rect x="760" y="360" width="280" height="50" rx="6" />
       <rect x="770" y="470" width="260" height="22" />
     </g>
-    <rect x="886" y="410" width="28" height="140" :fill="c('metal-2')" />
+    <rect x="886" y="410" width="28" height="170" :fill="c('metal-2')" />
     <path
       d="M 886 430 L 914 445 M 886 460 L 914 475 M 886 490 L 914 505 M 886 520 L 914 535"
       :stroke="c('ink')"
@@ -65,7 +65,7 @@
     <rect
       data-part="platen"
       x="820"
-      y="550"
+      y="580"
       width="160"
       height="26"
       rx="3"
@@ -121,6 +121,16 @@
     <rect x="680" y="650" width="800" height="20" :fill="c('wood-2')" />
     <rect x="700" y="670" width="20" height="120" :fill="c('wood-2')" />
     <rect x="1450" y="670" width="20" height="120" :fill="c('wood-2')" />
+    <!-- the bar he hauls on (behind the carriage, so the lifted sheet hides its handle) -->
+    <g data-part="bar" data-pivot transform="translate(900 520)">
+      <path
+        d="M 0 0 L 270 36"
+        :stroke="c('metal-2')"
+        stroke-width="12"
+        stroke-linecap="round"
+      />
+      <rect x="262" y="24" width="18" height="52" rx="8" :fill="c('wood')" />
+    </g>
     <KitPlace part="carriage" :x="0" :y="0">
       <rect x="1050" y="634" width="200" height="16" :fill="c('wood')" />
       <rect x="1080" y="622" width="140" height="14" :fill="c('metal-2')" />
@@ -146,17 +156,6 @@
         />
       </g>
     </KitPlace>
-
-    <!-- the bar he hauls on -->
-    <g data-part="bar" data-pivot transform="translate(900 520)">
-      <path
-        d="M 0 0 L 270 36"
-        :stroke="c('metal-2')"
-        stroke-width="12"
-        stroke-linecap="round"
-      />
-      <rect x="262" y="24" width="18" height="52" rx="8" :fill="c('wood')" />
-    </g>
   </SceneStage>
 </template>
 
@@ -230,7 +229,7 @@ function build({ tl, p, establish, shake, turn }: SceneApi) {
   turn(p('bar'), 1.55, 24, 0.18, 'power3.in')
   turn(p('printer', 'arm-l'), 1.55, 110, 0.18, 'power3.in')
   tl.to(p('ben'), { rotation: -4, duration: 0.18 }, 1.55)
-  tl.to(p('platen'), { y: 16, duration: 0.18, ease: 'power3.in' }, 1.55)
+  tl.to(p('platen'), { y: 10, duration: 0.18, ease: 'power3.in' }, 1.55)
   shake(1.73, 5, 0.2)
   turn(p('bar'), 1.82, 0, 0.2)
   tl.to(p('platen'), { y: 0, duration: 0.2 }, 1.82)

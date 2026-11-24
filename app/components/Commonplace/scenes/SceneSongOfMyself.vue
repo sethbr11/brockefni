@@ -191,7 +191,7 @@ function build({ tl, p, root, establish, bob, blink, turn, shake }: SceneApi) {
     tl.to(
       p(`bird-${i}`),
       {
-        x: `+=${50 - i * 20}`,
+        x: `+=${60 - i * 12}`, // always forward (they face right)
         y: `${i % 2 ? '+' : '-'}=18`,
         duration: 1.8,
         ease: 'sine.inOut',

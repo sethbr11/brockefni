@@ -122,10 +122,10 @@
       />
     </g>
 
-    <!-- the boy, barefoot on the sand -->
+    <!-- the boy, barefoot on the sand (right of the title card, which would hide him mid-stage) -->
     <Figure
       part="boy"
-      :x="660"
+      :x="1320"
       :y="800"
       :scale="0.62"
       body="coat"
@@ -148,15 +148,15 @@ defineProps<{ period: string; title: string; initial?: string }>()
 
 /** the water's edge (the sea backdrop's surface ends at y 540; the beach starts here) */
 const SHORE = 'M 0 702 C 300 694 520 712 800 716 C 1080 720 1300 704 1600 708'
-/** how far up the sand the wave reaches: deepest at the boy's feet (x ≈ 660) */
+/** how far up the sand the wave reaches: deepest at the boy's feet (x ≈ 1320) */
 const REACH =
-  'M 0 736 C 200 746 420 788 640 796 C 860 802 1000 772 1200 760 C 1380 752 1500 744 1600 742'
+  'M 0 736 C 300 740 600 744 900 752 C 1100 758 1180 796 1320 798 C 1440 800 1520 770 1600 760'
 /** a band of darker wet sand just below the shoreline */
 const wetSand =
   SHORE + ' L 1600 736 C 1300 732 1080 750 800 746 C 520 742 300 724 0 730 Z'
 /** the body of the wash, from well up the beach down to its reach */
 const wash =
-  'M 0 600 L 1600 600 L 1600 742 C 1500 744 1380 752 1200 760 C 1000 772 860 802 640 796 C 420 788 200 746 0 736 Z'
+  'M 0 600 L 1600 600 L 1600 760 C 1520 770 1440 800 1320 798 C 1180 796 1100 758 900 752 C 600 744 300 740 0 736 Z'
 
 function build({ tl, p, establish, bob, blink }: SceneApi) {
   const notes = [1, 2, 3, 4, 5].map((i) => p(`note-${i}`))

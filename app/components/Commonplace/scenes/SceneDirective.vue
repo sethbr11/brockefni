@@ -163,10 +163,10 @@ function build({ tl, p, establish, bob, pop, turn, blink }: SceneApi) {
   turn(p('frost', 'arm-r'), 1.5, 0, 0.3)
 
   // …then brings it across to his lips, tipped to drink, head back
-  turn(p('frost', 'arm-r'), 1.8, 125, 0.45, 'power2.inOut')
+  turn(p('frost', 'arm-r'), 1.8, 100, 0.45, 'power2.inOut')
   tl.to(
     p('frost', 'cup'),
-    { rotation: -100, duration: 0.45, ease: 'power2.inOut' },
+    { rotation: -40, duration: 0.45, ease: 'power2.inOut' },
     1.8
   )
   tl.to(p('frost', 'head'), { rotation: -10, duration: 0.3 }, 2.05)

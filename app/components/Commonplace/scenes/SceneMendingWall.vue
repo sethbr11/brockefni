@@ -46,9 +46,19 @@
       </template>
     </Figure>
 
+    <!-- the wall's packed core, so the farmers' boots don't show through the chinks -->
+    <path
+      d="M 192 830 L 1408 830 L 1392 772 L 1362 736 L 238 736 L 208 772 Z"
+      :fill="c('stone-3')"
+    />
+    <path
+      d="M 192 830 L 1408 830 L 1392 772 L 1362 736 L 238 736 L 208 772 Z"
+      :fill="c('ink')"
+      opacity="0.3"
+    />
     <Wall part="wall" :x="800" :y="830" :width="1240" :seed="4" />
     <!-- the stone Frost puts back -->
-    <KitPlace part="placed" :x="660" :y="700">
+    <KitPlace part="placed" :x="610" :y="700">
       <ellipse rx="40" ry="26" :fill="c('stone-3')" />
       <ellipse cx="-6" cy="-6" rx="28" ry="16" :fill="c('stone')" />
     </KitPlace>
@@ -71,7 +81,7 @@ import {
 defineProps<{ period: string; title: string; initial?: string }>()
 
 function build({ tl, p, root, establish, shake, blink, turn }: SceneApi) {
-  tl.set(p('placed'), { x: 520, y: 760, opacity: 0 }, 0)
+  tl.set(p('placed'), { x: 470, y: 704, opacity: 0 }, 0)
 
   establish()
 
@@ -80,7 +90,7 @@ function build({ tl, p, root, establish, shake, blink, turn }: SceneApi) {
   tl.to(p('placed'), { opacity: 1, duration: 0.1 }, 0.35)
   tl.to(
     p('placed'),
-    { x: 660, y: 700, duration: 0.45, ease: 'back.out(1.6)' },
+    { x: 610, y: 700, duration: 0.45, ease: 'back.out(1.6)' },
     0.45
   )
   tl.to(p('frost', 'pose'), { rotation: 0, duration: 0.3 }, 0.8)
@@ -110,11 +120,11 @@ function build({ tl, p, root, establish, shake, blink, turn }: SceneApi) {
   turn(p('frost', 'arm-r'), 1.6, -55, 0.3, 'back.out(2)')
 
   // the neighbor hoists a boulder, an old-stone savage armed
-  turn(p('neighbor', 'arm-r'), 1.75, -168, 0.45, 'back.out(1.6)')
+  turn(p('neighbor', 'arm-r'), 1.75, -168, 0.55, 'back.out(1.6)')
   tl.to(
     p('neighbor', 'pose'),
-    { y: -10, duration: 0.2, yoyo: true, repeat: 1 },
-    1.9
+    { y: -10, duration: 0.25, yoyo: true, repeat: 1 },
+    1.95
   )
 }
 </script>

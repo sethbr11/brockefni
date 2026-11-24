@@ -142,15 +142,17 @@
       hair-color="hair"
       beard
       :look="-0.6"
-      :arm-l="80"
+      :arm-l="145"
       mood="neutral"
       :mood-to="['alarmed', 'happy']"
     >
+      <!-- the brush runs on along his forearm (+y in the hand slot), so the bristles point at the canvas and the fist closes round the handle -->
       <template #hand-l>
         <g>
-          <rect x="-4" y="-50" width="8" height="70" :fill="c('wood-3')" />
+          <rect x="-4" y="-28" width="8" height="90" :fill="c('wood-3')" />
+          <rect x="-5" y="60" width="10" height="12" :fill="c('metal-2')" />
           <path
-            d="M -6 -50 L 0 -72 L 6 -50 Z"
+            d="M -5 72 C -6 82 -2 90 0 94 C 2 90 6 82 5 72 Z"
             :fill="c('cloth-d')"
             data-part="brush-tip"
           />
@@ -185,8 +187,8 @@ function build({ tl, p, establish, turn, blink }: SceneApi) {
 
   // he dabs away at the ideal grasshopper
   for (const at of [0.2, 0.45]) {
-    turn(p('artist', 'arm-l'), at, 92, 0.1, 'power1.out')
-    turn(p('artist', 'arm-l'), at + 0.12, 80, 0.1, 'power1.in')
+    turn(p('artist', 'arm-l'), at, 152, 0.1, 'power1.out')
+    turn(p('artist', 'arm-l'), at + 0.12, 145, 0.1, 'power1.in')
   }
 
   // a real one hops in at the window…
@@ -215,8 +217,8 @@ function build({ tl, p, establish, turn, blink }: SceneApi) {
   tl.to(p('artist', 'eyes'), { x: -10, duration: 0.2 }, 1.75)
   tl.to(p('artist', 'head'), { rotation: -4, duration: 0.25 }, 1.75)
   for (const at of [1.85, 2.05, 2.25]) {
-    turn(p('artist', 'arm-l'), at, 95, 0.09, 'power1.out')
-    turn(p('artist', 'arm-l'), at + 0.1, 82, 0.09, 'power1.in')
+    turn(p('artist', 'arm-l'), at, 152, 0.09, 'power1.out')
+    turn(p('artist', 'arm-l'), at + 0.1, 143, 0.09, 'power1.in')
   }
   tl.to(p('paint-ideal'), { opacity: 0, duration: 0.4 }, 1.9)
   tl.to(p('paint-real'), { opacity: 1, duration: 0.4 }, 2.0)

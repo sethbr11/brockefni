@@ -26,7 +26,13 @@
       :seed="33"
     />
 
-    <Tree kind="apple" :x="1080" :y="770" :scale="1.35" />
+    <Tree kind="round" :x="1080" :y="770" :scale="1.35" />
+    <!-- the two or three apples left unpicked upon some bough -->
+    <g :fill="c('red')">
+      <circle cx="1215" cy="486" r="20" />
+      <circle cx="999" cy="419" r="20" />
+      <circle cx="1040" cy="297" r="20" />
+    </g>
     <Tools kind="ladder" :x="1010" :y="780" :scale="1.05" :rotate="12" />
 
     <!-- barrels heaped with apples -->
@@ -47,7 +53,7 @@
       />
     </g>
 
-    <Apple part="drop" :x="1150" :y="480" :scale="1.1" />
+    <Apple part="drop" :x="1150" :y="480" :scale="0.65" />
 
     <!-- the world seen through the ice: a cold wash and hoary grass -->
     <g data-part="hoar" opacity="0">
@@ -76,7 +82,8 @@
       mood-to="sad"
     >
       <template #hand-r>
-        <g data-part="pane" opacity="0" transform="rotate(180)">
+        <!-- counter-rotated against the raised arm (136°) so it stands level before his eyes -->
+        <g data-part="pane" opacity="0" transform="rotate(-136)">
           <rect
             x="-46"
             y="-30"
@@ -160,8 +167,8 @@ function build({ tl, p, establish, turn, sway, draw }: SceneApi) {
   establish()
   sway(p('canopy'), 0, undefined, 1.5, 1.6)
 
-  // he holds the pane of ice up to his eye
-  turn(p('frost', 'arm-r'), 0.3, -150, 0.5, 'power2.out')
+  // he holds the pane of ice up before his eyes
+  turn(p('frost', 'arm-r'), 0.3, 136, 0.5, 'power2.out')
   tl.to(p('frost', 'pane'), { opacity: 1, duration: 0.15 }, 0.35)
   tl.to(p('frost', 'head'), { rotation: -8, duration: 0.4 }, 0.5)
 
@@ -171,7 +178,7 @@ function build({ tl, p, establish, turn, sway, draw }: SceneApi) {
   draw(p('ferns') + ' path', 0.65, 0.6)
 
   // the ice melts: he lowers it, it drips away, the frost thins
-  turn(p('frost', 'arm-r'), 1.3, -15, 0.35, 'power1.inOut')
+  turn(p('frost', 'arm-r'), 1.3, 15, 0.35, 'power1.inOut')
   tl.to(p('frost', 'head'), { rotation: 0, duration: 0.3 }, 1.3)
   tl.to(
     p('frost', 'pane'),

@@ -201,7 +201,7 @@
         body="coat"
         robe="wood-2"
         trim="wood-2"
-        legs="stone-2"
+        legs="ink"
         hat="cap"
         hat-color="stone-2"
         beard

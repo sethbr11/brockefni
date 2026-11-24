@@ -34,31 +34,6 @@
     <path :d="tallGrass" :fill="c('gold-2')" />
     <path :d="tallGrass" :fill="c('gold')" transform="translate(-18 14)" />
 
-    <!-- Macomber, who runs -->
-    <Figure
-      part="macomber"
-      :x="640"
-      :y="820"
-      :scale="0.82"
-      body="coat"
-      robe="wood-3"
-      shirt="cloth-c"
-      trim="wood-3"
-      legs="wood-3"
-      hat="brim"
-      hat-color="wood-3"
-      hair-color="hair"
-      :look="0.7"
-      mood="neutral"
-      mood-to="alarmed"
-    >
-      <template #hand-r>
-        <g data-part="his-gun"
-          ><Tools kind="rifle" :scale="0.8" :rotate="24"
-        /></g>
-      </template>
-    </Figure>
-
     <!-- the safari car, Margot in it -->
     <Figure
       part="margot"
@@ -111,6 +86,31 @@
       <circle cx="476" cy="760" r="42" :fill="c('ink')" />
       <circle cx="476" cy="760" r="16" :fill="c('stone-2')" />
     </g>
+
+    <!-- Macomber, who runs (drawn over the car: he flees past it to cower at its tail) -->
+    <Figure
+      part="macomber"
+      :x="640"
+      :y="820"
+      :scale="0.82"
+      body="coat"
+      robe="wood-3"
+      shirt="cloth-c"
+      trim="wood-3"
+      legs="wood-3"
+      hat="brim"
+      hat-color="wood-3"
+      hair-color="hair"
+      :look="0.7"
+      mood="neutral"
+      mood-to="alarmed"
+    >
+      <template #hand-r>
+        <g data-part="his-gun"
+          ><Tools kind="rifle" :scale="0.8" :rotate="24"
+        /></g>
+      </template>
+    </Figure>
 
     <!-- Wilson, who stands -->
     <Figure
@@ -192,16 +192,24 @@ function build({ tl, p, establish, shake, blink, turn, pop }: SceneApi) {
     { y: 80, rotation: 70, opacity: 0, duration: 0.3 },
     0.8
   )
-  tl.to(p('macomber'), { x: 360, duration: 0.6, ease: 'power2.in' }, 0.85)
+  tl.to(p('macomber'), { x: 100, duration: 0.7, ease: 'power2.in' }, 0.85)
   tl.to(
     p('macomber', 'pose'),
-    { y: -14, duration: 0.1, yoyo: true, repeat: 5 },
+    { y: -14, duration: 0.1, yoyo: true, repeat: 6 },
     0.85
   )
+  // and cowers at the tail of the car, hunched, eyes screwed shut
   tl.to(
     p('macomber', 'pose'),
-    { scaleY: 0.82, rotation: -8, duration: 0.2 },
-    1.45
+    { scaleY: 0.78, duration: 0.2, ease: 'power2.out' },
+    1.55
+  )
+  turn(p('macomber', 'arm-r'), 1.55, -22, 0.2)
+  turn(p('macomber', 'arm-l'), 1.55, 22, 0.2)
+  tl.to(
+    p('macomber', 'eyes'),
+    { scaleY: 0.2, transformOrigin: '50% 50%', duration: 0.12 },
+    1.6
   )
 
   // Wilson stands his ground, aims, and fires
@@ -223,10 +231,15 @@ function build({ tl, p, establish, shake, blink, turn, pop }: SceneApi) {
     1.45
   )
 
+  // Wilson lowers the rifle and glances back at Macomber
+  turn(p('wilson', 'arm-r'), 2.0, -30, 0.35, 'power2.inOut')
+  tl.to(p('wilson', 'eyes'), { x: -14, duration: 0.2 }, 2.25)
+
   // Margot turns and looks at her husband, cowering by the car
-  tl.to(p('margot', 'eyes'), { x: -8, y: 6, duration: 0.2 }, 1.8)
-  tl.to(p('margot', 'head'), { rotation: -8, duration: 0.3 }, 1.8)
-  tl.to(p('margot', 'face'), { opacity: 0, duration: 0.15 }, 1.95)
-  tl.to(p('margot', 'face-alt'), { opacity: 1, duration: 0.15 }, 1.95)
+  tl.to(p('margot', 'eyes'), { x: -8, y: 6, duration: 0.2 }, 1.9)
+  tl.to(p('margot', 'head'), { rotation: -8, duration: 0.3 }, 1.9)
+  tl.to(p('margot', 'face'), { opacity: 0, duration: 0.15 }, 2.2)
+  tl.to(p('margot', 'face-alt'), { opacity: 1, duration: 0.15 }, 2.2)
+  blink('margot', 2.45)
 }
 </script>

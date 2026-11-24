@@ -46,19 +46,6 @@
           stroke-width="9"
           stroke-linecap="round"
         />
-        <path
-          d="M -330 -100 C -340 -170 -310 -230 -270 -250 C -290 -200 -280 -150 -250 -116 L 250 -116 C 290 -116 320 -110 340 -96 L 360 -50 L 300 -40 C 270 -10 230 0 190 0 L -220 0 C -290 0 -320 -50 -330 -100 Z"
-          :fill="c('wood')"
-        />
-        <path
-          d="M -310 -60 C -200 -40 200 -40 320 -60"
-          fill="none"
-          :stroke="c('ink')"
-          stroke-width="5"
-          opacity="0.22"
-        />
-        <ellipse cx="280" cy="-78" rx="20" ry="11" :fill="c('highlight')" />
-        <circle cx="284" cy="-78" r="7" :fill="c('ink')" />
       </g>
       <!-- the grey mariners, and Ulysses at the prow -->
       <Figure
@@ -100,8 +87,21 @@
         mood="stern"
         mood-to="happy"
       />
-      <!-- the near gunwale, in front of the crew -->
+      <!-- the hull and near gunwale, in front of the crew (hides their legs) -->
       <g transform="translate(640 660) scale(0.8)">
+        <path
+          d="M -330 -100 C -340 -170 -310 -230 -270 -250 C -290 -200 -280 -150 -250 -116 L 250 -116 C 290 -116 320 -110 340 -96 L 360 -50 L 300 -40 C 270 -10 230 0 190 0 L -220 0 C -290 0 -320 -50 -330 -100 Z"
+          :fill="c('wood')"
+        />
+        <path
+          d="M -310 -60 C -200 -40 200 -40 320 -60"
+          fill="none"
+          :stroke="c('ink')"
+          stroke-width="5"
+          opacity="0.22"
+        />
+        <ellipse cx="280" cy="-78" rx="20" ry="11" :fill="c('highlight')" />
+        <circle cx="284" cy="-78" r="7" :fill="c('ink')" />
         <path
           d="M -300 -122 L 300 -122 L 300 -96 L -300 -96 Z"
           :fill="c('wood')"

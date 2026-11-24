@@ -41,7 +41,7 @@
       :d="d"
       :fill="c(i % 2 ? 'green-2' : 'green-4')"
     />
-    <!-- the thrush on a low bough at the edge of the dark -->
+    <!-- the thrush on a low bough at the edge of the dark, facing out of the wood toward Frost -->
     <path
       d="M 1080 590 L 1200 576"
       :stroke="c('ink')"
@@ -53,13 +53,15 @@
       :x="1150"
       :y="582"
       :scale="1.1"
+      flip
       color="wood"
       breast="paper"
     />
 
-    <Note part="note-1" :x="1130" :y="530" :scale="0.9" />
-    <Note part="note-2" :x="1150" :y="540" :scale="0.75" />
-    <Note part="note-3" :x="1120" :y="520" :scale="0.85" />
+    <!-- the song, starting at the thrush's beak (≈ 1100, 545) -->
+    <Note part="note-1" :x="1078" :y="522" :scale="0.9" />
+    <Note part="note-2" :x="1084" :y="530" :scale="0.75" />
+    <Note part="note-3" :x="1074" :y="514" :scale="0.85" />
 
     <Figure
       part="frost"
@@ -113,12 +115,13 @@ const frontPines = [
   pine(1540, 806, 390),
 ]
 
+// (kept clear of the setting sun's glow at x ≈ 520, y 130–280)
 const stars: [number, number, number][] = [
   [300, 110, 8],
   [700, 80, 9],
   [840, 210, 7],
-  [420, 250, 6],
-  [620, 300, 6],
+  [150, 300, 6],
+  [880, 330, 6],
   [960, 120, 7],
 ]
 
@@ -133,8 +136,9 @@ function build({ tl, p, establish, blink, bob }: SceneApi) {
 
   establish()
   tl.to(p('dusk'), { opacity: 0.45, duration: 2.4, ease: 'power1.in' }, 0)
-  // the sun goes down behind the hills
-  tl.to(p('sun'), { y: '+=260', duration: 2.4, ease: 'power1.in' }, 0)
+  // the sun sinks low toward the hills (the backdrop draws it over the far hill, so it stops just
+  // above the crest instead of sliding down in front of it)
+  tl.to(p('sun'), { y: '+=150', duration: 2.4, ease: 'power1.in' }, 0)
 
   // he comes along the edge of the woods
   tl.from(p('frost'), { x: '-=160', duration: 0.6, ease: 'power1.out' }, 0)

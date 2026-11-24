@@ -149,6 +149,17 @@ const props = withDefaults(
   }
 )
 
+/** fruit on the apple kind, around the canopy */
+const apples = [
+  [-80, -40],
+  [-20, -150],
+  [60, -110],
+  [90, -10],
+  [-10, -40],
+  [30, -200],
+  [-90, -120],
+]
+
 /** winter strips the broadleaf kinds (pines keep their needles, under snow) */
 const leafy = computed(() => props.season !== 'winter' || props.kind === 'pine')
 const leafCol = computed(

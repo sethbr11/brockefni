@@ -17,10 +17,13 @@
     <path d="M 0 540 L 1600 540 L 1600 552 L 0 552 Z" :fill="c('green-4')" />
 
     <!-- mist on the water -->
-    <g data-part="mist" :fill="c('highlight')" opacity="0.28">
-      <rect x="80" y="572" width="520" height="16" rx="8" />
-      <rect x="760" y="590" width="640" height="14" rx="7" />
-      <rect x="300" y="616" width="460" height="12" rx="6" />
+    <!-- (soft, broad banks rather than thin lines, which read as stray bars) -->
+    <g data-part="mist" :fill="c('highlight')" opacity="0.2">
+      <rect x="60" y="566" width="560" height="26" rx="13" />
+      <rect x="140" y="572" width="400" height="14" rx="7" />
+      <rect x="740" y="584" width="680" height="24" rx="12" />
+      <rect x="840" y="590" width="480" height="12" rx="6" />
+      <rect x="280" y="612" width="500" height="22" rx="11" />
     </g>
 
     <!-- the bass, jumping -->
@@ -91,9 +94,18 @@
       opacity="0.7"
     />
     <!-- the water in front, so the boat sits in the lake -->
-    <path
-      d="M 0 696 C 120 690 240 702 360 696 S 600 690 720 696 S 960 702 1080 696 S 1320 690 1440 696 S 1560 702 1600 696 L 1600 900 L 0 900 Z"
-      :fill="c('water')"
+    <path :d="frontWater" :fill="c('water')" />
+    <!-- the sun's path on the water carries on down through the near water (the backdrop's own
+         glint stops at its edge, which left a cut-off box floating on the lake) -->
+    <clipPath :id="clipId"><path :d="frontWater" /></clipPath>
+    <rect
+      :clip-path="`url(#${clipId})`"
+      x="1120"
+      y="680"
+      width="120"
+      height="220"
+      :fill="c('sun')"
+      opacity="0.14"
     />
     <path
       d="M 160 760 q 50 -12 100 0 M 900 740 q 50 -12 100 0 M 1300 790 q 60 -14 120 0 M 520 820 q 60 -14 120 0"
@@ -115,6 +127,7 @@
 </template>
 
 <script setup lang="ts">
+import { useId } from 'vue'
 import {
   Backdrop,
   Boat,
@@ -127,6 +140,10 @@ import {
 } from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
+
+const frontWater =
+  'M 0 696 C 120 690 240 702 360 696 S 600 690 720 696 S 960 702 1080 696 S 1320 690 1440 696 S 1560 702 1600 696 L 1600 900 L 0 900 Z'
+const clipId = `cp-ic-${useId()}`
 
 const pines = Array.from({ length: 24 }, (_, i) => {
   const x = i * 70 - 10
@@ -142,22 +159,65 @@ function build({ tl, p, establish, bob, blink }: SceneApi) {
   // the sun comes up behind the hills; the dawn light warms and fades
   tl.to(p('sun'), { y: '-=230', duration: 2.6, ease: 'power1.out' }, 0)
   tl.to(p('dawn'), { opacity: 0.08, duration: 2.6 }, 0)
-  tl.to(p('mist'), { x: 60, opacity: 0.18, duration: 2.6, ease: 'none' }, 0)
+  tl.to(p('mist'), { x: 60, opacity: 0.12, duration: 2.6, ease: 'none' }, 0)
 
   // his father rows them home across the still lake
   tl.to(p('boat'), { x: 780, duration: 2.6, ease: 'power1.inOut' }, 0)
   tl.to(p('wake'), { x: 140, duration: 2.6, ease: 'power1.inOut' }, 0)
-  tl.fromTo(
-    `${p('boat', 'oar-l')}, ${p('boat', 'oar-r')}`,
-    { rotation: -18 },
-    { rotation: 18, duration: 0.45, yoyo: true, repeat: 5, ease: 'sine.inOut' },
-    0
-  )
-  tl.to(
-    p('father', 'pose'),
-    { rotation: -6, duration: 0.45, yoyo: true, repeat: 5, ease: 'sine.inOut' },
-    0
-  )
+  // four full strokes, 0.65 s each. The oar pivots at the oarlock: scaleX swings the blade fore
+  // and aft (foreshortened as it comes round towards us), scaleY + y lift it. Catch: blade forward,
+  // dropped in. Drive: it sweeps back under the water while he pulls the handles to his chest and
+  // leans back. Finish: blade out, flat (feathered). Recovery: it swings forward above the water
+  // while he reaches out towards the stern again.
+  const oars = `${p('boat', 'oar-l')}, ${p('boat', 'oar-r')}`
+  const out = { y: -14, scaleY: 0.42 }
+  const stroke = 0.65
+  tl.set(oars, { scaleX: 1, ...out }, 0)
+  tl.set(p('father', 'arm-l'), { rotation: 70 }, 0)
+  tl.set(p('father', 'arm-r'), { rotation: 30 }, 0)
+  tl.set(p('father', 'pose'), { rotation: -7 }, 0)
+  for (let i = 0; i < 4; i++) {
+    const t = i * stroke
+    // catch
+    tl.to(oars, { y: 0, scaleY: 1, duration: 0.08, ease: 'power2.in' }, t)
+    // drive
+    tl.to(oars, { scaleX: 0.3, duration: 0.3, ease: 'power1.inOut' }, t + 0.06)
+    tl.to(
+      p('father', 'arm-l'),
+      { rotation: 18, duration: 0.3, ease: 'power1.inOut' },
+      t + 0.06
+    )
+    tl.to(
+      p('father', 'arm-r'),
+      { rotation: -22, duration: 0.3, ease: 'power1.inOut' },
+      t + 0.06
+    )
+    tl.to(
+      p('father', 'pose'),
+      { rotation: 4, duration: 0.3, ease: 'power1.inOut' },
+      t + 0.06
+    )
+    // finish
+    tl.to(oars, { ...out, duration: 0.08, ease: 'power2.out' }, t + 0.36)
+    if (i === 3) break // end on the finish, oars out of the water
+    // recovery
+    tl.to(oars, { scaleX: 1, duration: 0.25, ease: 'sine.inOut' }, t + 0.4)
+    tl.to(
+      p('father', 'arm-l'),
+      { rotation: 70, duration: 0.25, ease: 'sine.inOut' },
+      t + 0.4
+    )
+    tl.to(
+      p('father', 'arm-r'),
+      { rotation: 30, duration: 0.25, ease: 'sine.inOut' },
+      t + 0.4
+    )
+    tl.to(
+      p('father', 'pose'),
+      { rotation: -7, duration: 0.25, ease: 'sine.inOut' },
+      t + 0.4
+    )
+  }
   bob(p('boat', 'hull'), 0, undefined, 3, 1.4)
   blink('nick', 0.6)
 

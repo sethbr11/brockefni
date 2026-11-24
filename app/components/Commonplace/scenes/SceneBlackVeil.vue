@@ -44,7 +44,7 @@
     <!-- Mr. Hooper, in black gown and bands, with the veil -->
     <Figure
       part="hooper"
-      :x="900"
+      :x="800"
       :y="880"
       :scale="0.95"
       robe="ink"
@@ -61,14 +61,14 @@ import { Backdrop, Figure, SceneStage, c, type SceneApi } from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 
-/** Sunday dress: men in dark coats, women in white caps */
+/** Sunday dress: men in dark coats, women in white caps (an aisle left clear for Hooper) */
 const congregation = [
   {
-    x: 240,
+    x: 190,
     look: { body: 'coat', robe: 'ink', trim: 'highlight', hairColor: 'hair' },
   },
   {
-    x: 440,
+    x: 385,
     look: {
       robe: 'cloth-b',
       hat: 'bonnet',
@@ -77,7 +77,7 @@ const congregation = [
     },
   },
   {
-    x: 640,
+    x: 580,
     look: {
       body: 'coat',
       robe: 'wood-2',
@@ -87,11 +87,11 @@ const congregation = [
     },
   },
   {
-    x: 860,
+    x: 1020,
     look: { robe: 'ink', hat: 'bonnet', hatColor: 'highlight', hair: 'long' },
   },
   {
-    x: 1080,
+    x: 1215,
     look: {
       body: 'coat',
       robe: 'stone-2',
@@ -100,7 +100,7 @@ const congregation = [
     },
   },
   {
-    x: 1280,
+    x: 1410,
     look: {
       robe: 'cloth-d',
       hat: 'bonnet',
@@ -142,6 +142,6 @@ function build({ tl, p, establish, bob, zoom }: SceneApi) {
     { y: -6, duration: 0.12, yoyo: true, repeat: 1 },
     1.4
   )
-  zoom(1.7, 1.35, 0.7, { x: 900, y: 560 })
+  zoom(1.7, 1.35, 0.7, { x: 800, y: 560 })
 }
 </script>

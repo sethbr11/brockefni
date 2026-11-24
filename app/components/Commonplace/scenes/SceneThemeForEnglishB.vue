@@ -172,7 +172,7 @@ const books: [number, string][] = [
   [58, 'cloth-a'],
 ]
 
-function build({ tl, p, establish, turn, draw }: SceneApi) {
+function build({ tl, p, establish, draw }: SceneApi) {
   const notes = [1, 2, 3].map((i) => p(`note-${i}`))
   tl.set(notes, { opacity: 0 }, 0)
   establish()
@@ -197,8 +197,9 @@ function build({ tl, p, establish, turn, draw }: SceneApi) {
     tl.to(
       n,
       {
-        x: -170 - i * 30,
-        y: -150 + i * 30,
+        // relative drift from the record toward him (tween x / y are absolute stage positions)
+        x: `-=${170 + i * 30}`,
+        y: `-=${150 - i * 30}`,
         rotation: -15,
         duration: 1.1,
         ease: 'sine.inOut',
@@ -217,7 +218,10 @@ function build({ tl, p, establish, turn, draw }: SceneApi) {
   // and goes back to his page
   tl.to(p('student', 'head'), { rotation: -4, duration: 0.3 }, 1.8)
   tl.to(p('student', 'eyes'), { x: 4, y: 6, duration: 0.25 }, 1.8)
-  turn(p('student', 'arm-r'), 1.9, -40, 0.1)
-  turn(p('student', 'arm-r'), 2.0, -30, 0.1)
+  tl.to(
+    p('student', 'arm-r'),
+    { rotation: -40, duration: 0.1, yoyo: true, repeat: 5 },
+    1.95
+  )
 }
 </script>

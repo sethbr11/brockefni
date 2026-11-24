@@ -74,7 +74,7 @@
       hair-color="hair"
       hat="brim"
       hat-color="wood"
-      :x="760"
+      :x="750"
       :y="800"
       :scale="0.85"
       :look="0.4"
@@ -82,18 +82,21 @@
       :arm-r="-20"
       mood="neutral"
       mood-to="happy"
-    />
-    <!-- the cobble he carries -->
-    <ellipse
-      data-part="carry"
-      cx="840"
-      cy="640"
-      rx="34"
-      ry="18"
-      :fill="c('stone-3')"
-      :stroke="c('ink')"
-      stroke-width="3"
-    />
+    >
+      <!-- the cobble he carries, in his hand -->
+      <template #hand-r>
+        <ellipse
+          data-part="carry"
+          cx="0"
+          cy="10"
+          rx="30"
+          ry="17"
+          :fill="c('stone-3')"
+          :stroke="c('ink')"
+          stroke-width="3"
+        />
+      </template>
+    </Figure>
   </SceneStage>
 </template>
 
@@ -111,11 +114,12 @@ const stones: [number, number][] = [
   [470, 40],
   [560, 34],
   [650, 38],
+  [765, 40],
   [880, 36],
   [970, 40],
   [1060, 34],
 ]
-const toLay = [7, 8, 9]
+const toLay = [8, 9, 10]
 
 function build({ tl, p, establish, turn, bob }: SceneApi) {
   tl.set(
@@ -139,29 +143,36 @@ function build({ tl, p, establish, turn, bob }: SceneApi) {
     0.2
   )
 
-  // three cobbles, set one by one: lean in, lay it down, straighten
+  // three cobbles, set one by one: lean in, lay it down, straighten, step on to the next
   toLay.forEach((s, i) => {
     const at = 0.15 + i * 0.7
-    const [cx] = stones[s]!
-    tl.set(p('carry'), { opacity: 1, x: 0, y: 0 }, at)
+    // a fresh cobble in his hand (from the crew's heap) while he stands
+    if (i > 0) tl.set(p('worker', 'carry'), { opacity: 1 }, at)
     tl.to(
       p('worker', 'pose'),
-      { rotation: 18, duration: 0.25, ease: 'power2.in' },
+      { rotation: 24, duration: 0.25, ease: 'power2.in' },
       at
     )
-    turn(p('worker', 'arm-r'), at, -60, 0.25)
-    turn(p('worker', 'arm-l'), at, 60, 0.25)
-    tl.to(
-      p('carry'),
-      { x: cx - 840, y: 166, duration: 0.3, ease: 'power2.in' },
-      at + 0.05
-    )
-    tl.set(p('carry'), { opacity: 0 }, at + 0.35)
-    tl.set(p(`stone-${s}`), { opacity: 1 }, at + 0.35)
-    tl.from(p(`stone-${s}`), { y: -6, duration: 0.1 }, at + 0.35)
-    tl.to(p('worker', 'pose'), { rotation: 0, duration: 0.25 }, at + 0.4)
-    turn(p('worker', 'arm-r'), at + 0.4, -20, 0.25)
-    turn(p('worker', 'arm-l'), at + 0.4, 20, 0.25)
+    turn(p('worker', 'arm-r'), at, -45, 0.25)
+    turn(p('worker', 'arm-l'), at, 40, 0.25)
+    tl.set(p('worker', 'carry'), { opacity: 0 }, at + 0.3)
+    tl.set(p(`stone-${s}`), { opacity: 1 }, at + 0.3)
+    tl.from(p(`stone-${s}`), { y: -10, duration: 0.1 }, at + 0.3)
+    tl.to(p('worker', 'pose'), { rotation: 0, duration: 0.25 }, at + 0.35)
+    turn(p('worker', 'arm-r'), at + 0.35, -20, 0.25)
+    turn(p('worker', 'arm-l'), at + 0.35, 20, 0.25)
+    if (i < toLay.length - 1) {
+      tl.to(
+        p('worker'),
+        { x: stones[toLay[i + 1]!]![0] - 130, duration: 0.25 },
+        at + 0.42
+      )
+      tl.to(
+        p('worker', 'pose'),
+        { y: -6, duration: 0.12, yoyo: true, repeat: 1 },
+        at + 0.42
+      )
+    }
   })
   tl.to(p('worker', 'face'), { opacity: 0, duration: 0.15 }, 2.3)
   tl.to(p('worker', 'face-alt'), { opacity: 1, duration: 0.15 }, 2.3)

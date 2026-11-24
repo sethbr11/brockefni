@@ -79,7 +79,7 @@
     </g>
 
     <!-- the table, the empty chair drawn up to it, the cup of black coffee -->
-    <g transform="translate(1040 800)">
+    <g transform="translate(1290 800) scale(1.45)">
       <path
         :d="CHAIR"
         fill="none"
@@ -90,8 +90,9 @@
       <rect x="-40" y="-74" width="84" height="12" rx="4" :fill="c('wood-2')" />
     </g>
     <Table
-      :x="820"
+      :x="970"
       :y="800"
+      :scale="1.45"
       :width="260"
       :cloth="false"
       :items="false"
@@ -100,9 +101,9 @@
     <Tools
       part="cup"
       kind="cup"
-      :x="820"
-      :y="672"
-      :scale="1.2"
+      :x="970"
+      :y="612"
+      :scale="0.95"
       color="highlight"
     />
   </SceneStage>

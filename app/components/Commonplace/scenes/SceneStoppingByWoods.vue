@@ -132,6 +132,9 @@ function build({ tl, p, establish, fall, draw, blink, bob }: SceneApi) {
   const jingle = p('jingle') + ' path'
   tl.set(jingle, { opacity: 0 }, 0)
 
+  // "the darkest evening of the year", and snow falling from a low sky: no moon, no stars
+  tl.set(`${p('moon')}, ${p('stars')}`, { opacity: 0 }, 0)
+
   establish()
   fall(p('snow'), 0, undefined, 6)
 
@@ -160,6 +163,17 @@ function build({ tl, p, establish, fall, draw, blink, bob }: SceneApi) {
   tl.to(
     p('frost', 'arm-r'),
     { rotation: -50, duration: 0.12, yoyo: true, repeat: 1 },
+    1.6
+  )
+  tl.to(
+    p('reins'),
+    {
+      attr: { d: 'M 640 650 Q 900 610 1172 572' },
+      duration: 0.12,
+      yoyo: true,
+      repeat: 1,
+      ease: 'sine.inOut',
+    },
     1.6
   )
 

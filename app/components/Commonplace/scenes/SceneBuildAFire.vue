@@ -172,6 +172,8 @@ function build({
   shake,
 }: SceneApi) {
   tl.set(`${p('clump')}, ${p('mound')}, ${p('steam')}`, { opacity: 0 }, 0)
+  // "not a cloud in the sky": a clear, sunless, killing cold
+  tl.set(p('clouds'), { opacity: 0 }, 0)
   establish()
   fall(p('snowfall'), 0, undefined, 7)
   flicker(p('fire', 'flame'), 0, 1.5)
