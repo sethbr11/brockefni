@@ -1,0 +1,21 @@
+import type { Entry } from '../../commonplaceData'
+
+export default {
+  id: 'husband-stitch',
+  title: 'The Husband Stitch',
+  author: 'Carmen Maria Machado',
+  period: 'contemporary',
+  composed: '2014',
+  language: 'English',
+  assigned: 'Sep 15',
+  tags: [],
+  // TODO: your passages, summary, commentary
+  passages: [],
+  summary: '',
+  commentary: '',
+  link: {
+    url: 'https://granta.com/the-husband-stitch/',
+    label: 'Granta',
+    kind: 'free',
+  },
+} satisfies Entry

@@ -1,0 +1,16 @@
+import type { Entry } from '../../commonplaceData'
+
+export default {
+  id: 'marx-engels-selections',
+  title: 'Selected Writings',
+  author: 'Karl Marx and Friedrich Engels',
+  period: 'victorian',
+  composed: '1848–1867',
+  language: 'German',
+  assigned: 'Sep 29',
+  tags: ['marxist-criticism', 'theory-and-criticism'],
+  // TODO: your passages, summary, commentary
+  passages: [],
+  summary: '',
+  commentary: '',
+} satisfies Entry

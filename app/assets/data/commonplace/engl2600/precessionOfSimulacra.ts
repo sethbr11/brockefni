@@ -1,0 +1,16 @@
+import type { Entry } from '../../commonplaceData'
+
+export default {
+  id: 'precession-of-simulacra',
+  title: 'The Precession of Simulacra',
+  author: 'Jean Baudrillard',
+  period: 'contemporary',
+  composed: '1981',
+  language: 'French',
+  assigned: 'Sep 8',
+  tags: ['postmodernism', 'theory-and-criticism'],
+  // TODO: your passages, summary, commentary
+  passages: [],
+  summary: '',
+  commentary: '',
+} satisfies Entry

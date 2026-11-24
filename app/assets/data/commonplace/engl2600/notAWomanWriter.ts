@@ -1,0 +1,17 @@
+import type { Entry } from '../../commonplaceData'
+
+export default {
+  id: 'not-a-woman-writer',
+  title:
+    '“I am not a woman writer”: About Women, Literature and Feminist Theory Today',
+  author: 'Toril Moi',
+  period: 'contemporary',
+  composed: '2008',
+  language: 'English',
+  assigned: 'Sep 24',
+  tags: ['feminist-criticism', 'theory-and-criticism'],
+  // TODO: your passages, summary, commentary
+  passages: [],
+  summary: '',
+  commentary: '',
+} satisfies Entry
