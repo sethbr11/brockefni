@@ -53,7 +53,9 @@
       mood-to="alarmed"
     >
       <template #hand-r>
-        <g data-part="his-gun"><Tools kind="rifle" :scale="0.8" /></g>
+        <g data-part="his-gun"
+          ><Tools kind="rifle" :scale="0.8" :rotate="24"
+        /></g>
       </template>
     </Figure>
 
@@ -129,7 +131,9 @@
       mood="stern"
     >
       <template #hand-r>
-        <g data-part="rest"><Tools kind="rifle" :scale="0.85" /></g>
+        <g data-part="rest"
+          ><Tools kind="rifle" :scale="0.85" :rotate="24"
+        /></g>
         <g data-part="aim" opacity="0">
           <Tools kind="rifle" :scale="0.85" :rotate="180" />
           <g data-part="muzzle" :fill="c('highlight')" opacity="0">

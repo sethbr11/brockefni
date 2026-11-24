@@ -143,7 +143,7 @@
     >
       <template #hand-r>
         <!-- at order arms -->
-        <g data-part="rest"><Tools kind="rifle" :scale="0.8" /></g>
+        <g data-part="rest"><Tools kind="rifle" :scale="0.8" :rotate="24" /></g>
         <!-- aimed: muzzle out along the arm, smoke at the muzzle when it fires -->
         <g data-part="aim" opacity="0">
           <Tools kind="rifle" :scale="0.8" :rotate="180" />
