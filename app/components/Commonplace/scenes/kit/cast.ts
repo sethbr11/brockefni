@@ -26,12 +26,13 @@ export const cast = {
     beard: true,
     beardColor: 'metal',
   },
-  /** Nick Adams as a boy (Indian Camp) — scale him ~0.7 */
+  /** Nick Adams as a boy (Indian Camp), c. 1910: red flannel jacket, knickers — scale him ~0.6 */
   nickBoy: {
-    body: 'tunic',
+    body: 'coat',
     robe: 'cloth-a',
-    legs: 'wood-2',
+    shirt: 'cloth-c',
     trim: 'cloth-a',
+    legs: 'wood-2',
     hairColor: 'hair',
   },
   /** Nick Adams grown (Big Two-Hearted River): same red flannel, now in a coat cut */

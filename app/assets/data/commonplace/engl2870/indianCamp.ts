@@ -7,6 +7,7 @@ export default {
   period: 'modernism',
   composed: '1924',
   language: 'English',
+  scene: 'indian-camp',
   assigned: 'Oct 13 – Oct 20',
   tags: [],
   // TODO: your passages, summary, commentary

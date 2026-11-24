@@ -71,6 +71,16 @@ export const sceneRegistry: Record<string, () => Promise<Component>> = {
     import('./SceneBuildAFire.vue').then((m) => m.default),
   'deal-in-wheat': () =>
     import('./SceneDealInWheat.vue').then((m) => m.default),
+  // ENGL 2870 — Hemingway
+  'indian-camp': () => import('./SceneIndianCamp.vue').then((m) => m.default),
+  'big-two-hearted-river': () =>
+    import('./SceneBigTwoHeartedRiver.vue').then((m) => m.default),
+  'short-happy-life-of-francis-macomber': () =>
+    import('./SceneMacomber.vue').then((m) => m.default),
+  'hills-like-white-elephants': () =>
+    import('./SceneHillsWhiteElephants.vue').then((m) => m.default),
+  'clean-well-lighted-place': () =>
+    import('./SceneCleanWellLighted.vue').then((m) => m.default),
   // ENGL 2870 — Frost
   'road-not-taken': () =>
     import('./SceneRoadNotTaken.vue').then((m) => m.default),

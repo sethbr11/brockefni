@@ -7,6 +7,7 @@ export default {
   period: 'modernism',
   composed: '1927',
   language: 'English',
+  scene: 'hills-like-white-elephants',
   assigned: 'Oct 13 – Oct 20',
   tags: [],
   // TODO: your passages, summary, commentary

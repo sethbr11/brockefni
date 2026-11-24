@@ -7,6 +7,7 @@ export default {
   period: 'modernism',
   composed: '1936',
   language: 'English',
+  scene: 'short-happy-life-of-francis-macomber',
   assigned: 'Oct 13 – Oct 20',
   tags: [],
   // TODO: your passages, summary, commentary

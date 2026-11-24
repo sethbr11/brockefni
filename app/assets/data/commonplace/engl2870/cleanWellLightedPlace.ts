@@ -7,6 +7,7 @@ export default {
   period: 'modernism',
   composed: '1933',
   language: 'English',
+  scene: 'clean-well-lighted-place',
   assigned: 'Oct 13 – Oct 20',
   tags: [],
   // TODO: your passages, summary, commentary

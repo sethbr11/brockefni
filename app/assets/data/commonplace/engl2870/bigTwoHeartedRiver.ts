@@ -7,6 +7,7 @@ export default {
   period: 'modernism',
   composed: '1925',
   language: 'English',
+  scene: 'big-two-hearted-river',
   assigned: 'Oct 13 – Oct 20',
   tags: [],
   // TODO: your passages, summary, commentary

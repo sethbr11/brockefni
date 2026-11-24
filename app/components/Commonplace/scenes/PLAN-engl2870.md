@@ -1,6 +1,6 @@
 # ENGL 2870 intro scenes — plan
 
-Status: **reviewed 2026-11-23; batches 1 (kit), 2 (Frost, 9) 3 (Franklin, Hawthorne, Whitman, 7) and 4 (Victorian & Realism, 9) built.** 39 scenes in all; _Of Robert Frost_ keeps `FallbackScene`.
+Status: **reviewed 2026-11-23; batches 1 (kit), 2 (Frost, 9) 3 (Franklin, Hawthorne, Whitman, 7) 4 (Victorian & Realism, 9) and 5 (Hemingway, 5) built.** 39 scenes in all; _Of Robert Frost_ keeps `FallbackScene`.
 
 Same rules as the 2850 scenes (see `kit/README.md`): ~3.5 s, flat vector, one memorable moment,
 strong final pose above y ≈ 600, title card appended automatically, colors only by role.
@@ -142,7 +142,7 @@ see section 3.
 2. ✅ **Frost (9 scenes)** — exercises season, Particles, Tree, Wall, Tools, cast in one go.
 3. ✅ **Hawthorne + Whitman + Franklin (7)** (Song of Myself's yawp is shown as sound rings and scattering birds, not lettering).
 4. ✅ **Victorian + Realism/Naturalism (9)**.
-5. **Hemingway (5)**.
+5. ✅ **Hemingway (5)**.
 6. **Hughes + Brooks + Snyder + Morrison (9)** — Lettering-heavy.
 
 After each batch: check every scene at `/commonplace/_scenes?id=<id>`, `&t=99` (final frame above the
