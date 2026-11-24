@@ -81,6 +81,7 @@ import {
   getEntry,
   getTheme,
   parseFrom,
+  themeLink,
 } from '@/assets/data/commonplaceData'
 import '@/components/Commonplace/commonplace-tokens.css'
 
@@ -102,6 +103,10 @@ const crumbs = computed<Crumb[]>(() => {
   if (name === 'commonplace-library-collection') {
     const c = getCollection(String(route.params.collection))
     if (c) out.push({ label: c.title })
+  } else if (name === 'commonplace-library-themes-theme') {
+    out.push({ label: 'Themes', to: '/commonplace/library?view=themes' })
+    const t = getTheme(String(route.params.theme))
+    if (t) out.push({ label: t.label })
   } else if (isReader.value) {
     const found = getEntry(String(route.params.entry))
     if (!found) return out
@@ -111,7 +116,7 @@ const crumbs = computed<Crumb[]>(() => {
     if (src?.type === 'tag') {
       out.push({
         label: getTheme(src.id)?.label ?? src.id,
-        to: '/commonplace/library?view=themes',
+        to: themeLink(src.id),
       })
     } else {
       const c = (src && getCollection(src.id)) || found.collection
@@ -122,7 +127,7 @@ const crumbs = computed<Crumb[]>(() => {
   return out
 })
 
-/** one level up: work → its contents (or themes), contents → library, library → landing */
+/** one level up: work → its contents (or theme), contents or theme → library, library → landing */
 const back = computed<{ label: string; to: string }>(() => {
   const parent = crumbs.value[crumbs.value.length - 2]
   if (parent?.to) return { label: parent.label, to: parent.to }

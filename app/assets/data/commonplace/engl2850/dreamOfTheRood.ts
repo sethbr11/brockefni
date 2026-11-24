@@ -9,7 +9,7 @@ export default {
   composed: 'c. 700–1000',
   language: 'Old English',
   assigned: 'Aug 25',
-  tags: [],
+  tags: ['divine-authority'],
   // TODO: your passages, summary, commentary
   passages: [
     {
@@ -30,17 +30,17 @@ export default {
         'the ends of the earth tremble.',
       translationAfter: ' All I might',
       citation: 'lines 33–37',
+      link: {
+        url: 'https://en.wikisource.org/wiki/The_Dream_of_the_Rood',
+        label: 'Wikisource',
+        kind: 'free',
+      },
       startLine: 33,
       note: '',
-      tags: [],
+      tags: ['divine-authority'],
     },
   ],
   summary: '',
   commentary: '',
-  link: {
-    url: 'https://en.wikisource.org/wiki/The_Dream_of_the_Rood',
-    label: 'Wikisource',
-    kind: 'free',
-  },
   scene: 'dream-of-the-rood',
 } satisfies Entry

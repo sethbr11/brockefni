@@ -9,7 +9,7 @@ export default {
   language: '',
   assigned: '... – ...',
   tags: [],
-  passages: [], // { text, citation, before?, after?, startLine?, highlights?, translation?, translationBefore?, translationAfter?, translationHighlights? } — before/after: lines around the quote, shown light gray; highlights: phrases to gild on hover
+  passages: [], // { text, citation, before?, after?, startLine?, highlights?, translation?, translationBefore?, translationAfter?, translationHighlights?, tags?, devices?, link? } — tags/devices/link: themes, devices and edition of this passage; before/after: lines around the quote, shown light gray; highlights: phrases to gild on hover
   summary: '',
   commentary: '',
   link: { url: '', label: '', kind: 'free' }, // free online text, or kind: 'purchase'

@@ -23,6 +23,11 @@ export default {
         `ece Drihten,${caesura}æfter teode,\n` +
         `firum foldan${caesura}Frea ælmihtig.`,
       citation: 'lines 1–9',
+      link: {
+        url: 'https://en.wikisource.org/wiki/C%C3%A6dmon%27s_Hymn',
+        label: 'Wikisource',
+        kind: 'free',
+      },
       startLine: 1,
       // the nine epithets for God (see the commentary)
       highlights: [
@@ -57,6 +62,15 @@ export default {
         'the earth for men, the Lord almighty.',
       note: 'Notice two defining formal features of the hymn: the sequence of nine distinct divine epithets, and the architectural metaphor in line 6 (“heofon to hrofe”), where God crafts the cosmos as a protective hall with heaven as its roof.',
       tags: ['creation-and-art', 'divine-authority'],
+      devices: [
+        'Alliterative verse',
+        'Medial caesura',
+        'Poetic variation (apposition)',
+        'Epithet (nine names for God)',
+        'Diction (heroic vocabulary for God)',
+        'Heroic-Christian syncretism',
+        'Architectural kenning (heofon to hrofe)',
+      ],
     },
   ],
   summary:
@@ -78,21 +92,7 @@ export default {
     'In lines 5–6, creation is visualized not as abstract ex nihilo genesis, but as physical architecture: “He ærest scop ielda bearnum / heofon to hrofe, halig Scieppend” (“He first shaped for men’s sons heaven as a roof, the holy Creator”). This metaphor draws directly on Anglo-Saxon mead-hall culture, where the timbered hall (such as Heorot in Beowulf) served as the sanctuary of warmth, communal feasting, light, and protection against the chaotic darkness outside. By imagining heaven as a roof vaulted over the children of men, Cædmon presents the cosmos as God’s great hall, with the sky as its protective rafters and “middle-earth” (middangeard, literally the middle enclosure) as its floor.\n\n' +
     'COMMONPLACE REFLECTION & TEXTUAL PRODUCTION\n' +
     'Cædmon’s story also inaugurates our reflection on the commonplace book as a medium. Bede’s Latin narrative frames an illiterate cowherd whose oral song was originally preserved in manuscript margins and vernacular glosses. Transcribing and annotating it here in a digital miscellany mirrors that historical act of textual preservation, initiating our ongoing study of how English writers from Bede to Milton and Cavendish conceptualize divine inspiration, poetic making, and vernacular authority.',
-  devices: [
-    'Alliterative verse',
-    'Medial caesura',
-    'Poetic variation (apposition)',
-    'Epithet (nine names for God)',
-    'Diction (heroic vocabulary for God)',
-    'Heroic-Christian syncretism',
-    'Architectural kenning (heofon to hrofe)',
-  ],
   notes:
     'Preserved in the margins and Old English translation of Bede’s Historia ecclesiastica gentis Anglorum (completed 731). Composed orally in Northumbrian dialect during the abbacy of Hild at Whitby (657–680); preserved here in the standard West Saxon dialect.',
-  link: {
-    url: 'https://en.wikisource.org/wiki/C%C3%A6dmon%27s_Hymn',
-    label: 'Wikisource',
-    kind: 'free',
-  },
   scene: 'caedmons-hymn',
 } satisfies Entry

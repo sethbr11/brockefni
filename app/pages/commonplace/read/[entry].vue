@@ -11,12 +11,19 @@
           :source-label="sourceLabel"
           :facts="facts"
           :tag-chips="tagChips"
+          :devices="shownDevices"
+          :link="shownLink"
         />
 
         <!-- Passage & readings -->
         <article class="cp-page" :aria-label="`Passages from ${entry.title}`">
           <template v-if="entry.passages.length">
-            <PassageViewer ref="viewer" :passages="entry.passages" />
+            <PassageViewer
+              :key="entry.id"
+              ref="viewer"
+              v-model:index="passageIndex"
+              :passages="entry.passages"
+            />
 
             <section v-if="entry.summary" class="cp-page__section">
               <h2 class="cp-label cp-page__label">Summary</h2>
@@ -73,7 +80,7 @@
       :prev="pagerPrev"
       :next="pagerNext"
       :back-to="backLink"
-      :back-label="src.type === 'tag' ? 'Themes' : 'Contents'"
+      :back-label="src.type === 'tag' ? 'Theme' : 'Contents'"
     />
   </div>
 </template>
@@ -88,16 +95,16 @@ import {
   useRoute,
 } from '#imports'
 import {
-  entryTags,
   formatFrom,
   getCollection,
-  getEntriesByTag,
   getEntry,
   getNeighbors,
   getSequence,
   getTheme,
   parseFrom,
+  passageTags,
   periods,
+  themeLink,
   type SequenceSource,
 } from '@/assets/data/commonplaceData'
 import IlluminatedInitial from '@/components/Commonplace/IlluminatedInitial.vue'
@@ -156,7 +163,7 @@ const readLink = (id: string) =>
   `/commonplace/read/${id}?from=${formatFrom(src.value)}`
 const backLink = computed(() =>
   src.value.type === 'tag'
-    ? '/commonplace/library?view=themes'
+    ? themeLink(src.value.id)
     : `/commonplace/library/${src.value.id}`
 )
 
@@ -174,17 +181,50 @@ const facts = computed(() =>
   ].filter((f): f is { label: string; value: string } => !!f.value)
 )
 
+/** passage on show in the viewer; the sidebar themes follow it */
+/** reading by theme opens at the first passage filed under it */
+function firstPassage(): number {
+  if (src.value.type !== 'tag') return 0
+  const id = src.value.id
+  const i = entry.value.passages.findIndex((p) =>
+    passageTags(entry.value, p).includes(id)
+  )
+  return Math.max(i, 0)
+}
+// the viewer is keyed by entry, so it remounts on this index for each work
+const passageIndex = ref(firstPassage())
+watch(
+  () => entry.value.id,
+  () => (passageIndex.value = firstPassage()),
+  { flush: 'sync' }
+)
+
+/** themes for the whole work plus those of the passage on show */
+const shownTags = computed(() => {
+  const p = entry.value.passages[passageIndex.value]
+  return p ? passageTags(entry.value, p) : entry.value.tags
+})
+
+/** the passage on show's own edition, else the work's */
+const shownLink = computed(
+  () => entry.value.passages[passageIndex.value]?.link ?? entry.value.link
+)
+
+/** devices for the whole work plus those of the passage on show */
+const shownDevices = computed(() => [
+  ...new Set([
+    ...(entry.value.devices ?? []),
+    ...(entry.value.passages[passageIndex.value]?.devices ?? []),
+  ]),
+])
+
+/** theme chips open the theme's page, leaving this reading order alone */
 const tagChips = computed(() =>
-  entryTags(entry.value).map((id) => {
-    const first = getEntriesByTag(id)[0]
-    return {
-      id,
-      label: getTheme(id)?.label ?? id,
-      to: first
-        ? `/commonplace/read/${first.id}?from=tag:${id}`
-        : '/commonplace/library?view=themes',
-    }
-  })
+  shownTags.value.map((id) => ({
+    id,
+    label: getTheme(id)?.label ?? id,
+    to: themeLink(id),
+  }))
 )
 
 useHead({

@@ -8,9 +8,9 @@
     <ul v-if="themeRows.length" class="cp-list">
       <li v-for="t in themeRows" :key="t.theme.id">
         <NuxtLink
-          v-if="t.first"
-          :to="`/commonplace/read/${t.first.id}?from=tag:${t.theme.id}`"
+          :to="themeLink(t.theme.id)"
           class="cp-list__row"
+          :class="{ 'is-empty': !t.works }"
         >
           <span class="cp-list__main">
             <span class="cp-list__title">{{ t.theme.label }}</span>
@@ -19,20 +19,11 @@
             }}</span>
           </span>
           <span class="cp-list__count"
-            >{{ t.count }} {{ t.count === 1 ? 'work' : 'works' }}</span
+            >{{ t.works }} {{ t.works === 1 ? 'work' : 'works' }} ·
+            {{ t.passages }}
+            {{ t.passages === 1 ? 'passage' : 'passages' }}</span
           >
         </NuxtLink>
-        <div v-else class="cp-list__row is-empty">
-          <span class="cp-list__main">
-            <span class="cp-list__title">{{ t.theme.label }}</span>
-            <span v-if="t.theme.description" class="cp-list__desc">{{
-              t.theme.description
-            }}</span>
-          </span>
-          <span class="cp-list__count"
-            >{{ t.count }} {{ t.count === 1 ? 'work' : 'works' }}</span
-          >
-        </div>
       </li>
     </ul>
     <div v-else class="cp-empty">
@@ -55,13 +46,22 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { themes, getEntriesByTag } from '@/assets/data/commonplaceData'
+import {
+  getEntriesByTag,
+  themeLink,
+  themePassageCount,
+  themes,
+} from '@/assets/data/commonplaceData'
 import IlluminatedInitial from '@/components/Commonplace/IlluminatedInitial.vue'
 
 const themeRows = computed(() =>
   themes.map((theme) => {
     const list = getEntriesByTag(theme.id)
-    return { theme, count: list.length, first: list[0] }
+    return {
+      theme,
+      works: list.length,
+      passages: list.reduce((n, e) => n + themePassageCount(e, theme.id), 0),
+    }
   })
 )
 </script>
@@ -84,7 +84,7 @@ const themeRows = computed(() =>
   text-decoration: none;
 }
 @media (hover: hover) {
-  a.cp-list__row:hover .cp-list__title {
+  a.cp-list__row:not(.is-empty):hover .cp-list__title {
     color: var(--cp-accent-ink);
   }
 }

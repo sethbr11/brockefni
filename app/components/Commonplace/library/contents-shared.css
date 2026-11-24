@@ -1,0 +1,82 @@
+/* Header of a contents page (a collection's or a theme's); the rows below it
+   are ContentsRows.vue. */
+.cp-contents {
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  box-sizing: border-box;
+}
+
+.cp-contents__head {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--cp-rule);
+}
+.cp-contents__figure {
+  flex: none;
+}
+.cp-contents__intro {
+  min-width: 0;
+}
+
+.cp-contents__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cp-accent-ink);
+}
+.cp-contents__title {
+  margin: 0;
+  font-family: var(--cp-serif);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  line-height: 1.05;
+  color: var(--cp-ink);
+}
+.cp-contents__sub {
+  margin: 0.3rem 0 0;
+  font-family: var(--cp-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--cp-ink);
+}
+.cp-contents__desc {
+  margin: 1rem 0 0;
+  max-width: 52ch;
+  line-height: 1.6;
+  color: var(--cp-text-muted);
+}
+.cp-contents__count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.25rem;
+  margin: 1rem 0 0;
+  font-size: 0.8rem;
+  color: var(--cp-text-muted);
+}
+.cp-contents__begin {
+  font-weight: 600;
+  color: var(--cp-accent-ink);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .cp-contents__begin:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cp-contents {
+    padding: 1.75rem 1rem 3rem;
+  }
+  .cp-contents__head {
+    gap: 1.1rem;
+  }
+}

@@ -27,19 +27,22 @@ export default {
         'But, by heaven, I think my love as rare\n' +
         'As any other woman misrepresented by false comparisons.',
       citation: 'Sonnet 130, lines 9–14',
+      link: {
+        url: 'https://www.litcharts.com/shakescleare/shakespeare-translations/sonnets/sonnet-130',
+        label: 'LitCharts',
+        kind: 'free',
+      },
       startLine: 9,
       highlights: ['I never saw a goddess go;', 'my love as rare'],
-      translationHighlights: ['I never saw a goddess walking,', 'my love as rare'],
+      translationHighlights: [
+        'I never saw a goddess walking,',
+        'my love as rare',
+      ],
       note: '',
-      tags: [],
+      tags: ['courtly-love'],
     },
   ],
   summary: '',
   commentary: '',
-  link: {
-    url: 'https://www.litcharts.com/shakescleare/shakespeare-translations/sonnets/sonnet-130',
-    label: 'LitCharts',
-    kind: 'free',
-  },
   scene: 'shakespeare-sonnets',
 } satisfies Entry

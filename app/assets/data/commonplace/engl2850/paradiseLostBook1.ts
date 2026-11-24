@@ -8,7 +8,7 @@ export default {
   composed: '1667',
   language: 'Early Modern English',
   assigned: 'Nov 5',
-  tags: [],
+  tags: ['divine-authority'],
   // TODO: your passages, summary, commentary
   passages: [
     {
@@ -22,18 +22,18 @@ export default {
         'The mind is its own place, and in it self\n' +
         "Can make a Heav'n of Hell, a Hell of Heav'n.",
       citation: 'lines 249–55',
+      link: {
+        url: 'https://rpo.library.utoronto.ca/content/paradise-lost-book-i',
+        label: 'Representative Poetry Online · Book I',
+        kind: 'free',
+      },
       startLine: 249,
       highlights: ["a Heav'n of Hell, a Hell of Heav'n"],
       note: '',
-      tags: [],
+      tags: ['divine-authority'],
     },
   ],
   summary: '',
   commentary: '',
-  link: {
-    url: 'https://rpo.library.utoronto.ca/content/paradise-lost-book-i',
-    label: 'Representative Poetry Online · Book I',
-    kind: 'free',
-  },
   scene: 'paradise-lost-book-1',
 } satisfies Entry

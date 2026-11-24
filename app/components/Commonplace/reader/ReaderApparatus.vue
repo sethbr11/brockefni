@@ -20,17 +20,17 @@
     </dl>
 
     <a
-      v-if="entry.link?.url"
-      :href="entry.link.url"
+      v-if="link?.url"
+      :href="link.url"
       target="_blank"
       rel="noopener noreferrer"
       class="cp-app__textlink"
     >
       <span class="cp-app__textlink-action"
-        >{{ entry.link.kind === 'purchase' ? 'Buy a copy' : 'Read online'
+        >{{ link.kind === 'purchase' ? 'Buy a copy' : 'Read online'
         }}<span aria-hidden="true"> ↗</span></span
       >
-      <span class="cp-app__textlink-where"> · {{ entry.link.label }}</span>
+      <span class="cp-app__textlink-where"> · {{ link.label }}</span>
       <span class="cp-sr-only">(opens in a new tab)</span>
     </a>
 
@@ -45,7 +45,7 @@
       </ul>
     </div>
 
-    <div v-if="entry.devices?.length" class="cp-app__group">
+    <div v-if="devices.length" class="cp-app__group">
       <h2 class="cp-label">Devices</h2>
       <ul class="cp-chips">
         <li v-for="d in deviceChips" :key="d.name">
@@ -76,7 +76,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import type { Entry } from '@/assets/data/commonplaceData'
+import type { Entry, TextLink } from '@/assets/data/commonplaceData'
 import { findDevice } from '@/assets/data/commonplaceDevices'
 import DeviceModal from './DeviceModal.vue'
 import './reader-shared.css'
@@ -100,11 +100,13 @@ const props = defineProps<{
   sourceLabel: string
   facts: ReaderFact[]
   tagChips: ReaderTagChip[]
+  devices: string[] // the work's devices plus those of the passage on show
+  link?: TextLink // the passage on show's link, or the work's
 }>()
 
 /** every device opens a card: its glossary entry, or a placeholder until one is added */
 const deviceChips = computed(() =>
-  (props.entry.devices ?? []).map((name) => ({
+  props.devices.map((name) => ({
     name,
     match: findDevice(name) ?? {
       device: {

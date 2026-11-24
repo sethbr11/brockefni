@@ -55,6 +55,8 @@ export interface Passage {
   translation?: string // optional modern translation; enables a toggle in the UI
   note?: string // optional short gloss for this passage
   tags?: string[] // optional theme ids specific to this passage
+  link?: TextLink // optional edition of this passage; the reader falls back to the work's link
+  devices?: string[] // optional formal/poetic devices at work in this passage (see commonplaceDevices.ts)
   startLine?: number // optional number of the first line shown (counting `before`); enables line numbering
   highlights?: Highlight[] // phrases in `text` to emphasize (gilt on hover); see Highlight
   translationHighlights?: Highlight[] // the same, for `translation`
@@ -75,10 +77,10 @@ export interface Entry {
   passages: Passage[] // empty = not yet filled in
   summary: string
   commentary: string
-  devices?: string[] // formal/poetic devices
+  devices?: string[] // formal/poetic devices across the whole work; prefer Passage.devices
   notes?: string // manuscript & form notes
   scene?: string // intro animation scene id; omit → fallback scene
-  link?: TextLink // where to read (or buy) the text
+  link?: TextLink // where to read (or buy) the text; a passage's own link takes its place
 }
 
 /** A link to the full text: a free online edition, or somewhere to buy it. */
@@ -129,9 +131,15 @@ export const themes: Theme[] = [
   },
   {
     id: 'divine-authority',
-    label: 'Divine & Secular Authority',
+    label: 'Divine Authority',
     description:
-      'Sovereignty, kingship, religious devotion, and the hierarchy between heavenly and earthly power.',
+      'God’s sovereignty and command, religious devotion and obedience, and rebellion against heavenly rule.',
+  },
+  {
+    id: 'secular-authority',
+    label: 'Secular Authority',
+    description:
+      'Kings, lords and courts: earthly sovereignty, loyalty and judgment, and the hierarchy of worldly power.',
   },
   {
     id: 'courtly-love',
@@ -186,6 +194,22 @@ export function getTheme(id: string): Theme | undefined {
 
 export function getEntriesByTag(tagId: string): Entry[] {
   return allEntries().filter((e) => entryTags(e).includes(tagId))
+}
+
+/** themes of one passage: the work's own (which cover every passage) plus the passage's */
+export function passageTags(entry: Entry, passage: Passage): string[] {
+  return [...new Set([...entry.tags, ...(passage.tags ?? [])])]
+}
+
+/** how many of a work's passages are filed under a theme */
+export function themePassageCount(entry: Entry, tagId: string): number {
+  return entry.passages.filter((p) => passageTags(entry, p).includes(tagId))
+    .length
+}
+
+/** the theme's own page: its works and passage counts */
+export function themeLink(tagId: string): string {
+  return `/commonplace/library/themes/${tagId}`
 }
 
 export function parseFrom(q: string | undefined): SequenceSource | undefined {

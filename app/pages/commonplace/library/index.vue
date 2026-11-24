@@ -30,13 +30,22 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { definePageMeta, useHead, useRoute, useRouter } from '#imports'
+import {
+  definePageMeta,
+  prerenderRoutes,
+  useHead,
+  useRoute,
+  useRouter,
+} from '#imports'
+import { themeLink, themes } from '@/assets/data/commonplaceData'
 import LibraryCollections from '@/components/Commonplace/library/LibraryCollections.vue'
 import LibraryIndex from '@/components/Commonplace/library/LibraryIndex.vue'
 import LibraryThemes from '@/components/Commonplace/library/LibraryThemes.vue'
 
 definePageMeta({ layout: 'commonplace' })
 useHead({ title: 'Library | Commonplace Book' })
+// the Themes tab is a ?view= the static export never renders: list each theme's page
+prerenderRoutes(themes.map((t) => themeLink(t.id)))
 
 type View = 'collections' | 'themes' | 'index'
 const views: { id: View; label: string }[] = [

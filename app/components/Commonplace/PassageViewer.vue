@@ -138,7 +138,8 @@ import { passageLines } from './passageLines'
 
 const props = defineProps<{ passages: Passage[] }>()
 
-const index = ref(0)
+/** the passage on show; parents bind v-model:index to follow it */
+const index = defineModel<number>('index', { default: 0 })
 const dir = ref(1)
 const translated = ref<Record<number, boolean>>({})
 

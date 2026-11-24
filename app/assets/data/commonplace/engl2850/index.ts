@@ -20,6 +20,9 @@ import { orderedEntries } from '../entries'
 //   summary:    a short plain-language summary of the work
 //   commentary: your own reading and thoughts
 //   tags:       theme ids from `themes` in ../../commonplaceData.ts
+//   Passages take their own tags?, devices? and link? too; the reader's sidebar
+//   shows the work's tags/devices plus the passage's, and the passage's link
+//   in place of the work's.
 // Optional: devices (formal/poetic devices), notes (manuscript & form),
 //   link: { url, label: 'Project Gutenberg', kind: 'free' | 'purchase' }.
 // An entry with empty passages is shown as "not yet filled in".
