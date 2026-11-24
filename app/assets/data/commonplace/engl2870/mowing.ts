@@ -7,6 +7,7 @@ export default {
   period: 'modernism',
   composed: '1913',
   language: 'English',
+  scene: 'mowing',
   assigned: 'Oct 20 – Oct 22',
   tags: [],
   // TODO: your passages, summary, commentary

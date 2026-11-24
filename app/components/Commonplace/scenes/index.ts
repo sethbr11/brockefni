@@ -40,6 +40,20 @@ export const sceneRegistry: Record<string, () => Promise<Component>> = {
   'paradise-lost-book-9': () =>
     import('./SceneParadiseLostBook9.vue').then((m) => m.default),
   oroonoko: () => import('./SceneOroonoko.vue').then((m) => m.default),
+  // ENGL 2870 — Frost
+  'road-not-taken': () =>
+    import('./SceneRoadNotTaken.vue').then((m) => m.default),
+  'stopping-by-woods': () =>
+    import('./SceneStoppingByWoods.vue').then((m) => m.default),
+  'come-in': () => import('./SceneComeIn.vue').then((m) => m.default),
+  'mending-wall': () => import('./SceneMendingWall.vue').then((m) => m.default),
+  mowing: () => import('./SceneMowing.vue').then((m) => m.default),
+  directive: () => import('./SceneDirective.vue').then((m) => m.default),
+  birches: () => import('./SceneBirches.vue').then((m) => m.default),
+  'nothing-gold-can-stay': () =>
+    import('./SceneNothingGold.vue').then((m) => m.default),
+  'after-apple-picking': () =>
+    import('./SceneAfterApplePicking.vue').then((m) => m.default),
 }
 
 export const loadFallbackScene = (): Promise<Component> =>

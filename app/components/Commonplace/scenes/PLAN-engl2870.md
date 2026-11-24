@@ -1,6 +1,6 @@
 # ENGL 2870 intro scenes — plan
 
-Status: **reviewed 2026-11-23; batch 1 (kit) built**, scenes not started. 39 scenes to build; *Of Robert Frost* keeps `FallbackScene`.
+Status: **reviewed 2026-11-23; batches 1 (kit) and 2 (Frost, 9 scenes) built.** 39 scenes in all; *Of Robert Frost* keeps `FallbackScene`.
 
 Same rules as the 2850 scenes (see `kit/README.md`): ~3.5 s, flat vector, one memorable moment,
 strong final pose above y ≈ 600, title card appended automatically, colors only by role.
@@ -41,7 +41,7 @@ Chapel, sea/forest/hills). The rest need a handful of **shared** additions, each
 | `props/Frame.vue` | picture frame with a slot and a `curtain` part that draws aside | My Last Duchess, Franklin's virtue chart (could be inlined if those are the only two) |
 | `props/Wall.vue` | dry-stone wall, each boulder its own part (so one can tumble) | Mending Wall, Directive (cellar hole) |
 | `props/Tools.vue` (`kind`: `scythe` `ladder` `rod` `rifle` `handbag` `cup`) | small one-off hand props kept in one file instead of six | Mowing, After Apple-Picking, Big Two-Hearted River, Macomber, Earnest, Emmett Till |
-| `cast.ts` | **recurring character presets**: `v-bind="cast.frost"` gives the same costume every time, like a recurring Crash Course character | Frost (in all 8 Frost scenes), Whitman (×3), Nick Adams (boy in Indian Camp → man in Big Two-Hearted River), Hughes' speaker (×3) |
+| `cast.ts` | **recurring character presets**: `v-bind="cast.frost"` gives the same costume every time, like a recurring Crash Course character | Frost (in all 9 Frost scenes), Whitman (×3), Nick Adams (boy in Indian Camp → man in Big Two-Hearted River), Hughes' speaker (×3) |
 
 Everything else (bridge, grasshopper, elephant hills, fish, raisin…) is drawn inline in the one scene
 that needs it, like the 2850 scenes do.
@@ -139,7 +139,7 @@ see section 3.
 1. ✅ **Kit** (done; as built: `Boat.vue` instead of Ship kinds, `Frame` dropped — inline it in Duchess/Franklin, `Tools` also has `skillet`): coat body + hats, `season`, Parlor, `city`/`river`/`mountains`/`savanna`, Particles,
    Lettering, Bird, Lamp, Frame, Wall, Tools, Ship kinds, Tree kinds, lion mane, `fall()`, `cast.ts`.
    Add each to the `?id=kit` preview page and the README tables.
-2. **Frost (8 scenes)** — exercises season, Particles, Tree, Wall, Tools, cast in one go.
+2. ✅ **Frost (9 scenes)** — exercises season, Particles, Tree, Wall, Tools, cast in one go.
 3. **Hawthorne + Whitman + Franklin (7)**.
 4. **Victorian + Realism/Naturalism (9)**.
 5. **Hemingway (5)**.

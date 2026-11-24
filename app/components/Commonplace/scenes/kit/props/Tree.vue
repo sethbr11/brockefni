@@ -2,7 +2,9 @@
   Tree. Anchor = base of the trunk. kind: 'round' | 'pine' | 'bare' | 'apple' (round + fruit) |
   'birch' | 'acacia'. ~380 tall. Parts: canopy (sway: small rotation), apples (apple kind).
   birch: slim white trunk in two segments that bend: rotate `trunk` (pivot at the base) and
-  `trunk-top` (pivot at mid-height) the same way to bow it over (Birches).
+  `trunk-top` (pivot at mid-height) the same way to bow it over (Birches). The default slot is
+  drawn inside `trunk-top` (its origin is the segment's foot; the crown is at y -200), so a climber
+  placed there rides the bend.
   season: 'autumn' turns the default leaves gold, 'winter' adds snow (pine) or strips the leaves.
 -->
 <template>
@@ -32,6 +34,8 @@
               opacity="0.08"
             />
           </g>
+          <!-- birch only: drawn at the top of the upper segment (y -200 = the crown), riding the bend -->
+          <slot />
         </g>
       </g>
     </g>

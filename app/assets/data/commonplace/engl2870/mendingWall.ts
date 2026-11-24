@@ -7,6 +7,7 @@ export default {
   period: 'modernism',
   composed: '1914',
   language: 'English',
+  scene: 'mending-wall',
   assigned: 'Oct 20 – Oct 22',
   tags: [],
   // TODO: your passages, summary, commentary
