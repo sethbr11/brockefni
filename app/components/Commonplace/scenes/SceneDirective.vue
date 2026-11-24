@@ -1,7 +1,7 @@
 <!--
   Directive — back out of all this now too much for us, up the road to a farm that is no more:
   a cellar hole closing like a dent in dough, a lilac gone wild. By the spring under the cedar
-  Frost finds the broken goblet he hid there, kneels, and drinks. Drink and be whole again.
+  Frost finds the broken goblet he hid there, stoops for it, and drinks: be whole again.
 -->
 <template>
   <SceneStage :build="build">
@@ -58,15 +58,6 @@
         </g>
       </template>
     </Figure>
-
-    <Lettering
-      part="drink"
-      :x="560"
-      :y="240"
-      :size="66"
-      italic
-      text="Drink and be whole again"
-    />
   </SceneStage>
 </template>
 
@@ -76,7 +67,6 @@ import {
   Backdrop,
   Burst,
   Figure,
-  Lettering,
   SceneStage,
   Tree,
   Wall,
@@ -88,8 +78,6 @@ import {
 defineProps<{ period: string; title: string; initial?: string }>()
 
 function build({ tl, p, establish, bob, pop, turn, blink }: SceneApi) {
-  const words = p('drink') + ' [data-part^="word-"]'
-  tl.set(words, { opacity: 0, y: '+=24' }, 0)
   tl.set(p('glint'), { opacity: 0 }, 0)
 
   establish()
@@ -104,31 +92,18 @@ function build({ tl, p, establish, bob, pop, turn, blink }: SceneApi) {
   tl.to(p('glint'), { opacity: 0, duration: 0.25 }, 1.15)
   blink('frost', 1.0)
 
-  // he kneels and takes up the goblet
-  tl.to(p('frost', 'pose'), { rotation: 16, scaleY: 0.86, duration: 0.3 }, 1.15)
+  // he stoops and takes up the goblet
+  tl.to(p('frost', 'pose'), { rotation: 18, duration: 0.3 }, 1.15)
   turn(p('frost', 'arm-r'), 1.2, -40, 0.25)
   tl.to(p('grail'), { opacity: 0, duration: 0.05 }, 1.45)
   tl.to(p('frost', 'cup'), { opacity: 1, duration: 0.05 }, 1.45)
-  tl.to(p('frost', 'pose'), { rotation: 0, scaleY: 1, duration: 0.3 }, 1.5)
+  tl.to(p('frost', 'pose'), { rotation: 0, duration: 0.3 }, 1.5)
 
-  // and drinks
-  turn(p('frost', 'arm-r'), 1.65, -150, 0.4, 'power2.inOut')
-  tl.to(p('frost', 'head'), { rotation: -14, duration: 0.35 }, 1.75)
-  tl.to(p('frost', 'face'), { opacity: 0, duration: 0.15 }, 2.0)
-  tl.to(p('frost', 'face-alt'), { opacity: 1, duration: 0.15 }, 2.0)
-  turn(p('frost', 'arm-r'), 2.15, -110, 0.3)
-  tl.to(p('frost', 'head'), { rotation: 0, duration: 0.3 }, 2.15)
-
-  tl.to(
-    words,
-    {
-      opacity: 1,
-      y: '-=24',
-      duration: 0.35,
-      stagger: 0.1,
-      ease: 'back.out(2)',
-    },
-    2.0
-  )
+  // and drinks: the cup comes across to his lips, head tipped back
+  turn(p('frost', 'arm-r'), 1.65, 125, 0.4, 'power2.inOut')
+  tl.to(p('frost', 'head'), { rotation: -10, duration: 0.3 }, 1.85)
+  tl.to(p('frost', 'eyes'), { scaleY: 0.1, duration: 0.15 }, 1.9)
+  tl.to(p('frost', 'face'), { opacity: 0, duration: 0.15 }, 1.95)
+  tl.to(p('frost', 'face-alt'), { opacity: 1, duration: 0.15 }, 1.95)
 }
 </script>

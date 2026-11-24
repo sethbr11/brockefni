@@ -1,41 +1,47 @@
 <!--
   Tree. Anchor = base of the trunk. kind: 'round' | 'pine' | 'bare' | 'apple' (round + fruit) |
   'birch' | 'acacia'. ~380 tall. Parts: canopy (sway: small rotation), apples (apple kind).
-  birch: slim white trunk in two segments that bend: rotate `trunk` (pivot at the base) and
-  `trunk-top` (pivot at mid-height) the same way to bow it over (Birches). The default slot is
-  drawn inside `trunk-top` (its origin is the segment's foot; the crown is at y -200), so a climber
-  placed there rides the bend.
+  birch: slim white trunk in three 130-tall segments that bend: rotate `trunk` (pivot at the
+  base), `trunk-mid` and `trunk-top` (pivots at each joint) the same way to bow it over in a
+  curve (Birches). The default slot is drawn inside `trunk-top` (its origin is the segment's foot;
+  the crown is at y -130), so a climber placed there rides the bend.
   season: 'autumn' turns the default leaves gold, 'winter' adds snow (pine) or strips the leaves.
 -->
 <template>
   <KitPlace v-bind="place(props)">
     <g v-if="kind === 'birch'" data-part="trunk" data-pivot>
-      <path d="M -12 0 L -9 -190 L 9 -190 L 12 0 Z" :fill="c('snow')" />
-      <path :d="birchMarks(0)" :fill="c('ink')" opacity="0.8" />
-      <g transform="translate(0 -190)">
-        <g data-part="trunk-top" data-pivot>
-          <path d="M -9 0 L -5 -200 L 5 -200 L 9 0 Z" :fill="c('snow')" />
-          <path :d="birchMarks(1)" :fill="c('ink')" opacity="0.8" />
-          <g
-            v-if="leafy"
-            data-part="canopy"
-            data-pivot
-            transform="translate(0 -170)"
-          >
-            <ellipse cx="-30" cy="0" rx="52" ry="70" :fill="c(leafCol)" />
-            <ellipse cx="34" cy="-20" rx="50" ry="74" :fill="c(leafCol)" />
-            <ellipse cx="0" cy="-70" rx="46" ry="60" :fill="c(leafCol)" />
-            <ellipse
-              cx="34"
-              cy="-20"
-              rx="50"
-              ry="74"
-              :fill="c('ink')"
-              opacity="0.08"
-            />
+      <path d="M -12 0 L -10 -130 L 10 -130 L 12 0 Z" :fill="c('snow')" />
+      <path :d="birchMarks(10)" :fill="c('ink')" opacity="0.8" />
+      <g transform="translate(0 -130)">
+        <g data-part="trunk-mid" data-pivot>
+          <path d="M -10 0 L -7 -130 L 7 -130 L 10 0 Z" :fill="c('snow')" />
+          <path :d="birchMarks(8)" :fill="c('ink')" opacity="0.8" />
+          <g transform="translate(0 -130)">
+            <g data-part="trunk-top" data-pivot>
+              <path d="M -7 0 L -4 -130 L 4 -130 L 7 0 Z" :fill="c('snow')" />
+              <path :d="birchMarks(6)" :fill="c('ink')" opacity="0.8" />
+              <g
+                v-if="leafy"
+                data-part="canopy"
+                data-pivot
+                transform="translate(0 -100)"
+              >
+                <ellipse cx="-30" cy="0" rx="52" ry="70" :fill="c(leafCol)" />
+                <ellipse cx="34" cy="-20" rx="50" ry="74" :fill="c(leafCol)" />
+                <ellipse cx="0" cy="-70" rx="46" ry="60" :fill="c(leafCol)" />
+                <ellipse
+                  cx="34"
+                  cy="-20"
+                  rx="50"
+                  ry="74"
+                  :fill="c('ink')"
+                  opacity="0.08"
+                />
+              </g>
+              <!-- birch only: drawn in the top segment (origin = its foot, y -130 = the crown), riding the bend -->
+              <slot />
+            </g>
           </g>
-          <!-- birch only: drawn at the top of the upper segment (y -200 = the crown), riding the bend -->
-          <slot />
         </g>
       </g>
     </g>
@@ -159,23 +165,13 @@ const leafCol = computed(
             : 'green')
 )
 
-/** dark bark marks for one birch segment (0 lower, 1 upper) */
-function birchMarks(seg: number) {
-  const w = seg ? 7 : 10
-  return [30, 70, 110, 150]
+/** dark bark marks on one 130-tall birch segment of half-width w */
+function birchMarks(w: number) {
+  return [20, 55, 90, 118]
     .map((y, i) => {
       const side = i % 2 ? 1 : -1
       return `M ${side * w} ${-y} l ${-side * 9} -4 l 0 8 Z`
     })
     .join(' ')
 }
-const apples = [
-  [-80, -40],
-  [-20, -150],
-  [60, -110],
-  [90, -10],
-  [-10, -40],
-  [30, -200],
-  [-90, -120],
-]
 </script>

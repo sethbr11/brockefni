@@ -4,12 +4,13 @@
  *   <Figure part="frost" v-bind="cast.frost" :x="800" :y="760" mood="happy" />
  */
 export const cast = {
-  /** Robert Frost: white-haired New England farmer-poet in a brown coat */
+  /** Robert Frost: white-haired New England farmer-poet in a brown chore coat over a work shirt, no tie */
   frost: {
     body: 'coat',
     robe: 'wood',
+    shirt: 'cloth-c',
+    trim: 'cloth-c',
     legs: 'stone-2',
-    trim: 'cloth-b',
     hairColor: 'metal',
   },
   /** Walt Whitman, after the 1855 frontispiece: open shirt, work trousers, hat cocked, grey beard */

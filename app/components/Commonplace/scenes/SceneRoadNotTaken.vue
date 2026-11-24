@@ -1,74 +1,88 @@
 <!--
-  The Road Not Taken — a yellow wood where the path forks. Frost walks up to the fork, looks
-  down one road as far as he can, then the other, and takes the right-hand one; leaves keep
-  falling on the road he leaves behind.
+  The Road Not Taken — two roads diverge in a yellow wood. Frost stands where the road forks,
+  looks down one as far as he can see, then the other, and sets off along the right-hand road
+  into the trees while leaves keep falling on the one he leaves.
 -->
 <template>
   <SceneStage :build="build">
-    <Backdrop variant="forest" season="autumn" />
+    <Backdrop variant="hills" season="autumn" :celestial="[1180, 150]" />
 
-    <!-- the fork: one trunk road splitting into two, running back into the wood -->
-    <g :fill="c('paper-2')">
-      <path d="M 560 900 L 1040 900 L 860 716 L 740 716 Z" />
-      <path
-        data-part="road-l"
-        d="M 740 724 L 830 716 C 720 668 600 628 500 596 L 450 600 C 560 648 650 690 740 724 Z"
-      />
-      <path
-        data-part="road-r"
-        d="M 770 716 L 860 724 C 950 690 1040 648 1150 600 L 1100 596 C 1000 628 880 668 770 716 Z"
-      />
-    </g>
-    <!-- a few leaves on the roads, "no step had trodden black" -->
-    <g :fill="c('autumn-2')">
-      <ellipse
-        cx="560"
-        cy="636"
-        rx="12"
-        ry="6"
-        transform="rotate(20 560 636)"
-      />
-      <ellipse
-        cx="660"
-        cy="690"
-        rx="12"
-        ry="6"
-        transform="rotate(-30 660 690)"
-      />
-      <ellipse
-        cx="980"
-        cy="660"
-        rx="12"
-        ry="6"
-        transform="rotate(40 980 660)"
-      />
-      <ellipse
-        cx="1080"
-        cy="626"
-        rx="12"
-        ry="6"
-        transform="rotate(-10 1080 626)"
-      />
-      <ellipse
-        cx="860"
-        cy="820"
-        rx="14"
-        ry="7"
-        transform="rotate(15 860 820)"
-      />
-    </g>
-
-    <Figure
-      part="frost"
-      v-bind="cast.frost"
-      :x="800"
-      :y="880"
-      :scale="0.9"
-      mood="neutral"
-      mood-to="happy"
+    <!-- far trees at the wood's edge, where both roads disappear -->
+    <Tree
+      v-for="(t, i) in farTrees"
+      :key="`f${i}`"
+      kind="round"
+      season="autumn"
+      :x="t[0]"
+      :y="t[1]"
+      :scale="t[2]"
+      :leaves="i % 3 ? 'autumn' : 'autumn-2'"
     />
 
-    <Particles part="falling" kind="leaf" :count="22" :seed="3" />
+    <!-- the fork: one road in the foreground splitting into two, narrowing toward the trees -->
+    <g :fill="c('paper-2')">
+      <path d="M 620 900 L 980 900 L 860 790 L 760 790 Z" />
+      <path
+        d="M 760 796 L 836 790 C 690 730 520 686 330 660 L 300 666 C 480 696 640 744 760 796 Z"
+      />
+      <path
+        d="M 784 790 L 860 796 C 980 744 1120 696 1300 666 L 1270 660 C 1080 686 920 730 784 790 Z"
+      />
+    </g>
+    <g :fill="c('autumn-2')">
+      <ellipse
+        cx="470"
+        cy="690"
+        rx="10"
+        ry="5"
+        transform="rotate(20 470 690)"
+      />
+      <ellipse
+        cx="610"
+        cy="736"
+        rx="10"
+        ry="5"
+        transform="rotate(-30 610 736)"
+      />
+      <ellipse
+        cx="1000"
+        cy="732"
+        rx="10"
+        ry="5"
+        transform="rotate(40 1000 732)"
+      />
+      <ellipse
+        cx="830"
+        cy="850"
+        rx="12"
+        ry="6"
+        transform="rotate(15 830 850)"
+      />
+    </g>
+
+    <!-- nearer trees framing the fork -->
+    <Tree
+      kind="round"
+      season="autumn"
+      :x="560"
+      :y="790"
+      :scale="0.62"
+      leaves="autumn-2"
+    />
+    <Tree kind="round" season="autumn" :x="1380" :y="830" :scale="0.6" />
+    <Tree kind="round" season="autumn" :x="90" :y="900" :scale="1.25" />
+    <Tree
+      kind="round"
+      season="autumn"
+      :x="1520"
+      :y="900"
+      :scale="1.3"
+      leaves="autumn-2"
+    />
+
+    <Figure part="frost" v-bind="cast.frost" :x="810" :y="860" :scale="0.7" />
+
+    <Particles part="falling" kind="leaf" :count="14" :seed="3" />
   </SceneStage>
 </template>
 
@@ -78,6 +92,7 @@ import {
   Figure,
   Particles,
   SceneStage,
+  Tree,
   c,
   cast,
   type SceneApi,
@@ -85,40 +100,49 @@ import {
 
 defineProps<{ period: string; title: string; initial?: string }>()
 
-function build({ tl, p, establish, fall, bob, blink, turn }: SceneApi) {
-  establish()
-  fall(p('falling'), 0, undefined, 5)
+/** [x, base y, scale] */
+const farTrees: [number, number, number][] = [
+  [180, 670, 0.42],
+  [380, 650, 0.36],
+  [470, 660, 0.3],
+  [690, 655, 0.38],
+  [800, 648, 0.34],
+  [920, 655, 0.38],
+  [1140, 660, 0.3],
+  [1240, 650, 0.36],
+  [1420, 670, 0.44],
+]
 
-  // he walks up the trunk road to the fork
+function build({ tl, p, establish, fall, bob, blink }: SceneApi) {
+  establish()
+  fall(p('falling'), 0, undefined, 6)
+
+  // he comes up the road and stops where it divides
   tl.from(
     p('frost'),
-    { x: '-=420', y: '+=40', duration: 0.7, ease: 'power2.out' },
+    { y: '+=70', scale: 0.8, duration: 0.6, ease: 'power1.out' },
     0
   )
-  bob(p('frost', 'pose'), 0, 0.7, 10, 0.35)
+  bob(p('frost', 'pose'), 0, 0.6, 6, 0.3)
 
-  // long I stood… looking down one as far as I could
-  tl.to(p('frost', 'eyes'), { x: -10, duration: 0.2 }, 0.8)
-  tl.to(p('frost', 'head'), { rotation: -12, duration: 0.3 }, 0.8)
-  turn(p('frost', 'arm-l'), 0.85, 70, 0.3)
-  tl.to(p('road-l'), { opacity: 0.75, duration: 0.3 }, 0.85)
+  // looks down one road as far as he can…
+  tl.to(p('frost', 'head'), { rotation: -10, duration: 0.3 }, 0.65)
+  tl.to(p('frost', 'eyes'), { x: -9, y: -3, duration: 0.25 }, 0.65)
+  tl.to(p('frost', 'pose'), { rotation: -4, duration: 0.35 }, 0.65)
 
-  // …then took the other
-  tl.to(p('frost', 'eyes'), { x: 10, duration: 0.2 }, 1.35)
-  tl.to(p('frost', 'head'), { rotation: 12, duration: 0.3 }, 1.35)
-  turn(p('frost', 'arm-l'), 1.35, 0, 0.25)
-  turn(p('frost', 'arm-r'), 1.4, -75, 0.3, 'back.out(2)')
+  // …then the other
+  tl.to(p('frost', 'head'), { rotation: 10, duration: 0.35 }, 1.2)
+  tl.to(p('frost', 'eyes'), { x: 9, duration: 0.3 }, 1.2)
+  tl.to(p('frost', 'pose'), { rotation: 4, duration: 0.35 }, 1.2)
   blink('frost', 1.6)
-  tl.to(p('frost', 'face'), { opacity: 0, duration: 0.15 }, 1.75)
-  tl.to(p('frost', 'face-alt'), { opacity: 1, duration: 0.15 }, 1.75)
 
-  // and steps onto the right-hand road
-  turn(p('frost', 'arm-r'), 2.0, -20, 0.3)
+  // and takes the right-hand road, getting smaller as he walks into the wood
+  tl.to(p('frost', 'pose'), { rotation: 0, duration: 0.2 }, 1.75)
   tl.to(
     p('frost'),
-    { x: 1010, y: 676, scale: 0.6, duration: 0.75, ease: 'power1.inOut' },
-    2.0
+    { x: 1225, y: 682, scale: 0.36, duration: 0.85, ease: 'sine.inOut' },
+    1.75
   )
-  bob(p('frost', 'pose'), 2.0, 0.7, 8, 0.35)
+  bob(p('frost', 'pose'), 1.75, 0.85, 6, 0.28)
 }
 </script>

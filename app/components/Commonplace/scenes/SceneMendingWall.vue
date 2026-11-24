@@ -2,7 +2,7 @@
   Mending Wall — spring mending-time, a stone wall between an apple orchard and a pine wood.
   Frost sets a stone back on the wall; another tumbles off by itself ("Something there is that
   doesn't love a wall"); Frost shrugs, while his neighbor hoists a boulder like an old-stone
-  savage armed. Good fences make good neighbors.
+  savage armed.
 -->
 <template>
   <SceneStage :build="build">
@@ -52,14 +52,6 @@
       <ellipse rx="40" ry="26" :fill="c('stone-3')" />
       <ellipse cx="-6" cy="-6" rx="28" ry="16" :fill="c('stone')" />
     </KitPlace>
-
-    <Lettering
-      part="fences"
-      :x="800"
-      :y="190"
-      :size="64"
-      text="Good fences make good neighbors."
-    />
   </SceneStage>
 </template>
 
@@ -68,7 +60,6 @@ import {
   Backdrop,
   Figure,
   KitPlace,
-  Lettering,
   SceneStage,
   Tree,
   Wall,
@@ -80,8 +71,6 @@ import {
 defineProps<{ period: string; title: string; initial?: string }>()
 
 function build({ tl, p, root, establish, shake, blink, turn }: SceneApi) {
-  const words = p('fences') + ' [data-part^="word-"]'
-  tl.set(words, { opacity: 0, scale: 0 }, 0)
   tl.set(p('placed'), { x: 520, y: 760, opacity: 0 }, 0)
 
   establish()
@@ -126,18 +115,6 @@ function build({ tl, p, root, establish, shake, blink, turn }: SceneApi) {
     p('neighbor', 'pose'),
     { y: -10, duration: 0.2, yoyo: true, repeat: 1 },
     1.9
-  )
-
-  tl.to(
-    words,
-    {
-      opacity: 1,
-      scale: 1,
-      duration: 0.35,
-      stagger: 0.1,
-      ease: 'back.out(2.5)',
-    },
-    2.05
   )
 }
 </script>

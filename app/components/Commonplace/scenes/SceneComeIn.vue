@@ -92,7 +92,7 @@ const stars: [number, number, number][] = [
   [300, 230, 3.5],
 ]
 
-function build({ tl, p, establish, blink, turn, bob }: SceneApi) {
+function build({ tl, p, establish, blink, bob }: SceneApi) {
   const notes = [p('note-1'), p('note-2'), p('note-3')]
   tl.set(notes, { opacity: 0 }, 0)
   tl.set(
@@ -102,7 +102,7 @@ function build({ tl, p, establish, blink, turn, bob }: SceneApi) {
   )
 
   establish()
-  tl.to(p('dusk'), { opacity: 0.45, duration: 2.6, ease: 'power1.in' }, 0)
+  tl.to(p('dusk'), { opacity: 0.45, duration: 2.4, ease: 'power1.in' }, 0)
 
   // thrush music — hark!
   tl.to(
@@ -127,13 +127,13 @@ function build({ tl, p, establish, blink, turn, bob }: SceneApi) {
     tl.to(n, { opacity: 0, duration: 0.3 }, at + 0.7)
   })
 
-  // he leans toward the dark, almost as if to come in
+  // he leans toward the dark, listening, almost as if to come in
   tl.to(
     p('frost', 'pose'),
-    { rotation: 10, duration: 0.6, ease: 'power2.inOut' },
+    { rotation: 7, duration: 0.6, ease: 'power2.inOut' },
     0.7
   )
-  turn(p('frost', 'arm-r'), 0.75, -120, 0.4)
+  tl.to(p('frost', 'head'), { rotation: 12, duration: 0.5 }, 0.75)
   blink('frost', 1.2)
 
   // but no, he was out for stars
@@ -142,7 +142,6 @@ function build({ tl, p, establish, blink, turn, bob }: SceneApi) {
     { rotation: 0, duration: 0.4, ease: 'back.out(1.6)' },
     1.6
   )
-  turn(p('frost', 'arm-r'), 1.6, 0, 0.3)
   tl.to(p('frost', 'head'), { rotation: -14, duration: 0.35 }, 1.75)
   tl.to(p('frost', 'eyes'), { x: -6, y: -10, duration: 0.3 }, 1.75)
   tl.to(
@@ -152,7 +151,7 @@ function build({ tl, p, establish, blink, turn, bob }: SceneApi) {
   )
 
   // and walks on, away from the woods
-  tl.to(p('frost'), { x: '-=110', duration: 0.8, ease: 'power1.inOut' }, 2.2)
-  bob(p('frost', 'pose'), 2.2, 0.8, 8, 0.4)
+  tl.to(p('frost'), { x: '-=90', duration: 0.6, ease: 'power1.inOut' }, 2.0)
+  bob(p('frost', 'pose'), 2.0, 0.6, 6, 0.3)
 }
 </script>

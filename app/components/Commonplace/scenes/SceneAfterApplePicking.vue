@@ -68,18 +68,6 @@
       :fill="c('snow')"
       opacity="0"
     />
-
-    <g
-      :fill="c('highlight')"
-      class="cp-serif"
-      font-size="46"
-      font-style="italic"
-      font-weight="700"
-    >
-      <text data-part="zzz" x="800" y="420">z</text>
-      <text data-part="zzz" x="836" y="384" font-size="36">z</text>
-      <text data-part="zzz" x="864" y="352" font-size="28">z</text>
-    </g>
   </SceneStage>
 </template>
 
@@ -99,7 +87,6 @@ import {
 defineProps<{ period: string; title: string; initial?: string }>()
 
 function build({ tl, p, establish, turn, sway }: SceneApi) {
-  tl.set(p('zzz'), { opacity: 0, y: '+=30' }, 0)
   establish()
   sway(p('canopy'), 0, undefined, 1.5, 1.6)
 
@@ -132,6 +119,11 @@ function build({ tl, p, establish, turn, sway }: SceneApi) {
     1.85
   )
   tl.to(p('frost', 'pose'), { rotation: 4, duration: 0.6 }, 1.9)
-  tl.to(p('zzz'), { opacity: 1, y: '-=30', duration: 0.4, stagger: 0.15 }, 2.0)
+  // a slow sleeper's breath
+  tl.to(
+    p('frost', 'head'),
+    { rotation: 18, duration: 0.25, yoyo: true, repeat: 1, ease: 'sine.inOut' },
+    2.2
+  )
 }
 </script>
