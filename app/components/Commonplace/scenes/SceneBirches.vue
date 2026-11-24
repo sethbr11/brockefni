@@ -7,12 +7,26 @@
   <SceneStage :build="build">
     <Backdrop variant="hills" time="day" :celestial="[1300, 150]" />
 
+    <!-- a far woodline and an old stone wall -->
+    <Tree
+      v-for="(t, i) in woodline"
+      :key="`w${i}`"
+      kind="pine"
+      :x="t[0]"
+      :y="t[1]"
+      :scale="t[2]"
+      :leaves="i % 2 ? 'green-4' : 'green-2'"
+    />
+    <Wall :x="800" :y="705" :width="1600" :rows="1" :scale="0.32" :seed="5" />
+
     <!-- darker, straighter trees, and birches the ice-storms bent -->
     <Tree kind="pine" :x="330" :y="730" :scale="0.75" leaves="green-4" />
     <Tree kind="pine" :x="1520" :y="740" :scale="0.85" leaves="green-4" />
     <Tree kind="birch" :x="180" :y="760" :scale="0.8" :rotate="-22" />
     <Tree kind="birch" :x="470" :y="770" :scale="0.9" :rotate="26" />
     <Tree kind="birch" :x="640" :y="760" :scale="0.75" :rotate="-18" />
+
+    <Meadow :x="0" :y="780" :width="1600" :depth="120" flowers :seed="27" />
 
     <Tree part="birch" kind="birch" :x="TREE.x" :y="TREE.y" :scale="TREE.s">
       <!-- the boy, hanging from his hands (the group's origin), rides the bend -->
@@ -49,12 +63,22 @@ import {
   Backdrop,
   Figure,
   KitPlace,
+  Meadow,
   SceneStage,
   Tree,
   type SceneApi,
 } from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
+
+const woodline: [number, number, number][] = [
+  [700, 640, 0.36],
+  [790, 630, 0.42],
+  [880, 640, 0.34],
+  [1100, 650, 0.4],
+  [1200, 640, 0.36],
+  [1290, 650, 0.42],
+]
 
 const TREE = { x: 960, y: 790, s: 1.1 }
 const BOY = {

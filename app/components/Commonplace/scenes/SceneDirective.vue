@@ -7,6 +7,24 @@
   <SceneStage :build="build">
     <Backdrop variant="hills" time="day" :celestial="[1460, 140]" />
 
+    <!-- the woods coming back over the far hill, and an old wall that ran along it -->
+    <Tree
+      v-for="(t, i) in returningWoods"
+      :key="`w${i}`"
+      kind="pine"
+      :x="t[0]"
+      :y="t[1]"
+      :scale="t[2]"
+      :leaves="i % 2 ? 'green-4' : 'green-2'"
+    />
+    <Wall :x="700" :y="652" :width="1500" :rows="1" :scale="0.3" :seed="12" />
+    <!-- the farm's orchard, gone wild -->
+    <Tree kind="apple" :x="200" :y="740" :scale="0.6" leaves="green-5" />
+    <Tree kind="apple" :x="1540" :y="760" :scale="0.5" leaves="green-5" />
+
+    <!-- long grass over everything -->
+    <Meadow :x="0" :y="780" :width="1600" :depth="120" flowers :seed="15" />
+
     <!-- the road, going up -->
     <path
       d="M 0 860 C 240 830 420 812 640 800 L 640 816 C 420 830 260 852 0 900 Z"
@@ -20,6 +38,9 @@
       <circle cx="610" cy="680" r="50" />
     </g>
     <path d="M 560 760 L 560 690" :stroke="c('wood-2')" stroke-width="12" />
+    <!-- birch saplings growing up out of the cellar hole -->
+    <Tree kind="birch" :x="700" :y="780" :scale="0.32" />
+    <Tree kind="birch" :x="830" :y="776" :scale="0.26" :rotate="8" />
     <Wall :x="760" :y="800" :width="420" :rows="2" :seed="21" />
     <path
       d="M 610 760 C 680 744 840 744 910 760"
@@ -28,6 +49,31 @@
       stroke-width="10"
       opacity="0.3"
     />
+
+    <!-- the children's playhouse: a few boards and some shattered dishes -->
+    <g transform="translate(960 800)">
+      <path
+        d="M -40 0 L -10 -60 M -10 -60 L 20 0"
+        :stroke="c('wood-3')"
+        stroke-width="7"
+        stroke-linecap="round"
+      />
+      <path
+        d="M -50 -4 L 30 -10"
+        :stroke="c('wood')"
+        stroke-width="7"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 34 -6 L 48 -12 L 52 -2 Z M 56 -4 L 66 -9 L 66 0 Z"
+        :fill="c('highlight')"
+      />
+      <path
+        d="M 40 -10 L 46 -14 M 58 -8 L 63 -10"
+        :stroke="c('cloth-b')"
+        stroke-width="2"
+      />
+    </g>
 
     <!-- the cedar and the spring -->
     <Tree kind="pine" :x="1340" :y="790" :scale="0.95" leaves="green-4" />
@@ -70,6 +116,7 @@ import {
   Burst,
   Figure,
   SceneStage,
+  Meadow,
   Tree,
   Wall,
   c,
@@ -78,6 +125,17 @@ import {
 } from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
+
+/** [x, base y, scale]: small pines crowding back onto the far hill */
+const returningWoods: [number, number, number][] = [
+  [80, 640, 0.42],
+  [170, 630, 0.36],
+  [260, 640, 0.4],
+  [960, 610, 0.32],
+  [1040, 600, 0.38],
+  [1120, 610, 0.34],
+  [1200, 600, 0.4],
+]
 
 function build({ tl, p, establish, bob, pop, turn, blink }: SceneApi) {
   tl.set(p('glint'), { opacity: 0 }, 0)

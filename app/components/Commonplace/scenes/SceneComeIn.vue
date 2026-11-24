@@ -88,10 +88,13 @@ defineProps<{ period: string; title: string; initial?: string }>()
 
 /** the back of the wood: a jagged line of treetops from x 860 to the right edge */
 const treeline = (() => {
-  let d = 'M 860 800 L 860 420'
-  for (let x = 860, i = 0; x < 1620; x += 56, i++) {
-    const top = 300 + ((i * 47) % 110)
-    d += ` L ${x + 28} ${top} L ${x + 56} ${top + 90}`
+  // starts as low brush at the wood's edge and rises to full height, no straight wall
+  let d = 'M 700 800'
+  for (let x = 700, i = 0; x < 1620; x += 48, i++) {
+    const ramp = Math.min(1, (x - 700) / 260)
+    const full = 300 + ((i * 47) % 110)
+    const top = 800 - (800 - full) * (0.15 + 0.85 * ramp)
+    d += ` L ${x + 24} ${top} L ${x + 48} ${top + 80 * (0.3 + 0.7 * ramp)}`
   }
   return d + ' L 1620 800 Z'
 })()

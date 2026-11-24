@@ -13,6 +13,19 @@
       :celestial="[560, 170]"
     />
 
+    <!-- the farm behind the orchard, and another tree down the row -->
+    <Farmhouse kind="house" :x="250" :y="700" :scale="0.5" />
+    <Farmhouse kind="barn" :x="1460" :y="710" :scale="0.46" />
+    <Tree kind="apple" :x="1300" :y="730" :scale="0.6" />
+    <Meadow
+      :x="0"
+      :y="770"
+      :width="1600"
+      :depth="130"
+      season="autumn"
+      :seed="33"
+    />
+
     <Tree kind="apple" :x="1080" :y="770" :scale="1.35" />
     <Tools kind="ladder" :x="1010" :y="780" :scale="1.05" :rotate="12" />
 
@@ -113,7 +126,9 @@
 import {
   Apple,
   Backdrop,
+  Farmhouse,
   Figure,
+  Meadow,
   SceneStage,
   Tools,
   Tree,

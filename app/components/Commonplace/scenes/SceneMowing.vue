@@ -6,13 +6,33 @@
 <template>
   <SceneStage :build="build">
     <Backdrop variant="hills" time="day" />
-    <Tree kind="round" :x="1450" :y="720" :scale="0.9" />
+    <!-- the farm across the valley, and an old wall along the hill -->
+    <Farmhouse kind="house" :x="230" :y="640" :scale="0.38" />
+    <Farmhouse kind="barn" :x="390" :y="645" :scale="0.36" />
+    <Tree kind="round" :x="1450" :y="730" :scale="0.9" />
+    <Tree kind="round" :x="80" :y="690" :scale="0.45" />
 
-    <!-- the swath already mown, lying in rows -->
+    <!-- the mown side: stubble and windrows of cut hay drying in the sun -->
+    <Meadow :x="0" :y="770" :width="700" :depth="130" grass="short" :seed="7" />
+    <path :d="windrow(790)" :fill="c('green-5')" />
     <path
-      d="M 0 800 C 200 790 420 796 640 792 L 640 820 C 420 826 200 820 0 828 Z"
-      :fill="c('green-5')"
+      :d="windrow(790)"
+      :fill="c('gold')"
+      opacity="0.35"
+      transform="translate(0 -5)"
     />
+    <path :d="windrow(846)" :fill="c('green-5')" />
+    <path
+      :d="windrow(846)"
+      :fill="c('gold')"
+      opacity="0.35"
+      transform="translate(0 -5)"
+    />
+
+    <!-- the standing meadow ahead of the scythe -->
+    <Meadow :x="640" :y="770" :width="960" :depth="130" flowers :seed="9" />
+    <path data-part="swath-mass" :d="uncut(650, 1000)" :fill="c('near')" />
+    <path :d="uncut(990, 1620)" :fill="c('near')" />
 
     <Figure
       part="frost"
@@ -102,8 +122,10 @@
 <script setup lang="ts">
 import {
   Backdrop,
+  Farmhouse,
   Figure,
   KitPlace,
+  Meadow,
   SceneStage,
   Tools,
   Tree,
@@ -119,6 +141,23 @@ defineProps<{ period: string; title: string; initial?: string }>()
 const snakeBody =
   'M 0 0 C 18 -16 36 -16 54 0 S 90 16 108 0 S 144 -16 162 0 S 192 12 208 0'
 
+/** a lumpy row of raked hay from the left edge to the mower */
+function windrow(y: number) {
+  let d = `M -20 ${y}`
+  for (let x = -20; x < 600; x += 40)
+    d += ` Q ${x + 20} ${y - 22 - ((x * 7) % 9)} ${x + 40} ${y}`
+  return d + ` L 600 ${y + 10} L -20 ${y + 10} Z`
+}
+/** the dense standing grass behind the front blades: a spiky silhouette */
+function uncut(x0: number, x1: number) {
+  let d = `M ${x0} 810`
+  for (let x = x0, i = Math.round(x0 / 18); x < x1; x += 18, i++) {
+    const h = 120 + ((i * 53) % 50)
+    d += ` L ${x + 9} ${800 - h} L ${x + 18} ${800 - h * 0.55}`
+  }
+  return d + ` L ${x1} 820 L ${x0} 820 Z`
+}
+
 const r = rng(14)
 const blades = Array.from({ length: 70 }, (_, i) => {
   const x = 660 + i * 13 + r() * 8
@@ -127,7 +166,7 @@ const blades = Array.from({ length: 70 }, (_, i) => {
     y: 800 + r() * 30,
     h: 130 + r() * 70,
     lean: (r() - 0.5) * 20,
-    col: r() > 0.5 ? 'green' : 'green-3',
+    col: r() > 0.5 ? 'mid' : 'green-5',
     flower: r() > 0.88 ? (r() > 0.5 ? 'cloth-d' : 'highlight') : undefined,
     cut: x < 1000,
   }
@@ -156,6 +195,16 @@ function build({ tl, p, establish, sway, draw, turn }: SceneApi) {
     p('cut'),
     { rotation: 82, duration: 0.3, stagger: 0.012, ease: 'power2.in' },
     0.85
+  )
+  tl.to(
+    p('swath-mass'),
+    {
+      scaleY: 0.15,
+      transformOrigin: '50% 100%',
+      duration: 0.4,
+      ease: 'power2.in',
+    },
+    0.88
   )
 
   // a bright green snake darts out of the cut grass and slithers off

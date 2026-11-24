@@ -15,6 +15,25 @@
       opacity="0.3"
     />
 
+    <!-- spring on the far hills: young trees, a fence line -->
+    <Tree
+      v-for="(t, i) in farTrees"
+      :key="`f${i}`"
+      kind="round"
+      :x="t[0]"
+      :y="t[1]"
+      :scale="t[2]"
+      leaves="green-3"
+    />
+    <path
+      :d="fence"
+      fill="none"
+      :stroke="c('wood-3')"
+      stroke-width="7"
+      stroke-linecap="round"
+    />
+    <Meadow :x="0" :y="770" :width="1600" :depth="130" flowers :seed="22" />
+
     <Tree part="green" kind="round" :x="800" :y="760" :scale="1.25" />
     <Tree
       part="gold"
@@ -48,9 +67,28 @@
 </template>
 
 <script setup lang="ts">
-import { Backdrop, SceneStage, Tree, c, type SceneApi } from './kit'
+import { Backdrop, Meadow, SceneStage, Tree, c, type SceneApi } from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
+
+const farTrees: [number, number, number][] = [
+  [180, 640, 0.32],
+  [310, 650, 0.26],
+  [1220, 640, 0.3],
+  [1390, 660, 0.36],
+  [1500, 650, 0.28],
+]
+/** a zigzag split-rail fence running across the field behind the tree */
+const fence = (() => {
+  let d = ''
+  for (let x = -20; x < 1620; x += 70) {
+    const up = (x / 70) % 2 ? 0 : 1
+    d += `M ${x} ${720 - up * 6} L ${x + 70} ${720 - (1 - up) * 6} `
+    d += `M ${x} ${742 - up * 6} L ${x + 70} ${742 - (1 - up) * 6} `
+    d += `M ${x} ${700} L ${x} ${752} `
+  }
+  return d
+})()
 
 const blossoms: [number, number][] = [
   [700, 330],
