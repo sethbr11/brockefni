@@ -8,27 +8,46 @@
   <SceneStage :build="build">
     <Backdrop variant="sea" time="night" :celestial="[1180, 170]" />
 
-    <!-- the beach -->
+    <!-- the beach: a curving shoreline, wet sand along the water's edge -->
+    <path :d="`${SHORE} L 1600 900 L 0 900 Z`" :fill="c('paper-2')" />
     <path
-      d="M 0 700 C 300 680 700 700 1000 690 C 1250 682 1450 700 1600 694 L 1600 900 L 0 900 Z"
-      :fill="c('paper-2')"
-    />
-    <path
-      d="M 0 700 C 300 680 700 700 1000 690 C 1250 682 1450 700 1600 694 L 1600 900 L 0 900 Z"
+      :d="`${SHORE} L 1600 900 L 0 900 Z`"
       :fill="c('ink')"
       opacity="0.45"
     />
-    <!-- the wash of a wave: water surging down the beach from the shoreline, foam at its edge -->
-    <g data-part="wave" transform="translate(0 698)">
-      <path :d="swash" :fill="c('water-2')" opacity="0.75" />
-      <path
-        :d="swashEdge"
-        fill="none"
-        :stroke="c('foam')"
-        stroke-width="9"
-        stroke-linecap="round"
-      />
+    <path :d="wetSand" :fill="c('ink')" opacity="0.28" />
+
+    <!-- the wash of a wave, in the sea's own colour: it slides out from under the shoreline onto
+         the sand, foam leading, and draws back (clipped to the beach so it never covers the sea) -->
+    <clipPath id="cradle-beach">
+      <path :d="`${SHORE} L 1600 900 L 0 900 Z`" />
+    </clipPath>
+    <g clip-path="url(#cradle-beach)">
+      <g data-part="wave">
+        <path :d="wash" :fill="c('night-2')" />
+        <path :d="wash" :fill="c('ink')" opacity="0.2" />
+        <path :d="wash" :fill="c('water-2')" opacity="0.18" />
+        <path
+          :d="REACH"
+          fill="none"
+          :stroke="c('foam')"
+          stroke-width="10"
+          stroke-linecap="round"
+          opacity="0.9"
+        />
+      </g>
     </g>
+
+    <!-- surf lapping at the water's edge -->
+    <path
+      data-part="surf"
+      :d="SHORE"
+      fill="none"
+      :stroke="c('foam')"
+      stroke-width="6"
+      stroke-linecap="round"
+      opacity="0.55"
+    />
 
     <!-- the briers and the nest -->
     <g :fill="c('green-4')">
@@ -110,18 +129,26 @@ import { Backdrop, Bird, Figure, SceneStage, c, type SceneApi } from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 
-/** the reach of the wash (shoreline at y 0, deepest near the boy at x ≈ 660) */
-const swashEdge =
-  'M 0 26 C 140 40 280 62 420 70 C 540 78 600 92 690 92 C 820 92 900 66 1060 60 C 1250 54 1420 44 1600 40'
-const swash =
-  'M 0 0 L 1600 0 L 1600 40 C 1420 44 1250 54 1060 60 C 900 66 820 92 690 92 C 600 92 540 78 420 70 C 280 62 140 40 0 26 Z'
+/** the water's edge (the sea backdrop's surface ends at y 540; the beach starts here) */
+const SHORE = 'M 0 702 C 300 694 520 712 800 716 C 1080 720 1300 704 1600 708'
+/** how far up the sand the wave reaches: deepest at the boy's feet (x ≈ 660) */
+const REACH =
+  'M 0 736 C 200 746 420 788 640 796 C 860 802 1000 772 1200 760 C 1380 752 1500 744 1600 742'
+/** a band of darker wet sand just below the shoreline */
+const wetSand =
+  SHORE + ' L 1600 736 C 1300 732 1080 750 800 746 C 520 742 300 724 0 730 Z'
+/** the body of the wash, from well up the beach down to its reach */
+const wash =
+  'M 0 600 L 1600 600 L 1600 742 C 1500 744 1380 752 1200 760 C 1000 772 860 802 640 796 C 420 788 200 746 0 736 Z'
 
 function build({ tl, p, establish, bob, blink }: SceneApi) {
   const notes = [1, 2, 3, 4, 5].map((i) => p(`note-${i}`))
   tl.set(notes, { opacity: 0 }, 0)
-  tl.set(p('wave'), { scaleY: 0.08, transformOrigin: '50% 0%' }, 0)
+  // the wash starts tucked up under the shoreline (hidden by the clip)
+  tl.set(p('wave'), { y: -110 }, 0)
   establish()
   bob(p('waves-2'), 0, undefined, 4, 1.4)
+  bob(p('surf'), 0, undefined, 3, 1.0)
 
   // two together on the nest, the boy watching them from the sand
   tl.to(
@@ -194,12 +221,8 @@ function build({ tl, p, establish, bob, blink }: SceneApi) {
   })
 
   // and the sea answers: a wave breaks and washes up the sand to the boy's feet, then draws back
-  tl.to(p('wave'), { scaleY: 1, duration: 0.8, ease: 'power2.out' }, 1.3)
-  tl.to(
-    p('wave'),
-    { scaleY: 0.35, opacity: 0.6, duration: 0.5, ease: 'power1.in' },
-    2.15
-  )
+  tl.to(p('wave'), { y: 0, duration: 0.8, ease: 'power2.out' }, 1.3)
+  tl.to(p('wave'), { y: -70, duration: 0.5, ease: 'power1.in' }, 2.15)
 
   // the boy turns from the bird to the sea
   tl.to(p('boy', 'eyes'), { x: 10, duration: 0.3 }, 1.75)
