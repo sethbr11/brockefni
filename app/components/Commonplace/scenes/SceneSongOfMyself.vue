@@ -1,6 +1,6 @@
 <!--
   Song of Myself (1855) — "I lean and loafe at my ease observing a spear of summer grass." Whitman
-  lies in the long grass above Brooklyn turning a grass blade in the sun, then springs up into his
+  lies in the long grass above Brooklyn chewing a stalk of summer grass, then springs up into his
   frontispiece pose, hat cocked, and sounds his barbaric yawp over the roofs of the world: the
   shout rolls out over the rooftops and the birds scatter.
 -->
@@ -60,15 +60,27 @@
       :x="700"
       :y="800"
       :scale="0.9"
-      :arm-r="-90"
+      :arm-r="125"
       mood="happy"
       mood-to="alarmed"
     >
       <template #hand-r>
-        <g data-part="blade" transform="rotate(180)">
+        <!-- a stalk of summer grass, held at his lips -->
+        <g data-part="blade" data-pivot>
           <path
-            d="M -4 10 C -4 -40 0 -80 6 -110 C 8 -80 6 -40 4 10 Z"
-            :fill="c('green-3')"
+            d="M 0 0 C 2 -30 6 -60 14 -88"
+            fill="none"
+            :stroke="c('green-3')"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <ellipse
+            cx="16"
+            cy="-98"
+            rx="5"
+            ry="13"
+            transform="rotate(12 16 -98)"
+            :fill="c('gold-2')"
           />
         </g>
       </template>
@@ -118,16 +130,11 @@ function build({ tl, p, root, establish, bob, blink, turn, shake }: SceneApi) {
 
   establish()
 
-  // observing a spear of summer grass
-  tl.to(
+  // loafing at his ease, a spear of summer grass bobbing as he chews it
+  tl.fromTo(
     p('walt', 'blade'),
-    {
-      rotation: 160,
-      duration: 0.25,
-      yoyo: true,
-      repeat: 3,
-      ease: 'sine.inOut',
-    },
+    { rotation: -6 },
+    { rotation: 8, duration: 0.2, yoyo: true, repeat: 3, ease: 'sine.inOut' },
     0.1
   )
   blink('walt', 0.6)

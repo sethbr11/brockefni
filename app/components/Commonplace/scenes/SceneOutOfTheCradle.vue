@@ -109,19 +109,31 @@ function build({ tl, p, establish, bob, blink }: SceneApi) {
     0.3
   )
 
-  // and then she is gone, off into the dark over the water
+  // and then she is gone: she turns, spreads her wings and flies off over the water
+  tl.to(
+    p('she-bird'),
+    { scaleX: -1, duration: 0.12, ease: 'power1.inOut' },
+    0.65
+  )
+  tl.fromTo(
+    `${p('she-bird')} [data-part^="wing-"]`,
+    { scaleY: 1 },
+    { scaleY: -1.6, duration: 0.09, yoyo: true, repeat: 9, ease: 'sine.inOut' },
+    0.75
+  )
   tl.to(
     p('she-bird'),
     {
       x: 900,
-      y: 200,
-      scale: 0.3,
-      opacity: 0,
+      y: 220,
+      scaleX: -0.35,
+      scaleY: 0.35,
       duration: 0.9,
       ease: 'power1.in',
     },
-    0.7
+    0.78
   )
+  tl.to(p('she-bird'), { opacity: 0, duration: 0.3 }, 1.4)
 
   // he sings to the moon for her
   tl.to(p('he-bird', 'head'), { rotation: -30, duration: 0.2 }, 1.2)
