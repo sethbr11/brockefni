@@ -2,7 +2,7 @@
   Hills Like White Elephants (Hemingway) — a railway station bar in the Ebro valley, Spain, a hot
   afternoon. The American and the girl sit at a table outside with two glasses of beer, a bead
   curtain stirring in the doorway. She looks across the dry valley at the long white hills, and
-  for a moment they look like white elephants. He taps the table, impatient; she looks away, and
+  for a moment they look like white elephants. He smiles and reaches across for her hand, coaxing; she looks away, and
   they are only hills again.
 -->
 <template>
@@ -94,7 +94,7 @@
       hair-color="hair"
       :look="-0.6"
       mood="neutral"
-      mood-to="stern"
+      mood-to="happy"
     />
     <Table :x="920" :y="830" :width="330" cloth="cloth-c" :items="false" />
     <g v-for="x in [860, 980]" :key="x" :transform="`translate(${x} 700)`">
@@ -145,16 +145,11 @@ function build({ tl, p, establish, sway, blink, turn }: SceneApi) {
   tl.to(p('jig', 'face'), { opacity: 0, duration: 0.15 }, 0.9)
   tl.to(p('jig', 'face-alt'), { opacity: 1, duration: 0.15 }, 0.9)
 
-  // he taps the table, impatient
+  // he smiles and reaches across for her hand, coaxing
   tl.to(p('american', 'face'), { opacity: 0, duration: 0.15 }, 1.3)
   tl.to(p('american', 'face-alt'), { opacity: 1, duration: 0.15 }, 1.3)
-  turn(p('american', 'arm-l'), 1.3, 30, 0.15)
-  tl.to(
-    p('american', 'arm-l'),
-    { rotation: 22, duration: 0.08, yoyo: true, repeat: 5 },
-    1.45
-  )
-  tl.to(p('american', 'head'), { rotation: -6, duration: 0.3 }, 1.4)
+  tl.to(p('american', 'head'), { rotation: -6, duration: 0.3 }, 1.35)
+  turn(p('american', 'arm-l'), 1.4, 62, 0.35, 'power2.out')
 
   // she looks away, and they are only hills again
   tl.to(p('elephants'), { opacity: 0, duration: 0.45 }, 1.85)

@@ -65,7 +65,7 @@
       part="nick"
       v-bind="cast.nick"
       :x="660"
-      :y="815"
+      :y="792"
       :scale="0.85"
       hat="cap"
       hat-color="stone-2"
@@ -86,22 +86,14 @@
         </g>
       </template>
     </Figure>
-    <!-- the line, slack and then taut to the fish -->
+    <!-- the fly line: redrawn every frame from the rod tip to the fly (or the trout) -->
     <path
-      data-part="line-slack"
-      :d="LINE_SLACK"
+      data-part="line"
+      d="M 926 523 C 990 600 1050 700 1100 744"
       fill="none"
       :stroke="c('highlight')"
       stroke-width="2.5"
-      opacity="0.85"
-    />
-    <path
-      data-part="line-taut"
-      :d="LINE_TAUT"
-      fill="none"
-      :stroke="c('highlight')"
-      stroke-width="2.5"
-      opacity="0"
+      opacity="0.9"
     />
 
     <!-- the current around his legs -->
@@ -150,11 +142,35 @@ const swamp = (() => {
   }
   return d + ' L 1620 690 Z'
 })()
-/** the fly line from the rod tip out to the water, and pulled tight by the fish */
-const LINE_SLACK = 'M 926 523 C 990 600 1050 700 1100 744'
-const LINE_TAUT = 'M 932 528 L 1110 742'
 
-function build({ tl, p, establish, bob, turn, blink }: SceneApi) {
+function build({ tl, p, root, establish, bob, turn, blink }: SceneApi) {
+  // keep the fly line fastened to the rod tip, whatever the rod and Nick are doing
+  const line = root.querySelector<SVGPathElement>(p('line'))
+  const rod = root.querySelector<SVGPathElement>(p('nick', 'rod') + ' path')
+  const trout = root.querySelector<SVGGraphicsElement>(p('trout'))
+  const space = line?.parentNode as SVGGraphicsElement | null
+  const toSpace = (el: SVGGraphicsElement, x: number, y: number) =>
+    new DOMPoint(x, y).matrixTransform(
+      space!.getScreenCTM()!.inverse().multiply(el.getScreenCTM()!)
+    )
+  const drawLine = () => {
+    if (!line || !rod || !trout || !space) return
+    const end = rod.getPointAtLength(rod.getTotalLength())
+    const tip = toSpace(rod, end.x, end.y)
+    if (tl.time() < 1.0) {
+      // slack, curving down to the fly on the water
+      line.setAttribute(
+        'd',
+        `M ${tip.x} ${tip.y} C ${tip.x + 60} ${tip.y + 80} ${tip.x + 120} ${tip.y + 180} 1100 744`
+      )
+    } else {
+      // taut, straight to the hooked fish wherever it is
+      const fish = toSpace(trout, 30, 0)
+      line.setAttribute('d', `M ${tip.x} ${tip.y} L ${fish.x} ${fish.y}`)
+    }
+  }
+  tl.to({ t: 0 }, { t: 1, duration: 2.2, ease: 'none', onUpdate: drawLine }, 0)
+
   tl.set(`${p('trout')}, ${p('splash')}`, { opacity: 0 }, 0)
   establish()
   bob(p('ripples'), 0, undefined, 4, 1.2)
@@ -165,8 +181,6 @@ function build({ tl, p, establish, bob, turn, blink }: SceneApi) {
   turn(p('nick', 'arm-r'), 0.6, -40, 0.4, 'sine.inOut')
 
   // a strike: the line snaps taut, the rod bows
-  tl.set(p('line-slack'), { opacity: 0 }, 1.0)
-  tl.set(p('line-taut'), { opacity: 0.9 }, 1.0)
   tl.to(
     p('nick', 'rod'),
     { rotation: 14, duration: 0.12, ease: 'power2.out' },
@@ -200,17 +214,6 @@ function build({ tl, p, establish, bob, turn, blink }: SceneApi) {
   )
   tl.to(p('splash'), { opacity: 0, duration: 0.3 }, 1.5)
   tl.set(p('trout'), { opacity: 0 }, 1.75)
-  tl.to(
-    p('line-taut'),
-    {
-      rotation: 3,
-      transformOrigin: '0% 0%',
-      duration: 0.1,
-      yoyo: true,
-      repeat: 5,
-    },
-    1.15
-  )
 
   // Nick braces, steady and glad
   tl.to(p('nick', 'face'), { opacity: 0, duration: 0.15 }, 1.6)

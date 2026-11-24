@@ -143,7 +143,7 @@
       beard
       :look="-0.6"
       :arm-l="80"
-      mood="stern"
+      mood="neutral"
       :mood-to="['alarmed', 'happy']"
     >
       <template #hand-l>

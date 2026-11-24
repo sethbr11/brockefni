@@ -63,7 +63,7 @@
       hair-color="ink"
       :look="0.4"
       :arm-r="120"
-      mood="stern"
+      mood="neutral"
       mood-to="happy"
     >
       <template #hand-r>

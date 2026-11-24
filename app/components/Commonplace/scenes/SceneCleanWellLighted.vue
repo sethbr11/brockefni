@@ -60,21 +60,35 @@
       shade="metal-2"
     />
 
-    <!-- stacked chairs at the next table -->
-    <g :stroke="c('ink')" stroke-width="7" fill="none" stroke-linecap="round">
+    <!-- the next table, closing up: one chair already upturned on it, another to go -->
+    <Table
+      :x="960"
+      :y="800"
+      :width="170"
+      :cloth="false"
+      :items="false"
+      top="wood"
+    />
+    <g transform="translate(920 606) rotate(180) scale(1.4)">
       <path
-        d="M 960 800 L 960 700 L 1040 700 L 1040 800 M 960 740 L 1040 740 M 1040 700 L 1040 640"
+        :d="CHAIR.frame"
+        fill="none"
+        :stroke="c('ink')"
+        stroke-width="6"
+        stroke-linecap="round"
       />
+      <rect x="-30" y="-52" width="60" height="9" rx="3" :fill="c('wood-2')" />
     </g>
-    <g
-      data-part="chair"
-      :stroke="c('ink')"
-      stroke-width="7"
-      fill="none"
-      stroke-linecap="round"
-    >
-      <path d="M 880 800 L 880 740 L 940 740 L 940 800 M 940 740 L 940 680" />
-    </g>
+    <KitPlace part="chair" :x="1050" :y="800" :scale="1.4">
+      <path
+        :d="CHAIR.frame"
+        fill="none"
+        :stroke="c('ink')"
+        stroke-width="6"
+        stroke-linecap="round"
+      />
+      <rect x="-30" y="-52" width="60" height="9" rx="3" :fill="c('wood-2')" />
+    </KitPlace>
 
     <!-- the old man at his table -->
     <Figure
@@ -125,7 +139,7 @@
     <!-- the two waiters -->
     <Figure
       part="young"
-      :x="1000"
+      :x="1130"
       :y="815"
       :scale="0.78"
       body="coat"
@@ -139,7 +153,7 @@
     />
     <Figure
       part="older"
-      :x="1160"
+      :x="1290"
       :y="815"
       :scale="0.8"
       body="coat"
@@ -167,6 +181,7 @@
 import {
   Backdrop,
   Figure,
+  KitPlace,
   Lamp,
   SceneStage,
   Table,
@@ -176,6 +191,12 @@ import {
 } from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
+
+/** a bentwood café chair, side on, standing on y = 0 (frame strokes; the seat is drawn separately) */
+const CHAIR = {
+  frame:
+    'M -26 0 L -22 -46 M 26 0 L 22 -46 M -26 -50 C -32 -76 -30 -98 -18 -112 C -10 -118 0 -116 2 -108',
+}
 
 const awningStripes = Array.from({ length: 12 }, (_, i) => {
   const x = 150 + i * 80
@@ -190,21 +211,15 @@ function build({ tl, p, establish, flicker, turn, blink }: SceneApi) {
   turn(p('old-man', 'arm-r'), 0.15, 125, 0.3, 'power2.out')
   turn(p('old-man', 'arm-r'), 0.55, 20, 0.25)
 
-  // the young waiter, wanting his bed, stacks a chair
+  // the young waiter, wanting his bed, lifts a chair and turns it up onto the table
+  turn(p('young', 'arm-l'), 0.35, 70, 0.15)
   tl.to(
     p('chair'),
-    {
-      x: 100,
-      y: -120,
-      rotation: 180,
-      transformOrigin: '50% 50%',
-      duration: 0.4,
-      ease: 'power2.inOut',
-    },
-    0.45
+    { x: 1000, y: 606, rotation: 180, duration: 0.45, ease: 'power2.inOut' },
+    0.5
   )
-  turn(p('young', 'arm-l'), 0.45, 120, 0.25)
-  turn(p('young', 'arm-l'), 0.85, 0, 0.2)
+  turn(p('young', 'arm-l'), 0.5, 110, 0.3)
+  turn(p('young', 'arm-l'), 0.95, 0, 0.2)
   blink('older', 0.7)
 
   // the old man rises and walks away with dignity, unsteadily
@@ -225,7 +240,7 @@ function build({ tl, p, establish, flicker, turn, blink }: SceneApi) {
     { x: 270, opacity: 0, duration: 0.6, ease: 'power1.in' },
     1.5
   )
-  tl.to(p('older'), { x: 900, duration: 0.35, ease: 'power1.inOut' }, 1.5)
+  tl.to(p('older'), { x: 880, duration: 0.45, ease: 'power1.inOut' }, 1.4)
   turn(p('older', 'arm-l'), 1.85, 150, 0.3, 'power2.out')
   tl.to(p('light', 'halo'), { opacity: 0, duration: 0.1 }, 2.1)
   tl.to(p('light', 'light'), { opacity: 0.2, duration: 0.1 }, 2.1)
