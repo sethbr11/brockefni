@@ -7,7 +7,18 @@
   <SceneStage :build="build">
     <Backdrop variant="hills" season="autumn" :celestial="[1180, 150]" />
 
-    <!-- far trees at the wood's edge, where both roads disappear -->
+    <!-- the fork: one road in the foreground splitting into two that run off into the wood -->
+    <g :fill="c('paper-2')">
+      <path d="M 620 900 L 980 900 L 860 790 L 760 790 Z" />
+      <path
+        d="M 760 796 L 836 790 C 640 716 380 664 -20 634 L -20 648 C 360 678 620 742 760 796 Z"
+      />
+      <path
+        d="M 784 790 L 860 796 C 1000 742 1240 678 1620 648 L 1620 634 C 1220 664 960 716 784 790 Z"
+      />
+    </g>
+
+    <!-- the wood: far trees standing over both roads as they wind away -->
     <Tree
       v-for="(t, i) in farTrees"
       :key="`f${i}`"
@@ -19,16 +30,6 @@
       :leaves="i % 3 ? 'autumn' : 'autumn-2'"
     />
 
-    <!-- the fork: one road in the foreground splitting into two, narrowing toward the trees -->
-    <g :fill="c('paper-2')">
-      <path d="M 620 900 L 980 900 L 860 790 L 760 790 Z" />
-      <path
-        d="M 760 796 L 836 790 C 690 730 520 686 330 660 L 300 666 C 480 696 640 744 760 796 Z"
-      />
-      <path
-        d="M 784 790 L 860 796 C 980 744 1120 696 1300 666 L 1270 660 C 1080 686 920 730 784 790 Z"
-      />
-    </g>
     <g :fill="c('autumn-2')">
       <ellipse
         cx="470"

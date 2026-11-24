@@ -1,50 +1,24 @@
 <!--
-  Come In — at dusk, at the edge of the woods. Thrush music rises out of the dark among the
-  trees; Frost leans in to listen, almost tempted… then straightens, looks up at the stars, and
-  walks on. He was out for stars: he would not come in.
+  Come In — "As I came to the edge of the woods, / Thrush music — hark!" At dusk Frost walks along
+  the edge of a dark pine wood. From the black opening between the trees a thrush's song drifts
+  out and curls toward him like a call to come in; he takes a step toward the dark… then stops,
+  looks up as the stars come out, and turns away. He was out for stars: he would not come in.
 -->
 <template>
   <SceneStage :build="build">
-    <Backdrop variant="forest" :celestial="[1350, 120]" />
+    <Backdrop variant="hills" :celestial="[520, 130]" />
 
-    <!-- dusk falling over everything -->
+    <!-- dusk falling over the open field -->
     <rect
       data-part="dusk"
       width="1600"
       height="900"
       :fill="c('cloth-d')"
-      opacity="0.25"
+      opacity="0.2"
     />
 
-    <!-- the dark inside the woods -->
-    <path
-      d="M 900 780 C 880 600 960 430 1100 390 C 1240 350 1420 400 1600 380 L 1600 780 Z"
-      :fill="c('ink')"
-      opacity="0.75"
-    />
-    <path
-      d="M 1000 780 L 1010 470 M 1180 780 L 1190 420 M 1380 780 L 1370 430 M 1520 780 L 1530 410"
-      :stroke="c('ink')"
-      stroke-width="24"
-    />
-    <!-- the thrush, barely visible on a bough -->
-    <path
-      d="M 1150 560 L 1320 540"
-      :stroke="c('ink')"
-      stroke-width="10"
-      stroke-linecap="round"
-    />
-    <Bird
-      part="thrush"
-      :x="1240"
-      :y="552"
-      :scale="1.2"
-      color="wood-2"
-      breast="stone-2"
-    />
-
-    <!-- stars coming out -->
-    <g data-part="stars" :fill="c('star')">
+    <!-- stars coming out over the field -->
+    <g data-part="evening-stars" :fill="c('star')">
       <circle
         v-for="(s, i) in stars"
         :key="i"
@@ -54,17 +28,46 @@
       />
     </g>
 
-    <Note part="note-1" :x="1180" :y="490" color="highlight" />
-    <Note part="note-2" :x="1260" :y="470" :scale="0.8" color="highlight" />
-    <Note part="note-3" :x="1210" :y="450" :scale="0.9" color="highlight" />
+    <!-- the woods: a dense pine wall with a jagged top, and a black gap where the path goes in -->
+    <path :d="treeline" :fill="c('green-4')" />
+    <path :d="treeline" :fill="c('ink')" opacity="0.45" />
+    <path
+      d="M 1060 800 L 1060 600 C 1060 520 1170 520 1170 600 L 1170 800 Z"
+      :fill="c('ink')"
+    />
+    <path
+      v-for="(d, i) in frontPines"
+      :key="i"
+      :d="d"
+      :fill="c(i % 2 ? 'green-2' : 'green-4')"
+    />
+    <!-- the thrush on a low bough at the edge of the dark -->
+    <path
+      d="M 1080 590 L 1200 576"
+      :stroke="c('ink')"
+      stroke-width="9"
+      stroke-linecap="round"
+    />
+    <Bird
+      part="thrush"
+      :x="1150"
+      :y="582"
+      :scale="1.1"
+      color="wood"
+      breast="paper"
+    />
+
+    <Note part="note-1" :x="1130" :y="530" :scale="0.9" />
+    <Note part="note-2" :x="1150" :y="540" :scale="0.75" />
+    <Note part="note-3" :x="1120" :y="520" :scale="0.85" />
 
     <Figure
       part="frost"
       v-bind="cast.frost"
-      :x="640"
-      :y="790"
-      :look="1"
-      mood="neutral"
+      :x="560"
+      :y="800"
+      :scale="0.9"
+      :look="0.9"
     />
   </SceneStage>
 </template>
@@ -83,75 +86,103 @@ import {
 
 defineProps<{ period: string; title: string; initial?: string }>()
 
+/** the back of the wood: a jagged line of treetops from x 860 to the right edge */
+const treeline = (() => {
+  let d = 'M 860 800 L 860 420'
+  for (let x = 860, i = 0; x < 1620; x += 56, i++) {
+    const top = 300 + ((i * 47) % 110)
+    d += ` L ${x + 28} ${top} L ${x + 56} ${top + 90}`
+  }
+  return d + ' L 1620 800 Z'
+})()
+
+/** tiered pines in front, leaving the gap at x 1060–1170 clear */
+const pine = (x: number, base: number, h: number) =>
+  `M ${x - 70} ${base} L ${x - 30} ${base - h * 0.5} L ${x - 50} ${base - h * 0.5} ` +
+  `L ${x} ${base - h} L ${x + 50} ${base - h * 0.5} L ${x + 30} ${base - h * 0.5} ` +
+  `L ${x + 70} ${base} Z`
+const frontPines = [
+  pine(900, 806, 380),
+  pine(990, 800, 330),
+  pine(1240, 800, 350),
+  pine(1340, 806, 400),
+  pine(1440, 800, 340),
+  pine(1540, 806, 390),
+]
+
 const stars: [number, number, number][] = [
-  [220, 120, 5],
-  [380, 70, 4],
-  [520, 160, 6],
-  [700, 90, 4],
-  [860, 150, 5],
-  [300, 230, 3.5],
+  [300, 110, 8],
+  [700, 80, 9],
+  [840, 210, 7],
+  [420, 250, 6],
+  [620, 300, 6],
+  [960, 120, 7],
 ]
 
 function build({ tl, p, establish, blink, bob }: SceneApi) {
   const notes = [p('note-1'), p('note-2'), p('note-3')]
   tl.set(notes, { opacity: 0 }, 0)
   tl.set(
-    p('stars') + ' circle',
+    p('evening-stars') + ' circle',
     { opacity: 0, scale: 0, transformOrigin: '50% 50%' },
     0
   )
 
   establish()
   tl.to(p('dusk'), { opacity: 0.45, duration: 2.4, ease: 'power1.in' }, 0)
+  // the sun goes down behind the hills
+  tl.to(p('sun'), { y: '+=260', duration: 2.4, ease: 'power1.in' }, 0)
 
-  // thrush music — hark!
+  // he comes along the edge of the woods
+  tl.from(p('frost'), { x: '-=160', duration: 0.6, ease: 'power1.out' }, 0)
+  bob(p('frost', 'pose'), 0, 0.6, 6, 0.3)
+
+  // thrush music, hark! the song curls out of the dark toward him, beckoning
   tl.to(
     p('thrush', 'head'),
-    { rotation: -18, duration: 0.15, yoyo: true, repeat: 3 },
+    { rotation: -16, duration: 0.12, yoyo: true, repeat: 5 },
     0.4
   )
   notes.forEach((n, i) => {
-    const at = 0.45 + i * 0.25
+    const at = 0.45 + i * 0.22
     tl.to(n, { opacity: 1, duration: 0.15 }, at)
     tl.to(
       n,
       {
-        y: '-=110',
-        x: `-=${60 + i * 40}`,
-        rotation: -15,
+        x: `-=${300 + i * 40}`,
+        y: `-=${40 - i * 30}`,
+        rotation: -20,
         duration: 1.0,
-        ease: 'sine.out',
+        ease: 'sine.inOut',
       },
       at
     )
-    tl.to(n, { opacity: 0, duration: 0.3 }, at + 0.7)
+    tl.to(n, { opacity: 0, duration: 0.3 }, at + 0.75)
   })
 
-  // he leans toward the dark, listening, almost as if to come in
-  tl.to(
-    p('frost', 'pose'),
-    { rotation: 7, duration: 0.6, ease: 'power2.inOut' },
-    0.7
-  )
-  tl.to(p('frost', 'head'), { rotation: 12, duration: 0.5 }, 0.75)
-  blink('frost', 1.2)
+  // he takes a step toward the dark, half-tempted
+  tl.to(p('frost'), { x: '+=70', duration: 0.5, ease: 'power1.inOut' }, 0.85)
+  bob(p('frost', 'pose'), 0.85, 0.5, 5, 0.25)
+  tl.to(p('frost', 'pose'), { rotation: 6, duration: 0.4 }, 1.0)
+  tl.to(p('frost', 'head'), { rotation: 8, duration: 0.4 }, 1.0)
 
-  // but no, he was out for stars
+  // …stops. He was out for stars.
   tl.to(
     p('frost', 'pose'),
-    { rotation: 0, duration: 0.4, ease: 'back.out(1.6)' },
+    { rotation: 0, duration: 0.3, ease: 'back.out(1.6)' },
+    1.5
+  )
+  tl.to(p('frost', 'head'), { rotation: -14, duration: 0.35 }, 1.55)
+  tl.to(p('frost', 'eyes'), { x: -8, y: -10, duration: 0.3 }, 1.55)
+  tl.to(
+    p('evening-stars') + ' circle',
+    { opacity: 1, scale: 1, duration: 0.3, stagger: 0.06, ease: 'back.out(3)' },
     1.6
   )
-  tl.to(p('frost', 'head'), { rotation: -14, duration: 0.35 }, 1.75)
-  tl.to(p('frost', 'eyes'), { x: -6, y: -10, duration: 0.3 }, 1.75)
-  tl.to(
-    p('stars') + ' circle',
-    { opacity: 1, scale: 1, duration: 0.3, stagger: 0.07, ease: 'back.out(3)' },
-    1.8
-  )
+  blink('frost', 1.95)
 
-  // and walks on, away from the woods
-  tl.to(p('frost'), { x: '-=90', duration: 0.6, ease: 'power1.inOut' }, 2.0)
-  bob(p('frost', 'pose'), 2.0, 0.6, 6, 0.3)
+  // and turns away from the woods, back the way he came
+  tl.to(p('frost'), { x: '-=110', duration: 0.6, ease: 'power1.inOut' }, 2.05)
+  bob(p('frost', 'pose'), 2.05, 0.6, 6, 0.3)
 }
 </script>
