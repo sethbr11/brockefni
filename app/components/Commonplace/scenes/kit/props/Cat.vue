@@ -1,6 +1,7 @@
 <!--
   Cat facing right. Anchor = bottom centre (on the ground).
   pose="sit" (default): sitting cat, ~170 tall. Parts: head, eyes, tail.
+  mane: colour role → a lion (sit or rig).
   pose="rig": standing, fully articulated cat (~150 long, ~110 tall at scale 1) driven by
     catRig() from ./catRig.ts — torso, four two-bone legs with IK-pinned paws, contact shadow.
     Parts tweenable directly: head (neck pivot), eyes, pupil (scaleX to dilate), tail (base
@@ -35,6 +36,7 @@
       />
       <g transform="translate(10 -126)">
         <g data-part="head" data-pivot>
+          <path v-if="mane" :d="manePath(0, -36, 66, 90)" :fill="c(mane)" />
           <path
             d="M -44 -30 L -40 -88 L -12 -56 Z M 44 -30 L 40 -88 L 12 -56 Z"
             :fill="c(color)"
@@ -179,6 +181,7 @@
         <circle cx="54" cy="-12" r="22" :fill="c(color)" />
         <g transform="translate(56 -20)">
           <g data-part="head" data-pivot>
+            <path v-if="mane" :d="manePath(16, -24, 40, 60)" :fill="c(mane)" />
             <path d="M 2 -36 L 2 -72 L 24 -52 Z" :fill="c(color)" />
             <path
               d="M 2 -36 L 2 -72 L 24 -52 Z"
@@ -286,14 +289,32 @@ import { c, place, type Placement } from '../util'
 
 const props = withDefaults(
   defineProps<
-    Placement & { color?: string; eye?: string; pose?: 'sit' | 'rig' }
+    Placement & {
+      color?: string
+      eye?: string
+      pose?: 'sit' | 'rig'
+      /** colour role for a lion's mane behind the head (e.g. color="gold" mane="wood") */
+      mane?: string
+    }
   >(),
   {
     color: 'wood-3',
     eye: 'ink',
     pose: 'sit',
+    mane: undefined,
   }
 )
+
+/** shaggy mane: a star of `n` points between radii r and R around (cx, cy) */
+function manePath(cx: number, cy: number, r: number, R: number, n = 14) {
+  let d = ''
+  for (let i = 0; i < n * 2; i++) {
+    const a = (i / (n * 2)) * Math.PI * 2
+    const rad = i % 2 ? r : R
+    d += `${i ? 'L' : 'M'} ${(cx + Math.cos(a) * rad).toFixed(1)} ${(cy + Math.sin(a) * rad).toFixed(1)} `
+  }
+  return d + 'Z'
+}
 
 const rest = solveCat(CAT_STAND)
 const leg = (id: CatLegId) => ({

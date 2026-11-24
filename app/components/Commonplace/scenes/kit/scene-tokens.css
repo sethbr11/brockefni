@@ -64,6 +64,13 @@
   --scene-green-5: #6b8f2e;
   --scene-red: #cc3a2c;
   --scene-highlight: #fffaf0;
+  /* 19th–20th c. additions: snow, autumn foliage, brick */
+  --scene-snow: #f3f6f7;
+  --scene-snow-2: #d3dee6;
+  --scene-autumn: #e5a93a;
+  --scene-autumn-2: #c8612c;
+  --scene-brick: #a8553f;
+  --scene-brick-2: #7c3b2c;
 
   /* paper & text */
   --scene-paper: #f6eacd;
@@ -154,6 +161,12 @@ html.darkmode .cp-scene {
   --scene-green-5: #5c7d28;
   --scene-red: #d8473a;
   --scene-highlight: #f6eedc;
+  --scene-snow: #c3cfd9;
+  --scene-snow-2: #93a3b3;
+  --scene-autumn: #cf9230;
+  --scene-autumn-2: #a84f25;
+  --scene-brick: #6e382b;
+  --scene-brick-2: #4f271e;
 
   --scene-paper: #e3d1aa;
   --scene-paper-2: #b9a079;

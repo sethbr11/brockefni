@@ -169,7 +169,159 @@
           <Fire :x="1050" :y="1760" />
           <Burst :x="1300" :y="1650" />
         </svg>
+        <!-- 19th–20th c. additions (ENGL 2870) -->
+        <svg viewBox="0 0 1600 1500" class="sp-kit-svg">
+          <rect width="1600" height="1500" :fill="c('paper')" />
+          <Figure :x="110" :y="360" :scale="0.8" v-bind="cast.frost" />
+          <Figure
+            :x="290"
+            :y="360"
+            :scale="0.8"
+            v-bind="cast.whitman"
+            mood="happy"
+          />
+          <Figure
+            :x="470"
+            :y="360"
+            :scale="0.8"
+            v-bind="cast.hughes"
+            hat="fedora"
+          />
+          <Figure
+            :x="650"
+            :y="360"
+            :scale="0.8"
+            v-bind="cast.nick"
+            hat="brim"
+          />
+          <Figure :x="800" :y="360" :scale="0.56" v-bind="cast.nickBoy" />
+          <Figure
+            :x="950"
+            :y="360"
+            :scale="0.8"
+            body="coat"
+            robe="ink"
+            legs="ink"
+            hat="veil"
+          />
+          <Figure
+            :x="1120"
+            :y="360"
+            :scale="0.8"
+            body="coat"
+            robe="cloth-b"
+            legs="stone-2"
+            hat="top-hat"
+            beard
+          />
+          <Figure
+            :x="1290"
+            :y="360"
+            :scale="0.8"
+            body="coat"
+            robe="wood-2"
+            legs="ink"
+            hat="bowler"
+          />
+          <Figure
+            :x="1460"
+            :y="360"
+            :scale="0.8"
+            body="coat"
+            robe="cloth-c"
+            legs="wood-2"
+            hat="fur-cap"
+            hair="long"
+            hair-color="metal"
+          />
+          <Figure
+            :x="110"
+            :y="760"
+            :scale="0.8"
+            robe="cloth-d"
+            hair="long"
+            hat="bonnet"
+            mood="happy"
+          />
+          <Cat :x="330" :y="760" :scale="1.5" color="gold" mane="wood" />
+          <Cat
+            :x="560"
+            :y="760"
+            :scale="1.5"
+            pose="rig"
+            color="gold"
+            mane="wood"
+          />
+          <Wolf :x="760" :y="760" color="metal-2" eyes="ink" />
+          <Bird :x="900" :y="760" :scale="1.4" />
+          <Bird :x="1000" :y="700" :scale="1.4" flying color="ink" />
+          <Bird :x="1130" :y="640" kind="gull" />
+          <Lamp :x="1260" :y="760" :scale="0.9" />
+          <Lamp :x="1400" :y="400" :scale="0.8" kind="hanging" />
+          <Lamp :x="1400" :y="760" kind="table" />
+          <Lamp :x="1520" :y="640" kind="lantern" :on="false" />
+          <Tree :x="100" :y="1180" :scale="0.7" kind="birch" />
+          <Tree :x="230" :y="1180" :scale="0.7" kind="birch" season="winter" />
+          <Tree :x="420" :y="1180" :scale="0.6" kind="acacia" />
+          <Tree :x="640" :y="1180" :scale="0.6" kind="round" season="autumn" />
+          <Tree :x="820" :y="1180" :scale="0.6" kind="pine" season="winter" />
+          <Boat :x="1080" :y="1000" :scale="0.8" kind="dinghy">
+            <template #crew>
+              <Figure :x="-40" :y="-8" :scale="0.5" v-bind="cast.nickBoy" />
+            </template>
+          </Boat>
+          <Boat :x="1250" :y="1180" :scale="0.45" kind="ferry" />
+          <Wall :x="320" :y="1440" :scale="0.8" />
+          <Tools :x="680" :y="1440" kind="scythe" :scale="0.8" />
+          <Tools :x="760" :y="1440" kind="rod" :scale="0.8" />
+          <Tools :x="840" :y="1440" kind="rifle" :scale="0.8" />
+          <Tools :x="960" :y="1440" kind="ladder" :scale="0.7" />
+          <Tools :x="1080" :y="1440" kind="handbag" />
+          <Tools :x="1200" :y="1440" kind="cup" />
+          <Tools :x="1400" :y="1440" kind="skillet" />
+          <Particles
+            :x="600"
+            :y="1200"
+            :width="300"
+            :height="120"
+            :count="20"
+            kind="leaf"
+          />
+          <Particles
+            :x="1300"
+            :y="1200"
+            :width="280"
+            :height="120"
+            :count="20"
+            kind="petal"
+          />
+          <Lettering
+            :x="1100"
+            :y="1300"
+            text="I sound my barbaric YAWP"
+            :size="56"
+          />
+        </svg>
         <div class="sp-backdrops">
+          <svg
+            v-for="(b, i) in modernBackdrops"
+            :key="`m${i}`"
+            viewBox="0 0 1600 900"
+          >
+            <Backdrop v-bind="b" />
+            <Particles v-if="b.season === 'winter'" kind="snow" />
+            <text
+              x="40"
+              y="70"
+              font-size="48"
+              :fill="c('highlight')"
+              stroke-width="8"
+              :stroke="c('ink')"
+              paint-order="stroke"
+            >
+              {{ b.variant }} {{ b.season ?? '' }} {{ b.wall ?? '' }}
+            </text>
+          </svg>
           <svg v-for="v in backdrops" :key="v" viewBox="0 0 1600 900">
             <Backdrop :variant="v" />
             <text
@@ -236,6 +388,8 @@ import {
   Apple,
   Axe,
   Backdrop,
+  Bird,
+  Boat,
   Book,
   Burst,
   Candle,
@@ -245,8 +399,11 @@ import {
   Fire,
   Goblet,
   Horse,
+  Lamp,
+  Lettering,
   Monster,
   Mouse,
+  Particles,
   Quill,
   Ring,
   Rood,
@@ -257,9 +414,13 @@ import {
   Ship,
   Sword,
   Table,
+  Tools,
   Tree,
+  Wall,
   c,
+  cast,
 } from '@/components/Commonplace/scenes/kit'
+import Wolf from '@/components/Commonplace/scenes/kit/props/Wolf.vue'
 import '@/components/Commonplace/scenes/kit/scene-tokens.css'
 
 definePageMeta({ layout: false })
@@ -298,6 +459,28 @@ const backdrops = [
   'garden',
   'parchment',
 ] as const
+const modernBackdrops: {
+  variant:
+    | 'city'
+    | 'river'
+    | 'mountains'
+    | 'savanna'
+    | 'parlor'
+    | 'forest'
+    | 'hills'
+  season?: 'autumn' | 'winter'
+  wall?: string
+}[] = [
+  { variant: 'city' },
+  { variant: 'river' },
+  { variant: 'mountains' },
+  { variant: 'savanna' },
+  { variant: 'parlor' },
+  { variant: 'parlor', wall: 'red' },
+  { variant: 'forest', season: 'autumn' },
+  { variant: 'forest', season: 'winter' },
+  { variant: 'hills', season: 'winter' },
+]
 const nightBackdrops = [
   'hills',
   'sea',

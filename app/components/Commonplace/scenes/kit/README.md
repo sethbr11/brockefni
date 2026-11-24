@@ -27,14 +27,15 @@ Flat-vector, Crash-Course-ish: bold shapes, limited palette, confident eased mot
 Color props take a **role name**; it renders as `var(--scene-<role>)` (defined in `scene-tokens.css`,
 with a night version under `html.darkmode`). In custom shapes use `:fill="c('gold')"`.
 
-| group       | roles                                                                                                                                                                        |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| sky & light | `sky` `sky-2` `night` `night-2` `moon` `star` `sun` `glow` `glow-2`                                                                                                          |
-| landscape   | `far` `mid` `near` `ground` `water` `water-2` `foam`                                                                                                                         |
-| materials   | `wood` `wood-2` `wood-3` `stone` `stone-2` `stone-3` `metal` `metal-2` `gold` `gold-2`                                                                                       |
-| people      | `ink` (outlines, eyes, silhouettes) `skin` `skin-2` `hair` `cloth-a` (red) `cloth-b` (blue) `cloth-c` (linen) `cloth-d` (purple) `green` `green-2` `red` `highlight` (white) |
-| paper       | `paper` `paper-2` `paper-ink` `text`                                                                                                                                         |
-| period      | `period` (the current work's tint: OE deep red, ME lapis, EM verdigris, Restoration ochre)                                                                                   |
+| group          | roles                                                                                                                                                                                                                                          |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| sky & light    | `sky` `sky-2` `night` `night-2` `moon` `star` `sun` `glow` `glow-2`                                                                                                                                                                            |
+| landscape      | `far` `mid` `near` `ground` `water` `water-2` `foam`                                                                                                                                                                                           |
+| materials      | `wood` `wood-2` `wood-3` `stone` `stone-2` `stone-3` `metal` `metal-2` `gold` `gold-2`                                                                                                                                                         |
+| people         | `ink` (outlines, eyes, silhouettes) `skin` `skin-2` `skin-3` `skin-4` (+ `skin-3-shade` `skin-4-shade` for `skin2`) `hair` `cloth-a` (red) `cloth-b` (blue) `cloth-c` (linen) `cloth-d` (purple) `green` … `green-5` `red` `highlight` (white) |
+| seasons & town | `snow` `snow-2` `autumn` `autumn-2` (gold / rust leaves) `brick` `brick-2`                                                                                                                                                                     |
+| paper          | `paper` `paper-2` `paper-ink` `text`                                                                                                                                                                                                           |
+| period         | `period` (the current work's tint: OE deep red, ME lapis, EM verdigris, Restoration ochre)                                                                                                                                                     |
 
 ## Primitives
 
@@ -49,7 +50,12 @@ All import from `./kit`: `import { SceneStage, Backdrop, Figure, Sword, c, type 
 
 (`Backdrop.vue` only dispatches; each variant lives in `backdrops/` — `MeadHall`, `CastleHall`, `Chapel`, `Study`, `Parchment`, and `Outdoor` for hills / night-sky / sea / forest / garden.)
 
-`variant`: `mead-hall` · `castle-hall` · `night-sky` · `hills` · `sea` · `forest` · `chapel` · `study` · `stable` · `garden` · `parchment`.
+`variant`: `mead-hall` · `castle-hall` · `night-sky` · `hills` · `sea` · `forest` · `chapel` · `study` · `stable` · `garden` · `parchment`,
+and for the 19th–20th c.: `city` (brick townhouses on a pavement, floor 780; windows light up at night) · `river` (near bank 840,
+wade at ~760; parts `river` `ripples`) · `mountains` (granite + snowcaps, ~780) · `savanna` (~780) · `parlor` (interior, floor 760:
+`wall` / `curtain` colour roles, `parlorWindow` `right`/`left`/`none`; the pane is x 1080–1340, y 170–470 when on the right).
+**`season`** (outdoor variants): `summer` (default) · `autumn` (gold leaves; the forest turns broadleaf) · `winter` (snowy ground,
+snow on the pines; add `<Particles kind="snow">` + `fall()` for falling snow).
 **`time`**: `'auto'` (default) · `'day'` · `'night'` — which sky the backdrop (and the windows / doorway / chapel glass in it) shows.
 `'auto'` draws **both** a sunny day and a moonlit night version and CSS shows one: day in light mode, night under
 `html.darkmode` (see "Time of day" below). `'day'` / `'night'` pin it for stories that need a specific hour
@@ -73,8 +79,10 @@ Pure CSS, no JS: `scene-tokens.css` hides `.cp-night` in light mode and `.cp-day
 
 (Headwear, face and arms are split out into `figure/`: `FigureHeadwear`, `FigureFace`, `FigureArm`.)
 
-- `body`: `robe` | `tunic` (shows `legs`). Colors: `skin` `skin2` (neck; set it when recolouring skin) `robe` `sleeve` `trim` `legs` `hairColor` `beardColor` `hatColor` `wingColor` `ornament` (gold-work down the front + cuffs).
-- `hair`: `short` | `long` | `bald` · `beard`: `true` | `'long'` · `hat`: `none` `crown` `helmet` `hood` `wimple` `hat` `cap`
+- `body`: `robe` | `tunic` (shows `legs`) | `coat` (19th–20th c. coat over trousers: `robe` = coat, `legs` = trousers, `shirt` = the V under the lapels, `trim` = tie; ink tie by default). Colors: `skin` `skin2` (neck; set it when recolouring skin) `robe` `sleeve` `trim` `legs` `hairColor` `beardColor` `hatColor` `wingColor` `ornament` (gold-work down the front + cuffs).
+- `hair`: `short` | `long` | `bald` · `beard`: `true` | `'long'` · `hat`: `none` `crown` `helmet` `hood` `wimple` `hat` (Puritan, gold band) `cap`,
+  and `top-hat` `bowler` `fedora` `brim` (wide farm / safari hat) `fur-cap` (ear flaps) `bonnet` `veil` (top hat + black crape over the face; part `veil`)
+- **Recurring characters** (`cast` from `./kit`): `<Figure v-bind="cast.frost" …/>` — `frost`, `whitman`, `nick`, `nickBoy`, `hughes`. Same costume in every scene.
 - `cape` / `belt`: `true` or a role · `wings` · `arms` (default true)
 - `armL` / `armR`: static degrees. **arm-r: negative raises** (-90 straight out, -180 overhead);
   **arm-l: positive raises**. `tilt` (head), `lean` (body), `look` (-1…1 eyes), `mood`: `neutral` `happy` `stern` `alarmed` `sad`, `eyes`: `open` | `closed`
@@ -95,32 +103,39 @@ Parts: `pose` `head` `eyes` `jaw` `arm-l` `arm-r`.
 
 ### Props (`kit/props/`)
 
-| prop        | anchor                                   | key props                                                                                           | parts                                                    |
-| ----------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `Sword`     | grip                                     | `blade` `hilt`                                                                                      | `glint`                                                  |
-| `Axe`       | grip (low on haft), blade up, edge right | `haft` `blade`                                                                                      | —                                                        |
-| `Book`      | bottom centre                            | `cover`, `open`                                                                                     | `pages`                                                  |
-| `Rood`      | foot of cross (~420 tall)                | `color`, `glow` (rays + gems)                                                                       | `rays` `gems`                                            |
-| `Tree`      | base                                     | `kind` `round`/`pine`/`bare`/`apple`, `leaves` `trunk` `fruit`                                      | `canopy` `apples`                                        |
-| `Cat`       | bottom centre, faces right               | `color` `eye`                                                                                       | `head` `eyes` `tail`                                     |
-| `Mouse`     | bottom centre, faces right               | `color`                                                                                             | `tail`                                                   |
-| `Rooster`   | feet, faces right                        | `color`                                                                                             | `head` `tail`                                            |
-| `Ship`      | waterline centre, faces right            | `hull` `sail` `stripe`                                                                              | `hull` `sail`                                            |
-| `Candle`    | base                                     | `h` `wax` `holder`                                                                                  | `flame` `halo`                                           |
-| `Celestial` | centre of the disc                       | `time` `auto`/`day`/`night` (sun ⇄ moon, CSS-swapped)                                               | `sun` `moon`                                             |
-| `Fire`      | base                                     | `logs`                                                                                              | `flame` `glow`                                           |
-| `Scroll`    | top roller                               | `width` `length` `paper` `roller` `sonnet` (14 lines: 3 quatrains + indented couplet; length ≈ 404) | `paper` (scaleY to unroll) `roller-b` `lines`            |
-| `Quill`     | nib tip                                  | `color`                                                                                             | —                                                        |
-| `Apple`     | centre                                   | `color` `leaf` `bitten`                                                                             | —                                                        |
-| `Serpent`   | tail end, head right                     | `color` `pattern`                                                                                   | `body` `head` `tongue`                                   |
-| `Ring`      | centre                                   | `color` `gem`                                                                                       | `glint`                                                  |
-| `Shield`    | centre                                   | `shape` `round`/`heater`, `color`, `emblem` `boss`/`pentangle`/`cross`/`none`, `mark`               | —                                                        |
-| `Claw`      | wrist, talons right                      | `color` `talon` `arm` (forearm length, trails left)                                                 | `fingers`                                                |
-| `Horse`     | ground under body, faces right           | `coat` `mane` `saddle` `braid` (gold thread in mane + tail tie)                                     | `body` `head` `tail` `leg-fl` `leg-fr` `leg-bl` `leg-br` |
-| `Table`     | floor centre (top at y -130)             | `width` `cloth` (role or false) `top` `items`                                                       | —                                                        |
-| `Goblet`    | base                                     | `color`                                                                                             | —                                                        |
-| `Burst`     | centre                                   | `color`                                                                                             | — (`pop` it, then fade)                                  |
-| `KitPlace`  | —                                        | plain group with placement props (`part`, `x`, `y`…) — group a rider + horse, etc.                  | —                                                        |
+| prop        | anchor                                   | key props                                                                                           | parts                                                     |
+| ----------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `Sword`     | grip                                     | `blade` `hilt`                                                                                      | `glint`                                                   |
+| `Axe`       | grip (low on haft), blade up, edge right | `haft` `blade`                                                                                      | —                                                         |
+| `Book`      | bottom centre                            | `cover`, `open`                                                                                     | `pages`                                                   |
+| `Rood`      | foot of cross (~420 tall)                | `color`, `glow` (rays + gems)                                                                       | `rays` `gems`                                             |
+| `Tree`      | base                                     | `kind` `round`/`pine`/`bare`/`apple`/`birch`/`acacia`, `leaves` `trunk` `fruit`, `season`           | `canopy` `apples`; birch: `trunk` `trunk-top` (bend both) |
+| `Cat`       | bottom centre, faces right               | `color` `eye` `pose` `mane` (→ lion)                                                                | `head` `eyes` `tail`                                      |
+| `Mouse`     | bottom centre, faces right               | `color`                                                                                             | `tail`                                                    |
+| `Rooster`   | feet, faces right                        | `color`                                                                                             | `head` `tail`                                             |
+| `Ship`      | waterline centre, faces right            | `hull` `sail` `stripe`                                                                              | `hull` `sail`                                             |
+| `Candle`    | base                                     | `h` `wax` `holder`                                                                                  | `flame` `halo`                                            |
+| `Celestial` | centre of the disc                       | `time` `auto`/`day`/`night` (sun ⇄ moon, CSS-swapped)                                               | `sun` `moon`                                              |
+| `Fire`      | base                                     | `logs`                                                                                              | `flame` `glow`                                            |
+| `Scroll`    | top roller                               | `width` `length` `paper` `roller` `sonnet` (14 lines: 3 quatrains + indented couplet; length ≈ 404) | `paper` (scaleY to unroll) `roller-b` `lines`             |
+| `Quill`     | nib tip                                  | `color`                                                                                             | —                                                         |
+| `Apple`     | centre                                   | `color` `leaf` `bitten`                                                                             | —                                                         |
+| `Serpent`   | tail end, head right                     | `color` `pattern`                                                                                   | `body` `head` `tongue`                                    |
+| `Ring`      | centre                                   | `color` `gem`                                                                                       | `glint`                                                   |
+| `Shield`    | centre                                   | `shape` `round`/`heater`, `color`, `emblem` `boss`/`pentangle`/`cross`/`none`, `mark`               | —                                                         |
+| `Claw`      | wrist, talons right                      | `color` `talon` `arm` (forearm length, trails left)                                                 | `fingers`                                                 |
+| `Horse`     | ground under body, faces right           | `coat` `mane` `saddle` `braid` (gold thread in mane + tail tie)                                     | `body` `head` `tail` `leg-fl` `leg-fr` `leg-bl` `leg-br`  |
+| `Table`     | floor centre (top at y -130)             | `width` `cloth` (role or false) `top` `items`                                                       | —                                                         |
+| `Goblet`    | base                                     | `color`                                                                                             | —                                                         |
+| `Burst`     | centre                                   | `color`                                                                                             | — (`pop` it, then fade)                                   |
+| `Boat`      | waterline centre, faces right            | `kind` `dinghy`/`ferry`, `hull` `stripe`; slot `#crew` (behind the gunwale / rail)                  | `hull` `oar-l` `oar-r` (dinghy) `smoke` `wheel` (ferry)   |
+| `Bird`      | feet (songbird) / body (gull)            | `kind` `songbird`/`gull`, `color` `breast` `flying`                                                 | `head` `wing-l` `wing-r`                                  |
+| `Lamp`      | post foot / ceiling / base / handle      | `kind` `street`/`hanging`/`table`/`lantern`, `on` `color` `shade`                                   | `halo` `light`                                            |
+| `Wall`      | bottom centre                            | dry-stone wall: `width` `rows` `seed`                                                               | `stone-0…N` (top row last)                                |
+| `Tools`     | grip (upright) / foot / base             | `kind` `scythe`/`rod`/`rifle`/`ladder`/`handbag`/`cup`/`skillet`, `color`                           | `line` (rod) `steam` (cup) `smoke` (skillet)              |
+| `Particles` | top-left of the field (default 0, 0)     | `kind` `snow`/`leaf`/`petal`, `count` `width` `height` `seed` `color` `color2`                      | `drift` — loop it with `fall()`                           |
+| `Lettering` | baseline of the first line               | kinetic type: `text` (`\n` = new line), `size` `color` `stroke` `align` `italic` `weight`           | `word-0…N` (centre pivot), `line-0…N`                     |
+| `KitPlace`  | —                                        | plain group with placement props (`part`, `x`, `y`…) — group a rider + horse, etc.                  | —                                                         |
 
 ## Timeline API (`build(api)`)
 
@@ -132,7 +147,8 @@ Parts: `pose` `head` `eyes` `jaw` `arm-l` `arm-r`.
 - `blink(figurePart, at)`, `shake(at, strength)`, `zoom(at, scale, dur, focus?)`
 - `draw(sel, at, dur)` — stroke drawing; give the path `pathLength="1"` (for `<text>` pass a length, e.g. 2000).
 - Ambient loops — **omit `dur` and they run to the end and never delay the title card**:
-  `flicker(sel, at)` (flames), `bob(sel, at, dur?, amount, period)`, `sway(sel, at, dur?, degrees, period)`.
+  `flicker(sel, at)` (flames), `bob(sel, at, dur?, amount, period)`, `sway(sel, at, dur?, degrees, period)`,
+  `fall(particlesPart, at, dur?, period = 4)` (snow / leaves / petals drifting down, seamless).
 - Raw GSAP is fine too: `tl.to(p('door'), { scaleX: 0.1, duration: 0.3, ease: 'power4.out' }, 0.6)`.
   Initial states: `tl.set(sel, {...}, 0)` or `tl.from(...)`. **Never use `repeat: -1`.**
 

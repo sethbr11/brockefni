@@ -59,7 +59,7 @@
     d="M -72 -46 C -76 -130 -38 -146 0 -146 C 38 -146 76 -130 72 -46 L 58 -54 C 58 -110 30 -124 0 -124 C -30 -124 -58 -110 -58 -54 Z"
     :fill="col(hatColor ?? 'cloth-d')"
   />
-  <g v-if="hat === 'hat'">
+  <g v-if="hat === 'hat' || hat === 'top-hat' || hat === 'veil'">
     <path
       d="M -42 -112 L -36 -196 Q -36 -204 -28 -204 L 28 -204 Q 36 -204 36 -196 L 42 -112 Z"
       :fill="col(hatColor ?? 'ink')"
@@ -69,10 +69,117 @@
       y="-136"
       width="84"
       height="16"
-      :fill="col('gold')"
-      opacity="0.9"
+      :fill="col(hat === 'hat' ? 'gold' : 'metal-2')"
+      :opacity="hat === 'hat' ? 0.9 : 0.45"
     />
     <ellipse cx="0" cy="-112" rx="88" ry="15" :fill="col(hatColor ?? 'ink')" />
+  </g>
+  <!-- Hooper's black veil: a top hat with crape hanging over the whole face (part 'veil') -->
+  <g v-if="hat === 'veil'" data-part="veil">
+    <path
+      d="M -62 -112 L 62 -112 L 68 24 Q 0 36 -68 24 Z"
+      :fill="col('ink')"
+      opacity="0.94"
+    />
+    <path
+      d="M -30 -108 L -34 22 M 6 -108 L 4 30 M 40 -108 L 44 24"
+      :stroke="col('highlight')"
+      stroke-width="3"
+      opacity="0.08"
+    />
+  </g>
+  <g v-if="hat === 'bowler'">
+    <path
+      d="M -50 -106 C -54 -172 54 -172 50 -106 Z"
+      :fill="col(hatColor ?? 'ink')"
+    />
+    <rect
+      x="-50"
+      y="-120"
+      width="100"
+      height="10"
+      :fill="col('ink')"
+      opacity="0.3"
+    />
+    <ellipse cx="0" cy="-106" rx="70" ry="11" :fill="col(hatColor ?? 'ink')" />
+  </g>
+  <g v-if="hat === 'fedora'">
+    <path
+      d="M -50 -110 C -50 -150 -42 -170 -16 -168 L 0 -156 L 16 -168 C 42 -170 50 -150 50 -110 Z"
+      :fill="col(hatColor ?? 'metal-2')"
+    />
+    <rect
+      x="-50"
+      y="-128"
+      width="100"
+      height="14"
+      :fill="col('ink')"
+      opacity="0.4"
+    />
+    <path
+      d="M -94 -104 Q -60 -122 0 -118 Q 60 -122 94 -110 Q 60 -96 0 -100 Q -60 -96 -94 -104 Z"
+      :fill="col(hatColor ?? 'metal-2')"
+    />
+  </g>
+  <g v-if="hat === 'brim'">
+    <path
+      d="M -46 -110 C -48 -164 48 -164 46 -110 Z"
+      :fill="col(hatColor ?? 'wood-3')"
+    />
+    <rect
+      x="-46"
+      y="-124"
+      width="92"
+      height="12"
+      :fill="col('ink')"
+      opacity="0.3"
+    />
+    <ellipse
+      cx="0"
+      cy="-110"
+      rx="112"
+      ry="16"
+      :fill="col(hatColor ?? 'wood-3')"
+    />
+    <ellipse
+      cx="0"
+      cy="-106"
+      rx="112"
+      ry="10"
+      :fill="col('ink')"
+      opacity="0.12"
+    />
+  </g>
+  <g v-if="hat === 'fur-cap'">
+    <path
+      d="M -60 -88 C -64 -60 -62 -36 -50 -18 L -36 -24 C -44 -44 -44 -66 -42 -88 Z M 60 -88 C 64 -60 62 -36 50 -18 L 36 -24 C 44 -44 44 -66 42 -88 Z"
+      :fill="col(hatColor ?? 'wood')"
+    />
+    <path
+      d="M -60 -92 C -64 -150 64 -150 60 -92 Z"
+      :fill="col(hatColor ?? 'wood')"
+    />
+    <path
+      d="M -66 -84 Q -58 -100 -44 -92 Q -32 -104 -18 -94 Q -6 -106 8 -94 Q 22 -104 34 -92 Q 48 -102 58 -90 Q 70 -96 66 -82 Q 0 -70 -66 -84 Z"
+      :fill="col('wood-3')"
+    />
+  </g>
+  <g v-if="hat === 'bonnet'">
+    <path
+      d="M -72 -36 C -84 -140 -40 -154 0 -154 C 44 -154 86 -136 80 -44 L 64 -52 C 64 -110 36 -130 0 -130 C -34 -130 -58 -112 -58 -46 Z"
+      :fill="col(hatColor ?? 'cloth-c')"
+    />
+    <path
+      d="M -58 -52 Q 0 58 58 -52"
+      fill="none"
+      :stroke="col('cloth-a')"
+      stroke-width="7"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 0 2 l -18 -10 l 0 22 Z M 0 2 l 18 -10 l 0 22 Z"
+      :fill="col('cloth-a')"
+    />
   </g>
   <g v-if="hat === 'cap'">
     <ellipse
@@ -102,6 +209,13 @@ export type Hat =
   | 'wimple'
   | 'hat'
   | 'cap'
+  | 'top-hat'
+  | 'bowler'
+  | 'fedora'
+  | 'brim'
+  | 'fur-cap'
+  | 'bonnet'
+  | 'veil'
 
 const props = defineProps<{
   hat: Hat

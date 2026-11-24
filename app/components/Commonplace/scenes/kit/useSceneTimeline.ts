@@ -104,6 +104,17 @@ export interface SceneApi {
     degrees?: number,
     period?: number
   ) => gsap.core.Timeline
+  /**
+   * falling snow / leaves / petals: loops a <Particles> field's inner `drift` group downward,
+   * one field height (default 900) every `period` seconds, from `at` (for `dur`, or to the end)
+   */
+  fall: (
+    t: Target,
+    at: Pos,
+    dur?: number,
+    period?: number,
+    height?: number
+  ) => gsap.core.Timeline
   /** rotate a pivot part (arm/head/pose/leg) to an absolute angle */
   turn: (
     t: Target,
@@ -294,6 +305,22 @@ function makeApi(
         }
       )
       if (dur === undefined) ambient.push({ tween, step })
+      return tl.add(tween, at)
+    },
+    fall(t, at, dur, period = 4, height = 900) {
+      const drift = typeof t === 'string' ? `${t} ${sel('drift')}` : t
+      if (!has(drift)) return tl
+      const tween = gsap.fromTo(
+        q(drift),
+        { y: 0 },
+        {
+          y: height,
+          duration: period,
+          ease: 'none',
+          repeat: Math.max(1, Math.round((dur ?? 60) / period) - 1),
+        }
+      )
+      if (dur === undefined) ambient.push({ tween, step: period })
       return tl.add(tween, at)
     },
     turn(t, at, rotation, dur = 0.35, ease = 'power2.inOut') {

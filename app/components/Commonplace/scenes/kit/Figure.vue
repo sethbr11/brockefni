@@ -87,8 +87,8 @@
           :fill="col(hatColor ?? 'cloth-d')"
         />
 
-        <!-- legs (tunic) -->
-        <g v-if="body === 'tunic'">
+        <!-- legs (tunic, coat) -->
+        <g v-if="body !== 'robe'">
           <rect
             x="-36"
             y="-92"
@@ -111,12 +111,43 @@
         <!-- body -->
         <path :d="bodyPath" :fill="col(robe)" />
         <path :d="shadePath" :fill="col('ink')" opacity="0.14" />
-        <path :d="hemPath" :fill="col(trim)" />
-        <path d="M -26 -205 Q 0 -176 26 -205 Z" :fill="col(trim)" />
+        <template v-if="body === 'coat'">
+          <!-- shirt, tie, lapels, buttons, front opening -->
+          <path d="M -26 -205 L 0 -150 L 26 -205 Z" :fill="col(shirt)" />
+          <path
+            d="M -8 -201 L 8 -201 L 5 -160 L 0 -150 L -5 -160 Z"
+            :fill="col(trimCol)"
+          />
+          <path
+            d="M -30 -205 L 0 -150 L -12 -176 Z M 30 -205 L 0 -150 L 12 -176 Z"
+            :fill="col('ink')"
+            opacity="0.18"
+          />
+          <path
+            d="M 0 -150 L 0 -70 M -9 -60 L 0 -74 L 9 -60"
+            fill="none"
+            :stroke="col('ink')"
+            stroke-width="3"
+            opacity="0.25"
+          />
+          <circle
+            v-for="y in [-136, -114, -92]"
+            :key="y"
+            cx="9"
+            :cy="y"
+            r="4"
+            :fill="col('ink')"
+            opacity="0.35"
+          />
+        </template>
+        <template v-else>
+          <path :d="hemPath" :fill="col(trimCol)" />
+          <path d="M -26 -205 Q 0 -176 26 -205 Z" :fill="col(trimCol)" />
+        </template>
         <rect
           v-if="belt"
           x="-71"
-          :y="body === 'tunic' ? -128 : -116"
+          :y="body === 'robe' ? -116 : -128"
           width="142"
           height="14"
           :fill="col(belt === true ? 'wood-2' : belt)"
@@ -266,8 +297,13 @@ import { place, type Placement } from './util'
 const props = withDefaults(
   defineProps<
     Placement & {
-      /** 'robe' (long, to the floor) or 'tunic' (knee-length, shows legs) */
-      body?: 'robe' | 'tunic'
+      /**
+       * 'robe' (long, to the floor), 'tunic' (knee-length, shows legs) or 'coat' (19th–20th c.:
+       * coat over trousers, with shirt, tie (`trim`) and lapels; `robe` colours the coat, `legs` the trousers)
+       */
+      body?: 'robe' | 'tunic' | 'coat'
+      /** coat only: the shirt showing in the V of the lapels (default 'highlight') */
+      shirt?: string
       /** color roles */
       skin?: string
       /** neck / shading tone (default 'skin-2'); set it when you recolour `skin` */
@@ -319,7 +355,8 @@ const props = withDefaults(
     ornament: undefined,
     robe: 'cloth-a',
     sleeve: undefined,
-    trim: 'gold',
+    trim: undefined,
+    shirt: 'highlight',
     legs: 'wood-2',
     hairColor: 'hair',
     beardColor: undefined,
@@ -345,16 +382,31 @@ const props = withDefaults(
 )
 
 const col = useCol(props)
+/** gold trim on robes and tunics; an ink tie on coats */
+const trimCol = computed(
+  () => props.trim ?? (props.body === 'coat' ? 'ink' : 'gold')
+)
+
+/** coat: knee-length, shows legs below like a tunic but a little longer */
+const COAT = {
+  body: 'M -46 -205 C -62 -205 -66 -192 -67 -178 L -74 -72 Q -74 -62 -64 -62 L 64 -62 Q 74 -62 74 -72 L 67 -178 C 66 -192 62 -205 46 -205 Z',
+  shade:
+    'M 22 -205 L 46 -205 C 62 -205 66 -192 67 -178 L 74 -72 Q 74 -62 64 -62 L 34 -62 Z',
+}
 
 const bodyPath = computed(() =>
-  props.body === 'tunic'
-    ? 'M -46 -205 C -62 -205 -66 -192 -67 -178 L -76 -96 Q -76 -84 -64 -84 L 64 -84 Q 76 -84 76 -96 L 67 -178 C 66 -192 62 -205 46 -205 Z'
-    : 'M -46 -205 C -62 -205 -66 -192 -67 -178 L -80 -8 Q -80 0 -72 0 L 72 0 Q 80 0 80 -8 L 67 -178 C 66 -192 62 -205 46 -205 Z'
+  props.body === 'coat'
+    ? COAT.body
+    : props.body === 'tunic'
+      ? 'M -46 -205 C -62 -205 -66 -192 -67 -178 L -76 -96 Q -76 -84 -64 -84 L 64 -84 Q 76 -84 76 -96 L 67 -178 C 66 -192 62 -205 46 -205 Z'
+      : 'M -46 -205 C -62 -205 -66 -192 -67 -178 L -80 -8 Q -80 0 -72 0 L 72 0 Q 80 0 80 -8 L 67 -178 C 66 -192 62 -205 46 -205 Z'
 )
 const shadePath = computed(() =>
-  props.body === 'tunic'
-    ? 'M 22 -205 L 46 -205 C 62 -205 66 -192 67 -178 L 76 -96 Q 76 -84 64 -84 L 34 -84 Z'
-    : 'M 22 -205 L 46 -205 C 62 -205 66 -192 67 -178 L 80 -8 Q 80 0 72 0 L 34 0 Z'
+  props.body === 'coat'
+    ? COAT.shade
+    : props.body === 'tunic'
+      ? 'M 22 -205 L 46 -205 C 62 -205 66 -192 67 -178 L 76 -96 Q 76 -84 64 -84 L 34 -84 Z'
+      : 'M 22 -205 L 46 -205 C 62 -205 66 -192 67 -178 L 80 -8 Q 80 0 72 0 L 34 0 Z'
 )
 const hemPath = computed(() =>
   props.body === 'tunic'
