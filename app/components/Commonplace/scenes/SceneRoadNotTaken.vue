@@ -5,7 +5,12 @@
 -->
 <template>
   <SceneStage :build="build">
-    <Backdrop variant="hills" season="autumn" :celestial="[1180, 150]" />
+    <Backdrop
+      variant="hills"
+      time="day"
+      season="autumn"
+      :celestial="[1180, 150]"
+    />
 
     <!-- the fork: one road in the foreground splitting into two that run off into the wood -->
     <g :fill="c('paper-2')">

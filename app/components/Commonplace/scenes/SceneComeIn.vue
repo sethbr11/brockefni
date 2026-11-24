@@ -6,7 +6,7 @@
 -->
 <template>
   <SceneStage :build="build">
-    <Backdrop variant="hills" :celestial="[520, 130]" />
+    <Backdrop variant="hills" time="day" :celestial="[520, 130]" />
 
     <!-- dusk falling over the open field -->
     <rect

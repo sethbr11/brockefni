@@ -5,7 +5,7 @@
 -->
 <template>
   <SceneStage :build="build">
-    <Backdrop variant="hills" :celestial="[1460, 140]" />
+    <Backdrop variant="hills" time="day" :celestial="[1460, 140]" />
 
     <!-- the road, going up -->
     <path

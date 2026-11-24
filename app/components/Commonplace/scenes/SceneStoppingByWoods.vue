@@ -29,18 +29,28 @@
         mane="ink"
         :saddle="false"
       />
-      <!-- collar and harness bells -->
-      <g data-part="bells" data-pivot transform="translate(1062 562)">
-        <path
-          d="M -34 -16 C -10 6 20 8 40 -6"
-          fill="none"
-          :stroke="c('cloth-a')"
-          stroke-width="12"
-          stroke-linecap="round"
-        />
-        <circle cx="-14" cy="6" r="9" :fill="c('gold')" />
-        <circle cx="6" cy="10" r="9" :fill="c('gold')" />
-        <circle cx="26" cy="4" r="9" :fill="c('gold')" />
+      <!-- collar and harness bells, drawn in the horse's neck coordinates (pivot = neck base)
+           so they turn with the head when it shakes -->
+      <g data-part="bells" data-pivot transform="translate(1057.5 620)">
+        <g transform="scale(0.75)">
+          <path
+            d="M -38 12 C -10 22 30 14 62 -6"
+            fill="none"
+            :stroke="c('wood-2')"
+            stroke-width="22"
+            stroke-linecap="round"
+          />
+          <path
+            d="M -36 16 C -10 26 30 18 60 0"
+            fill="none"
+            :stroke="c('cloth-a')"
+            stroke-width="9"
+            stroke-linecap="round"
+          />
+          <circle cx="-12" cy="34" r="10" :fill="c('gold')" />
+          <circle cx="12" cy="34" r="10" :fill="c('gold')" />
+          <circle cx="36" cy="24" r="10" :fill="c('gold')" />
+        </g>
       </g>
 
       <!-- Frost in the sleigh, lap robe over his knees -->
@@ -58,7 +68,7 @@
       <!-- reins -->
       <path
         data-part="reins"
-        d="M 640 650 Q 860 690 1080 560"
+        d="M 640 650 Q 900 700 1172 572"
         fill="none"
         :stroke="c('ink')"
         stroke-width="4"
@@ -94,9 +104,9 @@
       stroke-linecap="round"
       fill="none"
     >
-      <path d="M 1110 520 L 1150 500" pathLength="1" />
-      <path d="M 1120 560 L 1166 560" pathLength="1" />
-      <path d="M 1110 600 L 1150 620" pathLength="1" />
+      <path d="M 1110 620 L 1146 606" pathLength="1" />
+      <path d="M 1116 648 L 1158 648" pathLength="1" />
+      <path d="M 1110 676 L 1146 690" pathLength="1" />
     </g>
 
     <Particles part="snow" kind="snow" :count="90" />

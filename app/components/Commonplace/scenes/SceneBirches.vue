@@ -5,7 +5,7 @@
 -->
 <template>
   <SceneStage :build="build">
-    <Backdrop variant="hills" :celestial="[1300, 150]" />
+    <Backdrop variant="hills" time="day" :celestial="[1300, 150]" />
 
     <!-- darker, straighter trees, and birches the ice-storms bent -->
     <Tree kind="pine" :x="330" :y="730" :scale="0.75" leaves="green-4" />

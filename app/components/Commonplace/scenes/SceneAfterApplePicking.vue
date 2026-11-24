@@ -6,7 +6,12 @@
 -->
 <template>
   <SceneStage :build="build">
-    <Backdrop variant="hills" season="autumn" :celestial="[560, 170]" />
+    <Backdrop
+      variant="hills"
+      time="day"
+      season="autumn"
+      :celestial="[560, 170]"
+    />
 
     <Tree kind="apple" :x="1080" :y="770" :scale="1.35" />
     <Tools kind="ladder" :x="1010" :y="780" :scale="1.05" :rotate="12" />

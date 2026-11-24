@@ -6,7 +6,7 @@
 -->
 <template>
   <SceneStage :build="build">
-    <Backdrop variant="hills" :celestial="[1000, 150]" />
+    <Backdrop variant="hills" time="day" :celestial="[1000, 150]" />
 
     <Tree kind="apple" :x="140" :y="720" :scale="0.75" />
     <Tree kind="apple" :x="330" :y="700" :scale="0.6" />

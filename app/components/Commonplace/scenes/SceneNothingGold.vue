@@ -6,7 +6,7 @@
 -->
 <template>
   <SceneStage :build="build">
-    <Backdrop variant="hills" :celestial="[1260, 210]" />
+    <Backdrop variant="hills" time="day" :celestial="[1260, 210]" />
     <rect
       data-part="dawn"
       width="1600"

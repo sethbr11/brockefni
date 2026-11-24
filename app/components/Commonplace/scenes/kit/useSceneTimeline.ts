@@ -151,6 +151,8 @@ function initPivots(root: SVGSVGElement) {
 interface Ambient {
   tween: gsap.core.Tween
   step: number
+  /** a one-way loop (fall) rather than a yoyo: rebuilt at trim time so it ends exactly with the scene */
+  loop?: { height: number }
 }
 
 function makeApi(
@@ -320,7 +322,8 @@ function makeApi(
           repeat: Math.max(1, Math.round((dur ?? 60) / period) - 1),
         }
       )
-      if (dur === undefined) ambient.push({ tween, step: period })
+      if (dur === undefined)
+        ambient.push({ tween, step: period, loop: { height } })
       return tl.add(tween, at)
     },
     turn(t, at, rotation, dur = 0.35, ease = 'power2.inOut') {
@@ -443,11 +446,27 @@ export function useSceneTimeline(
       const at = opts.captionAt ?? end
       if (opts.caption !== false) addCaption(tl, svg, at, opts.captionDim)
       const finish = opts.caption !== false ? at + CAPTION_LENGTH : end
-      ambient.forEach(({ tween, step }) => {
-        const n = Math.max(
-          1,
-          Math.floor((finish - tween.startTime()) / step) - 1
-        )
+      ambient.forEach(({ tween, step, loop }) => {
+        const span = finish - tween.startTime()
+        if (loop) {
+          // same speed, whole cycles, then a partial last cycle cut off exactly at `finish`
+          const start = tween.startTime()
+          const targets = tween.targets()
+          tl.remove(tween)
+          const whole = Math.floor(span / step)
+          const frac = span / step - whole
+          const leg = (y: number, duration: number, repeat = 0) =>
+            gsap.fromTo(
+              targets,
+              { y: 0 },
+              { y, duration, repeat, ease: 'none', immediateRender: false }
+            )
+          if (whole > 0) tl.add(leg(loop.height, step, whole - 1), start)
+          if (frac > 0.01)
+            tl.add(leg(loop.height * frac, step * frac), start + whole * step)
+          return
+        }
+        const n = Math.max(1, Math.floor(span / step) - 1)
         tween.repeat(n % 2 ? n : n + 1)
       })
     }, svg)

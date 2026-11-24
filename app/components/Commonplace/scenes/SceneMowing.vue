@@ -5,7 +5,7 @@
 -->
 <template>
   <SceneStage :build="build">
-    <Backdrop variant="hills" />
+    <Backdrop variant="hills" time="day" />
     <Tree kind="round" :x="1450" :y="720" :scale="0.9" />
 
     <!-- the swath already mown, lying in rows -->
