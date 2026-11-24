@@ -2,7 +2,7 @@
   Out of the Cradle Endlessly Rocking — Paumanok (Long Island), a moonlit shore. A boy watches two
   mockingbirds on their nest of eggs in the briers. One night the she-bird is gone, flown off over
   the water; the he-bird, left alone, sings out over the sea for her. The boy listens, and the sea
-  answers, a wave sliding up the sand to his feet: the low word "death" that makes him a poet.
+  answers, a wave washing up the sand to his feet: the low word "death" that makes him a poet.
 -->
 <template>
   <SceneStage :build="build">
@@ -18,13 +18,17 @@
       :fill="c('ink')"
       opacity="0.45"
     />
-    <!-- a wave sliding up the sand -->
-    <path
-      data-part="wave"
-      d="M 1600 700 C 1300 704 1000 724 800 730 C 700 734 640 752 610 776 C 800 790 1200 760 1600 770 Z"
-      :fill="c('foam')"
-      opacity="0.7"
-    />
+    <!-- the wash of a wave: water surging down the beach from the shoreline, foam at its edge -->
+    <g data-part="wave" transform="translate(0 698)">
+      <path :d="swash" :fill="c('water-2')" opacity="0.75" />
+      <path
+        :d="swashEdge"
+        fill="none"
+        :stroke="c('foam')"
+        stroke-width="9"
+        stroke-linecap="round"
+      />
+    </g>
 
     <!-- the briers and the nest -->
     <g :fill="c('green-4')">
@@ -106,10 +110,16 @@ import { Backdrop, Bird, Figure, SceneStage, c, type SceneApi } from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 
+/** the reach of the wash (shoreline at y 0, deepest near the boy at x ≈ 660) */
+const swashEdge =
+  'M 0 26 C 140 40 280 62 420 70 C 540 78 600 92 690 92 C 820 92 900 66 1060 60 C 1250 54 1420 44 1600 40'
+const swash =
+  'M 0 0 L 1600 0 L 1600 40 C 1420 44 1250 54 1060 60 C 900 66 820 92 690 92 C 600 92 540 78 420 70 C 280 62 140 40 0 26 Z'
+
 function build({ tl, p, establish, bob, blink }: SceneApi) {
   const notes = [1, 2, 3, 4, 5].map((i) => p(`note-${i}`))
   tl.set(notes, { opacity: 0 }, 0)
-  tl.set(p('wave'), { x: 1000 }, 0)
+  tl.set(p('wave'), { scaleY: 0.08, transformOrigin: '50% 0%' }, 0)
   establish()
   bob(p('waves-2'), 0, undefined, 4, 1.4)
 
@@ -183,12 +193,12 @@ function build({ tl, p, establish, bob, blink }: SceneApi) {
     tl.to(n, { opacity: 0, duration: 0.3 }, at + 0.65)
   })
 
-  // and the sea answers: a wave slides up the sand to the boy's feet
-  tl.to(p('wave'), { x: 0, duration: 0.9, ease: 'power2.out' }, 1.3)
+  // and the sea answers: a wave breaks and washes up the sand to the boy's feet, then draws back
+  tl.to(p('wave'), { scaleY: 1, duration: 0.8, ease: 'power2.out' }, 1.3)
   tl.to(
     p('wave'),
-    { x: 260, opacity: 0.45, duration: 0.5, ease: 'power1.in' },
-    2.2
+    { scaleY: 0.35, opacity: 0.6, duration: 0.5, ease: 'power1.in' },
+    2.15
   )
 
   // the boy turns from the bird to the sea
