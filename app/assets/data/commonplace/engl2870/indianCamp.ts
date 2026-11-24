@@ -13,4 +13,5 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
+  contentNote: 'A graphic birth, a suicide, and a slur.',
 } satisfies Entry

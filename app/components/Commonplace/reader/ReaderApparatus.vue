@@ -19,8 +19,21 @@
       </template>
     </dl>
 
+    <p v-if="entry.contentNote" class="cp-app__contentnote">
+      <span class="cp-app__contentnote-label">Content note</span>
+      {{ entry.contentNote }}
+    </p>
+
+    <button
+      v-if="link?.url && entry.contentNote && !linkRevealed"
+      type="button"
+      class="cp-app__textlink cp-app__textlink--gate"
+      @click="warnOpen = true"
+    >
+      <span class="cp-app__textlink-action">Show the link to the text</span>
+    </button>
     <a
-      v-if="link?.url"
+      v-else-if="link?.url"
       :href="link.url"
       target="_blank"
       rel="noopener noreferrer"
@@ -33,6 +46,15 @@
       <span class="cp-app__textlink-where"> · {{ link.label }}</span>
       <span class="cp-sr-only">(opens in a new tab)</span>
     </a>
+    <ContentWarningModal
+      v-if="entry.contentNote"
+      :open="warnOpen"
+      :title="entry.title"
+      :note="entry.contentNote"
+      :link="link"
+      @close="warnOpen = false"
+      @continue="linkRevealed = true"
+    />
 
     <div v-if="tagChips.length" class="cp-app__group">
       <h2 class="cp-label">Themes</h2>
@@ -79,6 +101,7 @@ import { computed, ref, watch } from 'vue'
 import type { Entry, TextLink } from '@/assets/data/commonplaceData'
 import { findDevice } from '@/assets/data/commonplaceDevices'
 import DeviceModal from './DeviceModal.vue'
+import ContentWarningModal from './ContentWarningModal.vue'
 import './reader-shared.css'
 
 type DeviceMatch = NonNullable<ReturnType<typeof findDevice>>
@@ -121,9 +144,18 @@ const deviceChips = computed(() =>
 
 const openMatch = ref<DeviceMatch | null>(null)
 const openDevice = (m: DeviceMatch) => (openMatch.value = m)
+
+/** a content-noted work's text link stays behind a click, per work */
+const linkRevealed = ref(false)
+const warnOpen = ref(false)
+
 watch(
   () => props.entry.id,
-  () => (openMatch.value = null)
+  () => {
+    openMatch.value = null
+    linkRevealed.value = false
+    warnOpen.value = false
+  }
 )
 </script>
 
@@ -197,6 +229,32 @@ watch(
   text-decoration-color: transparent;
   text-underline-offset: 2px;
   transition: text-decoration-color var(--cp-dur) ease;
+}
+.cp-app__textlink--gate {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.74rem;
+  text-align: left;
+  cursor: pointer;
+}
+.cp-app__contentnote {
+  margin: 1rem 0 0;
+  padding: 0.55rem 0.7rem;
+  border-left: 2px solid var(--cp-period);
+  background: var(--cp-chip-bg);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--cp-text);
+}
+.cp-app__contentnote-label {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  color: var(--cp-text-muted);
 }
 .cp-app__textlink-where {
   margin-left: 0.35em;

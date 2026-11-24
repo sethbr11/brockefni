@@ -126,6 +126,7 @@ export interface Entry {
   notes?: string // manuscript & form notes
   scene?: string // intro animation scene id; omit → fallback scene
   link?: TextLink // where to read (or buy) the text; a passage's own link takes its place
+  contentNote?: string // mature work: shown as a content note, and the text link stays hidden until the reader asks for it
 }
 
 /** A link to the full text: a free online edition, or somewhere to buy it. */

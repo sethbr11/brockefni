@@ -13,6 +13,7 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
+  contentNote: 'Frank discussion of sexuality.',
   link: {
     url: 'https://www.gutenberg.org/ebooks/search/?query=freud+interpretation+of+dreams',
     label: 'Project Gutenberg',

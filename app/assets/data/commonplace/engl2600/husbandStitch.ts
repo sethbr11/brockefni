@@ -13,6 +13,7 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
+  contentNote: 'Explicit sexual content.',
   link: {
     url: 'https://granta.com/the-husband-stitch/',
     label: 'Granta',

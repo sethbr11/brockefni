@@ -13,4 +13,5 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
+  contentNote: 'Quotes racist language and slurs from Conrad.',
 } satisfies Entry

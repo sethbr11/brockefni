@@ -13,4 +13,5 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
+  contentNote: 'Frank discussion of sexuality and the body.',
 } satisfies Entry

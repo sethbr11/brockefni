@@ -13,4 +13,5 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
+  contentNote: 'Quotes racial slurs directly.',
 } satisfies Entry
