@@ -69,7 +69,7 @@ export const engl2850: Collection = {
   kind: 'course',
   term: 'Fall 2026',
   description:
-    'Survey of British literature from the Old English period through the Restoration — Prof. Ruen-chuan Ma at UVU.',
+    'Survey of British literature from the Old English period through the Restoration — Dr. Ruen-chuan Ma at UVU.',
   initial: 'L',
   // UVU green tints the black-ink pages; illustrated pages keep their colour
   covers: [
