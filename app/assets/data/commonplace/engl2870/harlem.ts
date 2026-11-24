@@ -7,6 +7,7 @@ export default {
   period: 'contemporary',
   composed: '1951',
   language: 'English',
+  scene: 'harlem',
   assigned: 'Oct 27 – Oct 29',
   tags: [],
   // TODO: your passages, summary, commentary

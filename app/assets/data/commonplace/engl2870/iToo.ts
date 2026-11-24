@@ -7,6 +7,7 @@ export default {
   period: 'modernism',
   composed: '1926',
   language: 'English',
+  scene: 'i-too',
   assigned: 'Oct 27 – Oct 29',
   tags: [],
   // TODO: your passages, summary, commentary

@@ -81,6 +81,21 @@ export const sceneRegistry: Record<string, () => Promise<Component>> = {
     import('./SceneHillsWhiteElephants.vue').then((m) => m.default),
   'clean-well-lighted-place': () =>
     import('./SceneCleanWellLighted.vue').then((m) => m.default),
+  // ENGL 2870 — Hughes, Brooks, Snyder, Morrison
+  'we-real-cool': () => import('./SceneWeRealCool.vue').then((m) => m.default),
+  'kitchenette-building': () =>
+    import('./SceneKitchenette.vue').then((m) => m.default),
+  'last-quatrain-emmett-till': () =>
+    import('./SceneEmmettTill.vue').then((m) => m.default),
+  'bronzeville-mother': () =>
+    import('./SceneBronzevilleMother.vue').then((m) => m.default),
+  harlem: () => import('./SceneHarlem.vue').then((m) => m.default),
+  'i-too': () => import('./SceneIToo.vue').then((m) => m.default),
+  'theme-for-english-b': () =>
+    import('./SceneThemeForEnglishB.vue').then((m) => m.default),
+  riprap: () => import('./SceneRiprap.vue').then((m) => m.default),
+  'song-of-solomon': () =>
+    import('./SceneSongOfSolomon.vue').then((m) => m.default),
   // ENGL 2870 — Frost
   'road-not-taken': () =>
     import('./SceneRoadNotTaken.vue').then((m) => m.default),

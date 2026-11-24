@@ -7,6 +7,7 @@ export default {
   period: 'contemporary',
   composed: '1959',
   language: 'English',
+  scene: 'riprap',
   assigned: 'Nov 3 – Nov 12',
   tags: [],
   // TODO: your passages, summary, commentary

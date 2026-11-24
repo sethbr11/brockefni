@@ -7,6 +7,7 @@ export default {
   period: 'contemporary',
   composed: '1977',
   language: 'English',
+  scene: 'song-of-solomon',
   assigned: 'Nov 17 – Dec 1',
   tags: [],
   // TODO: your passages, summary, commentary

@@ -8,6 +8,7 @@ export default {
   period: 'contemporary',
   composed: '1960',
   language: 'English',
+  scene: 'bronzeville-mother',
   assigned: 'Oct 27 – Oct 29',
   tags: [],
   // TODO: your passages, summary, commentary

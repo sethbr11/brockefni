@@ -7,6 +7,7 @@ export default {
   period: 'contemporary',
   composed: '1960',
   language: 'English',
+  scene: 'last-quatrain-emmett-till',
   assigned: 'Oct 27 – Oct 29',
   tags: [],
   // TODO: your passages, summary, commentary
