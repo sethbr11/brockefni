@@ -7,6 +7,7 @@ export default {
   period: 'revolutionary',
   composed: '1771–1790',
   language: 'English',
+  scene: 'franklin-autobiography',
   assigned: 'Aug 25 – Sep 1',
   tags: [],
   // TODO: your passages, summary, commentary

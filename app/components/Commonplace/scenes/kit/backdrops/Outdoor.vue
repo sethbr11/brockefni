@@ -198,9 +198,9 @@
 
     <!-- city: a far skyline and a near row of brick townhouses on a pavement (floor ~780) -->
     <g v-if="variant === 'city'">
-      <g data-part="skyline">
+      <g v-if="skyline" data-part="skyline">
         <rect
-          v-for="(b, i) in skyline"
+          v-for="(b, i) in skylineBlocks"
           :key="i"
           :x="b.x"
           :y="b.y"
@@ -262,11 +262,19 @@
           </g>
           <!-- front door + steps -->
           <rect
-            :x="h.door - 34"
-            y="630"
-            width="68"
-            height="130"
-            rx="30"
+            :x="h.door - 50"
+            y="550"
+            width="100"
+            height="210"
+            :fill="c('stone-3')"
+            :opacity="m === 'night' ? 0.35 : 1"
+          />
+          <rect
+            :x="h.door - 42"
+            y="558"
+            width="84"
+            height="202"
+            rx="6"
             :fill="c(h.doorColor)"
             :opacity="m === 'night' ? 0.7 : 1"
           />
@@ -492,8 +500,16 @@ const props = withDefaults(
     celestial?: [number, number]
     /** recolours ground and foliage: autumn = gold leaves, winter = snow on the ground and the pines */
     season?: Season
+    /** city: the far block skyline (false for pre-1900 towns) */
+    skyline?: boolean
   }>(),
-  { time: 'auto', night: false, celestial: () => [1250, 185], season: 'summer' }
+  {
+    time: 'auto',
+    night: false,
+    celestial: () => [1250, 185],
+    season: 'summer',
+    skyline: true,
+  }
 )
 
 const { modes, cls, cel } = useBackdropTime(props)
@@ -565,7 +581,7 @@ const roundMid = Array.from({ length: 9 }, (_, i) => ({
 
 /* city */
 const sk = rng(21)
-const skyline = Array.from({ length: 18 }, (_, i) => ({
+const skylineBlocks = Array.from({ length: 18 }, (_, i) => ({
   x: i * 92 - 20,
   w: 70 + sk() * 50,
   y: 130 + sk() * 170,

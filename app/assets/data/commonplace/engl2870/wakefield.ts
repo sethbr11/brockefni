@@ -7,6 +7,7 @@ export default {
   period: 'american-renaissance',
   composed: '1835',
   language: 'English',
+  scene: 'wakefield',
   assigned: 'Sep 3 – Sep 8',
   tags: [],
   // TODO: your passages, summary, commentary

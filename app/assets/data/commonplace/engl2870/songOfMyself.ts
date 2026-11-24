@@ -7,6 +7,7 @@ export default {
   period: 'american-renaissance',
   composed: '1855',
   language: 'English',
+  scene: 'song-of-myself',
   assigned: 'Sep 15',
   tags: [],
   // TODO: your passages, summary, commentary

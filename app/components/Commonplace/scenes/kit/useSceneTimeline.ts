@@ -466,8 +466,10 @@ export function useSceneTimeline(
             tl.add(leg(loop.height * frac, step * frac), start + whole * step)
           return
         }
+        // an odd repeat count (so a yoyo ends where it started), rounded down so the loop
+        // never runs past the end of the scene
         const n = Math.max(1, Math.floor(span / step) - 1)
-        tween.repeat(n % 2 ? n : n + 1)
+        tween.repeat(n % 2 ? n : Math.max(1, n - 1))
       })
     }, svg)
     timeline.value = tl

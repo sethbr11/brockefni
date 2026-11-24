@@ -40,6 +40,20 @@ export const sceneRegistry: Record<string, () => Promise<Component>> = {
   'paradise-lost-book-9': () =>
     import('./SceneParadiseLostBook9.vue').then((m) => m.default),
   oroonoko: () => import('./SceneOroonoko.vue').then((m) => m.default),
+  // ENGL 2870 — Revolutionary & American Renaissance
+  'franklin-autobiography': () =>
+    import('./SceneFranklin.vue').then((m) => m.default),
+  'young-goodman-brown': () =>
+    import('./SceneYoungGoodmanBrown.vue').then((m) => m.default),
+  wakefield: () => import('./SceneWakefield.vue').then((m) => m.default),
+  'ministers-black-veil': () =>
+    import('./SceneBlackVeil.vue').then((m) => m.default),
+  'song-of-myself': () =>
+    import('./SceneSongOfMyself.vue').then((m) => m.default),
+  'crossing-brooklyn-ferry': () =>
+    import('./SceneBrooklynFerry.vue').then((m) => m.default),
+  'out-of-the-cradle': () =>
+    import('./SceneOutOfTheCradle.vue').then((m) => m.default),
   // ENGL 2870 — Frost
   'road-not-taken': () =>
     import('./SceneRoadNotTaken.vue').then((m) => m.default),

@@ -29,6 +29,7 @@
       :night="night"
       :celestial="celestial"
       :season="season"
+      :skyline="skyline"
     />
     <MeadHall
       v-else-if="variant === 'mead-hall'"
@@ -100,6 +101,8 @@ const props = withDefaults(
     showWindow?: boolean
     /** outdoor variants: 'summer' | 'autumn' | 'winter' */
     season?: Season
+    /** city: false drops the far block skyline (towns before ~1900) */
+    skyline?: boolean
     /** parlor: wallpaper + curtain colour roles, window side */
     wall?: string
     curtain?: string
@@ -112,6 +115,7 @@ const props = withDefaults(
     showWindow: true,
     celestial: () => [1250, 185],
     season: 'summer',
+    skyline: true,
     wall: undefined,
     curtain: undefined,
     parlorWindow: undefined,

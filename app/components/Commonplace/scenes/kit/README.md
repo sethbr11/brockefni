@@ -33,7 +33,7 @@ with a night version under `html.darkmode`). In custom shapes use `:fill="c('gol
 | landscape      | `far` `mid` `near` `ground` `water` `water-2` `foam`                                                                                                                                                                                           |
 | materials      | `wood` `wood-2` `wood-3` `stone` `stone-2` `stone-3` `metal` `metal-2` `gold` `gold-2`                                                                                                                                                         |
 | people         | `ink` (outlines, eyes, silhouettes) `skin` `skin-2` `skin-3` `skin-4` (+ `skin-3-shade` `skin-4-shade` for `skin2`) `hair` `cloth-a` (red) `cloth-b` (blue) `cloth-c` (linen) `cloth-d` (purple) `green` … `green-5` `red` `highlight` (white) |
-| seasons & town | `snow` `snow-2` `autumn` `autumn-2` (gold / rust leaves) `brick` `brick-2`                                                                                                                                                                     |
+| seasons & town | `snow` `snow-2` `autumn` `autumn-2` (gold / rust leaves) `brick` `brick-2` `pink`                                                                                                                                                              |
 | paper          | `paper` `paper-2` `paper-ink` `text`                                                                                                                                                                                                           |
 | period         | `period` (the current work's tint: OE deep red, ME lapis, EM verdigris, Restoration ochre)                                                                                                                                                     |
 
@@ -51,7 +51,7 @@ All import from `./kit`: `import { SceneStage, Backdrop, Figure, Sword, c, type 
 (`Backdrop.vue` only dispatches; each variant lives in `backdrops/` — `MeadHall`, `CastleHall`, `Chapel`, `Study`, `Parchment`, and `Outdoor` for hills / night-sky / sea / forest / garden.)
 
 `variant`: `mead-hall` · `castle-hall` · `night-sky` · `hills` · `sea` · `forest` · `chapel` · `study` · `stable` · `garden` · `parchment`,
-and for the 19th–20th c.: `city` (brick townhouses on a pavement, floor 780; windows light up at night) · `river` (near bank 840,
+and for the 19th–20th c.: `city` (brick townhouses on a pavement, floor 780; windows light up at night; `:skyline="false"` drops the modern far skyline for pre-1900 towns) · `river` (near bank 840,
 wade at ~760; parts `river` `ripples`) · `mountains` (granite + snowcaps, ~780) · `savanna` (~780) · `parlor` (interior, floor 760:
 `wall` / `curtain` colour roles, `parlorWindow` `right`/`left`/`none`; the pane is x 1080–1340, y 170–470 when on the right).
 **`season`** (outdoor variants): `summer` (default) · `autumn` (gold leaves; the forest turns broadleaf) · `winter` (snowy ground,
@@ -81,7 +81,7 @@ Pure CSS, no JS: `scene-tokens.css` hides `.cp-night` in light mode and `.cp-day
 
 - `body`: `robe` | `tunic` (shows `legs`) | `coat` (19th–20th c. coat over trousers: `robe` = coat, `legs` = trousers, `shirt` = the V under the lapels, `trim` = tie; ink tie by default). Colors: `skin` `skin2` (neck; set it when recolouring skin) `robe` `sleeve` `trim` `legs` `hairColor` `beardColor` `hatColor` `wingColor` `ornament` (gold-work down the front + cuffs).
 - `hair`: `short` | `long` | `bald` · `beard`: `true` | `'long'` · `hat`: `none` `crown` `helmet` `hood` `wimple` `hat` (Puritan, gold band) `cap`,
-  and `top-hat` `bowler` `fedora` `brim` (wide farm / safari hat) `fur-cap` (ear flaps) `bonnet` `veil` (top hat + black crape over the face; part `veil`)
+  and `top-hat` `bowler` `fedora` `brim` (wide farm / safari hat) `fur-cap` (ear flaps) `bonnet` `veil` (top hat + black crape over the face; part `veil`) `tricorn` (18th c.)
 - **Recurring characters** (`cast` from `./kit`): `<Figure v-bind="cast.frost" …/>` — `frost`, `whitman`, `nick`, `nickBoy`, `hughes`. Same costume in every scene.
 - `cape` / `belt`: `true` or a role · `wings` · `arms` (default true)
 - `armL` / `armR`: static degrees. **arm-r: negative raises** (-90 straight out, -180 overhead);

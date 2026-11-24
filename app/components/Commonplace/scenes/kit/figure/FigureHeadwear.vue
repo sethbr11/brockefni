@@ -181,6 +181,24 @@
       :fill="col('cloth-a')"
     />
   </g>
+  <!-- 18th-c. tricorn: brim cocked up into three points -->
+  <g v-if="hat === 'tricorn'">
+    <path
+      d="M -50 -108 C -52 -150 52 -150 50 -108 Z"
+      :fill="col(hatColor ?? 'ink')"
+    />
+    <path
+      d="M -96 -102 C -70 -150 -30 -122 0 -132 C 30 -122 70 -150 96 -102 C 60 -96 30 -112 0 -100 C -30 -112 -60 -96 -96 -102 Z"
+      :fill="col(hatColor ?? 'ink')"
+    />
+    <path
+      d="M -96 -102 C -60 -96 -30 -112 0 -100 C 30 -112 60 -96 96 -102"
+      fill="none"
+      :stroke="col('gold')"
+      stroke-width="4"
+      opacity="0.7"
+    />
+  </g>
   <g v-if="hat === 'cap'">
     <ellipse
       cx="12"
@@ -216,6 +234,7 @@ export type Hat =
   | 'fur-cap'
   | 'bonnet'
   | 'veil'
+  | 'tricorn'
 
 const props = defineProps<{
   hat: Hat

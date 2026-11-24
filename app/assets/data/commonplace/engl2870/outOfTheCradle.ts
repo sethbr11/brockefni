@@ -7,6 +7,7 @@ export default {
   period: 'american-renaissance',
   composed: '1859',
   language: 'English',
+  scene: 'out-of-the-cradle',
   assigned: 'Sep 15',
   tags: [],
   // TODO: your passages, summary, commentary

@@ -7,6 +7,7 @@ export default {
   period: 'american-renaissance',
   composed: '1856',
   language: 'English',
+  scene: 'crossing-brooklyn-ferry',
   assigned: 'Sep 15',
   tags: [],
   // TODO: your passages, summary, commentary

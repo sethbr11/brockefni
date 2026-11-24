@@ -52,6 +52,7 @@ export type ColorRole =
   | 'autumn-2'
   | 'brick'
   | 'brick-2'
+  | 'pink'
   | 'paper'
   | 'paper-2'
   | 'paper-ink'

@@ -7,6 +7,7 @@ export default {
   period: 'american-renaissance',
   composed: '1836',
   language: 'English',
+  scene: 'ministers-black-veil',
   assigned: 'Sep 3 – Sep 8',
   tags: [],
   // TODO: your passages, summary, commentary
