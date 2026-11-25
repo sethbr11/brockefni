@@ -102,17 +102,55 @@
       <rect x="20" y="752" width="236" height="18" :fill="c('stone')" />
     </g>
 
-    <!-- the cheval glass, with his reflection in it -->
-    <Mirror part="glass" kind="cheval" :x="1290" :y="800" :scale="1.26">
-      <!-- the reflected room: green wall, wainscot, lamplight -->
-      <rect x="-100" y="-430" width="200" height="360" :fill="c('green-4')" opacity="0.55" />
-      <rect x="-100" y="-210" width="200" height="140" :fill="c('wood-3')" opacity="0.4" />
-      <circle cx="70" cy="-250" r="60" :fill="c('glow')" opacity="0.18" />
+    <!--
+      the tall cheval glass, swung low between its uprights so the glass reaches nearly to the
+      floorboards: the reflections stand on the reflected floor (feet at y 735, a little above the
+      glass's foot, being farther off) in front of the reflected wainscot of the opposite wall
+    -->
+    <g>
+      <g :fill="c('wood')">
+        <path d="M 1138 774 L 1202 774 L 1196 758 L 1150 758 Z" />
+        <path d="M 1494 774 L 1430 774 L 1436 758 L 1482 758 Z" />
+        <rect x="1166" y="338" width="16" height="426" rx="4" />
+        <rect x="1450" y="338" width="16" height="426" rx="4" />
+        <circle cx="1174" cy="332" r="12" />
+        <circle cx="1458" cy="332" r="12" />
+        <rect x="1178" y="520" width="22" height="12" rx="3" />
+        <rect x="1432" y="520" width="22" height="12" rx="3" />
+        <path :d="GLASS_FRAME" />
+      </g>
+      <path d="M 1166 338 L 1174 338 L 1174 764 L 1166 764 Z M 1458 338 L 1466 338 L 1466 764 L 1458 764 Z" :fill="c('ink')" opacity="0.14" />
+      <path :d="GLASS_FRAME" fill="none" :stroke="c('ink')" stroke-width="4" opacity="0.2" />
+      <path :d="GLASS" :fill="c('metal')" />
+      <defs>
+        <clipPath :id="glassClip"><path :d="GLASS" /></clipPath>
+      </defs>
+      <g :clip-path="`url(#${glassClip})`">
+        <!-- the reflected room: green wall, wainscot, floorboards, lamplight -->
+        <rect x="1210" y="300" width="212" height="460" :fill="c('green-4')" opacity="0.55" />
+        <rect x="1210" y="540" width="212" height="160" :fill="c('wood')" opacity="0.5" />
+        <rect
+          v-for="x in [1196, 1290, 1384]"
+          :key="x"
+          :x="x"
+          y="556"
+          width="80"
+          height="124"
+          rx="5"
+          :fill="c('ink')"
+          opacity="0.08"
+        />
+        <rect x="1210" y="533" width="212" height="9" :fill="c('wood-3')" opacity="0.6" />
+        <rect x="1210" y="700" width="212" height="60" :fill="c('wood-2')" opacity="0.75" />
+        <rect x="1210" y="694" width="212" height="9" :fill="c('wood-3')" opacity="0.6" />
+        <path d="M 1210 718 L 1422 718 M 1210 740 L 1422 740" :stroke="c('ink')" stroke-width="3" opacity="0.15" />
+        <circle cx="1240" cy="560" r="80" :fill="c('glow')" opacity="0.16" />
+        <ellipse cx="1320" cy="737" rx="56" ry="8" :fill="c('ink')" opacity="0.2" />
       <Figure
         part="mirror-jekyll"
-        :x="18"
-        :y="-50"
-        :scale="0.8"
+        :x="1320"
+        :y="735"
+        :scale="0.95"
         flip
         v-bind="jekyllDress"
         :arm-r="-60"
@@ -137,7 +175,7 @@
         down the arms, the hem at his shins, the trouser legs bunched over the shoes.
         Hyde units: feet at 0, head top at about -264 (Jekyll's figure is ~320).
       -->
-      <KitPlace part="mirror-hyde" :x="18" :y="-84" :scale="0.56">
+      <KitPlace part="mirror-hyde" :x="1320" :y="735" :scale="0.665">
         <g transform="rotate(-3)">
           <!-- bowed legs, the trousers rucked and rolled at the ankles over shoes too long for him -->
           <g :fill="c('stone-2')">
@@ -333,7 +371,13 @@
           </g>
         </g>
       </KitPlace>
-    </Mirror>
+        <!-- the glass over the reflection: a faint tint, glints, depth at the edge -->
+        <path :d="GLASS" :fill="c('metal')" opacity="0.1" />
+        <path d="M 1172 752 L 1264 312 L 1304 312 L 1212 752 Z" :fill="c('highlight')" opacity="0.2" />
+        <path d="M 1250 752 L 1330 312 L 1346 312 L 1266 752 Z" :fill="c('highlight')" opacity="0.12" />
+        <path :d="GLASS" fill="none" :stroke="c('ink')" stroke-width="10" opacity="0.16" />
+      </g>
+    </g>
 
     <!-- Jekyll -->
     <KitPlace part="jekyll-wrap" :x="930" :y="800" :scale="1.2">
@@ -373,13 +417,13 @@
 </template>
 
 <script setup lang="ts">
+import { useId } from 'vue'
 import {
   Backdrop,
   Figure,
   Fire,
   KitPlace,
   Lamp,
-  Mirror,
   SceneStage,
   Table,
   c,
@@ -387,6 +431,12 @@ import {
 } from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
+
+/** the cheval glass: frame and arched glass (stage coordinates), its foot just above the floor */
+const GLASS_FRAME =
+  'M 1196 766 L 1196 416 A 120 120 0 0 1 1436 416 L 1436 766 Z'
+const GLASS = 'M 1212 752 L 1212 416 A 104 104 0 0 1 1420 416 L 1420 752 Z'
+const glassClip = `jh-glass-${useId()}`
 
 /** large, well-made, smooth-faced man of fifty, in a black frock coat */
 const jekyllDress = {
