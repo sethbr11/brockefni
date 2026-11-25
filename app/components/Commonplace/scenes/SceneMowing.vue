@@ -68,8 +68,8 @@
     >
       <template #hand-r>
         <!-- the scythe, side-on: a long snath with its two grips, running from his hand down to
-             the ground ahead of him; the blade lies flat along the ground, pointing back toward
-             him (build() keeps its tip on the ground and the blade level through the swing) -->
+             the ground ahead of him; the blade lies flat along the ground, reaching forward into
+             the grass (build() keeps its tip on the ground and the blade level through the swing) -->
         <g data-part="scythe" data-pivot :transform="`rotate(${SNATH.rest})`">
           <path
             :d="`M 0 50 C 4 -60 -4 -140 0 ${-SNATH.len}`"
@@ -89,27 +89,30 @@
             data-pivot
             :transform="`translate(0 ${-SNATH.len}) rotate(${SNATH.blade})`"
           >
-            <path
-              d="M 6 -7 C -40 -20 -110 -20 -168 -6 C -110 -8 -40 -2 6 9 Z"
-              :fill="c('metal')"
-              :stroke="c('ink')"
-              stroke-width="2"
-              stroke-opacity="0.35"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M 4 -5 C -40 -16 -110 -16 -160 -6 C -110 -11 -40 -9 4 0 Z"
-              :fill="c('highlight')"
-              opacity="0.6"
-            />
-            <rect
-              x="-4"
-              y="-10"
-              width="14"
-              height="20"
-              rx="3"
-              :fill="c('ink')"
-            />
+            <!-- mirrored so the blade reaches forward, edge leading into the grass -->
+            <g transform="scale(-1 1)">
+              <path
+                d="M 6 -7 C -40 -20 -110 -20 -168 -6 C -110 -8 -40 -2 6 9 Z"
+                :fill="c('metal')"
+                :stroke="c('ink')"
+                stroke-width="2"
+                stroke-opacity="0.35"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M 4 -5 C -40 -16 -110 -16 -160 -6 C -110 -11 -40 -9 4 0 Z"
+                :fill="c('highlight')"
+                opacity="0.6"
+              />
+              <rect
+                x="-4"
+                y="-10"
+                width="14"
+                height="20"
+                rx="3"
+                :fill="c('ink')"
+              />
+            </g>
           </g>
         </g>
       </template>
