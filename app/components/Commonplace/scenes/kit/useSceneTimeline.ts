@@ -259,9 +259,16 @@ function makeApi(
     draw(t, at, dur = 0.6, length = 1) {
       if (!has(t)) return tl
       tl.set(q(t), { strokeDasharray: length, strokeDashoffset: length }, 0)
+      // autoRound off: GSAP rounds px values by default, and with pathLength="1" the offset only
+      // runs 1 → 0, so rounding would make the stroke pop in whole at the tween's midpoint
       return tl.to(
         q(t),
-        { strokeDashoffset: 0, duration: dur, ease: 'power1.inOut' },
+        {
+          strokeDashoffset: 0,
+          duration: dur,
+          ease: 'power1.inOut',
+          autoRound: false,
+        },
         at
       )
     },

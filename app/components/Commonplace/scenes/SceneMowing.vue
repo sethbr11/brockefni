@@ -59,9 +59,9 @@
     <Figure
       part="frost"
       v-bind="cast.frost"
-      :x="560"
-      :y="800"
-      :scale="0.9"
+      :x="FROST.x"
+      :y="FROST.y"
+      :scale="FROST.scale"
       :look="0.8"
       :arm-l="REST.armL"
       :arm-r="REST.armR"
@@ -136,11 +136,11 @@
       </template>
     </Figure>
 
-    <!-- the scythe's whisper -->
+    <!-- the scythe's whisper: a trail along the path the blade's tip actually sweeps -->
     <path
       data-part="swish"
       pathLength="1"
-      d="M 640 795 C 720 840 840 845 930 800"
+      :d="SWISH"
       fill="none"
       :stroke="c('highlight')"
       stroke-width="8"
@@ -204,9 +204,14 @@ defineProps<{ period: string; title: string; initial?: string }>()
 
 /** the snath's full length and how far down it the right hand's nib sits (figure units) */
 const SNATH = { len: 290, grip: 100 }
+/** where Frost stands in the scene */
+const FROST = { x: 560, y: 800, scale: 0.9 }
+/** samples per second for the solved strokes: every rendered frame is a solved pose */
+const FPS = 60
 
 /** one frame of the mowing pose: arm, snath and blade angles plus the snath's foreshortening */
 interface Pose {
+  heel: [number, number]
   lean: number
   armL: number
   armR: number
@@ -267,9 +272,12 @@ function solvePose(heel: [number, number], lean: number, prev?: Pose): Pose {
   const armL = best ?? near
   const { lx, ly, gx, gy } = reach(armL)
   const snath = Math.atan2(tx - lx, -(ty - ly)) / DEG
-  const unwrap = (v: number, ref?: number) =>
-    ref === undefined ? v : v - 360 * Math.round((v - ref) / 360)
+  // keep each angle within a half-turn of the last frame's; with no last frame, within ±180°,
+  // which is how GSAP reads a rotation back off the SVG (a rest angle of 212° comes back as
+  // −148°, and the first keyframe would then spin the scythe a full turn round his hand)
+  const unwrap = (v: number, ref = 0) => v - 360 * Math.round((v - ref) / 360)
   return {
+    heel,
     lean,
     armL,
     armR: Math.atan2(-(gx - SHOULDER_R[0]), gy - SHOULDER_R[1]) / DEG,
@@ -280,20 +288,28 @@ function solvePose(heel: [number, number], lean: number, prev?: Pose): Pose {
   }
 }
 
-/** where the heel rests between strokes, just ahead of his right foot */
-const REST_HEEL: [number, number] = [150, 18]
-const REST = solvePose(REST_HEEL, 0)
+/** the scythe drawn back ready to cut (heel out past his right side) — the scene opens here.
+ *  There's no windup on screen: swinging the blade back from in front of him whipped the snath
+ *  round the top of the handle, across his legs, in a few frames, which read as a glitch. */
+const WOUND = { heel: [-90, 12] as [number, number], lean: -6 }
+const REST = solvePose(WOUND.heel, WOUND.lean)
+/** where the heel settles after the stroke, just ahead of his left foot */
+const SETTLED = { heel: [150, 18] as [number, number], lean: 0 }
 
 const eases: Record<string, (t: number) => number> = {
   'power1.inOut': (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2),
-  'power2.inOut': (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2),
-  'power3.out': (t) => 1 - (1 - t) ** 4,
+  // the cut: starts from rest but reaches full speed within a few frames, then a long
+  // follow-through as the blade slows through the end of the swath
+  swing: (t) => {
+    const x = t ** 0.8
+    return x * x * (3 - 2 * x)
+  },
 }
 
 /**
  * Sample a move of the heel from one ground point to another (with `bow` added to y mid-move:
  * + swings it nearer us, − lifts it) and the lean from one angle to another, eased, into a
- * pose per sample.
+ * pose per frame over `dur` seconds.
  */
 function stroke(
   from: { heel: [number, number]; lean: number },
@@ -301,8 +317,9 @@ function stroke(
   bow: number,
   ease: string,
   prev: Pose,
-  n = 10
+  dur: number
 ): Pose[] {
+  const n = Math.round(dur * FPS)
   const out: Pose[] = []
   let last = prev
   for (let i = 1; i <= n; i++) {
@@ -319,12 +336,55 @@ function stroke(
   return out
 }
 
-const AT_REST = { heel: REST_HEEL, lean: 0 }
-const WOUND = { heel: [-90, 12] as [number, number], lean: -6 }
 const FOLLOWED = { heel: [220, 10] as [number, number], lean: 8 }
-const WINDUP = stroke(AT_REST, WOUND, 4, 'power2.inOut', REST)
-const SWING = stroke(WOUND, FOLLOWED, 14, 'power3.out', WINDUP.at(-1)!)
-const BACK = stroke(FOLLOWED, AT_REST, -10, 'power1.inOut', SWING.at(-1)!)
+const T = {
+  swing: { at: 0.5, dur: 0.26 },
+  back: { at: 1.6, dur: 0.5 },
+}
+const SWING = stroke(WOUND, FOLLOWED, 14, 'swing', REST, T.swing.dur)
+const BACK = stroke(
+  FOLLOWED,
+  SETTLED,
+  -10,
+  'power1.inOut',
+  SWING.at(-1)!,
+  T.back.dur
+)
+
+/**
+ * The blade's tip in scene coordinates for a pose. The blade always lies 3° off level (see
+ * solvePose), so the tip sits a fixed offset from the heel, which is a point on the ground.
+ */
+function tipAt(q: Pose): [number, number] {
+  const a = -3 * DEG
+  const [bx, by] = [178, -36]
+  return [
+    FROST.x + FROST.scale * (q.heel[0] + bx * Math.cos(a) - by * Math.sin(a)),
+    FROST.y + FROST.scale * (q.heel[1] + bx * Math.sin(a) + by * Math.cos(a)),
+  ]
+}
+/** the tip's track through the swing (from the wound-back start) and how far along it each frame is */
+const SWING_TIPS = [REST, ...SWING].map(tipAt)
+const SWING_ALONG = (() => {
+  const d = [0]
+  for (let i = 1; i < SWING_TIPS.length; i++)
+    d.push(
+      d[i - 1]! +
+        Math.hypot(
+          SWING_TIPS[i]![0] - SWING_TIPS[i - 1]![0],
+          SWING_TIPS[i]![1] - SWING_TIPS[i - 1]![1]
+        )
+    )
+  return d.map((v) => v / d.at(-1)!)
+})()
+const SWISH =
+  'M ' +
+  SWING_TIPS.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L ')
+/** the moment in the swing that the blade's tip passes `x` in the scene */
+function tipPasses(x: number) {
+  const i = SWING_TIPS.findIndex(([tx]) => tx >= x)
+  return T.swing.at + (i < 0 ? SWING.length : i) / FPS
+}
 
 /** a flat S-wave, tail at 0, ending at the head (x ≈ 210) */
 const snakeBody =
@@ -361,14 +421,17 @@ const blades = Array.from({ length: 70 }, (_, i) => {
   }
 })
 
-function build({ tl, p, establish, sway, draw }: SceneApi) {
-  tl.set(p('swish'), { opacity: 0 }, 0)
+function build({ tl, p, establish, sway }: SceneApi) {
+  tl.set(p('swish'), { opacity: 0, strokeDasharray: 1, strokeDashoffset: 1 }, 0)
   establish()
   sway(p('stand'), 0, undefined, 4, 1.4)
+  // the rest pose, stated outright so every later keyframe starts from exactly these angles
+  tl.set(p('frost', 'scythe'), { rotation: REST.scythe }, 0)
+  tl.set(p('frost', 'blade'), { rotation: REST.blade }, 0)
 
-  /** play a run of poses over `dur` seconds from `at`: every rig part steps through its samples */
-  const move = (poses: Pose[], at: number, dur: number) => {
-    const step = dur / poses.length
+  /** play a run of poses from `at`, one per frame: every rig part steps through its samples */
+  const move = (poses: Pose[], at: number) => {
+    const step = 1 / FPS
     const keys = (f: (q: Pose) => Record<string, number>) =>
       poses.map((q) => ({ ...f(q), duration: step, ease: 'none' }))
     tl.to(
@@ -408,42 +471,64 @@ function build({ tl, p, establish, sway, draw }: SceneApi) {
     )
   }
 
-  // wind up…
-  move(WINDUP, 0.3, 0.4)
+  // drawn back as the curtain lifts, then the long swing: the scythe whispers through the grass, its trail drawn frame by frame
+  // right up to the blade's tip (autoRound off: the offset only runs 1 → 0)
+  move(SWING, T.swing.at)
+  tl.to(p('swish'), { opacity: 0.8, duration: 0.08 }, T.swing.at)
+  tl.to(
+    p('swish'),
+    {
+      keyframes: SWING_ALONG.slice(1).map((s) => ({
+        strokeDashoffset: 1 - s,
+        duration: 1 / FPS,
+        ease: 'none',
+        autoRound: false,
+      })),
+    },
+    T.swing.at
+  )
+  tl.to(
+    p('swish'),
+    { opacity: 0, duration: 0.35 },
+    T.swing.at + T.swing.dur + 0.08
+  )
 
-  // …and the long swing: the scythe whispers through the grass
-  move(SWING, 0.75, 0.45)
-  tl.to(p('swish'), { opacity: 0.8, duration: 0.05 }, 0.75)
-  draw(p('swish'), 0.75, 0.4)
-  tl.to(p('swish'), { opacity: 0, duration: 0.3 }, 1.2)
+  // each stem falls as the blade's tip reaches it, and the mass behind goes down with them
+  const cutAt = blades.filter((b) => b.cut).map((b) => tipPasses(b.x))
+  const firstCut = cutAt[0] ?? T.swing.at
   tl.to(
     p('cut'),
-    { rotation: 82, duration: 0.3, stagger: 0.012, ease: 'power2.in' },
-    0.85
+    {
+      rotation: 82,
+      duration: 0.16,
+      ease: 'power1.in',
+      stagger: (i: number) => (cutAt[i] ?? firstCut) - firstCut,
+    },
+    firstCut
   )
   tl.to(
     p('swath-mass'),
     {
       scaleY: 0.15,
       transformOrigin: '50% 100%',
-      duration: 0.4,
-      ease: 'power2.in',
+      duration: tipPasses(900) - tipPasses(650) + 0.15,
+      ease: 'power1.in',
     },
-    0.88
+    tipPasses(650)
   )
 
   // a bright green snake darts out of the cut grass and slithers off
-  tl.from(p('snake'), { opacity: 0, x: '-=60', duration: 0.25 }, 1.15)
+  tl.from(p('snake'), { opacity: 0, x: '-=60', duration: 0.25 }, 0.9)
   tl.fromTo(
     p('snake', 'wave'),
     { scaleY: 1 },
     { scaleY: -1, duration: 0.14, yoyo: true, repeat: 8, ease: 'sine.inOut' },
-    1.15
+    0.9
   )
-  tl.to(p('snake'), { x: 1330, duration: 1.3, ease: 'power1.in' }, 1.2)
+  tl.to(p('snake'), { x: 1330, duration: 1.4, ease: 'power1.in' }, 0.95)
 
   // Frost steps forward into the new swath, ready for the next stroke
-  move(BACK, 1.8, 0.5)
-  tl.to(p('frost'), { x: '+=120', duration: 0.6, ease: 'power1.inOut' }, 1.9)
+  move(BACK, T.back.at)
+  tl.to(p('frost'), { x: '+=120', duration: 0.6, ease: 'power1.inOut' }, 1.7)
 }
 </script>
