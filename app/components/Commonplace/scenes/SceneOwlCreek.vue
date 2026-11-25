@@ -278,6 +278,20 @@ function build({ tl, p, establish, bob, pop, blink }: SceneApi) {
     tl.to(shotParts[i]!, { opacity: 0, duration: 0.2 }, at + 0.3)
   })
 
+  // as he swims past beneath them, the two downstream soldiers swing round after him: lean,
+  // eyes and rifles all turn from the water below to the far bank; the sergeant raises his aim
+  for (const [part, at, aim] of [
+    ['s2', 1.74, -62],
+    ['s3', 1.86, -58],
+  ] as const) {
+    const swing = { duration: 0.2, ease: 'power2.inOut' }
+    tl.to(p(part, 'pose'), { rotation: 8, ...swing }, at)
+    tl.to(p(part, 'eyes'), { x: 8, y: 4, ...swing }, at)
+    tl.to(p(part, 'head'), { rotation: 6, ...swing }, at)
+    tl.to(p(part, 'arm-r'), { rotation: aim, ...swing }, at)
+  }
+  tl.to(p('s1', 'arm-r'), { rotation: -72, duration: 0.3 }, 1.75)
+
   // he scrambles out on the far bank and runs for the woods
   tl.set(p('swimmer'), { opacity: 0 }, 2.05)
   tl.set(p('runner'), { opacity: 1 }, 2.05)
