@@ -35,7 +35,7 @@
       opacity="0.7"
     />
 
-    <!-- the dinghy rides the swell, sitting down in the water (the band of sea at its waterline moves with it) -->
+    <!-- the dinghy rides the swell -->
     <KitPlace part="afloat" :x="760" :y="660" :scale="1.25">
       <Boat part="dinghy" kind="dinghy" hull="wood-3" stripe="cloth-c">
         <template #crew>
@@ -95,19 +95,25 @@
           <Bird part="gull" kind="gull" :x="-420" :y="-360" :scale="0.6" />
         </template>
       </Boat>
-      <path
-        d="M -215 -10 C -170 -16 -130 -4 -80 -12 S 20 -4 80 -12 S 170 -4 215 -11 L 215 60 L -215 60 Z"
-        :fill="c('water')"
-      />
-      <path
-        d="M -200 -12 C -150 -6 -110 -6 -70 -11 M 40 -8 C 90 -4 130 -6 180 -11"
-        fill="none"
-        :stroke="c('foam')"
-        stroke-width="4"
-        stroke-linecap="round"
-        opacity="0.7"
-      />
     </KitPlace>
+
+    <!-- the chop at the boat's waterline, the full width of the sea: it rises and falls with the
+         boat so the hull always sits down in the water -->
+    <path
+      data-part="chop"
+      :d="`${chop} L 1900 900 L -300 900 Z`"
+      :fill="c('water')"
+    />
+    <path
+      data-part="chop"
+      :d="chop"
+      fill="none"
+      :stroke="c('foam')"
+      stroke-width="4"
+      stroke-dasharray="70 90"
+      stroke-linecap="round"
+      opacity="0.6"
+    />
 
     <!-- the big swell in front -->
     <path data-part="swell-front" :d="swell(770, 120)" :fill="c('water')" />
@@ -149,6 +155,13 @@ function crest(y: number, a: number) {
     d += ` C ${x + 120} ${y - a} ${x + 200} ${y - a} ${x + 260} ${y - a * 0.4} S ${x + 340} ${y + a * 0.3} ${x + 400} ${y}`
   return d
 }
+/** small waves along the waterline (y 648 = the hull's waterline at rest) */
+const chop = (() => {
+  let d = 'M -300 648'
+  for (let x = -300; x < 1900; x += 160)
+    d += ` C ${x + 40} 638 ${x + 80} 638 ${x + 100} 644 S ${x + 140} 656 ${x + 160} 648`
+  return d
+})()
 const swell = (y: number, a: number) => `${crest(y, a)} L 1900 900 L -300 900 Z`
 
 function build({ tl, p, establish, bob, blink }: SceneApi) {
@@ -162,6 +175,8 @@ function build({ tl, p, establish, bob, blink }: SceneApi) {
     0
   )
   bob(p('afloat'), 0, undefined, 18, 1.3)
+  bob(p('chop'), 0, undefined, 18, 1.3)
+  tl.to(p('chop'), { x: -120, duration: 2.6, ease: 'none' }, 0)
   tl.to(p('swell-front'), { x: -260, duration: 2.6, ease: 'none' }, 0)
   tl.to(p('swell-back'), { x: 160, duration: 2.6, ease: 'none' }, 0)
   bob(p('swell-front'), 0, undefined, 10, 1.3)
