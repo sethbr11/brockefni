@@ -1,8 +1,8 @@
 <!--
   Mending Wall — spring mending-time, a stone wall between an apple orchard and a pine wood.
   Frost sets a stone back on the wall; another tumbles off by itself ("Something there is that
-  doesn't love a wall"); Frost shrugs, while his neighbor hoists a boulder like an old-stone
-  savage armed.
+  doesn't love a wall"); Frost shrugs, while his neighbor, a stone grasped in each hand, sets them
+  on the wall and nods, content: good fences make good neighbors.
 -->
 <template>
   <SceneStage :build="build">
@@ -35,14 +35,16 @@
       hat="brim"
       hat-color="wood-2"
       beard
-      :look="0.4"
-      mood="stern"
+      :look="0"
+      :arm-r="-50"
+      :arm-l="50"
+      mood="neutral"
+      mood-to="happy"
     >
-      <template #hand-r>
-        <g transform="rotate(180)">
-          <ellipse cx="0" cy="-40" rx="44" ry="36" :fill="c('stone-2')" />
-          <ellipse cx="-8" cy="-48" rx="30" ry="22" :fill="c('stone')" />
-        </g>
+      <!-- "a stone grasped firmly by the top / In each hand" -->
+      <template v-for="side in ['hand-r', 'hand-l']" :key="side" #[side]>
+        <ellipse cx="0" cy="14" rx="40" ry="32" :fill="c('stone-2')" />
+        <ellipse cx="-8" cy="6" rx="24" ry="17" :fill="c('stone')" />
       </template>
     </Figure>
 
@@ -119,12 +121,21 @@ function build({ tl, p, root, establish, shake, blink, turn }: SceneApi) {
   turn(p('frost', 'arm-l'), 1.6, 55, 0.3, 'back.out(2)')
   turn(p('frost', 'arm-r'), 1.6, -55, 0.3, 'back.out(2)')
 
-  // the neighbor hoists a boulder, an old-stone savage armed
-  turn(p('neighbor', 'arm-r'), 1.75, -168, 0.55, 'back.out(1.6)')
+  // the neighbor sets his two stones on the wall, steady and unbothered…
+  turn(p('neighbor', 'arm-r'), 1.7, -30, 0.35, 'power2.inOut')
+  turn(p('neighbor', 'arm-l'), 1.7, 30, 0.35, 'power2.inOut')
   tl.to(
     p('neighbor', 'pose'),
-    { y: -10, duration: 0.25, yoyo: true, repeat: 1 },
-    1.95
+    { rotation: 6, duration: 0.35, yoyo: true, repeat: 1 },
+    1.7
+  )
+  // …and nods, pleased with his father's saying
+  tl.to(p('neighbor', 'face'), { opacity: 0, duration: 0.15 }, 2.2)
+  tl.to(p('neighbor', 'face-alt'), { opacity: 1, duration: 0.15 }, 2.2)
+  tl.to(
+    p('neighbor', 'head'),
+    { rotation: 6, duration: 0.14, yoyo: true, repeat: 1 },
+    2.25
   )
 }
 </script>

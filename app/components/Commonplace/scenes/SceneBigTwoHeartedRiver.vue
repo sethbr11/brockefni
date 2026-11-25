@@ -22,9 +22,36 @@
       opacity="0.2"
     />
 
-    <!-- the swamp downstream: close, dark cedars -->
-    <path :d="swamp" :fill="c('green-4')" />
-    <path :d="swamp" :fill="c('ink')" opacity="0.45" />
+    <!-- the swamp downstream: close, dark cedars, thinning out toward the open river -->
+    <Tree
+      v-for="(t, i) in swampBack"
+      :key="`b${i}`"
+      kind="pine"
+      :x="t[0]"
+      :y="t[1]"
+      :scale="t[2]"
+      leaves="green-4"
+    />
+    <Tree
+      v-for="(t, i) in swampFront"
+      :key="`f${i}`"
+      kind="pine"
+      :x="t[0]"
+      :y="t[1]"
+      :scale="t[2]"
+      leaves="green-4"
+    />
+
+    <!-- thick undergrowth at the swamp's edge, over the cedar trunks -->
+    <path
+      d="M 1236 690 C 1238 668 1252 652 1276 648 C 1296 632 1320 628 1342 630 C 1366 612 1400 606 1428 610 C 1460 594 1500 592 1530 598 C 1560 588 1600 588 1620 592 L 1620 690 Z"
+      :fill="c('green-4')"
+    />
+    <path
+      d="M 1236 690 C 1238 668 1252 652 1276 648 C 1296 632 1320 628 1342 630 C 1366 612 1400 606 1428 610 C 1460 594 1500 592 1530 598 C 1560 588 1600 588 1620 592 L 1620 690 Z"
+      :fill="c('ink')"
+      opacity="0.35"
+    />
 
     <!-- the trout -->
     <KitPlace part="trout" :x="1110" :y="742">
@@ -118,6 +145,7 @@ import {
   Figure,
   KitPlace,
   SceneStage,
+  Tree,
   c,
   cast,
   type SceneApi,
@@ -134,14 +162,22 @@ const stumps: [number, number, number][] = [
   [300, 596, 36],
   [350, 600, 56],
 ]
-const swamp = (() => {
-  let d = 'M 1260 690 L 1260 560'
-  for (let x = 1260, i = 0; x < 1620; x += 40, i++) {
-    const top = 440 + ((i * 41) % 60)
-    d += ` L ${x + 20} ${top} L ${x + 40} ${top + 70}`
-  }
-  return d + ' L 1620 690 Z'
-})()
+/** the swamp's cedars [x, base y, scale] on the far bank: small at the edge, closing in tall
+ * and dense beyond. The undergrowth in front hides their trunks. */
+const swampBack: [number, number, number][] = [
+  [1330, 688, 0.42],
+  [1420, 688, 0.6],
+  [1500, 688, 0.7],
+  [1580, 688, 0.66],
+]
+const swampFront: [number, number, number][] = [
+  [1270, 688, 0.26],
+  [1310, 688, 0.34],
+  [1370, 688, 0.46],
+  [1450, 688, 0.55],
+  [1530, 688, 0.6],
+  [1600, 688, 0.58],
+]
 
 function build({ tl, p, root, establish, bob, turn, blink }: SceneApi) {
   // keep the fly line fastened to the rod tip, whatever the rod and Nick are doing
