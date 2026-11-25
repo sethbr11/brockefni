@@ -8,6 +8,7 @@ export default {
   school: 'marxist-criticism',
   composed: '1969–70',
   language: 'French',
+  scene: 'reproduction-of-capitalism',
   assigned: 'Oct 1',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

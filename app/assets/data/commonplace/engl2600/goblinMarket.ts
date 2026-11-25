@@ -7,6 +7,7 @@ export default {
   period: 'victorian',
   composed: '1859 (pub. 1862)',
   language: 'English',
+  scene: 'goblin-market',
   assigned: 'Sep 22',
   tags: [],
   // TODO: your passages, summary, commentary

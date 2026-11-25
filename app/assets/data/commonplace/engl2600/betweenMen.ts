@@ -8,6 +8,7 @@ export default {
   school: 'gender-and-sexuality',
   composed: '1985',
   language: 'English',
+  scene: 'between-men',
   assigned: 'Oct 20',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

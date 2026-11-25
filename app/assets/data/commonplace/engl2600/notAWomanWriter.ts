@@ -9,6 +9,7 @@ export default {
   school: 'feminist-criticism',
   composed: '2008',
   language: 'English',
+  scene: 'not-a-woman-writer',
   assigned: 'Sep 24',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

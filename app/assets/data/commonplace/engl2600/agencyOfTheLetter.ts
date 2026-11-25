@@ -8,6 +8,7 @@ export default {
   school: 'psychoanalytic-criticism',
   composed: '1957',
   language: 'French',
+  scene: 'agency-of-the-letter',
   assigned: 'Sep 17',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

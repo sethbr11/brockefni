@@ -8,6 +8,7 @@ export default {
   school: 'psychoanalytic-criticism',
   composed: '1899',
   language: 'German',
+  scene: 'interpretation-of-dreams',
   assigned: 'Sep 15',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

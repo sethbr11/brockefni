@@ -8,6 +8,7 @@ export default {
   school: 'gender-and-sexuality',
   composed: '1990',
   language: 'English',
+  scene: 'epistemology-of-the-closet',
   assigned: 'Oct 20',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

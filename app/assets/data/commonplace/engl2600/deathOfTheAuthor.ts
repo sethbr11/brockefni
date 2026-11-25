@@ -8,6 +8,7 @@ export default {
   school: 'post-structuralism',
   composed: '1967',
   language: 'French',
+  scene: 'death-of-the-author',
   assigned: 'Sep 1',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

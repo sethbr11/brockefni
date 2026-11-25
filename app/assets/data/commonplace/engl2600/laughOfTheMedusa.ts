@@ -8,6 +8,7 @@ export default {
   school: 'feminist-criticism',
   composed: '1975',
   language: 'French',
+  scene: 'laugh-of-the-medusa',
   assigned: 'Sep 22',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

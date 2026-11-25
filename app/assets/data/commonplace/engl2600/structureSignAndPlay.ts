@@ -8,6 +8,7 @@ export default {
   school: 'post-structuralism',
   composed: '1966',
   language: 'French',
+  scene: 'structure-sign-and-play',
   assigned: 'Sep 1',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

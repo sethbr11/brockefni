@@ -8,6 +8,7 @@ export default {
   school: 'postcolonial-studies',
   composed: '1988',
   language: 'English',
+  scene: 'can-the-subaltern-speak',
   assigned: 'Oct 27',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

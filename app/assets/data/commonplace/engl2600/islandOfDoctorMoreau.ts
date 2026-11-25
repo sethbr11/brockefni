@@ -7,6 +7,7 @@ export default {
   period: 'victorian',
   composed: '1896',
   language: 'English',
+  scene: 'island-of-doctor-moreau',
   assigned: 'Oct 6 – Nov 5',
   tags: [],
   // TODO: your passages, summary, commentary (not on the printed syllabus)

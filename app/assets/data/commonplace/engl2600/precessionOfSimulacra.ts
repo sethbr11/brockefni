@@ -8,6 +8,7 @@ export default {
   school: 'postmodernism',
   composed: '1981',
   language: 'French',
+  scene: 'precession-of-simulacra',
   assigned: 'Sep 8',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

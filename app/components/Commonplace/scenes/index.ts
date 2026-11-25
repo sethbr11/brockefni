@@ -112,6 +112,70 @@ export const sceneRegistry: Record<string, () => Promise<Component>> = {
     import('./SceneNothingGold.vue').then((m) => m.default),
   'after-apple-picking': () =>
     import('./SceneAfterApplePicking.vue').then((m) => m.default),
+  // ENGL 2600 (see PLAN-engl2600.md)
+  'jekyll-and-hyde': () =>
+    import('./SceneJekyllHyde.vue').then((m) => m.default),
+  'island-of-doctor-moreau': () =>
+    import('./SceneDoctorMoreau.vue').then((m) => m.default),
+  'goblin-market': () =>
+    import('./SceneGoblinMarket.vue').then((m) => m.default),
+  'dr-jekylls-closet': () =>
+    import('./SceneJekyllsCloset.vue').then((m) => m.default),
+  'the-uncanny': () => import('./SceneUncanny.vue').then((m) => m.default),
+  'mirror-stage': () => import('./SceneMirrorStage.vue').then((m) => m.default),
+  'loving-blackness': () =>
+    import('./SceneLovingBlackness.vue').then((m) => m.default),
+  'fact-of-blackness': () =>
+    import('./SceneFactOfBlackness.vue').then((m) => m.default),
+  'infection-in-the-sentence': () =>
+    import('./SceneInfectionInTheSentence.vue').then((m) => m.default),
+  'laugh-of-the-medusa': () =>
+    import('./SceneLaughOfTheMedusa.vue').then((m) => m.default),
+  'between-men': () => import('./SceneBetweenMen.vue').then((m) => m.default),
+  'gender-trouble': () =>
+    import('./SceneGenderTrouble.vue').then((m) => m.default),
+  'culture-and-imperialism': () =>
+    import('./SceneCultureAndImperialism.vue').then((m) => m.default),
+  'can-the-subaltern-speak': () =>
+    import('./SceneSubaltern.vue').then((m) => m.default),
+  'image-of-africa': () =>
+    import('./SceneImageOfAfrica.vue').then((m) => m.default),
+  'saussure-course-in-general-linguistics': () =>
+    import('./SceneSaussure.vue').then((m) => m.default),
+  'death-of-the-author': () =>
+    import('./SceneDeathOfTheAuthor.vue').then((m) => m.default),
+  'structure-sign-and-play': () =>
+    import('./SceneStructureSignPlay.vue').then((m) => m.default),
+  'precession-of-simulacra': () =>
+    import('./SceneSimulacra.vue').then((m) => m.default),
+  'interpretation-of-dreams': () =>
+    import('./SceneInterpretationOfDreams.vue').then((m) => m.default),
+  'agency-of-the-letter': () =>
+    import('./SceneAgencyOfTheLetter.vue').then((m) => m.default),
+  'not-a-woman-writer': () =>
+    import('./SceneNotAWomanWriter.vue').then((m) => m.default),
+  'marx-engels-selections': () =>
+    import('./SceneMarxEngels.vue').then((m) => m.default),
+  'reproduction-of-capitalism': () =>
+    import('./SceneAlthusser.vue').then((m) => m.default),
+  distinction: () => import('./SceneDistinction.vue').then((m) => m.default),
+  'discipline-and-punish': () =>
+    import('./SceneDisciplineAndPunish.vue').then((m) => m.default),
+  'history-of-sexuality': () =>
+    import('./SceneHistoryOfSexuality.vue').then((m) => m.default),
+  'epistemology-of-the-closet': () =>
+    import('./SceneEpistemologyOfTheCloset.vue').then((m) => m.default),
+  'black-english': () =>
+    import('./SceneBlackEnglish.vue').then((m) => m.default),
+  borderlands: () => import('./SceneBorderlands.vue').then((m) => m.default),
+  'slow-violence': () =>
+    import('./SceneSlowViolence.vue').then((m) => m.default),
+  'marland-ecocriticism': () =>
+    import('./SceneMarlandEcocriticism.vue').then((m) => m.default),
+  'climate-of-history': () =>
+    import('./SceneClimateOfHistory.vue').then((m) => m.default),
+  'ecological-thought': () =>
+    import('./SceneEcologicalThought.vue').then((m) => m.default),
 }
 
 export const loadFallbackScene = (): Promise<Component> =>

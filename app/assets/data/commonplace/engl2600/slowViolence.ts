@@ -8,6 +8,7 @@ export default {
   school: 'ecocriticism',
   composed: '2011',
   language: 'English',
+  scene: 'slow-violence',
   assigned: 'Nov 10',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

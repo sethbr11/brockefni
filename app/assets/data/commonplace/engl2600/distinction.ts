@@ -8,6 +8,7 @@ export default {
   school: 'marxist-criticism',
   composed: '1979',
   language: 'French',
+  scene: 'distinction',
   assigned: 'Oct 1',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

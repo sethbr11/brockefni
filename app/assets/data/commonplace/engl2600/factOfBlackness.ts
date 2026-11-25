@@ -8,6 +8,7 @@ export default {
   school: 'postcolonial-studies',
   composed: '1952',
   language: 'French',
+  scene: 'fact-of-blackness',
   assigned: 'Oct 29',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

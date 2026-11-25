@@ -8,6 +8,7 @@ export default {
   school: 'race-and-ethnic-studies',
   composed: '1979',
   language: 'English',
+  scene: 'black-english',
   assigned: 'Nov 5',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

@@ -8,6 +8,7 @@ export default {
   school: 'ecocriticism',
   composed: '2009',
   language: 'English',
+  scene: 'climate-of-history',
   assigned: 'Nov 12',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

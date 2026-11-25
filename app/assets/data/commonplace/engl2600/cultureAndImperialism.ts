@@ -8,6 +8,7 @@ export default {
   school: 'postcolonial-studies',
   composed: '1993',
   language: 'English',
+  scene: 'culture-and-imperialism',
   assigned: 'Oct 27',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

@@ -8,6 +8,7 @@ export default {
   school: 'structuralism',
   composed: '1916',
   language: 'French',
+  scene: 'saussure-course-in-general-linguistics',
   assigned: 'Aug 25',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

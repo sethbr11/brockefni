@@ -7,6 +7,7 @@ export default {
   period: 'victorian',
   composed: '1886',
   language: 'English',
+  scene: 'jekyll-and-hyde',
   assigned: 'Aug 27 – Sep 3',
   tags: [],
   // TODO: your passages, summary, commentary

@@ -8,6 +8,7 @@ export default {
   school: 'foucauldian-criticism',
   composed: '1976',
   language: 'French',
+  scene: 'history-of-sexuality',
   assigned: 'Oct 6',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

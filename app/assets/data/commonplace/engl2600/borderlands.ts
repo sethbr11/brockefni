@@ -8,6 +8,7 @@ export default {
   school: 'race-and-ethnic-studies',
   composed: '1987',
   language: 'English and Spanish',
+  scene: 'borderlands',
   assigned: 'Nov 3',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

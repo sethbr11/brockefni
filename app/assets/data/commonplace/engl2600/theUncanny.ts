@@ -8,6 +8,7 @@ export default {
   school: 'psychoanalytic-criticism',
   composed: '1919',
   language: 'German',
+  scene: 'the-uncanny',
   assigned: 'Sep 15',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

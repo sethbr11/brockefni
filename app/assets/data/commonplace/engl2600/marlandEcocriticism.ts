@@ -8,6 +8,7 @@ export default {
   school: 'ecocriticism',
   composed: '2013',
   language: 'English',
+  scene: 'marland-ecocriticism',
   assigned: 'Nov 10',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

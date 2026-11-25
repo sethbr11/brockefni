@@ -8,6 +8,7 @@ export default {
   school: 'marxist-criticism',
   composed: '1848–1867',
   language: 'German',
+  scene: 'marx-engels-selections',
   assigned: 'Sep 29',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

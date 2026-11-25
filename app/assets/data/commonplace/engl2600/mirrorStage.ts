@@ -8,6 +8,7 @@ export default {
   school: 'psychoanalytic-criticism',
   composed: '1949',
   language: 'French',
+  scene: 'mirror-stage',
   assigned: 'Sep 17',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

@@ -8,6 +8,7 @@ export default {
   school: 'foucauldian-criticism',
   composed: '1975',
   language: 'French',
+  scene: 'discipline-and-punish',
   assigned: 'Oct 6',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

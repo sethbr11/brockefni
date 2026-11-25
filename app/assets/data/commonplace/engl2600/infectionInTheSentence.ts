@@ -9,6 +9,7 @@ export default {
   school: 'feminist-criticism',
   composed: '1979',
   language: 'English',
+  scene: 'infection-in-the-sentence',
   assigned: 'Sep 22',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

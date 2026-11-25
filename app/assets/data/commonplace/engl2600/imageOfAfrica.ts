@@ -8,6 +8,7 @@ export default {
   school: 'postcolonial-studies',
   composed: '1977',
   language: 'English',
+  scene: 'image-of-africa',
   assigned: 'Oct 29',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
