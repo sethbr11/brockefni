@@ -97,10 +97,10 @@
         <Figure v-bind="MOTHER" part="mother" :scale="0.84" flip />
       </g>
       <g transform="translate(-30 0) scale(1.1)">
-        <path v-for="(d, i) in WALKER_BACK" :key="`b${i}`" :d="d" v-bind="LEG" :stroke="c('wood-2')" />
+        <path v-for="(a, i) in WALKER_BACK" :key="`b${i}`" v-bind="a" />
         <Figure v-bind="BABY" part="baby" flip />
-        <path v-for="(d, i) in WALKER_FRONT" :key="`f${i}`" :d="d" v-bind="LEG" :stroke="c('wood-3')" />
-        <ellipse cx="0" cy="-60" rx="54" ry="13" fill="none" :stroke="c('wood-2')" stroke-width="10" />
+        <path v-for="(a, i) in WALKER_FRONT" :key="`f${i}`" v-bind="a" />
+        <circle v-for="(w, i) in CASTORS" :key="`w${i}`" v-bind="w" />
       </g>
     </Mirror>
 
@@ -109,17 +109,12 @@
 
     <!-- the infant in its walker -->
     <g transform="translate(760 700) scale(1.5)">
-      <path v-for="(d, i) in WALKER_BACK" :key="`b${i}`" :d="d" v-bind="LEG" :stroke="c('wood-2')" />
-      <circle cx="-42" cy="-3" r="5" :fill="c('ink')" />
-      <circle cx="42" cy="-3" r="5" :fill="c('ink')" />
+      <path v-for="(a, i) in WALKER_BACK" :key="`b${i}`" v-bind="a" />
     </g>
     <Figure v-bind="BABY" part="baby" :x="760" :y="700" :scale="1.5" />
     <g transform="translate(760 700) scale(1.5)">
-      <path v-for="(d, i) in WALKER_FRONT" :key="`f${i}`" :d="d" v-bind="LEG" :stroke="c('wood-3')" />
-      <circle cx="-72" cy="-5" r="6" :fill="c('ink')" />
-      <circle cx="72" cy="-5" r="6" :fill="c('ink')" />
-      <ellipse cx="0" cy="-60" rx="54" ry="13" fill="none" :stroke="c('wood-2')" stroke-width="10" />
-      <ellipse cx="0" cy="-62" rx="54" ry="13" fill="none" :stroke="c('wood-3')" stroke-width="4" />
+      <path v-for="(a, i) in WALKER_FRONT" :key="`f${i}`" v-bind="a" />
+      <circle v-for="(w, i) in CASTORS" :key="`w${i}`" v-bind="w" />
     </g>
   </SceneStage>
 </template>
@@ -152,11 +147,55 @@ const MOTHER = {
   moodTo: 'happy',
 } as const
 
-/** the trotte-bébé, in the baby's own units (anchor between its feet): rear legs behind it… */
-const WALKER_BACK = ['M -34 -58 L -42 -6', 'M 34 -58 L 42 -6']
-/** …and front legs splayed out to their castors, in front */
-const WALKER_FRONT = ['M -50 -58 L -72 -8', 'M 50 -58 L 72 -8']
-const LEG = { 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none' } as const
+/**
+ * The trotte-bébé, in the baby's own units (anchor between its feet, floor at y 0): a padded
+ * tray ring at the waist (y -62), a cloth seat slung from it with the legs dangling through,
+ * four struts splaying down to a floor ring on castors. Far halves go behind the baby…
+ */
+const TOP = { y: -62, rx: 56, ry: 13 }
+const BASE = { y: -6, rx: 80, ry: 17 }
+const D = Math.SQRT1_2
+const at = (r: { y: number; rx: number; ry: number }, sx: number, sy: number) =>
+  `${fmtN(sx * r.rx * D)} ${fmtN(r.y + sy * r.ry * D)}`
+function fmtN(n: number) {
+  return +n.toFixed(1)
+}
+const arc = (r: { y: number; rx: number; ry: number }, near: boolean) =>
+  `M ${-r.rx} ${r.y} A ${r.rx} ${r.ry} 0 0 ${near ? 0 : 1} ${r.rx} ${r.y}`
+const strut = (sx: number, sy: number) => `M ${at(TOP, sx, sy)} L ${at(BASE, sx, sy)}`
+const LINE = { fill: 'none', 'stroke-linecap': 'round' } as const
+const WALKER_BACK = [
+  { d: arc(BASE, false), ...LINE, stroke: c('wood-2'), 'stroke-width': 7 },
+  { d: strut(-1, -1), ...LINE, stroke: c('wood-2'), 'stroke-width': 6 },
+  { d: strut(1, -1), ...LINE, stroke: c('wood-2'), 'stroke-width': 6 },
+  { d: arc(TOP, false), ...LINE, stroke: c('wood-2'), 'stroke-width': 12 },
+]
+/** …the seat, near struts, near halves of both rings (padded rim + highlight) go in front */
+const WALKER_FRONT = [
+  {
+    d: `M ${-TOP.rx + 8} ${TOP.y + 4} Q -30 -30 0 -30 Q 30 -30 ${TOP.rx - 8} ${TOP.y + 4} Z`,
+    fill: c('cloth-d'),
+    stroke: c('wood-2'),
+    'stroke-width': 2,
+  },
+  { d: 'M -20 -33 Q 0 -27 20 -33', ...LINE, stroke: c('ink'), 'stroke-width': 1.5, opacity: 0.25 },
+  { d: arc(BASE, true), ...LINE, stroke: c('wood-3'), 'stroke-width': 7 },
+  { d: strut(-1, 1), ...LINE, stroke: c('wood-3'), 'stroke-width': 6 },
+  { d: strut(1, 1), ...LINE, stroke: c('wood-3'), 'stroke-width': 6 },
+  { d: arc(TOP, true), ...LINE, stroke: c('wood-2'), 'stroke-width': 12 },
+  { d: arc({ ...TOP, y: TOP.y - 2 }, true), ...LINE, stroke: c('wood-3'), 'stroke-width': 4 },
+]
+/** four castors under the floor ring, at the struts' feet */
+const CASTORS = [-1, 1].flatMap((sy) =>
+  [-1, 1].map((sx) => ({
+    cx: fmtN(sx * BASE.rx * D),
+    cy: fmtN(BASE.y + sy * BASE.ry * D + 4),
+    r: sy > 0 ? 4.5 : 4,
+    fill: c('metal-2'),
+    stroke: c('ink'),
+    'stroke-width': 1.5,
+  }))
+)
 
 /** herringbone parquet lines */
 const PARQUET = Array.from({ length: 24 }, (_, i) => {
