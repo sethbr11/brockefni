@@ -8,7 +8,7 @@
     <Backdrop variant="sea" time="day" :celestial="[1300, 430]" />
 
     <KitPlace part="vessel" :x="0" :y="0">
-      <!-- a Greek galley: square sail, curling stern, ram and a painted eye at the bow -->
+      <!-- a Greek galley: square sail, curling stern and ram -->
       <g transform="translate(640 660) scale(0.8)">
         <rect x="-8" y="-430" width="16" height="320" :fill="c('wood-2')" />
         <rect
@@ -100,8 +100,6 @@
           stroke-width="5"
           opacity="0.22"
         />
-        <ellipse cx="280" cy="-78" rx="20" ry="11" :fill="c('highlight')" />
-        <circle cx="284" cy="-78" r="7" :fill="c('ink')" />
         <path
           d="M -300 -122 L 300 -122 L 300 -96 L -300 -96 Z"
           :fill="c('wood')"
