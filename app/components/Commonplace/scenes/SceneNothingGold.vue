@@ -99,8 +99,8 @@ const blossoms: [number, number][] = [
   [820, 380],
   [760, 470],
   [900, 470],
-  [640, 370],
-  [960, 330],
+  [665, 405],
+  [970, 435],
 ]
 /** where each blossom comes to rest in the grass under the tree */
 const landing = blossoms.map(([x], i) => ({

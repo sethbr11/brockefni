@@ -137,6 +137,8 @@ const returningWoods: [number, number, number][] = [
   [1200, 600, 0.4],
 ]
 
+const TIP = -72
+
 function build({ tl, p, establish, bob, pop, turn, blink }: SceneApi) {
   tl.set(p('glint'), { opacity: 0 }, 0)
 
@@ -162,12 +164,18 @@ function build({ tl, p, establish, bob, pop, turn, blink }: SceneApi) {
   tl.to(p('frost', 'pose'), { rotation: 0, duration: 0.3 }, 1.5)
   turn(p('frost', 'arm-r'), 1.5, 0, 0.3)
 
-  // …then brings it across to his lips, tipped to drink, head back
+  // …then brings it up to his lips, the cup turned against the arm so it rises upright…
   turn(p('frost', 'arm-r'), 1.8, 100, 0.45, 'power2.inOut')
   tl.to(
     p('frost', 'cup'),
-    { rotation: -40, duration: 0.45, ease: 'power2.inOut' },
+    { rotation: -100, duration: 0.45, ease: 'power2.inOut' },
     1.8
+  )
+  // …and only tips it toward his mouth as he drinks, head back
+  tl.to(
+    p('frost', 'cup'),
+    { rotation: TIP, duration: 0.3, ease: 'power1.inOut' },
+    2.2
   )
   tl.to(p('frost', 'head'), { rotation: -10, duration: 0.3 }, 2.05)
   tl.to(p('frost', 'eyes'), { scaleY: 0.1, duration: 0.15 }, 2.1)
