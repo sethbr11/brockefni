@@ -9,6 +9,7 @@ export default {
   language: 'English',
   assigned: 'Oct 27 – Oct 29',
   tags: [],
+  scene: 'of-robert-frost',
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

@@ -89,6 +89,8 @@ export const sceneRegistry: Record<string, () => Promise<Component>> = {
     import('./SceneEmmettTill.vue').then((m) => m.default),
   'bronzeville-mother': () =>
     import('./SceneBronzevilleMother.vue').then((m) => m.default),
+  'of-robert-frost': () =>
+    import('./SceneOfRobertFrost.vue').then((m) => m.default),
   harlem: () => import('./SceneHarlem.vue').then((m) => m.default),
   'i-too': () => import('./SceneIToo.vue').then((m) => m.default),
   'theme-for-english-b': () =>

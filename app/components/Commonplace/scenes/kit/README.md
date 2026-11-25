@@ -139,6 +139,10 @@ Parts: `pose` `head` `eyes` `jaw` `arm-l` `arm-r`.
 | `Farmhouse` | bottom centre                            | `kind` `house` (white clapboard) / `barn` (red, gambrel roof), `walls` `roof`; windows glow at night                                             | —                                                         |
 | `KitPlace`  | —                                        | plain group with placement props (`part`, `x`, `y`…) — group a rider + horse, etc.                                                               | —                                                         |
 
+**Portraits** (`kit/portraits/`): generated tonal-layer path data for photo-based scenes, written by
+`scripts/trace-portrait.py <photo>` (photo not committed). See `SceneOfRobertFrost.vue` for the
+watercolour bloom-mask reveal that uses it.
+
 ## Reserved part names
 
 `p('name')` matches every element with that `data-part` on the stage, including the stage's and
