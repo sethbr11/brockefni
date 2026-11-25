@@ -191,12 +191,12 @@ export const devices: Device[] = [
     id: 'allegory',
     label: 'Allegory',
     definition:
-      'A story in which characters and events stand for ideas, so the narrative carries a second, moral meaning. Spenser’s Redcrosse Knight is Holiness.',
+      'A story in which characters and events stand for ideas, so the narrative carries a second, moral meaning.',
     example: {
-      text: 'A Gentle Knight was pricking on the plaine,\nYcladd in mightie armes and siluer shielde',
-      work: 'The Faerie Queene',
-      entryId: 'faerie-queene',
-      citation: 'I.i.1',
+      text: '"My Faith is gone!" cried he, after one stupefied moment.',
+      work: 'Young Goodman Brown',
+      entryId: 'young-goodman-brown',
+      citation: 'the forest meeting',
     },
   },
   {
