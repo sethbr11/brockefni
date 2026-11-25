@@ -85,6 +85,107 @@ export const periods: Record<PeriodId, Period> = {
   },
 }
 
+export type SchoolId =
+  | 'structuralism'
+  | 'post-structuralism'
+  | 'postmodernism'
+  | 'psychoanalytic-criticism'
+  | 'feminist-criticism'
+  | 'marxist-criticism'
+  | 'foucauldian-criticism'
+  | 'gender-and-sexuality'
+  | 'postcolonial-studies'
+  | 'race-and-ethnic-studies'
+  | 'ecocriticism'
+
+/** A school of theory or criticism: what a critical reading is filed under (Entry.school). */
+export interface School {
+  id: SchoolId
+  label: string
+  description: string
+  order: number // the order the schools are introduced (ENGL 2600's syllabus)
+}
+
+export const schools: Record<SchoolId, School> = {
+  structuralism: {
+    id: 'structuralism',
+    label: 'Structuralism',
+    description:
+      'Language and culture as systems of differences: Saussure’s sign, signifier and signified, and the structures beneath a text.',
+    order: 1,
+  },
+  'post-structuralism': {
+    id: 'post-structuralism',
+    label: 'Post-structuralism',
+    description:
+      'The unravelling of fixed structure and stable meaning: the death of the author, free play of signs, and deconstruction.',
+    order: 2,
+  },
+  postmodernism: {
+    id: 'postmodernism',
+    label: 'Postmodernism',
+    description:
+      'Simulation, the copy without an original, and the hyperreal that takes the place of the real.',
+    order: 3,
+  },
+  'psychoanalytic-criticism': {
+    id: 'psychoanalytic-criticism',
+    label: 'Psychoanalytic Criticism',
+    description:
+      'The unconscious at work in texts: dreams, repression, the uncanny, and Lacan’s mirror stage and symbolic order.',
+    order: 4,
+  },
+  'feminist-criticism': {
+    id: 'feminist-criticism',
+    label: 'Feminist Criticism',
+    description:
+      'Women as writers, readers and subjects: the anxiety of authorship, écriture féminine, and patriarchy in literary history.',
+    order: 5,
+  },
+  'marxist-criticism': {
+    id: 'marxist-criticism',
+    label: 'Marxist Criticism',
+    description:
+      'Class, labour and ideology: commodity fetishism, the state apparatuses that reproduce power, and the economics of taste.',
+    order: 6,
+  },
+  'foucauldian-criticism': {
+    id: 'foucauldian-criticism',
+    label: 'Foucauldian Criticism',
+    description:
+      'Power as discipline and discourse: surveillance, the carceral continuum, and the production of sexuality and the subject.',
+    order: 7,
+  },
+  'gender-and-sexuality': {
+    id: 'gender-and-sexuality',
+    label: 'Gender & Sexuality Studies',
+    description:
+      'Gender as performance, homosocial desire, the closet, and queer readings of literature.',
+    order: 8,
+  },
+  'postcolonial-studies': {
+    id: 'postcolonial-studies',
+    label: 'Postcolonial Studies',
+    description:
+      'Empire and its aftermath: Orientalism, the subaltern, strategic essentialism, and the colonised subject.',
+    order: 9,
+  },
+  'race-and-ethnic-studies': {
+    id: 'race-and-ethnic-studies',
+    label: 'Race & Ethnic Studies',
+    description:
+      'Race, language and identity: borderlands and mestiza consciousness, Black English, and loving blackness as resistance.',
+    order: 10,
+  },
+  ecocriticism: {
+    id: 'ecocriticism',
+    label: 'Ecocriticism',
+    description:
+      'Literature and the environment: the Anthropocene, slow violence, and ecological thinking beyond the human.',
+    order: 11,
+  },
+}
+
 /**
  * A phrase to emphasize in a passage, matched as whole words: every occurrence is marked.
  * Phrases claim text in the order listed, so list a longer phrase before a shorter one inside it
@@ -115,6 +216,7 @@ export interface Entry {
   title: string
   author: string
   period: PeriodId
+  school?: SchoolId // school of theory, for critical readings (see `schools`)
   composed?: string // e.g. 'c. 1000'
   language?: string
   assigned?: string // class reading date, e.g. 'Aug 25'
@@ -160,13 +262,40 @@ export interface Collection {
   covers?: CoverImage[] // one is picked at random per page load; omit → generated cover
   institution?: string // shown with the term on a band across image covers, e.g. 'UVU'
   institutionColor?: string // CSS colour of that band (defaults to the cover's tint)
+  grouping?: Grouping // how the contents page sections its works; omit → one list in order
   entries: Entry[]
+}
+
+/**
+ * How a contents page (a collection's or a theme's) splits its works into sections.
+ *   sections  hand-picked sections, shown first in the order listed: each a label
+ *             and the entry ids it holds (an id with no entry yet is skipped)
+ *   by        how to section the rest, via a grouper in ./commonplace/groupings.ts:
+ *               'period'  by Entry.period, in chronological order
+ *               'school'  by Entry.school, in the order of `schools`
+ * Works left over (not in `sections`, and with no value for `by`, e.g. no
+ * `school`) go in a section titled `otherLabel` (default 'Other'), placed last,
+ * or first with `otherFirst: true`. Every section keeps the works' given order.
+ */
+export interface Grouping {
+  sections?: CustomSection[]
+  by?: GroupingKey
+  otherLabel?: string
+  otherFirst?: boolean
+}
+export type GroupingKey = 'period' | 'school'
+
+/** A hand-picked section of a contents page (see Grouping). */
+export interface CustomSection {
+  label: string
+  ids: string[] // entry ids
 }
 
 export interface Theme {
   id: string
   label: string
   description?: string
+  grouping?: Grouping // how its page sections its works; omit → one list in order
 }
 
 export const themes: Theme[] = [
@@ -199,78 +328,13 @@ export const themes: Theme[] = [
     label: 'Theory & Criticism',
     description:
       'Critical essays, theoretical writing and scholarship about literature and culture, as distinct from the primary works they read.',
+    grouping: { by: 'school', otherLabel: 'General & Introductory' },
   },
   {
     id: 'writing-and-style',
     label: 'Writing & Style',
     description:
       'Guides to the craft of writing about literature: building an argument, organising an essay, and the choices of style and rhetoric.',
-  },
-  {
-    id: 'structuralism',
-    label: 'Structuralism',
-    description:
-      'Language and culture as systems of differences: Saussure’s sign, signifier and signified, and the structures beneath a text.',
-  },
-  {
-    id: 'post-structuralism',
-    label: 'Post-structuralism',
-    description:
-      'The unravelling of fixed structure and stable meaning: the death of the author, free play of signs, and deconstruction.',
-  },
-  {
-    id: 'postmodernism',
-    label: 'Postmodernism',
-    description:
-      'Simulation, the copy without an original, and the hyperreal that takes the place of the real.',
-  },
-  {
-    id: 'psychoanalytic-criticism',
-    label: 'Psychoanalytic Criticism',
-    description:
-      'The unconscious at work in texts: dreams, repression, the uncanny, and Lacan’s mirror stage and symbolic order.',
-  },
-  {
-    id: 'feminist-criticism',
-    label: 'Feminist Criticism',
-    description:
-      'Women as writers, readers and subjects: the anxiety of authorship, écriture féminine, and patriarchy in literary history.',
-  },
-  {
-    id: 'marxist-criticism',
-    label: 'Marxist Criticism',
-    description:
-      'Class, labour and ideology: commodity fetishism, the state apparatuses that reproduce power, and the economics of taste.',
-  },
-  {
-    id: 'foucauldian-criticism',
-    label: 'Foucauldian Criticism',
-    description:
-      'Power as discipline and discourse: surveillance, the carceral continuum, and the production of sexuality and the subject.',
-  },
-  {
-    id: 'gender-and-sexuality',
-    label: 'Gender & Sexuality Studies',
-    description:
-      'Gender as performance, homosocial desire, the closet, and queer readings of literature.',
-  },
-  {
-    id: 'postcolonial-studies',
-    label: 'Postcolonial Studies',
-    description:
-      'Empire and its aftermath: Orientalism, the subaltern, strategic essentialism, and the colonised subject.',
-  },
-  {
-    id: 'race-and-ethnic-studies',
-    label: 'Race & Ethnic Studies',
-    description:
-      'Race, language and identity: borderlands and mestiza consciousness, Black English, and loving blackness as resistance.',
-  },
-  {
-    id: 'ecocriticism',
-    label: 'Ecocriticism',
-    description:
-      'Literature and the environment: the Anthropocene, slow violence, and ecological thinking beyond the human.',
   },
 ]
 

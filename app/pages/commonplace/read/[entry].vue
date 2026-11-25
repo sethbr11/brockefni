@@ -104,6 +104,7 @@ import {
   parseFrom,
   passageTags,
   periods,
+  schools,
   themeLink,
   type SequenceSource,
 } from '@/assets/data/commonplaceData'
@@ -175,6 +176,10 @@ const pagerNext = computed(() => pagerLink(position.value.next))
 const facts = computed(() =>
   [
     { label: 'Period', value: periods[entry.value.period]?.label },
+    {
+      label: 'School',
+      value: entry.value.school && schools[entry.value.school].label,
+    },
     { label: 'Composed', value: entry.value.composed },
     { label: 'Language', value: entry.value.language },
     { label: 'Assigned', value: entry.value.assigned },

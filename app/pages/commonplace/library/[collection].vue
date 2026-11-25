@@ -57,7 +57,7 @@
       </div>
     </header>
 
-    <ContentsRows :rows="rows" />
+    <ContentsRows :rows="rows" :grouping="collection.grouping" />
   </div>
 </template>
 
@@ -106,7 +106,7 @@ const filledCount = computed(() => collection.entries.filter(isFilled).length)
 const readLink = (id: string) =>
   `/commonplace/read/${id}?from=collection:${collection.id}`
 
-/** Works in collection order; ContentsRows groups them by period. */
+/** Works in collection order; ContentsRows sections them by `collection.grouping`. */
 const rows = computed<ContentsRow[]>(() =>
   collection.entries.map((entry, i) => {
     const n = entry.passages.length

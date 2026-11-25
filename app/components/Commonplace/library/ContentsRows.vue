@@ -1,17 +1,19 @@
 <template>
   <section
-    v-for="g in groups"
-    :key="g.period.id"
-    class="cp-period"
-    :style="{ '--cp-period': `var(--cp-period-${g.period.id})` }"
-    :aria-labelledby="`cp-p-${g.period.id}`"
+    v-for="(sec, i) in sections"
+    :key="sec.group?.id ?? i"
+    class="cp-group"
+    :style="sec.group?.color ? { '--cp-group': sec.group.color } : undefined"
+    :aria-labelledby="sec.group ? `cp-g-${sec.group.id}` : undefined"
   >
-    <h2 :id="`cp-p-${g.period.id}`" class="cp-period__head">
-      <span class="cp-period__label">{{ g.period.label }}</span>
-      <span class="cp-period__range">{{ g.period.range }}</span>
+    <h2 v-if="sec.group" :id="`cp-g-${sec.group.id}`" class="cp-group__head">
+      <span class="cp-group__label">{{ sec.group.label }}</span>
+      <span v-if="sec.group.detail" class="cp-group__range">{{
+        sec.group.detail
+      }}</span>
     </h2>
     <ol class="cp-rows">
-      <li v-for="row in g.rows" :key="row.entry.id">
+      <li v-for="row in sec.items" :key="row.entry.id">
         <NuxtLink :to="row.to" class="cp-row">
           <span class="cp-row__num">{{ row.n }}</span>
           <span class="cp-row__main">
@@ -29,54 +31,49 @@
 </template>
 
 <script setup lang="ts">
-// Table of contents rows grouped by period, shared by a collection's page and
-// a theme's page.
+// Table of contents rows, split into sections by the collection's or theme's
+// `grouping` (see groupings.ts); shared by a collection's page and a theme's page.
 import { computed } from 'vue'
-import { periods, type Entry, type Period } from '@/assets/data/commonplaceData'
+import type { Entry, Grouping } from '@/assets/data/commonplaceData'
+import { groupEntries } from '@/assets/data/commonplace/groupings'
 
 export interface ContentsRow {
   entry: Entry
-  n: number // reading-order number, kept across period groups
+  n: number // reading-order number, kept across sections
   to: string
   meta?: string // third column: the reading date, or the work's collection
   status: string // last column, e.g. '2 passages'
   empty?: boolean // status shown faint and italic
 }
 
-const props = defineProps<{ rows: ContentsRow[] }>()
+const props = defineProps<{ rows: ContentsRow[]; grouping?: Grouping }>()
 
-/** Rows grouped by period (chronological), given order within each. */
-const groups = computed(() => {
-  const map = new Map<string, { period: Period; rows: ContentsRow[] }>()
-  for (const row of props.rows) {
-    const period = periods[row.entry.period]
-    if (!map.has(period.id)) map.set(period.id, { period, rows: [] })
-    map.get(period.id)!.rows.push(row)
-  }
-  return [...map.values()].sort((a, b) => a.period.order - b.period.order)
-})
+const sections = computed(() =>
+  groupEntries(props.rows, (row) => row.entry, props.grouping)
+)
 </script>
 
 <style scoped>
-.cp-period {
+.cp-group {
+  --cp-group: var(--cp-accent-ink);
   margin-top: 2.5rem;
 }
-.cp-period__head {
+.cp-group__head {
   display: flex;
   align-items: baseline;
   gap: 0.9rem;
   margin: 0 0 0.25rem;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--cp-period);
+  border-bottom: 2px solid var(--cp-group);
   font-weight: normal;
 }
-.cp-period__label {
+.cp-group__label {
   font-family: var(--cp-serif);
   font-size: 1.35rem;
   font-weight: 500;
-  color: var(--cp-period);
+  color: var(--cp-group);
 }
-.cp-period__range {
+.cp-group__range {
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   color: var(--cp-text-muted);
@@ -106,7 +103,7 @@ const groups = computed(() => {
 .cp-row__num {
   font-family: var(--cp-serif);
   font-size: 0.95rem;
-  color: var(--cp-period);
+  color: var(--cp-group);
   font-variant-numeric: oldstyle-nums;
 }
 .cp-row__main {
