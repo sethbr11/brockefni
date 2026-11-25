@@ -107,13 +107,23 @@
             opacity="0.7"
           />
           <circle cx="94" cy="-124" r="7" :fill="c('ink')" />
-          <!-- mane along the crest, and a forelock over the brow -->
+          <!-- mane: grows from the poll to the withers, with a little body above the crest, and
+               falls over the near side of the neck in soft locks that hang down and back -->
           <path
-            d="M 42 -158 C 8 -128 -26 -66 -52 28 L -40 34 C -32 10 -36 -6 -26 -24 C -22 -44 -10 -54 -6 -76 C 0 -96 16 -106 22 -126 C 34 -138 50 -146 62 -150 Z"
+            d="M -43 -7 C -43 -16 -42 -24 -38 -30 C -36 -41 -32 -51 -27 -59 C -24 -70 -19 -79 -13 -87 C -9 -97 -2 -105 4 -112 C 8 -121 15 -128 21 -133 C 24 -139 30 -143 35 -146 C 44 -156 48 -163 54 -163 C 53 -134 46 -118 41 -117 C 37 -116 39 -119 34 -119 C 39 -105 37 -90 33 -89 C 29 -88 25 -93 20 -92 C 23 -81 20 -67 16 -65 C 11 -64 10 -68 5 -68 C 12 -56 11 -42 7 -40 C 3 -38 -5 -45 -10 -44 C -6 -35 -9 -24 -13 -23 C -17 -20 -21 -25 -26 -23 C -26 -17 -39 -10 -43 -7 Z"
             :fill="c(mane)"
           />
           <path
-            d="M 54 -164 C 72 -160 84 -148 82 -130 C 74 -140 64 -146 50 -148 Z"
+            d="M 41 -140 Q 40 -127 39 -125 M 23 -118 Q 28 -102 30 -97 M 6 -93 Q 10 -77 12 -73 M -8 -69 Q -1 -52 3 -48 M -20 -46 Q -17 -33 -17 -30"
+            fill="none"
+            :stroke="c('ink')"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            opacity="0.13"
+          />
+          <!-- forelock: out between the ears and down over the brow -->
+          <path
+            d="M 54 -164 C 62 -168 70 -166 72 -160 C 80 -154 86 -146 86 -134 C 80 -140 76 -144 72 -146 C 73 -142 72 -138 69 -134 C 66 -144 60 -152 52 -156 Z"
             :fill="c(mane)"
           />
           <!-- mane braided with thread of gold -->
@@ -193,12 +203,12 @@ const props = withDefaults(
   }
 )
 const braids = [
-  [34, -140, 52],
-  [18, -112, 60],
-  [2, -82, 70],
-  [-12, -50, 76],
-  [-24, -18, 80],
-  [-32, 8, 84],
+  [42, -133, 42],
+  [27, -115, 38],
+  [13, -95, 34],
+  [0, -74, 30],
+  [-12, -52, 26],
+  [-21, -31, 23],
 ]
 /**
  * A leg from the hip pivot (y 0) to the hoof (y 150–170): muscled at the top, slim through the
