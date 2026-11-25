@@ -16,23 +16,8 @@
         :transform="`translate(${l.x} -180)`"
       >
         <g :data-part="l.part" data-pivot>
-          <rect
-            x="-15"
-            y="-10"
-            width="30"
-            height="176"
-            rx="12"
-            :fill="c(coat)"
-          />
-          <rect
-            x="-15"
-            y="-10"
-            width="30"
-            height="176"
-            rx="12"
-            :fill="c('ink')"
-            opacity="0.28"
-          />
+          <path :d="legPath(l.part)" :fill="c(coat)" />
+          <path :d="legPath(l.part)" :fill="c('ink')" opacity="0.28" />
           <rect
             x="-17"
             y="150"
@@ -63,32 +48,72 @@
         </g>
       </g>
       <!-- body -->
-      <ellipse cx="0" cy="-208" rx="168" ry="72" :fill="c(coat)" />
+      <!-- barrel: high round croup behind, a dip at the back, deep chest in front -->
       <path
-        d="M -120 -160 C -60 -140 60 -140 140 -170 C 120 -150 60 -134 0 -134 C -60 -134 -100 -144 -120 -160 Z"
+        d="M 118 -268 C 60 -262 10 -256 -40 -266 C -100 -282 -152 -276 -170 -238 C -184 -204 -170 -166 -140 -150 C -100 -134 40 -132 110 -146 C 152 -156 178 -186 172 -220 C 166 -248 148 -266 118 -268 Z"
+        :fill="c(coat)"
+      />
+      <!-- belly shadow and the line of the hindquarter -->
+      <path
+        d="M -130 -156 C -60 -136 60 -134 140 -160 C 120 -146 60 -132 0 -132 C -60 -132 -104 -140 -130 -156 Z"
         :fill="c('ink')"
         opacity="0.15"
+      />
+      <path
+        d="M -96 -268 C -80 -230 -84 -190 -110 -148"
+        fill="none"
+        :stroke="c('ink')"
+        stroke-width="5"
+        stroke-linecap="round"
+        opacity="0.12"
       />
       <!-- neck + head -->
       <g transform="translate(130 -240)">
         <g data-part="head" data-pivot>
+          <!-- far ear, a shade darker -->
+          <path d="M 64 -162 L 78 -198 L 88 -160 Z" :fill="c(coat)" />
           <path
-            d="M -40 30 C -20 -40 10 -110 50 -140 L 100 -110 C 80 -60 60 -10 40 40 Z"
+            d="M 64 -162 L 78 -198 L 88 -160 Z"
+            :fill="c('ink')"
+            opacity="0.3"
+          />
+          <!-- neck: a thick arched crest down to the chest -->
+          <path
+            d="M -52 36 C -38 -30 -2 -102 44 -148 L 104 -112 C 88 -62 72 -10 52 46 Z"
+            :fill="c(coat)"
+          />
+          <!-- head: broad brow tapering to the muzzle, with the jaw rounded underneath -->
+          <path
+            d="M 32 -150 C 58 -180 108 -178 132 -134 L 170 -90 C 180 -74 172 -54 152 -56 C 130 -58 110 -62 94 -70 C 66 -80 42 -100 32 -120 Z"
             :fill="c(coat)"
           />
           <path
-            d="M 30 -150 C 60 -176 110 -170 140 -120 L 168 -84 C 176 -70 168 -56 152 -58 L 100 -64 C 70 -68 40 -90 30 -110 Z"
-            :fill="c(coat)"
+            d="M 94 -70 C 72 -78 56 -90 50 -104 C 66 -96 80 -90 100 -86 Z"
+            :fill="c('ink')"
+            opacity="0.15"
           />
-          <path d="M 44 -160 L 52 -196 L 70 -162 Z" :fill="c(coat)" />
+          <path d="M 44 -160 L 52 -200 L 70 -162 Z" :fill="c(coat)" />
           <path
-            d="M 150 -78 L 168 -84 C 176 -70 168 -56 152 -58 Z"
+            d="M 150 -78 L 168 -86 C 178 -72 170 -56 152 -58 Z"
             :fill="c('ink')"
             opacity="0.35"
           />
+          <ellipse
+            cx="160"
+            cy="-76"
+            rx="4"
+            ry="3"
+            :fill="c('ink')"
+            opacity="0.7"
+          />
           <circle cx="94" cy="-124" r="7" :fill="c('ink')" />
+          <!-- mane along the crest, and a forelock over the brow -->
           <path
-            d="M 40 -150 C 10 -120 -20 -60 -40 20 L -20 26 C -8 -40 20 -110 56 -144 Z"
+            d="M 42 -158 C 8 -128 -26 -66 -52 28 L -40 34 C -32 10 -36 -6 -26 -24 C -22 -44 -10 -54 -6 -76 C 0 -96 16 -106 22 -126 C 34 -138 50 -146 62 -150 Z"
+            :fill="c(mane)"
+          />
+          <path
+            d="M 54 -164 C 72 -160 84 -148 82 -130 C 74 -140 64 -146 50 -148 Z"
             :fill="c(mane)"
           />
           <!-- mane braided with thread of gold -->
@@ -132,14 +157,7 @@
         :transform="`translate(${l.x} -180)`"
       >
         <g :data-part="l.part" data-pivot>
-          <rect
-            x="-16"
-            y="-14"
-            width="32"
-            height="180"
-            rx="13"
-            :fill="c(coat)"
-          />
+          <path :d="legPath(l.part, 1)" :fill="c(coat)" />
           <rect
             x="-18"
             y="150"
@@ -182,6 +200,15 @@ const braids = [
   [-24, -18, 80],
   [-32, 8, 84],
 ]
+/**
+ * A leg from the hip pivot (y 0) to the hoof (y 150–170): muscled at the top, slim through the
+ * cannon, with a knob at the fetlock. Hind legs are heavier above (the gaskin).
+ */
+function legPath(part: string, near = 0) {
+  const hind = part.startsWith('leg-b')
+  const top = (hind ? 24 : 19) + near * 2
+  return `M ${-top} -12 C ${-top - 2} 34 ${-12} 66 -10 96 L -10 136 C -14 142 -14 148 -12 152 L 12 152 C 14 148 14 142 10 136 L 10 96 C 12 66 ${top - 4} 34 ${top} -12 Z`
+}
 const farLegs = [
   { part: 'leg-bl', x: -90 },
   { part: 'leg-fl', x: 96 },

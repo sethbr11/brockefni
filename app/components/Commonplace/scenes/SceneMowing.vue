@@ -34,52 +34,6 @@
     <path data-part="swath-mass" :d="uncut(650, 1000)" :fill="c('near')" />
     <path :d="uncut(990, 1620)" :fill="c('near')" />
 
-    <Figure
-      part="frost"
-      v-bind="cast.frost"
-      :x="560"
-      :y="800"
-      :scale="0.9"
-      :look="0.8"
-      :arm-r="20"
-      :arm-l="-10"
-    >
-      <template #hand-r>
-        <!-- the scythe, drawn side-on: the snath runs from his hand down to the ground ahead
-             of him and the blade lies flat along the ground, pointing back toward him (the blade
-             is counter-rotated in build() so it stays level whatever the arm does) -->
-        <g data-part="scythe" data-pivot :transform="`rotate(${SNATH.rest})`">
-          <path
-            :d="`M 0 40 L 0 ${-SNATH.len}`"
-            :stroke="c('wood')"
-            stroke-width="10"
-            stroke-linecap="round"
-          />
-          <path
-            d="M -14 -70 L 16 -64"
-            :stroke="c('wood')"
-            stroke-width="9"
-            stroke-linecap="round"
-          />
-          <g
-            data-part="blade"
-            data-pivot
-            :transform="`translate(0 ${-SNATH.len}) rotate(${-SNATH.rest - 20})`"
-          >
-            <path
-              d="M 6 -6 C -30 -14 -80 -14 -120 -2 C -80 -6 -30 -2 6 6 Z"
-              :fill="c('metal')"
-            />
-            <path
-              d="M 6 -6 C -30 -14 -80 -14 -120 -2 L -110 -4 C -76 -10 -30 -10 6 -2 Z"
-              :fill="c('highlight')"
-              opacity="0.6"
-            />
-          </g>
-        </g>
-      </template>
-    </Figure>
-
     <!-- standing grass -->
     <g
       v-for="(b, i) in blades"
@@ -100,6 +54,66 @@
         :fill="c(b.flower)"
       />
     </g>
+
+    <!-- Frost, drawn over the standing grass so his scythe stays in view as it cuts -->
+    <Figure
+      part="frost"
+      v-bind="cast.frost"
+      :x="560"
+      :y="800"
+      :scale="0.9"
+      :look="0.8"
+      :arm-r="20"
+      :arm-l="-10"
+    >
+      <template #hand-r>
+        <!-- the scythe, side-on: a long snath with its two grips, running from his hand down to
+             the ground ahead of him; the blade lies flat along the ground, pointing back toward
+             him (build() keeps its tip on the ground and the blade level through the swing) -->
+        <g data-part="scythe" data-pivot :transform="`rotate(${SNATH.rest})`">
+          <path
+            :d="`M 0 50 C 4 -60 -4 -140 0 ${-SNATH.len}`"
+            fill="none"
+            :stroke="c('wood')"
+            stroke-width="10"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 0 -96 L 26 -104"
+            :stroke="c('wood')"
+            stroke-width="9"
+            stroke-linecap="round"
+          />
+          <g
+            data-part="blade"
+            data-pivot
+            :transform="`translate(0 ${-SNATH.len}) rotate(${SNATH.blade})`"
+          >
+            <path
+              d="M 6 -7 C -40 -20 -110 -20 -168 -6 C -110 -8 -40 -2 6 9 Z"
+              :fill="c('metal')"
+              :stroke="c('ink')"
+              stroke-width="2"
+              stroke-opacity="0.35"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 4 -5 C -40 -16 -110 -16 -160 -6 C -110 -11 -40 -9 4 0 Z"
+              :fill="c('highlight')"
+              opacity="0.6"
+            />
+            <rect
+              x="-4"
+              y="-10"
+              width="14"
+              height="20"
+              rx="3"
+              :fill="c('ink')"
+            />
+          </g>
+        </g>
+      </template>
+    </Figure>
 
     <!-- the scythe's whisper -->
     <path
@@ -167,8 +181,38 @@ import { rng } from './kit/util'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 
-/** the scythe's snath: length from the hand to the blade, and its angle in the hand at rest */
-const SNATH = { len: 185, rest: 100 }
+/** the scythe's snath: length from the hand to the blade, its angle in the hand at rest, and the
+ * blade's counter-rotation at rest (= −(arm + snath + lean), so the blade lies level) */
+const SNATH = { len: 240, rest: 92, blade: -112 }
+
+/**
+ * Snath and blade angles through each move, sampled so the snath's tip stays on the ground
+ * (tip y = hand y − len·cos θ, θ = arm + snath + lean) and the blade stays level (blade = −θ).
+ * Computed for the arm / lean tweens in build(); `dur` is each sample's share of the move.
+ */
+const STROKE = {
+  windup: {
+    dur: 0.08,
+    scythe: [91.5, 90.1, 87.9, 86.5, 86],
+    blade: [-112.3, -113, -114, -114.7, -115],
+  },
+  swing: {
+    dur: 0.075,
+    scythe: [113.6, 136.2, 151.5, 159.7, 162.8, 163.3],
+    blade: [-110.5, -111.7, -114, -115.5, -116.2, -116.3],
+  },
+  back: {
+    dur: 0.1,
+    scythe: [154.5, 133, 109.6, 93.4, 87.9],
+    blade: [-114.4, -110.9, -109.7, -111.6, -112.9],
+  },
+}
+const frames = (k: keyof typeof STROKE, which: 'scythe' | 'blade') =>
+  STROKE[k][which].map((rotation) => ({
+    rotation,
+    duration: STROKE[k].dur,
+    ease: 'none',
+  }))
 
 /** a flat S-wave, tail at 0, ending at the head (x ≈ 210) */
 const snakeBody =
@@ -210,12 +254,15 @@ function build({ tl, p, establish, sway, draw, turn }: SceneApi) {
   establish()
   sway(p('stand'), 0, undefined, 4, 1.4)
 
-  // the blade's world angle = arm + snath + lean; keep it at 0 so it lies flat on the ground
-  // (and the snath angles below keep its tip at ground level through the swing)
   // wind up…
   turn(p('frost', 'arm-r'), 0.3, 35, 0.4, 'power2.inOut')
-  tl.to(p('frost', 'pose'), { rotation: -6, duration: 0.4 }, 0.3)
-  turn(p('frost', 'blade'), 0.3, -(35 + SNATH.rest - 6), 0.4, 'power2.inOut')
+  tl.to(
+    p('frost', 'pose'),
+    { rotation: -6, duration: 0.4, ease: 'power2.inOut' },
+    0.3
+  )
+  tl.to(p('frost', 'scythe'), { keyframes: frames('windup', 'scythe') }, 0.3)
+  tl.to(p('frost', 'blade'), { keyframes: frames('windup', 'blade') }, 0.3)
 
   // …and the long swing: the scythe whispers through the grass
   turn(p('frost', 'arm-r'), 0.75, -55, 0.45, 'power3.out')
@@ -224,17 +271,8 @@ function build({ tl, p, establish, sway, draw, turn }: SceneApi) {
     { rotation: 8, duration: 0.45, ease: 'power3.out' },
     0.75
   )
-  tl.to(
-    p('frost', 'scythe'),
-    {
-      keyframes: [
-        { rotation: 129.5, duration: 0.093, ease: 'none' },
-        { rotation: 175, duration: 0.357, ease: 'power2.out' },
-      ],
-    },
-    0.75
-  )
-  turn(p('frost', 'blade'), 0.75, -(-55 + 175 + 8), 0.45, 'power3.out')
+  tl.to(p('frost', 'scythe'), { keyframes: frames('swing', 'scythe') }, 0.75)
+  tl.to(p('frost', 'blade'), { keyframes: frames('swing', 'blade') }, 0.75)
   tl.to(p('swish'), { opacity: 0.8, duration: 0.05 }, 0.75)
   draw(p('swish'), 0.75, 0.4)
   tl.to(p('swish'), { opacity: 0, duration: 0.3 }, 1.2)
@@ -271,17 +309,8 @@ function build({ tl, p, establish, sway, draw, turn }: SceneApi) {
     { rotation: 0, duration: 0.5, ease: 'power1.inOut' },
     1.8
   )
-  tl.to(
-    p('frost', 'scythe'),
-    {
-      keyframes: [
-        { rotation: 131, duration: 0.25, ease: 'power1.in' },
-        { rotation: 96, duration: 0.25, ease: 'power1.out' },
-      ],
-    },
-    1.8
-  )
-  turn(p('frost', 'blade'), 1.8, -(25 + 96), 0.5, 'power1.inOut')
+  tl.to(p('frost', 'scythe'), { keyframes: frames('back', 'scythe') }, 1.8)
+  tl.to(p('frost', 'blade'), { keyframes: frames('back', 'blade') }, 1.8)
   tl.to(p('frost'), { x: '+=120', duration: 0.6, ease: 'power1.inOut' }, 1.9)
 }
 </script>
