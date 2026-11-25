@@ -165,5 +165,6 @@ export const engl2850: Collection = {
   ],
   institution: 'UVU',
   institutionColor: UVU_GREEN,
+  grouping: { by: 'period' },
   entries: orderedEntries(files, order),
 }

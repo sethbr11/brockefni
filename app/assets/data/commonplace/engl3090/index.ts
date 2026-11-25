@@ -11,6 +11,11 @@ import { orderedEntries } from '../entries'
 // carry 'writing-and-style'. The primary works (Joyce, the four poems, Do
 // Androids Dream) carry neither. Handouts, slides, sample papers and the Purdue
 // OWL page are left out.
+//
+// The contents page is sectioned by hand (`grouping.sections` below): the novel
+// the course is built around, the short works read for analysis, the criticism,
+// and the writing guides. A new work goes in a section by adding its id there;
+// one left out lands in a closing "Other" section.
 
 const files = import.meta.glob<Entry>(['./*.ts', '!./index.ts'], {
   eager: true,
@@ -74,5 +79,39 @@ export const engl3090: Collection = {
   ],
   institution: 'UVU',
   institutionColor: UVU_GREEN,
+  grouping: {
+    sections: [
+      { label: 'Main Text', ids: ['do-androids-dream'] },
+      {
+        label: 'Short Works',
+        ids: [
+          'clay',
+          'absurd-man-at-fourteen',
+          'essay-on-craft',
+          'forty-years',
+          'i-saw-a-man-this-morning',
+        ],
+      },
+      {
+        label: 'Criticism & Theory',
+        ids: [
+          'culler-what-is-literature',
+          'how-to-read-a-poem',
+          'how-to-read-literature',
+          'rhee-beyond-the-uncanny-valley',
+          'cloyd-electric-nature',
+        ],
+      },
+      {
+        label: 'Writing Guides',
+        ids: [
+          'barnet-cain-writer-as-reader',
+          'acheson-writing-essays',
+          'butler-writers-style',
+          'forsyth-elements-of-eloquence',
+        ],
+      },
+    ],
+  },
   entries: orderedEntries(files, order),
 }

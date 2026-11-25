@@ -2,7 +2,7 @@ import type { Entry } from '../../commonplaceData'
 
 export default {
   id: 'how-to-read-a-poem',
-  title: 'How to Read a Poem (selections)',
+  title: 'How to Read a Poem',
   author: 'Terry Eagleton',
   period: 'contemporary',
   composed: '2007',
