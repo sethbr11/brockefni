@@ -192,24 +192,26 @@ function build({ tl, p, establish, shake, blink, turn, pop }: SceneApi) {
     { y: 80, rotation: 70, opacity: 0, duration: 0.3 },
     0.8
   )
-  tl.to(p('macomber'), { x: 100, duration: 0.7, ease: 'power2.in' }, 0.85)
+  tl.to(p('macomber'), { x: 170, duration: 0.7, ease: 'power2.in' }, 0.85)
+  // six strides: an even yoyo count, so he lands back on his feet
   tl.to(
     p('macomber', 'pose'),
-    { y: -14, duration: 0.1, yoyo: true, repeat: 6 },
+    { y: -14, duration: 0.1, yoyo: true, repeat: 5 },
     0.85
   )
-  // and cowers at the tail of the car, hunched, eyes screwed shut
+  // and cowers by the car: hunched away from the lion, head ducked, hands up over it
   tl.to(
     p('macomber', 'pose'),
-    { scaleY: 0.78, duration: 0.2, ease: 'power2.out' },
-    1.55
+    { rotation: -8, duration: 0.2, ease: 'power2.out' },
+    1.5
   )
-  turn(p('macomber', 'arm-r'), 1.55, -22, 0.2)
-  turn(p('macomber', 'arm-l'), 1.55, 22, 0.2)
+  tl.to(p('macomber', 'head'), { y: 10, rotation: -6, duration: 0.2 }, 1.5)
+  turn(p('macomber', 'arm-r'), 1.5, -190, 0.2, 'power2.out')
+  turn(p('macomber', 'arm-l'), 1.5, 190, 0.2, 'power2.out')
   tl.to(
     p('macomber', 'eyes'),
     { scaleY: 0.2, transformOrigin: '50% 50%', duration: 0.12 },
-    1.6
+    1.55
   )
 
   // Wilson stands his ground, aims, and fires
