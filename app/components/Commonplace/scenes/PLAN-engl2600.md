@@ -1,5 +1,9 @@
 # ENGL 2600 intro scenes — plan
 
+Status: **all built 2026-11-25** (kit, then wave A ×15 and wave B ×19). Final choices: Moi = two
+frames; Fanon = the mirror; Lacan = "thirty sails"; Baldwin = concept scene (no portrait); The
+Husband Stitch keeps the fallback.
+
 ## Context
 
 ENGL 2600 (Critical Introduction to Literature) has 35 entries in
