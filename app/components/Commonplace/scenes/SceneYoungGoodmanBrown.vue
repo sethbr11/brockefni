@@ -84,41 +84,22 @@
     />
 
     <!-- Faith's pink ribbon -->
-    <KitPlace part="ribbon" :x="800" :y="478" :scale="1.3">
-      <!-- a tied bow: the band loops over the bough, two loops and two notched tails hang from the knot -->
+    <KitPlace part="ribbon" :x="800" :y="478" :scale="1.2">
+      <!-- one length of ribbon, caught over the bough with both ends hanging -->
       <path
-        d="M -5 16 C -14 -16 14 -16 5 16"
+        d="M -16 58 C -20 40 -10 26 -11 8 C -12 -15 12 -15 11 8 C 10 28 22 42 17 68"
         fill="none"
         :stroke="c('pink')"
-        stroke-width="7"
+        stroke-width="9"
+        stroke-linejoin="round"
       />
       <path
-        d="M -3 22 C -6 38 -11 52 -19 68 L -11 65 L -8 75 C -1 58 2 40 3 22 Z
-           M 3 22 C 7 36 12 50 22 62 L 13 62 L 13 72 C 4 58 -1 40 -3 22 Z"
-        :fill="c('pink')"
-      />
-      <path
-        d="M 0 18 C -12 2 -34 4 -33 18 C -32 32 -12 32 0 18 Z
-           M 0 18 C 12 2 34 4 33 18 C 32 32 12 32 0 18 Z"
-        :fill="c('pink')"
-      />
-      <path
-        d="M -6 17 C -14 11 -24 12 -25 18 M 6 17 C 14 11 24 12 25 18"
+        d="M -9 -4 C -4 -10 4 -10 9 -4"
         fill="none"
-        :stroke="c('ink')"
+        :stroke="c('highlight')"
         stroke-width="2.5"
         stroke-linecap="round"
-        opacity="0.3"
-      />
-      <ellipse cy="18" rx="6.5" ry="7.5" :fill="c('pink')" />
-      <ellipse
-        cy="18"
-        rx="6.5"
-        ry="7.5"
-        fill="none"
-        :stroke="c('ink')"
-        stroke-width="2"
-        opacity="0.3"
+        opacity="0.5"
       />
     </KitPlace>
   </SceneStage>
