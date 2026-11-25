@@ -54,6 +54,8 @@
       :scale="1.25"
       hull="wood"
       stripe="cloth-c"
+      :looms="LOOM"
+      :oarlock-y="OARLOCK.r[1]"
     >
       <template #crew>
         <Figure
@@ -69,9 +71,9 @@
         />
         <Figure
           part="father"
-          :x="20"
-          :y="-20"
-          :scale="0.44"
+          :x="FATHER.x"
+          :y="FATHER.y"
+          :scale="FATHER.scale"
           body="coat"
           robe="wood-2"
           shirt="cloth-c"
@@ -80,6 +82,8 @@
           beard
           beard-color="ink"
           :look="-0.4"
+          :arm-l="START.armL"
+          :arm-r="START.armR"
         />
       </template>
     </Boat>
@@ -152,6 +156,124 @@ const pines = Array.from({ length: 24 }, (_, i) => {
   return `M ${x - 24} ${base} L ${x} ${base - h} L ${x + 24} ${base} Z`
 }).join(' ')
 
+/**
+ * The rowing rig, in boat coordinates (y 0 = waterline). The oars are slaved to the father's
+ * hands so he is always holding them: each stroke is driven by his body swing (leaning forward
+ * towards the stern for the catch, back for the finish) and the height of his hands (raised to
+ * bury the blades, dropped to lift them out). His arms are solved to put his hands at that height,
+ * and each oar is then turned and foreshortened about its oarlock so its handle end sits in his
+ * hand; the blade, on the other side of the oarlock, sweeps and dips as the lever dictates.
+ */
+const FATHER = { x: 26, y: -20, scale: 0.44 }
+/** up on the gunwale (Boat's oarlock-y) */
+const OARLOCK = { l: [-10, -62], r: [10, -62] } as const
+/**
+ * the oars' inboard length (Boat draws the looms this long). The outboard is 177 to the blade, so
+ * the blade moves ~4.3× as far as his hands, the other way: a long sweep from a short pull
+ */
+const LOOM = 41
+const ARM = 100 * FATHER.scale
+const DEG = Math.PI / 180
+
+/** hand heights: raised to bury the blades (≈ 15 below the waterline), dropped to lift them clear */
+const HANDS_IN = -80
+const HANDS_OUT = -68
+/** body lean at the catch (reaching towards Nick in the stern) and at the finish */
+const LEAN_CATCH = -14
+const LEAN_FINISH = 10
+
+interface RowPose {
+  lean: number
+  armL: number
+  armR: number
+  oarL: number
+  reachL: number
+  oarR: number
+  reachR: number
+}
+
+/** where the near oar sits with its handle end at `hand`: its turn about the oarlock and foreshortening */
+function oarTo(hand: number[]) {
+  const [lx, ly] = OARLOCK.r
+  const vx = hand[0]! - lx
+  const vy = hand[1]! - ly
+  let turn = Math.atan2(vy, vx) / DEG - 205 // Boat's shaft runs at 25° in the oar's frame
+  turn -= 360 * Math.round(turn / 360)
+  return { turn, reach: Math.hypot(vx, vy) / LOOM, v: [vx, vy] }
+}
+
+function rowPose(lean: number, handY: number): RowPose {
+  const cos = Math.cos(lean * DEG)
+  const sin = Math.sin(lean * DEG)
+  /** a shoulder, carried round by the lean (which pivots at his feet) */
+  const shoulder = (side: 'l' | 'r') => {
+    const sx = (side === 'l' ? -56 : 56) * FATHER.scale
+    const sy = -190 * FATHER.scale
+    return [FATHER.x + sx * cos - sy * sin, FATHER.y + sx * sin + sy * cos]
+  }
+  /** the hand of an arm at `angle` (world), and the arm's rotation within the leaning body */
+  const handAt = (s: number[], angle: number) => ({
+    hand: [
+      s[0]! - ARM * Math.sin(angle * DEG),
+      s[1]! + ARM * Math.cos(angle * DEG),
+    ],
+    arm: angle - lean,
+  })
+
+  // right hand, on the near oar: at the wanted height, reaching towards the stern of the shoulder
+  const sr = shoulder('r')
+  const dy = Math.min(ARM, Math.max(-ARM, handY - sr[1]!))
+  const right = handAt(sr, Math.atan2(Math.sqrt(ARM * ARM - dy * dy), dy) / DEG)
+  const near = oarTo(right.hand)
+
+  // left hand, on the far oar: that oar pulls in step with the near one, so it's posed the same;
+  // its handle end lies behind his body, and the left hand reaches as near to it as it can
+  const sl = shoulder('l')
+  const grip = [OARLOCK.l[0] + near.v[0]!, OARLOCK.l[1] + near.v[1]!]
+  const left = handAt(
+    sl,
+    Math.atan2(-(grip[0]! - sl[0]!), grip[1]! - sl[1]!) / DEG
+  )
+
+  return {
+    lean,
+    armL: left.arm,
+    armR: right.arm,
+    oarL: near.turn,
+    reachL: near.reach,
+    oarR: near.turn,
+    reachR: near.reach,
+  }
+}
+
+const inOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)
+const sineInOut = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2
+/** progress of a move from `a` to `b` seconds, eased, clamped to 0…1 */
+const span = (u: number, a: number, b: number, ease: (t: number) => number) =>
+  ease(Math.min(1, Math.max(0, (u - a) / (b - a))))
+
+/** four full strokes of 0.65 s, ending on the last finish with the blades out */
+const STROKE = 0.65
+const STROKES = 4
+function rowAt(t: number): RowPose {
+  const i = Math.min(STROKES - 1, Math.floor(t / STROKE))
+  const u = t - i * STROKE
+  const last = i === STROKES - 1
+  // drive: swing back from the catch to the finish; recovery: forward again
+  let lean =
+    LEAN_CATCH + (LEAN_FINISH - LEAN_CATCH) * span(u, 0.06, 0.36, inOut)
+  if (!last)
+    lean += (LEAN_CATCH - LEAN_FINISH) * span(u, 0.4, STROKE, sineInOut)
+  // catch: hands up, blades in; finish: hands down, blades out
+  const handY =
+    HANDS_OUT +
+    (HANDS_IN - HANDS_OUT) *
+      (span(u, 0, 0.08, (x) => x * x) -
+        span(u, 0.36, 0.44, (x) => 1 - (1 - x) ** 2))
+  return rowPose(lean, handY)
+}
+const START = rowAt(0)
+
 function build({ tl, p, establish, bob, blink }: SceneApi) {
   tl.set(p('bass'), { opacity: 0 }, 0)
   establish()
@@ -164,60 +286,43 @@ function build({ tl, p, establish, bob, blink }: SceneApi) {
   // his father rows them home across the still lake
   tl.to(p('boat'), { x: 780, duration: 2.6, ease: 'power1.inOut' }, 0)
   tl.to(p('wake'), { x: 140, duration: 2.6, ease: 'power1.inOut' }, 0)
-  // four full strokes, 0.65 s each. The oar pivots at the oarlock: scaleX swings the blade fore
-  // and aft (foreshortened as it comes round towards us), scaleY + y lift it. Catch: blade forward,
-  // dropped in. Drive: it sweeps back under the water while he pulls the handles to his chest and
-  // leans back. Finish: blade out, flat (feathered). Recovery: it swings forward above the water
-  // while he reaches out towards the stern again.
-  const oars = `${p('boat', 'oar-l')}, ${p('boat', 'oar-r')}`
-  const out = { y: -14, scaleY: 0.42 }
-  const stroke = 0.65
-  tl.set(oars, { scaleX: 1, ...out }, 0)
-  tl.set(p('father', 'arm-l'), { rotation: 70 }, 0)
-  tl.set(p('father', 'arm-r'), { rotation: 30 }, 0)
-  tl.set(p('father', 'pose'), { rotation: -7 }, 0)
-  for (let i = 0; i < 4; i++) {
-    const t = i * stroke
-    // catch
-    tl.to(oars, { y: 0, scaleY: 1, duration: 0.08, ease: 'power2.in' }, t)
-    // drive
-    tl.to(oars, { scaleX: 0.3, duration: 0.3, ease: 'power1.inOut' }, t + 0.06)
-    tl.to(
-      p('father', 'arm-l'),
-      { rotation: 18, duration: 0.3, ease: 'power1.inOut' },
-      t + 0.06
-    )
-    tl.to(
-      p('father', 'arm-r'),
-      { rotation: -22, duration: 0.3, ease: 'power1.inOut' },
-      t + 0.06
-    )
-    tl.to(
-      p('father', 'pose'),
-      { rotation: 4, duration: 0.3, ease: 'power1.inOut' },
-      t + 0.06
-    )
-    // finish
-    tl.to(oars, { ...out, duration: 0.08, ease: 'power2.out' }, t + 0.36)
-    if (i === 3) break // end on the finish, oars out of the water
-    // recovery
-    tl.to(oars, { scaleX: 1, duration: 0.25, ease: 'sine.inOut' }, t + 0.4)
-    tl.to(
-      p('father', 'arm-l'),
-      { rotation: 70, duration: 0.25, ease: 'sine.inOut' },
-      t + 0.4
-    )
-    tl.to(
-      p('father', 'arm-r'),
-      { rotation: 30, duration: 0.25, ease: 'sine.inOut' },
-      t + 0.4
-    )
-    tl.to(
-      p('father', 'pose'),
-      { rotation: -7, duration: 0.25, ease: 'sine.inOut' },
-      t + 0.4
-    )
+  // four full strokes, sampled every frame from the rig so the oars never leave his hands
+  const FPS = 60
+  const frames = Array.from(
+    { length: Math.round(STROKE * STROKES * FPS) },
+    (_, k) => rowAt((k + 1) / FPS)
+  )
+  // keep each angle continuous from frame to frame (atan2 wraps at ±180°)
+  const turns = ['armL', 'armR', 'oarL', 'oarR'] as const
+  let before = START
+  for (const f of frames) {
+    for (const k of turns) f[k] -= 360 * Math.round((f[k] - before[k]) / 360)
+    before = f
   }
+  const track = (target: string, prop: string, key: keyof RowPose) =>
+    tl.to(
+      target,
+      {
+        keyframes: frames.map((f) => ({
+          [prop]: f[key],
+          duration: 1 / FPS,
+          ease: 'none',
+        })),
+      },
+      0
+    )
+  tl.set(p('father', 'pose'), { rotation: START.lean }, 0)
+  tl.set(p('boat', 'oar-l'), { rotation: START.oarL }, 0)
+  tl.set(p('boat', 'oar-l-reach'), { scaleX: START.reachL }, 0)
+  tl.set(p('boat', 'oar-r'), { rotation: START.oarR }, 0)
+  tl.set(p('boat', 'oar-r-reach'), { scaleX: START.reachR }, 0)
+  track(p('father', 'pose'), 'rotation', 'lean')
+  track(p('father', 'arm-l'), 'rotation', 'armL')
+  track(p('father', 'arm-r'), 'rotation', 'armR')
+  track(p('boat', 'oar-l'), 'rotation', 'oarL')
+  track(p('boat', 'oar-l-reach'), 'scaleX', 'reachL')
+  track(p('boat', 'oar-r'), 'rotation', 'oarR')
+  track(p('boat', 'oar-r-reach'), 'scaleX', 'reachR')
   bob(p('boat', 'hull'), 0, undefined, 3, 1.4)
   blink('nick', 0.6)
 

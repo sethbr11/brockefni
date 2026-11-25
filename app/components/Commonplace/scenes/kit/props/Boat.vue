@@ -2,6 +2,11 @@
   Small craft facing right. Anchor = waterline centre.
   kind="dinghy": open rowboat, ~320 long. Parts: hull (rock: rotation), oar-l / oar-r (pivot at the
     oarlock; rotate ±30 to row). The near oar is drawn in front of the hull, the far one behind.
+    oar-l-reach / oar-r-reach: scaleX foreshortens an oar along its shaft (it swinging round towards
+    or away from us). `looms` (an inboard length) draws the near oar's handle end too, from the
+    oarlock back up into the boat, so a rower's hand can hold it (the far oar's is out of sight
+    behind the rower). The oarlocks are at (∓10, oarlockY):
+    -46 by default; -62 sits them up on the gunwale.
   kind="ferry": side-wheel steam ferry, ~720 long, ~330 tall. Parts: hull, smoke (puffs: scale /
     opacity / y), wheel (paddle wheel: rotation).
   Slot #crew: drawn inside the boat, behind the gunwale / ferry rail, in boat coordinates (y 0 =
@@ -12,22 +17,20 @@
   <KitPlace v-bind="place(props)">
     <g data-part="hull" data-pivot>
       <template v-if="kind === 'dinghy'">
-        <g transform="translate(-10 -46)">
+        <g :transform="`translate(-10 ${oarlockY})`">
           <g data-part="oar-l" data-pivot>
-            <path
-              d="M 0 0 L 150 70"
-              :stroke="c('wood-3')"
-              stroke-width="9"
-              stroke-linecap="round"
-            />
-            <ellipse
-              cx="160"
-              cy="76"
-              rx="26"
-              ry="9"
-              transform="rotate(25 160 76)"
-              :fill="c('wood-3')"
-            />
+            <!-- the shaft runs along +x in this frame; oar-l-reach scaleX foreshortens it -->
+            <g transform="rotate(25)">
+              <g data-part="oar-l-reach" data-pivot>
+                <path
+                  d="M 0 0 L 165 0"
+                  :stroke="c('wood-3')"
+                  stroke-width="9"
+                  stroke-linecap="round"
+                />
+                <ellipse cx="177" cy="0" rx="26" ry="9" :fill="c('wood-3')" />
+              </g>
+            </g>
           </g>
         </g>
         <slot name="crew" />
@@ -46,22 +49,27 @@
           stroke-width="4"
           opacity="0.18"
         />
-        <g transform="translate(10 -46)">
+        <g :transform="`translate(10 ${oarlockY})`">
           <g data-part="oar-r" data-pivot>
-            <path
-              d="M 0 0 L 150 70"
-              :stroke="c('wood-3')"
-              stroke-width="10"
-              stroke-linecap="round"
-            />
-            <ellipse
-              cx="160"
-              cy="76"
-              rx="28"
-              ry="10"
-              transform="rotate(25 160 76)"
-              :fill="c('wood-3')"
-            />
+            <!-- the shaft runs along +x in this frame; oar-r-reach scaleX foreshortens it -->
+            <g transform="rotate(25)">
+              <g data-part="oar-r-reach" data-pivot>
+                <path
+                  v-if="looms"
+                  :d="`M ${-looms} 0 L 0 0`"
+                  :stroke="c('wood-3')"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M 0 0 L 165 0"
+                  :stroke="c('wood-3')"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+                <ellipse cx="177" cy="0" rx="28" ry="10" :fill="c('wood-3')" />
+              </g>
+            </g>
           </g>
         </g>
       </template>
@@ -164,8 +172,16 @@ import { c, place, type Placement } from '../util'
 
 const props = withDefaults(
   defineProps<
-    Placement & { kind?: 'dinghy' | 'ferry'; hull?: string; stripe?: string }
+    Placement & {
+      kind?: 'dinghy' | 'ferry'
+      hull?: string
+      stripe?: string
+      /** dinghy: draw the near oar's inboard loom, this long, back from its oarlock */
+      looms?: number
+      /** dinghy: the oarlocks' height (default -46) */
+      oarlockY?: number
+    }
   >(),
-  { kind: 'dinghy', hull: 'wood', stripe: 'cloth-a' }
+  { kind: 'dinghy', hull: 'wood', stripe: 'cloth-a', looms: 0, oarlockY: -46 }
 )
 </script>
