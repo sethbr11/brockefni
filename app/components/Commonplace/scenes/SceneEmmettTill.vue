@@ -106,10 +106,51 @@
       :scale="0.95"
       color="highlight"
     />
+    <!-- the steam off the coffee: three endless wavy wisps scrolling upward under a fixed fade
+         (the kit cup's own steam is hidden in build), so it rises without ever resetting -->
+    <defs>
+      <linearGradient
+        :id="steamFadeId"
+        gradientUnits="userSpaceOnUse"
+        x1="0"
+        y1="0"
+        x2="0"
+        y2="-112"
+      >
+        <stop offset="0" :stop-color="c('ink')" stop-opacity="0" />
+        <stop offset="0.14" :stop-color="c('ink')" stop-opacity="1" />
+        <stop offset="0.5" :stop-color="c('ink')" stop-opacity="0.75" />
+        <stop offset="1" :stop-color="c('ink')" stop-opacity="0" />
+      </linearGradient>
+      <mask :id="steamMaskId" style="mask-type: alpha">
+        <rect
+          x="-50"
+          y="-112"
+          width="100"
+          height="114"
+          :fill="`url(#${steamFadeId})`"
+        />
+      </mask>
+    </defs>
+    <g transform="translate(970 548)" :mask="`url(#${steamMaskId})`">
+      <g
+        v-for="(w, i) in WISPS"
+        :key="i"
+        :data-part="`steam-${i}`"
+        fill="none"
+        :stroke="c('highlight')"
+        stroke-width="4.5"
+        stroke-linecap="round"
+        opacity="0.6"
+      >
+        <path data-part="drift" :d="wisp(w)" />
+      </g>
+    </g>
   </SceneStage>
 </template>
 
 <script setup lang="ts">
+import { useId } from 'vue'
 import { Backdrop, SceneStage, Table, Tools, c, type SceneApi } from './kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
@@ -117,6 +158,29 @@ defineProps<{ period: string; title: string; initial?: string }>()
 /** a plain kitchen chair, side on, feet on y = 0 */
 const CHAIR =
   'M -36 0 L -32 -68 M 36 0 L 32 -68 M 36 -70 L 40 -180 M 40 -176 L 30 -180 M 38 -130 L 36 -134'
+const steamFadeId = `cp-till-steam-fade-${useId()}`
+const steamMaskId = `cp-till-steam-mask-${useId()}`
+/** each wisp: x offset over the cup, sway amplitude, wavelength, seconds to rise one wavelength */
+const WISPS = [
+  { x: -16, a: 7, len: 80, period: 2.2 },
+  { x: 0, a: -8, len: 92, period: 2.5 },
+  { x: 16, a: 6, len: 74, period: 2.0 },
+]
+/**
+ * A wavy vertical line, periodic in y with period `len`, long enough that scrolling it up by
+ * one wavelength always fills the masked window (y 2 … -112): seamless when the loop restarts.
+ */
+function wisp({ x, a, len }: (typeof WISPS)[number]) {
+  const h = len / 2
+  let y = len + 4
+  let d = `M ${x} ${y}`
+  for (let k = 0; y > -116; k++) {
+    const s = k % 2 ? -a : a
+    d += ` C ${x + s} ${y - h * 0.36} ${x + s} ${y - h * 0.64} ${x} ${y - h}`
+    y -= h
+  }
+  return d
+}
 /** gusts of gray wind across the prairie */
 const grass = [270, 300, 330, 362, 396, 428, 460, 494]
 const wind: [number, number][] = [
@@ -127,19 +191,12 @@ const wind: [number, number][] = [
   [100, 250],
 ]
 
-function build({ tl, p, establish, draw }: SceneApi) {
+function build({ tl, p, establish, fall }: SceneApi) {
   establish()
 
-  // the steam rising off the black coffee, over and over
-  for (const at of [0.1, 0.9, 1.7]) {
-    tl.set(p('cup', 'steam'), { opacity: 0.7, y: 0 }, at)
-    draw(`${p('cup', 'steam')} path`, at, 0.6)
-    tl.to(
-      p('cup', 'steam'),
-      { y: -24, opacity: 0, duration: 0.7, ease: 'power1.out' },
-      at + 0.4
-    )
-  }
+  // the steam rising off the black coffee, on and on (ambient: runs to the end of the scene)
+  tl.set(p('cup', 'steam'), { opacity: 0 }, 0)
+  WISPS.forEach((w, i) => fall(p(`steam-${i}`), 0, undefined, w.period, -w.len))
 
   // the wind blowing gray across the red prairie
   tl.fromTo(p('wind'), { x: 0 }, { x: 360, duration: 2.4, ease: 'none' }, 0)

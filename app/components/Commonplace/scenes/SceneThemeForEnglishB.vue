@@ -79,17 +79,69 @@
     <!-- the record player on its stand -->
     <rect x="860" y="620" width="160" height="140" :fill="c('wood-2')" />
     <rect x="850" y="600" width="180" height="26" rx="4" :fill="c('wood')" />
+    <!-- the platter seen at a low angle: a disc squashed to 1/5 height, so a glint rotating
+         in its plane runs round an ellipse and the record reads as spinning -->
     <g data-part="record" transform="translate(940 600)">
       <ellipse rx="70" ry="14" :fill="c('ink')" />
+      <g transform="scale(1 0.2)">
+        <circle
+          v-for="r in [60, 50, 40, 31]"
+          :key="r"
+          :r="r"
+          fill="none"
+          :stroke="c('stone-2')"
+          stroke-width="5"
+          opacity="0.22"
+        />
+        <g data-part="record-glint" data-pivot>
+          <path
+            d="M 55 -20 A 58.5 58.5 0 0 1 58.5 0 M 40 -14 A 42.5 42.5 0 0 1 42.5 0"
+            fill="none"
+            :stroke="c('highlight')"
+            stroke-width="9"
+            stroke-linecap="round"
+            opacity="0.5"
+          />
+        </g>
+      </g>
       <ellipse rx="22" ry="5" :fill="c('cloth-a')" />
-      <path
-        d="M -50 -2 L 40 6"
-        :stroke="c('stone-2')"
-        stroke-width="2"
-        opacity="0.6"
-      />
+      <ellipse rx="3" ry="1.2" :fill="c('ink')" />
     </g>
-    <path d="M 1000 596 L 970 560" :stroke="c('metal-2')" stroke-width="6" />
+    <!-- the tonearm: pivot post and counterweight at the back right, arm reaching in over the
+         record, its headshell resting on the outer grooves -->
+    <g>
+      <rect
+        x="1006"
+        y="590"
+        width="12"
+        height="10"
+        rx="2"
+        :fill="c('metal-2')"
+      />
+      <path
+        d="M 1028 591 L 1012 591 L 1000 596 L 968 604"
+        fill="none"
+        :stroke="c('metal')"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <rect
+        x="1024"
+        y="586"
+        width="9"
+        height="10"
+        rx="2"
+        :fill="c('metal-2')"
+      />
+      <path
+        d="M 972 603 L 960 606"
+        :stroke="c('metal-2')"
+        stroke-width="7"
+        stroke-linecap="round"
+      />
+      <circle cx="1012" cy="591" r="4" :fill="c('metal-2')" />
+    </g>
     <Note
       v-for="i in 3"
       :key="i"
@@ -185,11 +237,12 @@ function build({ tl, p, establish, draw }: SceneApi) {
   )
   draw(`${p('writing')}`, 0.2, 0.7)
 
-  // the record turns; Bessie, bop, Bach drift across the room
-  tl.to(
-    p('record'),
-    { scaleX: 0.9, duration: 0.25, yoyo: true, repeat: 7, ease: 'sine.inOut' },
-    0.3
+  // the record turns (a glint runs round it); Bessie, bop, Bach drift across the room
+  tl.fromTo(
+    p('record-glint'),
+    { rotation: 0 },
+    { rotation: 360 * 3, duration: 2.55, ease: 'none' },
+    0
   )
   notes.forEach((n, i) => {
     const at = 0.5 + i * 0.35

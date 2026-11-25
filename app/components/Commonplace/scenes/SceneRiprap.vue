@@ -1,29 +1,39 @@
 <!--
   Riprap (Snyder) — "Lay down these words / Before your mind like rocks." High in the Sierra, a
   1950s trail-crew worker sets granite cobbles one by one into the trail, his pack horse waiting
-  behind him; far off on a cloudy peak, a little robed hermit (Han-shan, Cold Mountain) laughs.
+  behind him; far off on the bare middle summit stands a fire lookout (Snyder worked both the
+  trail crews and the lookouts) — a small cab on a timber tower, deliberately no figure, no clouds.
 -->
 <template>
   <SceneStage :build="build">
     <Backdrop variant="mountains" time="day" />
 
-    <!-- Cold Mountain: the hermit laughing among the clouds on the far peak -->
-    <Figure
-      part="hermit"
-      body="robe"
-      robe="stone-3"
-      hair="long"
-      hair-color="metal"
-      beard
-      beard-color="metal"
-      :x="520"
-      :y="214"
-      :scale="0.2"
-      mood="happy"
-    />
-    <g data-part="mist" :fill="c('highlight')" opacity="0.85">
-      <ellipse cx="460" cy="222" rx="70" ry="16" />
-      <ellipse cx="590" cy="214" rx="60" ry="14" />
+    <!-- a fire lookout on the rocky summit (860, 300), its top levelled: glass-walled cab with a hip roof and
+         catwalk on a short braced timber tower, footed in a cairn of granite -->
+    <g transform="translate(860 312)">
+      <!-- the summit levelled for it, same granite as the peak -->
+      <path d="M -20 6 L -17 -10 L 17 -10 L 18 6 Z" :fill="c('stone-2')" />
+      <path
+        d="M -14 -10 L -10 -46 M 14 -10 L 10 -46 M -13 -12 L 11 -44 M 13 -12 L -11 -44"
+        :stroke="c('wood-2')"
+        stroke-width="3"
+        stroke-linecap="round"
+      />
+      <rect x="-21" y="-49" width="42" height="4" :fill="c('wood-2')" />
+      <rect x="-15" y="-71" width="30" height="22" :fill="c('wood')" />
+      <rect x="-12" y="-68" width="24" height="10" :fill="c('sky-2')" />
+      <path
+        d="M -4 -68 L -4 -58 M 4 -68 L 4 -58"
+        :stroke="c('wood')"
+        stroke-width="2"
+      />
+      <path d="M -21 -70 L 0 -84 L 21 -70 Z" :fill="c('wood-3')" />
+      <path
+        d="M 0 -84 L 0 -92"
+        :stroke="c('ink')"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
     </g>
 
     <!-- the pack horse waiting -->
@@ -121,16 +131,13 @@ const stones: [number, number][] = [
 ]
 const toLay = [8, 9, 10]
 
-function build({ tl, p, establish, turn, bob }: SceneApi) {
+function build({ tl, p, establish, turn }: SceneApi) {
   tl.set(
     toLay.map((i) => p(`stone-${i}`)),
     { opacity: 0 },
     0
   )
   establish()
-  // the clouds drift past the hermit, who laughs
-  tl.to(p('mist'), { x: 40, duration: 2.4, ease: 'sine.inOut' }, 0)
-  bob(p('hermit', 'pose'), 0.3, 2, 6, 0.2)
   // the horse shifts its weight and flicks its tail
   tl.to(
     p('horse', 'head'),

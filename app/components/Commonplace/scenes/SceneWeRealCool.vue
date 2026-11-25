@@ -34,10 +34,13 @@
     </g>
 
     <!-- the pool table under its lamp -->
-    <!-- hung from the ceiling trim (y 26): the drop rod swings from its ceiling plate -->
+    <!-- hung from the ceiling trim (y 26): the drop rod swings from its ceiling plate.
+         `lamp` drifts slowly the whole time; `lamp-swing` (same pivot) adds the big swing -->
     <KitPlace part="lamp" :x="800" :y="26">
-      <rect x="-2.3" y="0" width="4.6" height="176" :fill="c('ink')" />
-      <Lamp kind="hanging" :y="174" :scale="1.15" shade="green-2" />
+      <KitPlace part="lamp-swing">
+        <rect x="-2.3" y="0" width="4.6" height="176" :fill="c('ink')" />
+        <Lamp kind="hanging" :y="174" :scale="1.15" shade="green-2" />
+      </KitPlace>
     </KitPlace>
     <path
       d="M -22 0 L 22 0 L 14 10 L -14 10 Z"
@@ -111,7 +114,9 @@
       :data-part="`ball-${i}`"
       :transform="`translate(${b[0]} ${b[1]})`"
     >
-      <ellipse rx="13" ry="9" :fill="c(b[2])" />
+      <circle r="11" :fill="c(b[2])" />
+      <path :d="BALL_SHADE" :fill="c('ink')" opacity="0.28" />
+      <circle cx="-3.6" cy="-4" r="2.6" :fill="c('highlight')" opacity="0.75" />
     </g>
     <!-- his cue, laid along the felt toward the cue ball -->
     <g data-part="cue">
@@ -128,9 +133,10 @@
         stroke-linecap="round"
       />
     </g>
-    <g data-part="cue-ball" transform="translate(620 712)"
-      ><ellipse rx="13" ry="9" :fill="c('highlight')"
-    /></g>
+    <g data-part="cue-ball" transform="translate(620 712)">
+      <circle r="11" :fill="c('highlight')" />
+      <path :d="BALL_SHADE" :fill="c('ink')" opacity="0.2" />
+    </g>
 
     <!-- the players in front -->
     <Figure
@@ -282,27 +288,31 @@ const bricks = (() => {
   }
   return d
 })()
-/** the rack, and where each ball goes on the break */
+/** the rack (balls r 11, packed in a triangle), and where each ball goes on the break */
 const balls: [number, number, string][] = [
   [940, 704, 'gold'],
-  [958, 696, 'cloth-b'],
-  [958, 712, 'cloth-a'],
-  [976, 688, 'cloth-d'],
-  [976, 704, 'ink'],
-  [976, 720, 'green'],
+  [959, 693, 'cloth-b'],
+  [959, 715, 'cloth-a'],
+  [978, 682, 'cloth-d'],
+  [978, 704, 'ink'],
+  [978, 726, 'green'],
 ]
+/** a ball's shaded underside: a crescent between its lower rim and a flatter inner arc */
+const BALL_SHADE = 'M -11 0 A 11 11 0 0 0 11 0 A 12 7.5 0 0 1 -11 0 Z'
 /** where each ball rolls on the break: all of them stay on the felt */
 const breakTo: [number, number][] = [
-  [-170, -22],
+  [-110, -32],
   [96, -20],
-  [60, 26],
-  [-70, -12],
+  [60, 18],
+  [-70, -4],
   [100, 16],
-  [-116, 18],
+  [-30, 10],
 ]
 
 function build({ tl, p, establish, turn, sway }: SceneApi) {
   establish()
+  // the lamp over the table drifts slowly on its rod, start to finish
+  sway(p('lamp'), 0, undefined, 5, 3.2)
 
   // they knock their cues on the floor, in rhythm
   players.forEach((pl, i) => {
@@ -330,7 +340,7 @@ function build({ tl, p, establish, turn, sway }: SceneApi) {
   tl.to(p('cue'), { x: 10, y: 2, duration: 0.07, ease: 'power3.in' }, 1.15)
   turn(p('shooter', 'arm-r'), 1.15, -70, 0.07, 'power3.in')
   // the cue ball runs into the rack…
-  tl.to(p('cue-ball'), { x: 924, y: 705, duration: 0.18, ease: 'none' }, 1.22)
+  tl.to(p('cue-ball'), { x: 918, y: 705, duration: 0.18, ease: 'none' }, 1.22)
   // …and the break: every ball rolls away across the felt
   balls.forEach((_, i) => {
     tl.to(
@@ -346,7 +356,8 @@ function build({ tl, p, establish, turn, sway }: SceneApi) {
   })
   tl.to(
     p('cue-ball'),
-    { x: 880, y: 712, duration: 0.4, ease: 'power2.out' },
+    // it kicks back down-left, clear of the scattering rack
+    { x: 885, y: 728, duration: 0.4, ease: 'power2.out' },
     1.4
   )
 
@@ -369,8 +380,18 @@ function build({ tl, p, establish, turn, sway }: SceneApi) {
   tl.to(p('cue'), { opacity: 0, duration: 0.2 }, 1.6)
   tl.to(p('shooter-cue'), { opacity: 1, duration: 0.2 }, 1.65)
 
-  // then the lamp swings, and dies
-  sway(p('lamp'), 1.9, 0.5, 10, 0.5)
+  // then the lamp swings, and dies (still drifting as it goes out)
+  tl.to(
+    p('lamp-swing'),
+    {
+      keyframes: [
+        { rotation: 7, duration: 0.2, ease: 'sine.out' },
+        { rotation: -4, duration: 0.22, ease: 'sine.inOut' },
+        { rotation: 0, duration: 0.18, ease: 'sine.inOut' },
+      ],
+    },
+    1.85
+  )
   tl.to(
     `${p('lamp', 'halo')}, ${p('lamp', 'light')}`,
     { opacity: 0, duration: 0.08 },
