@@ -128,22 +128,211 @@
           </g>
         </template>
       </Figure>
-      <!-- Hyde: smaller, hunched, in the same (now too large) clothes -->
-      <Figure
-        part="mirror-hyde"
-        :x="18"
-        :y="-50"
-        :scale="0.74"
-        flip
-        v-bind="jekyllDress"
-        hair-color="ink"
-        :lean="-5"
-        :tilt="-8"
-        :arm-l="8"
-        :arm-r="-8"
-        :look="0.9"
-        mood="cool"
-      />
+      <!--
+        Hyde: "pale and dwarfish", younger, with "an impression of deformity without any nameable
+        malformation". A head too large for the slight body, sunk forward between hunched, uneven
+        shoulders; a low heavy brow under a low fringe, a crooked, displeasing half-grin, sallow
+        pallor; one long arm lost in its sleeve, the other lifting the lean, corded, knuckly,
+        dusky, hair-shaded hand. All in Jekyll's black frock coat, far too big: the shoulders fallen
+        down the arms, the hem at his shins, the trouser legs bunched over the shoes.
+        Hyde units: feet at 0, head top at about -264 (Jekyll's figure is ~320).
+      -->
+      <KitPlace part="mirror-hyde" :x="18" :y="-84" :scale="0.56">
+        <g transform="rotate(-3)">
+          <!-- bowed legs, the trousers rucked and rolled at the ankles over shoes too long for him -->
+          <g :fill="c('stone-2')">
+            <path d="M -40 -86 L -10 -86 L -14 -44 Q -16 -30 -14 -18 L -44 -18 Q -48 -36 -44 -56 Z" />
+            <path d="M 10 -86 L 40 -86 Q 46 -56 44 -36 L 44 -18 L 14 -18 Q 16 -30 14 -44 Z" />
+          </g>
+          <g :fill="c('ink')">
+            <path d="M -70 0 C -70 -12 -56 -14 -44 -14 L -14 -14 Q -8 -8 -8 0 Z" />
+            <path d="M 66 0 C 66 -12 54 -14 42 -14 L 14 -14 Q 8 -8 8 0 Z" />
+          </g>
+          <g :fill="c('stone-2')">
+            <path d="M -54 -6 Q -58 -20 -50 -30 Q -30 -38 -10 -30 Q -4 -18 -8 -6 Q -30 -1 -54 -6 Z" />
+            <path d="M 52 -8 Q 56 -22 48 -32 Q 30 -38 10 -30 Q 4 -18 8 -6 Q 30 -2 52 -8 Z" />
+          </g>
+          <path
+            d="M -52 -10 Q -30 -4 -9 -10 L -9 -18 Q -30 -12 -52 -18 Z M 50 -12 Q 30 -6 9 -10 L 9 -18 Q 30 -14 50 -20 Z"
+            :fill="c('stone')"
+            opacity="0.55"
+          />
+          <path
+            d="M -48 -24 Q -30 -30 -12 -24 M 46 -26 Q 30 -30 12 -24 M -30 -18 L -26 -28 M 30 -18 L 28 -28"
+            fill="none"
+            :stroke="c('ink')"
+            stroke-width="3"
+            stroke-linecap="round"
+            opacity="0.3"
+          />
+
+          <!-- the long arm, the hand lost inside the sleeve -->
+          <path
+            d="M 44 -170 C 64 -168 74 -158 76 -140 L 90 -58 Q 92 -44 78 -44 L 62 -44 Q 52 -44 52 -56 L 48 -146 Z"
+            :fill="c('ink')"
+          />
+
+          <!-- Jekyll's frock coat, hanging off him: shoulders high and uneven, hem at the shins -->
+          <path
+            d="M -42 -192 C -62 -190 -74 -176 -78 -154 L -88 -48 Q -90 -34 -76 -34 L 70 -40 Q 84 -40 82 -54 L 70 -138 C 66 -160 58 -172 40 -176 L 20 -180 L -20 -186 Z"
+            :fill="c('ink')"
+          />
+          <g
+            fill="none"
+            :stroke="c('highlight')"
+            stroke-width="3"
+            stroke-linecap="round"
+            opacity="0.13"
+          >
+            <!-- drapes, the shoulder seams fallen down the arms, the front buttoned awry -->
+            <path d="M -60 -140 Q -66 -96 -72 -42 M 46 -128 Q 54 -86 60 -46 M -24 -112 Q -28 -80 -32 -38" />
+            <path d="M -64 -178 Q -74 -166 -78 -150 M 54 -150 Q 68 -146 82 -150 M 62 -100 Q 72 -96 84 -100 M 60 -72 Q 72 -68 88 -74" />
+            <path d="M 4 -128 Q 2 -84 -2 -38" />
+          </g>
+          <path d="M -22 -184 L 4 -128 L 24 -176 Z" :fill="c('highlight')" />
+          <path d="M -4 -180 L 9 -177 L 6 -150 L 0 -141 L -4 -153 Z" :fill="c('ink')" transform="rotate(9 2 -160)" />
+          <path
+            d="M -28 -186 L 4 -128 L -14 -154 L -36 -170 Z M 26 -176 L 4 -128 L 16 -150 L 38 -162 Z"
+            :fill="c('ink')"
+            :stroke="c('highlight')"
+            stroke-width="2"
+            stroke-opacity="0.15"
+          />
+          <circle
+            v-for="b in [[12, -116], [7, -94], [13, -70]]"
+            :key="b[1]"
+            :cx="b[0]"
+            :cy="b[1]"
+            r="3.5"
+            :fill="c('highlight')"
+            opacity="0.2"
+          />
+
+          <!-- the raised arm: upper arm, then the forearm lifting the hand (pivot at the elbow) -->
+          <path
+            d="M -58 -176 L -102 -114"
+            :stroke="c('ink')"
+            stroke-width="34"
+            stroke-linecap="round"
+          />
+          <g transform="translate(-102 -114) rotate(8)">
+            <g data-part="hyde-forearm" data-pivot>
+              <rect x="-18" y="-50" width="36" height="66" rx="18" :fill="c('ink')" />
+              <!-- the cuff, much too wide, slipping back off the wrist -->
+              <path d="M -18 -38 L 18 -38 L 27 -60 L -27 -60 Z" :fill="c('ink')" />
+              <path d="M -27 -60 L 27 -60" :stroke="c('highlight')" stroke-width="2.5" opacity="0.2" />
+              <rect x="-13" y="-67" width="26" height="9" rx="2" :fill="c('highlight')" opacity="0.9" />
+              <g transform="translate(0 -70) scale(1.1)">
+                <rect x="-9" y="-8" width="18" height="12" rx="3" :fill="c('skin-2')" />
+                <!-- lean, corded, knuckly, of a dusky pallor -->
+                <path :d="hydeHand.back" :fill="c('skin-2')" />
+                <path
+                  :d="hydeHand.fingers"
+                  fill="none"
+                  :stroke="c('skin-2')"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  v-for="(k, i) in hydeHand.knuckles"
+                  :key="i"
+                  :cx="k[0]"
+                  :cy="k[1]"
+                  :r="k[2]"
+                  :fill="c('skin-2')"
+                />
+                <g :fill="c('stone-2')" opacity="0.3">
+                  <path :d="hydeHand.back" />
+                  <circle
+                    v-for="(k, i) in hydeHand.knuckles"
+                    :key="i"
+                    :cx="k[0]"
+                    :cy="k[1]"
+                    :r="k[2]"
+                  />
+                </g>
+                <path
+                  :d="hydeHand.fingers"
+                  fill="none"
+                  :stroke="c('stone-2')"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  opacity="0.3"
+                />
+                <!-- corded tendons, knuckle creases -->
+                <path
+                  :d="hydeHand.cords"
+                  fill="none"
+                  :stroke="c('ink')"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  opacity="0.25"
+                />
+                <!-- "thickly shaded with a swart growth of hair" -->
+                <path
+                  :d="hydeHand.hair"
+                  fill="none"
+                  :stroke="c('ink')"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  opacity="0.45"
+                />
+              </g>
+            </g>
+          </g>
+
+          <!-- the head, too large, sunk forward into the collar (pivot under the chin) -->
+          <g transform="translate(4 -150) rotate(-4)">
+            <g data-part="hyde-head" data-pivot>
+              <!-- sallow pallor: skin, whitened, with a faint green-yellow cast -->
+              <g
+                v-for="layer in hydeSkin"
+                :key="layer.role"
+                :fill="c(layer.role)"
+                :opacity="layer.opacity"
+              >
+                <ellipse cx="-49" cy="-52" rx="9" ry="14" />
+                <ellipse cx="50" cy="-44" rx="9" ry="13" />
+                <path :d="HYDE_HEAD" />
+              </g>
+              <!-- jaw in shadow, a coarse heavy chin -->
+              <path
+                d="M -48 -26 C -40 -2 -18 6 2 6 C 22 6 42 0 50 -16 C 36 -6 20 -2 2 -2 C -18 -2 -36 -10 -48 -26 Z"
+                :fill="c('ink')"
+                opacity="0.1"
+              />
+              <path d="M 30 -104 A 58 58 0 0 1 30 4 A 70 70 0 0 0 30 -104 Z" :fill="c('ink')" opacity="0.08" />
+              <!-- lank hair, the fringe low on a low forehead -->
+              <path
+                d="M -48 -60 C -53 -100 -28 -114 2 -114 C 34 -114 55 -100 50 -62 L 47 -70 L 44 -62 L 36 -76 L 24 -68 L 12 -80 L 0 -71 L -12 -80 L -24 -70 L -36 -78 L -44 -64 Z"
+                :fill="c('ink')"
+              />
+              <!-- deep-set eyes under a heavy, beetling brow -->
+              <path d="M -38 -56 Q 0 -52 40 -58 Q 36 -45 20 -43 Q 2 -48 -16 -42 Q -34 -44 -38 -56 Z" :fill="c('ink')" opacity="0.14" />
+              <!-- lean, hollow cheeks under the cheekbones -->
+              <path d="M -44 -36 Q -38 -20 -30 -12 M 46 -38 Q 44 -24 38 -16" fill="none" :stroke="c('ink')" stroke-width="7" stroke-linecap="round" opacity="0.08" />
+              <circle cx="-16" cy="-46" r="5" :fill="c('ink')" />
+              <circle cx="18" cy="-48" r="4.5" :fill="c('ink')" />
+              <g
+                fill="none"
+                :stroke="c('ink')"
+                stroke-linecap="round"
+              >
+                <path d="M -40 -58 Q -20 -64 -5 -53 M 5 -54 Q 22 -66 42 -60" stroke-width="10" />
+                <path d="M -22 -51 L -10 -50" stroke-width="3" />
+                <!-- broad, flattish nose -->
+                <path d="M 2 -38 Q 0 -31 -7 -27 Q 2 -22 12 -27" stroke-width="4" opacity="0.4" />
+                <!-- the displeasing smile: thin, crooked, one corner hitched up -->
+                <path d="M -16 -6 Q -8 -10 4 -10 Q 15 -12 22 -22" stroke-width="5" />
+                <path d="M -6 0 Q 3 1 10 -3" stroke-width="4" opacity="0.2" />
+                <path d="M 30 -28 Q 34 -19 29 -11 M -28 -26 Q -27 -17 -23 -12" stroke-width="3" opacity="0.28" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </KitPlace>
     </Mirror>
 
     <!-- Jekyll -->
@@ -209,6 +398,64 @@ const jekyllDress = {
   hairColor: 'hair',
 }
 
+/** Hyde's head: a low, flat crown over broad cheekbones and a heavy, jutting jaw (neck at 0, 0) */
+const HYDE_HEAD =
+  'M -44 -70 C -46 -98 -26 -108 0 -108 C 28 -108 48 -98 46 -70 C 48 -56 55 -44 55 -26 C 54 -6 34 7 4 8 C -26 7 -51 -6 -53 -26 C -53 -44 -46 -56 -44 -70 Z'
+
+/** pallor: his skin, whitened, with a faint sallow cast */
+const hydeSkin = [
+  { role: 'skin', opacity: 1 },
+  { role: 'highlight', opacity: 0.3 },
+  { role: 'green-3', opacity: 0.1 },
+]
+
+/** Hyde's hand, back toward us, wrist at 0, 0, fingers up (-y), half curled */
+const hydeHand = (() => {
+  const knuckles = [
+    [-12, -28, 5.5],
+    [-4, -30, 5.5],
+    [4, -30, 5.5],
+    [12, -28, 5],
+    [-15, -43, 4.5],
+    [-5, -48, 4.5],
+    [6, -46, 4.5],
+    [16, -40, 4],
+    [-23, -18, 4.5],
+  ]
+  // short dark strokes, thickest on the back of the hand and the wrist
+  const hair = [
+    [-10, -4],
+    [-3, -6],
+    [4, -4],
+    [9, -8],
+    [-7, -12],
+    [0, -14],
+    [7, -15],
+    [-12, -17],
+    [-4, -21],
+    [3, -22],
+    [10, -20],
+    [-6, 3],
+    [2, 4],
+    [-12, -37],
+    [-4, -40],
+    [5, -39],
+  ].map(([x, y], i) => `M ${x} ${y} ${['l 2.5 -3.5', 'l -1 -4', 'l 3.5 -2', 'l 1 -4'][i % 4]}`)
+  return {
+    back: 'M -14 2 C -18 -8 -19 -20 -17 -29 L 17 -30 C 19 -20 17 -6 12 2 Z',
+    fingers:
+      'M -12 -27 L -15 -43 L -10 -51 M -4 -29 L -5 -48 L -1 -57 M 4 -29 L 6 -46 L 9 -54 M 12 -27 L 16 -40 L 16 -48 M -14 -6 L -23 -18 L -20 -29',
+    knuckles,
+    cords:
+      'M -8 -2 L -12 -25 M -2 -2 L -4 -27 M 4 -2 L 4 -27 M 9 -2 L 12 -25 ' +
+      knuckles
+        .slice(0, 4)
+        .map(([x, y]) => `M ${x - 3} ${y + 1} Q ${x} ${y - 1.5} ${x + 3} ${y + 1}`)
+        .join(' '),
+    hair: hair.join(' '),
+  }
+})()
+
 const pressRows = [
   {
     y: 410,
@@ -247,7 +494,8 @@ function build({ tl, p, establish, flicker, blink }: SceneApi) {
   establish()
   flicker(p('lamp', 'halo'), 0)
   flicker(p('hearth', 'flame'), 0)
-  tl.set(p('mirror-hyde'), { opacity: 0, scale: 0.8 }, 0)
+  tl.set(p('mirror-hyde'), { opacity: 0, scale: 1.3 }, 0)
+  tl.set(p('hyde-forearm'), { rotation: 150 }, 0)
 
   // he studies the glass: the draught brightens from red to dark purple…
   tl.to(p('jekyll', 'eyes'), { y: 6, duration: 0.2 }, 0.2)
@@ -305,8 +553,15 @@ function build({ tl, p, establish, flicker, blink }: SceneApi) {
   )
   tl.to(
     p('mirror-hyde'),
-    { scale: 0.62, opacity: 1, duration: 0.55, ease: 'power2.out' },
+    { scale: 1, opacity: 1, duration: 0.55, ease: 'power2.out' },
     2.0
   )
+  // he lifts the hand to look at it, and cocks his head with that displeasing smile
+  tl.to(
+    p('hyde-forearm'),
+    { rotation: 0, duration: 0.4, ease: 'back.out(1.6)' },
+    2.15
+  )
+  tl.to(p('hyde-head'), { rotation: -6, duration: 0.3, ease: 'power2.out' }, 2.3)
 }
 </script>
