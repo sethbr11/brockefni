@@ -31,8 +31,8 @@
 
     <!-- the standing meadow ahead of the scythe -->
     <Meadow :x="640" :y="770" :width="960" :depth="130" flowers :seed="9" />
-    <path data-part="swath-mass" :d="uncut(650, 1000)" :fill="c('near')" />
-    <path :d="uncut(990, 1620)" :fill="c('near')" />
+    <path data-part="swath-mass" :d="uncut(650, 900)" :fill="c('near')" />
+    <path :d="uncut(890, 1620)" :fill="c('near')" />
 
     <!-- standing grass -->
     <g
@@ -63,36 +63,53 @@
       :y="800"
       :scale="0.9"
       :look="0.8"
-      :arm-r="20"
-      :arm-l="-10"
+      :arm-l="REST.armL"
+      :arm-r="REST.armR"
     >
-      <template #hand-r>
-        <!-- the scythe, side-on: a long snath with its two grips, running from his hand down to
-             the ground ahead of him; the blade lies flat along the ground, reaching forward into
-             the grass (build() keeps its tip on the ground and the blade level through the swing) -->
-        <g data-part="scythe" data-pivot :transform="`rotate(${SNATH.rest})`">
-          <path
-            :d="`M 0 50 C 4 -60 -4 -140 0 ${-SNATH.len}`"
-            fill="none"
-            :stroke="c('wood')"
-            stroke-width="10"
-            stroke-linecap="round"
-          />
-          <path
-            d="M 0 -96 L 26 -104"
-            :stroke="c('wood')"
-            stroke-width="9"
-            stroke-linecap="round"
-          />
+      <template #hand-l>
+        <!-- the scythe, held two-handed: his left hand on the top of the snath, his right on the
+             lower nib. The snath runs down and toward us to the heel, where the curved blade lies
+             along the ground at right angles to it, edge leading into the grass. build() poses
+             both arms, the snath's foreshortening and the blade every frame of the stroke. -->
+        <g data-part="scythe" data-pivot :transform="`rotate(${REST.scythe})`">
+          <g data-part="snath" data-pivot :transform="`scale(1 ${REST.k})`">
+            <!-- weathered ash, outlined so it reads against his brown coat -->
+            <path
+              v-for="[col, w] in [
+                ['wood-2', 15],
+                ['wood-3', 9],
+              ]"
+              :key="col"
+              :d="`M 0 22 C 7 -60 -9 -${SNATH.len - 110} 0 -${SNATH.len}`"
+              fill="none"
+              :stroke="c(col)"
+              :stroke-width="w"
+              stroke-linecap="round"
+            />
+            <!-- the lower nib, under his right hand -->
+            <path
+              v-for="[col, w] in [
+                ['wood-2', 14],
+                ['wood-3', 8],
+              ]"
+              :key="`nib-${col}`"
+              :d="`M -2 -${SNATH.grip} L 26 -${SNATH.grip + 12}`"
+              :stroke="c(col)"
+              :stroke-width="w"
+              stroke-linecap="round"
+            />
+          </g>
           <g
-            data-part="blade"
-            data-pivot
-            :transform="`translate(0 ${-SNATH.len}) rotate(${SNATH.blade})`"
+            data-part="heel"
+            :transform="`translate(0 ${-SNATH.len * REST.k})`"
           >
-            <!-- mirrored so the blade reaches forward, edge leading into the grass -->
-            <g transform="scale(-1 1)">
+            <g
+              data-part="blade"
+              data-pivot
+              :transform="`rotate(${REST.blade})`"
+            >
               <path
-                d="M 6 -7 C -40 -20 -110 -20 -168 -6 C -110 -8 -40 -2 6 9 Z"
+                d="M -6 -9 C 50 -18 120 -20 178 -36 C 128 -12 60 -1 -6 9 Z"
                 :fill="c('metal')"
                 :stroke="c('ink')"
                 stroke-width="2"
@@ -100,16 +117,17 @@
                 stroke-linejoin="round"
               />
               <path
-                d="M 4 -5 C -40 -16 -110 -16 -160 -6 C -110 -11 -40 -9 4 0 Z"
+                d="M -4 -7 C 50 -16 120 -18 170 -33 C 120 -16 55 -9 -4 -2 Z"
                 :fill="c('highlight')"
                 opacity="0.6"
               />
+              <!-- the ring that clamps the blade's tang to the snath -->
               <rect
-                x="-4"
-                y="-10"
-                width="14"
-                height="20"
-                rx="3"
+                x="-12"
+                y="-11"
+                width="16"
+                height="22"
+                rx="4"
                 :fill="c('ink')"
               />
             </g>
@@ -122,7 +140,7 @@
     <path
       data-part="swish"
       pathLength="1"
-      d="M 640 760 C 720 820 860 830 960 780"
+      d="M 640 795 C 720 840 840 845 930 800"
       fill="none"
       :stroke="c('highlight')"
       stroke-width="8"
@@ -184,38 +202,129 @@ import { rng } from './kit/util'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 
-/** the scythe's snath: length from the hand to the blade, its angle in the hand at rest, and the
- * blade's counter-rotation at rest (= −(arm + snath + lean), so the blade lies level) */
-const SNATH = { len: 240, rest: 92, blade: -112 }
+/** the snath's full length and how far down it the right hand's nib sits (figure units) */
+const SNATH = { len: 290, grip: 100 }
+
+/** one frame of the mowing pose: arm, snath and blade angles plus the snath's foreshortening */
+interface Pose {
+  lean: number
+  armL: number
+  armR: number
+  scythe: number
+  k: number
+  blade: number
+}
+
+const DEG = Math.PI / 180
+const SHOULDER_L = [-56, -190] as const
+const SHOULDER_R = [56, -190] as const
+const ARM = 100
 
 /**
- * Snath and blade angles through each move, sampled so the snath's tip stays on the ground
- * (tip y = hand y − len·cos θ, θ = arm + snath + lean) and the blade stays level (blade = −θ).
- * Computed for the arm / lean tweens in build(); `dur` is each sample's share of the move.
+ * Pose Frost so the blade's heel sits at `heel` (figure units from his feet, x right, y down: a
+ * point on the ground in front of him) with his body leaning `lean`°. The left hand holds the top
+ * of the snath; the snath runs from it to the heel (foreshortened, since it points down and
+ * toward us), and the left-arm angle is solved so the nib down the snath lands in the right hand.
+ * The blade is turned back level, pointing along the ground toward the uncut grass.
  */
-const STROKE = {
-  windup: {
-    dur: 0.08,
-    scythe: [91.5, 90.1, 87.9, 86.5, 86],
-    blade: [-112.3, -113, -114, -114.7, -115],
-  },
-  swing: {
-    dur: 0.075,
-    scythe: [113.6, 136.2, 151.5, 159.7, 162.8, 163.3],
-    blade: [-110.5, -111.7, -114, -115.5, -116.2, -116.3],
-  },
-  back: {
-    dur: 0.1,
-    scythe: [154.5, 133, 109.6, 93.4, 87.9],
-    blade: [-114.4, -110.9, -109.7, -111.6, -112.9],
-  },
+function solvePose(heel: [number, number], lean: number, prev?: Pose): Pose {
+  const cos = Math.cos(-lean * DEG)
+  const sin = Math.sin(-lean * DEG)
+  const tx = heel[0] * cos - heel[1] * sin
+  const ty = heel[0] * sin + heel[1] * cos
+  const reach = (a: number) => {
+    const lx = SHOULDER_L[0] - ARM * Math.sin(a * DEG)
+    const ly = SHOULDER_L[1] + ARM * Math.cos(a * DEG)
+    const f = SNATH.grip / SNATH.len
+    const gx = lx + (tx - lx) * f
+    const gy = ly + (ty - ly) * f
+    return {
+      lx,
+      ly,
+      gx,
+      gy,
+      miss: Math.hypot(gx - SHOULDER_R[0], gy - SHOULDER_R[1]) - ARM,
+    }
+  }
+  // left arm swung in across the chest: scan for the root nearest the last frame's angle
+  let best: number | undefined
+  const near = prev?.armL ?? -65
+  for (let a = -120; a < 40; a += 1) {
+    const m0 = reach(a).miss
+    const m1 = reach(a + 1).miss
+    if (Math.sign(m0) === Math.sign(m1)) continue
+    let lo = a
+    let hi = a + 1
+    for (let i = 0; i < 20; i++) {
+      const mid = (lo + hi) / 2
+      if (Math.sign(reach(mid).miss) === Math.sign(m0)) lo = mid
+      else hi = mid
+    }
+    const root = (lo + hi) / 2
+    if (best === undefined || Math.abs(root - near) < Math.abs(best - near))
+      best = root
+  }
+  const armL = best ?? near
+  const { lx, ly, gx, gy } = reach(armL)
+  const snath = Math.atan2(tx - lx, -(ty - ly)) / DEG
+  const unwrap = (v: number, ref?: number) =>
+    ref === undefined ? v : v - 360 * Math.round((v - ref) / 360)
+  return {
+    lean,
+    armL,
+    armR: Math.atan2(-(gx - SHOULDER_R[0]), gy - SHOULDER_R[1]) / DEG,
+    scythe: unwrap(snath - armL, prev?.scythe),
+    k: Math.hypot(tx - lx, ty - ly) / SNATH.len,
+    // level, with the tip lifted a touch as the blade lies off along the ground
+    blade: unwrap(-(lean + snath) - 3, prev?.blade),
+  }
 }
-const frames = (k: keyof typeof STROKE, which: 'scythe' | 'blade') =>
-  STROKE[k][which].map((rotation) => ({
-    rotation,
-    duration: STROKE[k].dur,
-    ease: 'none',
-  }))
+
+/** where the heel rests between strokes, just ahead of his right foot */
+const REST_HEEL: [number, number] = [150, 18]
+const REST = solvePose(REST_HEEL, 0)
+
+const eases: Record<string, (t: number) => number> = {
+  'power1.inOut': (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2),
+  'power2.inOut': (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2),
+  'power3.out': (t) => 1 - (1 - t) ** 4,
+}
+
+/**
+ * Sample a move of the heel from one ground point to another (with `bow` added to y mid-move:
+ * + swings it nearer us, − lifts it) and the lean from one angle to another, eased, into a
+ * pose per sample.
+ */
+function stroke(
+  from: { heel: [number, number]; lean: number },
+  to: { heel: [number, number]; lean: number },
+  bow: number,
+  ease: string,
+  prev: Pose,
+  n = 10
+): Pose[] {
+  const out: Pose[] = []
+  let last = prev
+  for (let i = 1; i <= n; i++) {
+    const e = eases[ease]!(i / n)
+    const heel: [number, number] = [
+      from.heel[0] + (to.heel[0] - from.heel[0]) * e,
+      from.heel[1] +
+        (to.heel[1] - from.heel[1]) * e +
+        bow * Math.sin(Math.PI * e),
+    ]
+    last = solvePose(heel, from.lean + (to.lean - from.lean) * e, last)
+    out.push(last)
+  }
+  return out
+}
+
+const AT_REST = { heel: REST_HEEL, lean: 0 }
+const WOUND = { heel: [-90, 12] as [number, number], lean: -6 }
+const FOLLOWED = { heel: [220, 10] as [number, number], lean: 8 }
+const WINDUP = stroke(AT_REST, WOUND, 4, 'power2.inOut', REST)
+const SWING = stroke(WOUND, FOLLOWED, 14, 'power3.out', WINDUP.at(-1)!)
+const BACK = stroke(FOLLOWED, AT_REST, -10, 'power1.inOut', SWING.at(-1)!)
 
 /** a flat S-wave, tail at 0, ending at the head (x ≈ 210) */
 const snakeBody =
@@ -248,34 +357,62 @@ const blades = Array.from({ length: 70 }, (_, i) => {
     lean: (r() - 0.5) * 20,
     col: r() > 0.5 ? 'mid' : 'green-5',
     flower: r() > 0.88 ? (r() > 0.5 ? 'cloth-d' : 'highlight') : undefined,
-    cut: x < 1000,
+    cut: x < 900,
   }
 })
 
-function build({ tl, p, establish, sway, draw, turn }: SceneApi) {
+function build({ tl, p, establish, sway, draw }: SceneApi) {
   tl.set(p('swish'), { opacity: 0 }, 0)
   establish()
   sway(p('stand'), 0, undefined, 4, 1.4)
 
+  /** play a run of poses over `dur` seconds from `at`: every rig part steps through its samples */
+  const move = (poses: Pose[], at: number, dur: number) => {
+    const step = dur / poses.length
+    const keys = (f: (q: Pose) => Record<string, number>) =>
+      poses.map((q) => ({ ...f(q), duration: step, ease: 'none' }))
+    tl.to(
+      p('frost', 'pose'),
+      { keyframes: keys((q) => ({ rotation: q.lean })) },
+      at
+    )
+    tl.to(
+      p('frost', 'arm-l'),
+      { keyframes: keys((q) => ({ rotation: q.armL })) },
+      at
+    )
+    tl.to(
+      p('frost', 'arm-r'),
+      { keyframes: keys((q) => ({ rotation: q.armR })) },
+      at
+    )
+    tl.to(
+      p('frost', 'scythe'),
+      { keyframes: keys((q) => ({ rotation: q.scythe })) },
+      at
+    )
+    tl.to(
+      p('frost', 'snath'),
+      { keyframes: keys((q) => ({ scaleY: q.k })) },
+      at
+    )
+    tl.to(
+      p('frost', 'heel'),
+      { keyframes: keys((q) => ({ y: -SNATH.len * q.k })) },
+      at
+    )
+    tl.to(
+      p('frost', 'blade'),
+      { keyframes: keys((q) => ({ rotation: q.blade })) },
+      at
+    )
+  }
+
   // wind up…
-  turn(p('frost', 'arm-r'), 0.3, 35, 0.4, 'power2.inOut')
-  tl.to(
-    p('frost', 'pose'),
-    { rotation: -6, duration: 0.4, ease: 'power2.inOut' },
-    0.3
-  )
-  tl.to(p('frost', 'scythe'), { keyframes: frames('windup', 'scythe') }, 0.3)
-  tl.to(p('frost', 'blade'), { keyframes: frames('windup', 'blade') }, 0.3)
+  move(WINDUP, 0.3, 0.4)
 
   // …and the long swing: the scythe whispers through the grass
-  turn(p('frost', 'arm-r'), 0.75, -55, 0.45, 'power3.out')
-  tl.to(
-    p('frost', 'pose'),
-    { rotation: 8, duration: 0.45, ease: 'power3.out' },
-    0.75
-  )
-  tl.to(p('frost', 'scythe'), { keyframes: frames('swing', 'scythe') }, 0.75)
-  tl.to(p('frost', 'blade'), { keyframes: frames('swing', 'blade') }, 0.75)
+  move(SWING, 0.75, 0.45)
   tl.to(p('swish'), { opacity: 0.8, duration: 0.05 }, 0.75)
   draw(p('swish'), 0.75, 0.4)
   tl.to(p('swish'), { opacity: 0, duration: 0.3 }, 1.2)
@@ -306,14 +443,7 @@ function build({ tl, p, establish, sway, draw, turn }: SceneApi) {
   tl.to(p('snake'), { x: 1330, duration: 1.3, ease: 'power1.in' }, 1.2)
 
   // Frost steps forward into the new swath, ready for the next stroke
-  turn(p('frost', 'arm-r'), 1.8, 25, 0.5, 'power1.inOut')
-  tl.to(
-    p('frost', 'pose'),
-    { rotation: 0, duration: 0.5, ease: 'power1.inOut' },
-    1.8
-  )
-  tl.to(p('frost', 'scythe'), { keyframes: frames('back', 'scythe') }, 1.8)
-  tl.to(p('frost', 'blade'), { keyframes: frames('back', 'blade') }, 1.8)
+  move(BACK, 1.8, 0.5)
   tl.to(p('frost'), { x: '+=120', duration: 0.6, ease: 'power1.inOut' }, 1.9)
 }
 </script>
