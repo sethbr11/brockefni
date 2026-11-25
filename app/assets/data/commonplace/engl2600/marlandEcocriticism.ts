@@ -5,10 +5,11 @@ export default {
   title: 'Ecocriticism',
   author: 'Pippa Marland',
   period: 'contemporary',
+  school: 'ecocriticism',
   composed: '2013',
   language: 'English',
   assigned: 'Nov 10',
-  tags: ['ecocriticism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

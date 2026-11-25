@@ -5,10 +5,11 @@ export default {
   title: 'The Mirror Stage as Formative of the Function of the I',
   author: 'Jacques Lacan',
   period: 'contemporary',
+  school: 'psychoanalytic-criticism',
   composed: '1949',
   language: 'French',
   assigned: 'Sep 17',
-  tags: ['psychoanalytic-criticism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

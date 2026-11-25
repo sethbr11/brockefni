@@ -2,13 +2,14 @@ import type { Entry } from '../../commonplaceData'
 
 export default {
   id: 'gender-trouble',
-  title: 'Gender Trouble (selections)',
+  title: 'Gender Trouble',
   author: 'Judith Butler',
   period: 'contemporary',
+  school: 'gender-and-sexuality',
   composed: '1990',
   language: 'English',
   assigned: 'Oct 20',
-  tags: ['gender-and-sexuality', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

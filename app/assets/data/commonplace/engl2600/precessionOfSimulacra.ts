@@ -5,10 +5,11 @@ export default {
   title: 'The Precession of Simulacra',
   author: 'Jean Baudrillard',
   period: 'contemporary',
+  school: 'postmodernism',
   composed: '1981',
   language: 'French',
   assigned: 'Sep 8',
-  tags: ['postmodernism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

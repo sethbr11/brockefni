@@ -7,8 +7,9 @@ export default {
   period: 'victorian',
   composed: '1896',
   language: 'English',
+  assigned: 'Oct 6 – Nov 5',
   tags: [],
-  // TODO: your passages, summary, commentary (read in class; not on the printed syllabus)
+  // TODO: your passages, summary, commentary (not on the printed syllabus)
   passages: [],
   summary: '',
   commentary: '',

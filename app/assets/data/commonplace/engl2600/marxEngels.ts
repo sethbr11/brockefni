@@ -5,10 +5,11 @@ export default {
   title: 'Selected Writings',
   author: 'Karl Marx and Friedrich Engels',
   period: 'victorian',
+  school: 'marxist-criticism',
   composed: '1848–1867',
   language: 'German',
   assigned: 'Sep 29',
-  tags: ['marxist-criticism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

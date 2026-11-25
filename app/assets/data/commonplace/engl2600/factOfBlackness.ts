@@ -5,10 +5,11 @@ export default {
   title: 'The Fact of Blackness',
   author: 'Frantz Fanon',
   period: 'contemporary',
+  school: 'postcolonial-studies',
   composed: '1952',
   language: 'French',
   assigned: 'Oct 29',
-  tags: ['postcolonial-studies', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

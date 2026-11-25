@@ -2,13 +2,14 @@ import type { Entry } from '../../commonplaceData'
 
 export default {
   id: 'culture-and-imperialism',
-  title: 'Culture and Imperialism (selections)',
+  title: 'Culture and Imperialism',
   author: 'Edward W. Said',
   period: 'contemporary',
+  school: 'postcolonial-studies',
   composed: '1993',
   language: 'English',
   assigned: 'Oct 27',
-  tags: ['postcolonial-studies', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

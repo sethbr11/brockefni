@@ -5,10 +5,11 @@ export default {
   title: 'The Laugh of the Medusa',
   author: 'Hélène Cixous',
   period: 'contemporary',
+  school: 'feminist-criticism',
   composed: '1975',
   language: 'French',
   assigned: 'Sep 22',
-  tags: ['feminist-criticism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

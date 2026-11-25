@@ -2,13 +2,14 @@ import type { Entry } from '../../commonplaceData'
 
 export default {
   id: 'history-of-sexuality',
-  title: 'The History of Sexuality, Vol. 1 (selections)',
+  title: 'The History of Sexuality, Vol. 1',
   author: 'Michel Foucault',
   period: 'contemporary',
+  school: 'foucauldian-criticism',
   composed: '1976',
   language: 'French',
   assigned: 'Oct 6',
-  tags: ['foucauldian-criticism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

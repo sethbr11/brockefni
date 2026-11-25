@@ -6,10 +6,11 @@ export default {
     'Infection in the Sentence: The Woman Writer and the Anxiety of Authorship',
   author: 'Sandra M. Gilbert and Susan Gubar',
   period: 'contemporary',
+  school: 'feminist-criticism',
   composed: '1979',
   language: 'English',
   assigned: 'Sep 22',
-  tags: ['feminist-criticism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

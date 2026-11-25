@@ -5,10 +5,11 @@ export default {
   title: 'Course in General Linguistics',
   author: 'Ferdinand de Saussure',
   period: 'modernism',
+  school: 'structuralism',
   composed: '1916',
   language: 'French',
   assigned: 'Aug 25',
-  tags: ['structuralism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

@@ -2,13 +2,14 @@ import type { Entry } from '../../commonplaceData'
 
 export default {
   id: 'reproduction-of-capitalism',
-  title: 'On the Reproduction of Capitalism (selections)',
+  title: 'On the Reproduction of Capitalism',
   author: 'Louis Althusser',
   period: 'contemporary',
+  school: 'marxist-criticism',
   composed: '1969–70',
   language: 'French',
   assigned: 'Oct 1',
-  tags: ['marxist-criticism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

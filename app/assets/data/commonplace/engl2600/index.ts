@@ -13,8 +13,10 @@ import { orderedEntries } from '../entries'
 // To add a work: create its file, then add its id to `order` below.
 //
 // The critical and theoretical readings carry the 'theory-and-criticism' theme
-// and the theme of their school (e.g. 'feminist-criticism'). The primary works
-// (Jekyll and Hyde, The Island of Doctor Moreau, "The Husband Stitch") carry neither.
+// and a `school` (e.g. school: 'feminist-criticism'; see `schools` in
+// ../../commonplaceData.ts). The contents page is sectioned by school; the
+// primary works (Jekyll and Hyde, The Island of Doctor Moreau, "The Husband
+// Stitch", "Goblin Market") carry neither and are listed first, in the hand-picked sections below.
 //
 // Theoretical lenses, by the readings that introduce them:
 //   1 Death of the Author       Barthes (Sep 1)
@@ -39,7 +41,6 @@ const UVU_GREEN = '#275d38'
 const order = [
   'saussure-course-in-general-linguistics',
   'jekyll-and-hyde',
-  'island-of-doctor-moreau',
   'death-of-the-author',
   'structure-sign-and-play',
   'precession-of-simulacra',
@@ -50,12 +51,14 @@ const order = [
   'agency-of-the-letter',
   'infection-in-the-sentence',
   'laugh-of-the-medusa',
+  'goblin-market',
   'not-a-woman-writer',
   'marx-engels-selections',
   'reproduction-of-capitalism',
   'distinction',
   'discipline-and-punish',
   'history-of-sexuality',
+  'island-of-doctor-moreau',
   'gender-trouble',
   'between-men',
   'epistemology-of-the-closet',
@@ -163,5 +166,16 @@ export const engl2600: Collection = {
   ],
   institution: 'UVU',
   institutionColor: UVU_GREEN,
+  // the primary works come first, by hand; the readings follow by school
+  grouping: {
+    sections: [
+      {
+        label: 'Main Texts',
+        ids: ['jekyll-and-hyde', 'island-of-doctor-moreau'],
+      },
+      { label: 'Short Works', ids: ['husband-stitch', 'goblin-market'] },
+    ],
+    by: 'school',
+  },
   entries: orderedEntries(files, order),
 }

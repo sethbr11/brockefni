@@ -5,10 +5,11 @@ export default {
   title: 'The Agency of the Letter in the Unconscious, or Reason since Freud',
   author: 'Jacques Lacan',
   period: 'contemporary',
+  school: 'psychoanalytic-criticism',
   composed: '1957',
   language: 'French',
   assigned: 'Sep 17',
-  tags: ['psychoanalytic-criticism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

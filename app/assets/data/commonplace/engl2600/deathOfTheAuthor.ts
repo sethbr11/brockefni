@@ -5,10 +5,11 @@ export default {
   title: 'The Death of the Author',
   author: 'Roland Barthes',
   period: 'contemporary',
+  school: 'post-structuralism',
   composed: '1967',
   language: 'French',
   assigned: 'Sep 1',
-  tags: ['post-structuralism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

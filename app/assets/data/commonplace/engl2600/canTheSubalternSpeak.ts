@@ -5,10 +5,11 @@ export default {
   title: 'Can the Subaltern Speak?',
   author: 'Gayatri Chakravorty Spivak',
   period: 'contemporary',
+  school: 'postcolonial-studies',
   composed: '1988',
   language: 'English',
   assigned: 'Oct 27',
-  tags: ['postcolonial-studies', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

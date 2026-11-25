@@ -5,10 +5,11 @@ export default {
   title: 'The Uncanny',
   author: 'Sigmund Freud',
   period: 'modernism',
+  school: 'psychoanalytic-criticism',
   composed: '1919',
   language: 'German',
   assigned: 'Sep 15',
-  tags: ['psychoanalytic-criticism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

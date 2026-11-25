@@ -2,13 +2,14 @@ import type { Entry } from '../../commonplaceData'
 
 export default {
   id: 'interpretation-of-dreams',
-  title: 'The Interpretation of Dreams (selections)',
+  title: 'The Interpretation of Dreams',
   author: 'Sigmund Freud',
   period: 'modernism',
+  school: 'psychoanalytic-criticism',
   composed: '1899',
   language: 'German',
   assigned: 'Sep 15',
-  tags: ['psychoanalytic-criticism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

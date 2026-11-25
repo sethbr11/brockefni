@@ -5,10 +5,11 @@ export default {
   title: 'If Black English Isn’t a Language, Then Tell Me, What Is?',
   author: 'James Baldwin',
   period: 'contemporary',
+  school: 'race-and-ethnic-studies',
   composed: '1979',
   language: 'English',
   assigned: 'Nov 5',
-  tags: ['race-and-ethnic-studies', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

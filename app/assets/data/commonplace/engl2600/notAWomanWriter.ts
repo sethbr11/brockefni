@@ -6,10 +6,11 @@ export default {
     '“I am not a woman writer”: About Women, Literature and Feminist Theory Today',
   author: 'Toril Moi',
   period: 'contemporary',
+  school: 'feminist-criticism',
   composed: '2008',
   language: 'English',
   assigned: 'Sep 24',
-  tags: ['feminist-criticism', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

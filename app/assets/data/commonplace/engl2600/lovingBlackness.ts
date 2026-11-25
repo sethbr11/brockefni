@@ -5,10 +5,11 @@ export default {
   title: 'Loving Blackness as Political Resistance',
   author: 'bell hooks',
   period: 'contemporary',
+  school: 'race-and-ethnic-studies',
   composed: '1992',
   language: 'English',
   assigned: 'Nov 3',
-  tags: ['race-and-ethnic-studies', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

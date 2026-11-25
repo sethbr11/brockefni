@@ -5,10 +5,11 @@ export default {
   title: 'Dr. Jekyll’s Closet',
   author: 'Elaine Showalter',
   period: 'contemporary',
+  school: 'gender-and-sexuality',
   composed: '1990',
   language: 'English',
   assigned: 'Oct 22',
-  tags: ['gender-and-sexuality', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

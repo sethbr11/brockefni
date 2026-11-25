@@ -2,13 +2,14 @@ import type { Entry } from '../../commonplaceData'
 
 export default {
   id: 'borderlands',
-  title: 'Borderlands/La Frontera: The New Mestiza (selections)',
+  title: 'Borderlands/La Frontera: The New Mestiza',
   author: 'Gloria Anzaldúa',
   period: 'contemporary',
+  school: 'race-and-ethnic-studies',
   composed: '1987',
   language: 'English and Spanish',
   assigned: 'Nov 3',
-  tags: ['race-and-ethnic-studies', 'theory-and-criticism'],
+  tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',
