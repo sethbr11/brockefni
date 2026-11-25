@@ -115,6 +115,24 @@ export interface SceneApi {
     period?: number,
     height?: number
   ) => gsap.core.Timeline
+  /**
+   * sound rings (the Song of Myself yawp): hides the rings at t = 0, then from `at` each ring in
+   * turn flashes in and expands outward while fading. Pass a <SoundRings> part (its ring-*
+   * children are used) or the ring elements themselves. Ring i grows from scale `from` to
+   * `grow + i × step` over `dur`, starting `stagger` s after the one before.
+   */
+  ripple: (
+    t: Target,
+    at: number,
+    opts?: {
+      stagger?: number
+      dur?: number
+      grow?: number
+      step?: number
+      from?: number
+      peak?: number
+    }
+  ) => gsap.core.Timeline
   /** rotate a pivot part (arm/head/pose/leg) to an absolute angle */
   turn: (
     t: Target,
@@ -332,6 +350,38 @@ function makeApi(
       if (dur === undefined)
         ambient.push({ tween, step: period, loop: { height } })
       return tl.add(tween, at)
+    },
+    ripple(t, at, o = {}) {
+      const inner = typeof t === 'string' ? `${t} [data-part^="ring-"]` : null
+      const target = inner && has(inner) ? inner : t
+      if (!has(target)) return tl
+      const r = q(target)!
+      const els =
+        r instanceof Element ? [r] : Array.from(r as ArrayLike<Element>)
+      const {
+        stagger = 0.13,
+        dur = 0.7,
+        grow = 4,
+        step = 1,
+        from = 0.2,
+        peak = 0.9,
+      } = o
+      tl.set(els, { scale: from, opacity: 0 }, 0)
+      els.forEach((el, i) => {
+        const when = at + i * stagger
+        tl.to(el, { opacity: peak, duration: 0.05 }, when)
+        tl.to(
+          el,
+          {
+            scale: grow + i * step,
+            opacity: 0,
+            duration: dur,
+            ease: 'power1.out',
+          },
+          when
+        )
+      })
+      return tl
     },
     turn(t, at, rotation, dur = 0.35, ease = 'power2.inOut') {
       if (!has(t)) return tl

@@ -129,9 +129,16 @@ const grass = Array.from({ length: 46 }, (_, i) => {
   return `M ${x} ${y} q 4 -30 12 -48 M ${x + 10} ${y} q -2 -26 -10 -40`
 }).join(' ')
 
-function build({ tl, p, root, establish, bob, blink, turn, shake }: SceneApi) {
-  const rings = root.querySelectorAll(p('ring'))
-  tl.set(rings, { scale: 0.2, opacity: 0 }, 0)
+function build({
+  tl,
+  p,
+  establish,
+  bob,
+  blink,
+  turn,
+  shake,
+  ripple,
+}: SceneApi) {
   // lying back in the grass
   tl.set(p('walt', 'pose'), { rotation: -90, y: -78 }, 0)
 
@@ -164,15 +171,7 @@ function build({ tl, p, root, establish, bob, blink, turn, shake }: SceneApi) {
   turn(p('walt', 'arm-l'), 1.65, 120, 0.25, 'back.out(2)')
   turn(p('walt', 'arm-r'), 1.65, -120, 0.25, 'back.out(2)')
   shake(1.7, 8, 0.3)
-  rings.forEach((r, i) => {
-    const at = 1.7 + i * 0.13
-    tl.to(r, { opacity: 0.9, duration: 0.05 }, at)
-    tl.to(
-      r,
-      { scale: 4 + i, opacity: 0, duration: 0.7, ease: 'power1.out' },
-      at
-    )
-  })
+  ripple(p('ring'), 1.7)
   // the flock wheels over the town, wings beating, until the yawp scatters it
   for (let i = 0; i < 4; i++) {
     const wings = `${p(`bird-${i}`)} [data-part^="wing-"]`

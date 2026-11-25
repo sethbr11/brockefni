@@ -302,6 +302,212 @@
             :size="56"
           />
         </svg>
+        <!-- ENGL 2600 additions: modern dress, child / infant, mirrors, doors, threads, sound rings -->
+        <svg viewBox="0 0 1600 1250" class="sp-kit-svg">
+          <rect width="1600" height="1250" :fill="c('paper')" />
+          <Figure
+            :x="100"
+            :y="400"
+            :scale="0.8"
+            body="suit"
+            robe="metal-2"
+            legs="metal-2"
+            trim="cloth-a"
+            hat="fedora"
+          />
+          <Figure
+            :x="270"
+            :y="400"
+            :scale="0.8"
+            body="dress"
+            robe="cloth-a"
+            hair="long"
+            mood="happy"
+          />
+          <Figure
+            :x="440"
+            :y="400"
+            :scale="0.8"
+            body="dress"
+            robe="highlight"
+            skirt="cloth-b"
+            trim="ink"
+            skin="skin-4"
+            skin2="skin-4-shade"
+            hair="long"
+            hair-color="ink"
+          />
+          <Figure
+            :x="600"
+            :y="400"
+            :scale="0.8"
+            body="suit"
+            robe="wood-3"
+            shirt="cloth-c"
+            trim="cloth-c"
+            legs="cloth-b"
+            skin="skin-3"
+            skin2="skin-3-shade"
+            hair-color="ink"
+          />
+          <Figure
+            :x="750"
+            :y="400"
+            :scale="0.8"
+            age="child"
+            body="suit"
+            robe="green"
+            trim="green"
+            legs="cloth-b"
+            mood="happy"
+            :arm-r="-40"
+          />
+          <Figure
+            :x="870"
+            :y="400"
+            :scale="0.8"
+            age="child"
+            body="dress"
+            robe="pink"
+            hair="long"
+            skin="skin-3"
+            skin2="skin-3-shade"
+            hair-color="ink"
+          />
+          <Figure
+            :x="980"
+            :y="400"
+            :scale="0.8"
+            age="infant"
+            body="tunic"
+            robe="cloth-c"
+            legs="cloth-c"
+            hair="bald"
+            mood="happy"
+            :arm-l="130"
+            :arm-r="-130"
+          />
+          <Figure
+            :x="1090"
+            :y="400"
+            :scale="0.8"
+            age="infant"
+            seated
+            body="tunic"
+            robe="highlight"
+            legs="skin"
+            mood="happy"
+          />
+          <Mirror :x="1340" :y="420" :scale="0.85">
+            <Figure
+              :x="0"
+              :y="-20"
+              flip
+              body="dress"
+              robe="cloth-d"
+              hair="long"
+            />
+          </Mirror>
+          <Figure
+            :x="1500"
+            :y="420"
+            :scale="0.85"
+            body="dress"
+            robe="cloth-d"
+            hair="long"
+            :look="-1"
+          />
+
+          <Mirror :x="140" :y="690" :scale="0.8" kind="wall">
+            <Figure
+              :x="0"
+              :y="250"
+              :scale="0.95"
+              flip
+              body="suit"
+              robe="ink"
+              skin="skin-4"
+              skin2="skin-4-shade"
+              hair-color="ink"
+            />
+          </Mirror>
+          <Mirror
+            :x="380"
+            :y="690"
+            :scale="0.8"
+            kind="wall"
+            frame="wood-2"
+            :fogged="0.8"
+          />
+          <Figure
+            :x="620"
+            :y="860"
+            :scale="0.8"
+            body="tunic"
+            robe="cloth-c"
+            legs="wood-2"
+            :arm-l="70"
+            :look="1"
+          >
+            <template #held-l>
+              <Mirror kind="shield" :scale="0.7" :rotate="-70" />
+            </template>
+          </Figure>
+          <Door :x="880" :y="860" :scale="0.8" />
+          <Door :x="1110" :y="860" :scale="0.8" kind="plain" :open="0.6" lit />
+          <Door
+            :x="1350"
+            :y="860"
+            :scale="0.8"
+            kind="blistered"
+            hinge="right"
+          />
+
+          <Threads
+            :points="[
+              [100, 1180],
+              [250, 960],
+              [400, 1180],
+            ]"
+            closed
+          />
+          <Threads
+            :points="[
+              [600, 1160],
+              [470, 980],
+              [600, 940],
+              [730, 980],
+              [740, 1100],
+            ]"
+            mode="star"
+            nodes
+            color="glow-2"
+          />
+          <Threads
+            :points="[
+              [820, 980],
+              [900, 1150],
+              [960, 1010],
+              [1040, 1180],
+              [1080, 960],
+              [1140, 1100],
+            ]"
+            mode="mesh"
+            nodes
+            :width="4"
+          />
+          <SoundRings :x="1280" :y="1180" />
+          <SoundRings
+            :x="1400"
+            :y="1060"
+            :direction="90"
+            :spread="100"
+            :radius="40"
+            :gap="0.7"
+            color="ink"
+            :width="7"
+          />
+        </svg>
         <div class="sp-backdrops">
           <svg
             v-for="(b, i) in modernBackdrops"
@@ -395,12 +601,14 @@ import {
   Candle,
   Cat,
   Claw,
+  Door,
   Figure,
   Fire,
   Goblet,
   Horse,
   Lamp,
   Lettering,
+  Mirror,
   Monster,
   Mouse,
   Particles,
@@ -412,8 +620,10 @@ import {
   Serpent,
   Shield,
   Ship,
+  SoundRings,
   Sword,
   Table,
+  Threads,
   Tools,
   Tree,
   Wall,
