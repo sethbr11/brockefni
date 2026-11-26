@@ -37,7 +37,7 @@ import { computed } from 'vue'
 import { createError, definePageMeta, useHead, useRoute } from '#imports'
 // prettier-ignore
 import {
-  getEntriesByTag,  getEntry,  getTheme,  themePassageCount,
+  getCollectionsForEntry,  getEntriesByTag,  getTheme,  themePassageCount,
 } from '@/assets/data/commonplace'
 import IlluminatedInitial from '@/components/Commonplace/shared/IlluminatedInitial.vue'
 import ContentsRows, {
@@ -72,7 +72,9 @@ const rows = computed<ContentsRow[]>(() =>
       entry,
       n: i + 1,
       to: readLink(entry.id),
-      meta: getEntry(entry.id)?.collection.title,
+      meta: getCollectionsForEntry(entry.id)
+        .map((c) => c.title)
+        .join(' · '),
       status: n
         ? `${n} ${n === 1 ? 'passage' : 'passages'}`
         : 'no passages yet',

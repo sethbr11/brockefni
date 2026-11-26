@@ -22,7 +22,8 @@
               :key="entry.id"
               ref="viewer"
               v-model:index="passageIndex"
-              :passages="entry.passages"
+              :passages="shownPassages"
+              :active-collection-id="activeCollectionId"
             />
 
             <section v-if="entry.summary" class="cp-page__section">
@@ -93,9 +94,9 @@ import {
 } from '#imports'
 // prettier-ignore
 import {
-  formatFrom,  getCollection,  getEntry,  getNeighbors,  getSequence,
-  getTheme,  parseFrom,  passageTags,  periods,  schools,  themeLink,
-  type SequenceSource,
+  entryAssigned,  formatFrom,  getCollection,  getEntry,  getNeighbors,
+  getSequence,  getTheme,  orderedPassages,  parseFrom,  passageTags,
+  periods,  schools,  themeLink,  type SequenceSource,
 } from '@/assets/data/commonplace'
 import IlluminatedInitial from '@/components/Commonplace/shared/IlluminatedInitial.vue'
 import PassageViewer from '@/components/Commonplace/shared/PassageViewer.vue'
@@ -160,6 +161,13 @@ const pagerLink = (e?: { id: string; title: string }) =>
 const pagerPrev = computed(() => pagerLink(position.value.prev))
 const pagerNext = computed(() => pagerLink(position.value.next))
 
+const activeCollectionId = computed(() =>
+  src.value.type === 'collection' ? src.value.id : undefined
+)
+const shownPassages = computed(() =>
+  orderedPassages(entry.value, activeCollectionId.value)
+)
+
 const facts = computed(() =>
   [
     { label: 'Period', value: periods[entry.value.period]?.label },
@@ -169,7 +177,10 @@ const facts = computed(() =>
     },
     { label: 'Composed', value: entry.value.composed },
     { label: 'Language', value: entry.value.language },
-    { label: 'Assigned', value: entry.value.assigned },
+    {
+      label: 'Assigned',
+      value: entryAssigned(entry.value, activeCollectionId.value),
+    },
   ].filter((f): f is { label: string; value: string } => !!f.value)
 )
 
@@ -178,7 +189,7 @@ const facts = computed(() =>
 function firstPassage(): number {
   if (src.value.type !== 'tag') return 0
   const id = src.value.id
-  const i = entry.value.passages.findIndex((p) =>
+  const i = shownPassages.value.findIndex((p) =>
     passageTags(entry.value, p).includes(id)
   )
   return Math.max(i, 0)
@@ -193,20 +204,20 @@ watch(
 
 /** themes for the whole work plus those of the passage on show */
 const shownTags = computed(() => {
-  const p = entry.value.passages[passageIndex.value]
+  const p = shownPassages.value[passageIndex.value]
   return p ? passageTags(entry.value, p) : entry.value.tags
 })
 
 /** the passage on show's own edition, else the work's */
 const shownLink = computed(
-  () => entry.value.passages[passageIndex.value]?.link ?? entry.value.link
+  () => shownPassages.value[passageIndex.value]?.link ?? entry.value.link
 )
 
 /** devices for the whole work plus those of the passage on show */
 const shownDevices = computed(() => [
   ...new Set([
     ...(entry.value.devices ?? []),
-    ...(entry.value.passages[passageIndex.value]?.devices ?? []),
+    ...(shownPassages.value[passageIndex.value]?.devices ?? []),
   ]),
 ])
 

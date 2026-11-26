@@ -1,4 +1,5 @@
 import { engl2600 } from './engl2600'
+import { engl2800 } from './engl2800'
 import { engl2850 } from './engl2850'
 import { engl2870 } from './engl2870'
 import { engl3090 } from './engl3090'
@@ -10,6 +11,7 @@ import type {
 
 export const collections: Collection[] = [
   engl2600,
+  engl2800,
   engl2850,
   engl2870,
   engl3090,
@@ -33,7 +35,17 @@ export function coverTooltip(cover: CoverImage): string {
 }
 
 export function allEntries(): Entry[] {
-  return collections.flatMap((c) => c.entries)
+  const seen = new Map<string, Entry>()
+  for (const collection of collections) {
+    for (const entry of collection.entries) {
+      if (!seen.has(entry.id)) seen.set(entry.id, entry)
+    }
+  }
+  return [...seen.values()]
+}
+
+export function getCollectionsForEntry(id: string): Collection[] {
+  return collections.filter((c) => c.entries.some((e) => e.id === id))
 }
 
 export function getEntry(
@@ -46,8 +58,44 @@ export function getEntry(
   return undefined
 }
 
-export function isFilled(entry: Entry): boolean {
-  return entry.passages.length > 0
+export function isFilled(entry: Entry, collectionId?: string): boolean {
+  if (!collectionId) return entry.passages.length > 0
+  return entry.passages.some((p) => passageInCollection(p, collectionId))
+}
+
+export function entryAssigned(
+  entry: Entry,
+  collectionId?: string
+): string | undefined {
+  if (!entry.assigned) return undefined
+  if (typeof entry.assigned === 'string') return entry.assigned
+  if (collectionId) return entry.assigned[collectionId]
+  const parts = Object.entries(entry.assigned).map(
+    ([cid, date]) => `${getCollection(cid)?.title ?? cid}: ${date}`
+  )
+  return parts.length ? parts.join(' · ') : undefined
+}
+
+export function passageInCollection(
+  passage: Passage,
+  collectionId?: string
+): boolean {
+  if (!collectionId || !passage.collections?.length) return true
+  return passage.collections.includes(collectionId)
+}
+
+export function orderedPassages(
+  entry: Entry,
+  collectionId?: string
+): Passage[] {
+  if (!collectionId) return entry.passages
+  const matching = entry.passages.filter((p) =>
+    passageInCollection(p, collectionId)
+  )
+  const rest = entry.passages.filter(
+    (p) => !passageInCollection(p, collectionId)
+  )
+  return [...matching, ...rest]
 }
 
 export function entryTags(entry: Entry): string[] {

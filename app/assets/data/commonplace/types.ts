@@ -53,6 +53,7 @@ export interface Passage {
   translation?: string // optional modern translation; enables a toggle in the UI
   note?: string // optional short gloss for this passage
   tags?: string[] // optional theme ids specific to this passage
+  collections?: string[] // optional collection ids this passage belongs to; omit → all collections
   link?: TextLink // optional edition of this passage; the reader falls back to the work's link
   devices?: string[] // optional formal/poetic devices at work in this passage (see devices.ts)
   startLine?: number // optional number of the first line shown (counting `before`); enables line numbering
@@ -71,7 +72,7 @@ export interface Entry {
   school?: SchoolId // school of theory, for critical readings (see `schools`)
   composed?: string // e.g. 'c. 1000'
   language?: string
-  assigned?: string // class reading date, e.g. 'Aug 25'
+  assigned?: string | Record<string, string> // class reading date, or per-collection dates keyed by collection id
   tags: string[] // theme ids
   passages: Passage[] // empty = not yet filled in
   summary: string

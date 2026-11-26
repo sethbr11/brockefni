@@ -40,12 +40,14 @@
       <ul class="cp-idx__list">
         <li v-for="row in g.rows" :key="row.entry.id">
           <NuxtLink
-            :to="`/commonplace/read/${row.entry.id}?from=collection:${row.collection.id}`"
+            :to="`/commonplace/read/${row.entry.id}?from=collection:${row.collections[0]!.id}`"
             class="cp-idx__row"
           >
             <span class="cp-idx__title">{{ row.entry.title }}</span>
             <span class="cp-idx__author">{{ row.entry.author }}</span>
-            <span class="cp-idx__coll">{{ row.collection.title }}</span>
+            <span class="cp-idx__coll">{{
+              row.collections.map((c) => c.title).join(' · ')
+            }}</span>
           </NuxtLink>
         </li>
       </ul>
@@ -71,14 +73,23 @@ function sortKey(title: string) {
 }
 
 const indexGroups = computed(() => {
-  const rows: { entry: Entry; collection: Collection; key: string }[] =
-    collections.flatMap((collection) =>
-      collection.entries.map((entry) => ({
-        entry,
-        collection,
-        key: sortKey(entry.title),
-      }))
-    )
+  const byId = new Map<
+    string,
+    { entry: Entry; collections: Collection[]; key: string }
+  >()
+  for (const collection of collections) {
+    for (const entry of collection.entries) {
+      const existing = byId.get(entry.id)
+      if (existing) existing.collections.push(collection)
+      else
+        byId.set(entry.id, {
+          entry,
+          collections: [collection],
+          key: sortKey(entry.title),
+        })
+    }
+  }
+  const rows = [...byId.values()]
   rows.sort((a, b) => a.key.localeCompare(b.key))
   const groups: { letter: string; rows: typeof rows }[] = []
   for (const row of rows) {

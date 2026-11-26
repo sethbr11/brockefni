@@ -16,12 +16,17 @@
       >
       <span class="cp-pv__dots">
         <button
-          v-for="(_, i) in passages"
+          v-for="(dot, i) in dotItems"
           :key="i"
           type="button"
           class="cp-pv__dot"
-          :class="{ 'is-active': i === index }"
-          :aria-label="`Passage ${i + 1}`"
+          :class="{
+            'is-active': i === index,
+            'is-in-collection': activeCollectionId && dot.inCollection,
+            'is-other-collection': activeCollectionId && !dot.inCollection,
+          }"
+          :title="dot.title"
+          :aria-label="dot.label"
           :aria-current="i === index ? 'true' : undefined"
           @click="go(i)"
         />
@@ -133,10 +138,34 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import type { Passage } from '@/assets/data/commonplace'
+// prettier-ignore
+import {
+  getCollection,  passageInCollection,  type Passage,
+} from '@/assets/data/commonplace'
 import { passageLines } from './passageLines'
 
-const props = defineProps<{ passages: Passage[] }>()
+const props = defineProps<{
+  passages: Passage[]
+  activeCollectionId?: string
+}>()
+
+const dotItems = computed(() =>
+  props.passages.map((p, i) => {
+    const inCollection = passageInCollection(p, props.activeCollectionId)
+    const otherLabels =
+      !inCollection && p.collections?.length
+        ? p.collections.map((id) => getCollection(id)?.title ?? id).join(', ')
+        : ''
+    const label = otherLabels
+      ? `Passage ${i + 1} (${otherLabels})`
+      : `Passage ${i + 1}`
+    return {
+      inCollection,
+      label,
+      title: otherLabels ? `From ${otherLabels}` : undefined,
+    }
+  })
+)
 
 /** the passage on show; parents bind v-model:index to follow it */
 const index = defineModel<number>('index', { default: 0 })
@@ -237,9 +266,26 @@ defineExpose({
     background-color var(--cp-dur) ease,
     border-color var(--cp-dur) ease;
 }
+.cp-pv__dot.is-in-collection::after {
+  border-color: var(--cp-accent);
+  border-width: 1.5px;
+  box-shadow: 0 0 0 2px var(--cp-accent-soft);
+}
+.cp-pv__dot.is-other-collection::after {
+  border-color: var(--cp-text-faint);
+  opacity: 0.5;
+}
 .cp-pv__dot.is-active::after {
   background: var(--cp-period);
   border-color: var(--cp-period);
+  opacity: 1;
+}
+.cp-pv__dot.is-in-collection.is-active::after {
+  border-color: var(--cp-accent);
+}
+.cp-pv__dot.is-other-collection.is-active::after {
+  background: var(--cp-text-muted);
+  border-color: var(--cp-text-muted);
 }
 
 .cp-pv__arrow {

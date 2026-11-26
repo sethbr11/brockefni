@@ -7,7 +7,10 @@ export default {
   period: 'contemporary',
   composed: '2014',
   language: 'English',
-  assigned: 'Sep 15',
+  assigned: {
+    'engl-2600': 'Sep 15',
+    'engl-2800': 'Jul 20',
+  },
   tags: [],
   // TODO: your passages, summary, commentary
   passages: [],

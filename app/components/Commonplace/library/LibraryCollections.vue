@@ -21,7 +21,7 @@
             </span>
             <span class="cp-card__meta">
               {{ c.entries.length }} works ·
-              {{ c.entries.filter(isFilled).length }} filled
+              {{ c.entries.filter((e) => isFilled(e, c.id)).length }} filled
             </span>
           </span>
         </NuxtLink>

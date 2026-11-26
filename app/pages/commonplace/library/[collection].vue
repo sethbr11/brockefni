@@ -67,7 +67,10 @@ import { computed, ref } from 'vue'
 import {
   createError,  definePageMeta,  prerenderRoutes,  useHead,  useRoute,
 } from '#imports'
-import { getCollection, isFilled } from '@/assets/data/commonplace'
+// prettier-ignore
+import {
+  entryAssigned,  getCollection,  isFilled,  passageInCollection,
+} from '@/assets/data/commonplace'
 import CollectionCover from '@/components/Commonplace/shared/CollectionCover.vue'
 import CoverGallery from '@/components/Commonplace/shared/CoverGallery.vue'
 import ContentsRows, {
@@ -98,7 +101,9 @@ useHead({
   title: `${collection.title}: ${collection.subtitle} | Commonplace Book`,
 })
 
-const filledCount = computed(() => collection.entries.filter(isFilled).length)
+const filledCount = computed(
+  () => collection.entries.filter((e) => isFilled(e, collection.id)).length
+)
 
 const readLink = (id: string) =>
   `/commonplace/read/${id}?from=collection:${collection.id}`
@@ -106,16 +111,16 @@ const readLink = (id: string) =>
 /** Works in collection order; ContentsRows sections them by `collection.grouping`. */
 const rows = computed<ContentsRow[]>(() =>
   collection.entries.map((entry, i) => {
-    const n = entry.passages.length
+    const n = entry.passages.filter((p) =>
+      passageInCollection(p, collection.id)
+    ).length
     return {
       entry,
       n: i + 1,
       to: readLink(entry.id),
-      meta: entry.assigned,
-      status: isFilled(entry)
-        ? `${n} ${n === 1 ? 'passage' : 'passages'}`
-        : 'not yet filled',
-      empty: !isFilled(entry),
+      meta: entryAssigned(entry, collection.id),
+      status: n ? `${n} ${n === 1 ? 'passage' : 'passages'}` : 'not yet filled',
+      empty: !n,
     }
   })
 )
