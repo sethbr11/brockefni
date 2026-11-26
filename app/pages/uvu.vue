@@ -54,19 +54,21 @@
     <main class="container page-content">
       <!-- Chapter 1: Bachelor of Arts in English (Literature Emphasis) -->
       <section class="overview-section glass-panel">
-        <div class="program-badge current-badge">Current Program</div>
+        <div class="program-badge current-badge">In Progress (Paused)</div>
         <h2 class="section-title">
           <BookOpenIcon class="section-icon" /> Bachelor of Arts in English
           (Literature)
         </h2>
         <p class="overview-text">
-          Beginning in June 2026, I am returning to Utah Valley University to
-          pursue a Bachelor of Arts in English with a Literature emphasis. This
-          degree focuses on advanced text analysis, critical literary theory,
-          creative and expository writing, and historical literary movements. I
-          aim to merge my technical background in Information Systems and
-          software automation with deep analytical and communication skills
-          gained from literary studies.
+          Returning to Utah Valley University in June 2026, I have been pursuing
+          a Bachelor of Arts in English with a Literature emphasis. This degree
+          focuses on advanced text analysis, critical literary theory, creative
+          and expository writing, and historical literary movements—merging my
+          technical background in Information Systems and software automation
+          with analytical and communication skills from literary studies.
+          Coursework is currently paused after Fall 2026 as I transition into
+          full-time work at Utah County, with plans to resume and complete the
+          degree.
         </p>
 
         <div class="academic-focus-pills">
@@ -108,20 +110,56 @@
                 <!-- Coursework -->
                 <div class="detail-column courses-col">
                   <h4>
-                    <BookMarkedIcon class="sub-icon" /> Planned Coursework
+                    <BookMarkedIcon class="sub-icon" />
+                    {{
+                      sem.status === 'Completed'
+                        ? 'Completed Coursework'
+                        : 'Planned Coursework'
+                    }}
                   </h4>
-                  <ul class="courses-list">
+                  <ul v-if="sem.courses.length" class="courses-list">
                     <li v-for="(course, cIdx) in sem.courses" :key="cIdx">
                       <span class="course-code">{{ course.code }}</span> –
                       {{ course.name }}
                     </li>
                   </ul>
+                  <p v-else class="description">
+                    Coursework to be scheduled upon resuming studies.
+                  </p>
                 </div>
 
                 <!-- Description -->
                 <div class="detail-column desc-col">
                   <h4><SparklesIcon class="sub-icon" /> Semester Focus</h4>
                   <p class="description">{{ sem.description }}</p>
+
+                  <!-- Commonplace Collections -->
+                  <div
+                    v-if="sem.collections && sem.collections.length"
+                    class="semester-projects-container"
+                  >
+                    <h5 class="projects-section-header">
+                      Commonplace Book Collections
+                    </h5>
+                    <div
+                      v-for="(col, cIdx) in sem.collections"
+                      :key="cIdx"
+                      class="semester-project"
+                    >
+                      <h6 class="project-title">
+                        <BookOpenIcon class="proj-icon" />
+                        {{ col.name }}
+                      </h6>
+                      <p class="project-desc">{{ col.description }}</p>
+                      <NuxtLink
+                        :to="col.url"
+                        class="project-link"
+                        @click.stop
+                      >
+                        <LinkIcon class="link-icon" /> View Collection
+                      </NuxtLink>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -211,6 +249,7 @@ import {
   BookMarkedIcon,
   SparklesIcon,
   GraduationCapIcon,
+  LinkIcon,
 } from 'lucide-vue-next'
 
 import { defineComponent, ref } from 'vue'
@@ -221,12 +260,19 @@ interface Course {
   name: string
 }
 
+interface CollectionLink {
+  name: string
+  description: string
+  url: string
+}
+
 interface Semester {
   term: string
   focus: string
   status?: string
   courses: Course[]
   description: string
+  collections?: CollectionLink[]
 }
 
 export default defineComponent({
@@ -240,6 +286,7 @@ export default defineComponent({
     BookMarkedIcon,
     SparklesIcon,
     GraduationCapIcon,
+    LinkIcon,
   },
   name: 'UvuExperiencePage',
   setup() {
@@ -258,9 +305,17 @@ export default defineComponent({
 
     const baSemesters = ref<Semester[]>([
       {
+        term: 'Future Semesters',
+        focus: 'Degree Completion (Planned)',
+        status: 'On Pause',
+        courses: [],
+        description:
+          'Pausing coursework after Fall 2026 while transitioning into a full-time DevOps Engineer role with Utah County Government in December 2026, with plans to resume and finish the remaining B.A. requirements.',
+      },
+      {
         term: 'Fall 2026',
         focus: 'Literary History & Academic Writing',
-        status: 'Upcoming',
+        status: 'Completed',
         courses: [
           { code: 'ENGL 2600', name: 'Critical Introduction to Literature' },
           { code: 'ENGL 2850', name: 'Literary History I' },
@@ -268,15 +323,49 @@ export default defineComponent({
           { code: 'ENGL 3090', name: 'Academic Writing for English Majors' },
         ],
         description:
-          'Focusing on core literary studies, developing academic writing skills tailored for English majors, and comprehensively exploring literary history through both sequential Literary History courses.',
+          'Focused on core literary studies, developing academic writing skills tailored for English majors, and comprehensively exploring literary history through both sequential Literary History courses.',
+        collections: [
+          {
+            name: 'ENGL 2600 — Critical Introduction to Literature',
+            description:
+              'Theoretical readings from structuralism to ecocriticism alongside primary texts including Jekyll and Hyde, The Island of Doctor Moreau, Goblin Market, and The Husband Stitch.',
+            url: '/commonplace/library/engl-2600',
+          },
+          {
+            name: 'ENGL 2850 — Literary History I',
+            description:
+              'British literature from Old English through the Restoration: Caedmon’s Hymn, Beowulf, Chaucer, Shakespeare, Donne, Milton, and Behn.',
+            url: '/commonplace/library/engl-2850',
+          },
+          {
+            name: 'ENGL 2870 — Literary History II',
+            description:
+              'British and American literature from the Revolutionary era through the twentieth century: Whitman, Hawthorne, Hemingway, Frost, Hughes, Brooks, and Morrison.',
+            url: '/commonplace/library/engl-2870',
+          },
+          {
+            name: 'ENGL 3090 — Academic Writing for English Majors',
+            description:
+              'Close reading, literary scholarship, and craft guides built around Do Androids Dream of Electric Sheep?, Dubliners, and Eagleton.',
+            url: '/commonplace/library/engl-3090',
+          },
+        ],
       },
       {
         term: 'Summer 2026',
         focus: 'Introduction to the English Major',
-        status: 'Starting Jun 2026',
+        status: 'Completed',
         courses: [{ code: 'ENGL 2800', name: 'Intro to the English Major' }],
         description:
-          'Beginning my coursework in the Bachelor of Arts program, focusing exclusively on the foundational concepts, research methodologies, and career paths within the English discipline.',
+          'Began coursework in the Bachelor of Arts program, focusing on the foundational concepts, research methodologies, and career paths within the English discipline.',
+        collections: [
+          {
+            name: 'ENGL 2800 — Introduction to The English Major',
+            description:
+              'Survey of English education, writing studies, literary studies, and creative writing—Freire, hooks, Bitzer, Vatz, Kincaid, Bradbury, and Kelly.',
+            url: '/commonplace/library/engl-2800',
+          },
+        ],
       },
     ])
 
@@ -796,6 +885,82 @@ export default defineComponent({
   line-height: 1.6;
   color: var(--text-color-muted);
   margin: 0;
+}
+
+.semester-projects-container {
+  border-top: 1px dashed var(--outline-color);
+  padding-top: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.projects-section-header {
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-color-muted);
+  margin-top: 0;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.semester-project {
+  background: var(--background-lighter-variant);
+  border: 1px solid var(--outline-color);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.semester-project:last-child {
+  margin-bottom: 0;
+}
+
+.project-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin: 0 0 0.4rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-color);
+}
+
+.proj-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--school-primary);
+  flex-shrink: 0;
+}
+
+.darkmode .proj-icon {
+  color: #4fb992;
+}
+
+.project-desc {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-color-muted);
+  margin: 0 0 0.75rem 0;
+}
+
+.project-link {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--link-text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.project-link:hover {
+  color: var(--link-text-hover);
+  text-decoration: underline;
+}
+
+.link-icon {
+  width: 14px;
+  height: 14px;
 }
 
 /* Animations */

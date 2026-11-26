@@ -41,6 +41,7 @@ export const jobs: Job[] = [
     dates: 'Jan 2026 – Present',
     location: 'Provo, UT',
     bullets: [
+      'Part-time Jan–Nov 2026; transitioning to full-time DevOps Engineer in Dec 2026.',
       'Develop tooling and manage application visibility and deployment systems across 17 county departments that service the whole county.',
       'Built and published the open-source UptimeRobot Suite (TypeScript SDK, CLI REPL, and Backstage IDP plugins) to track service health and increase system visibility.',
       'Architect developer tools to manage and track system reliability for over 400 active code repositories.',
@@ -214,12 +215,13 @@ export const education: Education[] = [
     id: 'uvu-english-education',
     degree: 'Bachelor of Arts in English (Literature Emphasis)',
     school: 'Utah Valley University',
-    dates: 'Jun 2026 – Present',
+    dates: 'Jun 2026 – Dec 2026 (On Pause)',
     location: 'Orem, UT',
     gpa: '--',
     gpaLabel: 'GPA',
     bullets: [
-      'Enrolled to begin studies in June 2026, focused on English literature, literary analysis, and writing.',
+      'Completed foundational English major coursework across Summer & Fall 2026 (ENGL 2600, 2800, 2850, 2870, 3090).',
+      'Studies temporarily paused starting Dec 2026 while transitioning to full-time work at Utah County, with plans to resume and complete the degree.',
       'Exploring intersections of technology, humanities, and technical/literary writing.',
     ],
     skills: [],
