@@ -97,7 +97,8 @@ function build({ tl, p, establish, pop, exit, turn }: SceneApi) {
   // the speaker wakes and rises into the light; Death shrinks, bows, and fades
   tl.to(p('speaker', 'face'), { opacity: 0, duration: 0.35 }, 1.2)
   tl.to(p('speaker', 'face-alt'), { opacity: 1, duration: 0.35 }, 1.2)
-  tl.to(p('speaker', 'eyes'), { scaleY: 1, duration: 0.2 }, 1.25)
+  tl.to(p('speaker', 'eyes-closed'), { opacity: 0, duration: 0.25 }, 1.2)
+  tl.to(p('speaker', 'eyes-open'), { opacity: 1, duration: 0.25 }, 1.2)
   turn(p('speaker', 'arm-l'), 1.3, 42, 0.5)
   turn(p('speaker', 'arm-r'), 1.3, -42, 0.5)
 
