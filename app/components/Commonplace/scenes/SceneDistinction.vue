@@ -14,7 +14,7 @@
   drops round him — plain wood for the worker, a thin gallery frame for the professor — and a
   spotlight comes on. Both now hang on the wall as exhibits, at the same height as the photos,
   each beside the picture he chose. A gallery-goer (seen from behind) steps up and studies all
-  four as one exhibit; the two framed men glance at each other across the wall, sheepish.
+  four as one exhibit; the two framed men glance at each other across the wall, wry.
 -->
 <template>
   <SceneStage :build="build">
@@ -193,10 +193,6 @@
         <path d="M -50 -100 Q 8 -84 70 -102 L 74 -92 Q 8 -70 -52 -90 Z" :fill="c('wood-2')" />
         <path d="M -52 -92 Q 8 -74 74 -94 L 74 -92 Q 8 -70 -52 -90 Z" :fill="c('ink')" opacity="0.3" />
         <path d="M -24 -38 C -16 -48 -4 -46 0 -41 C 4 -46 16 -48 24 -38 C 14 -36 6 -36 0 -38 C -6 -36 -14 -36 -24 -38 Z" :fill="c('hair')" />
-        <g data-part="w-blush" style="opacity: 0">
-          <ellipse cx="-38" cy="-34" rx="11" ry="7" :fill="c('pink')" opacity="0.6" />
-          <ellipse cx="38" cy="-34" rx="11" ry="7" :fill="c('pink')" opacity="0.6" />
-        </g>
       </KitPlace>
     </KitPlace>
 
@@ -224,10 +220,6 @@
           <circle cx="-20" cy="-60" r="15" />
           <circle cx="20" cy="-60" r="15" />
           <path d="M -5 -62 Q 0 -66 5 -62 M -35 -62 L -58 -66 M 35 -62 L 58 -66" />
-        </g>
-        <g data-part="p-blush" style="opacity: 0">
-          <ellipse cx="-38" cy="-34" rx="11" ry="7" :fill="c('pink')" opacity="0.6" />
-          <ellipse cx="38" cy="-34" rx="11" ry="7" :fill="c('pink')" opacity="0.6" />
         </g>
       </KitPlace>
       <!-- a slim book in his jacket pocket -->
@@ -418,7 +410,7 @@ function build({ tl, p, establish, turn, blink, shake }: SceneApi) {
     tl.to(p(who, from), { opacity: 0, duration: 0.1 }, at)
     tl.to(p(who, to), { opacity: 1, duration: 0.1 }, at)
   }
-  /** turn the head and what rides on it (moustache / glasses / blush) together */
+  /** turn the head and what rides on it (moustache / glasses) together */
   const head = (who: string, at: number, rot: number, dur = 0.18) => {
     turn(p(who, 'head'), at, rot, dur)
     turn(p(`${who}-hx`), at, rot, dur)
@@ -561,7 +553,7 @@ function build({ tl, p, establish, turn, blink, shake }: SceneApi) {
   blink('worker', 2.95)
   blink('prof', 3.05)
 
-  /* ---- 3.1 – 4.2: someone steps up to study the exhibit; the two exchange a sheepish look ---- */
+  /* ---- 3.1 – 4.2: someone steps up to study the exhibit; the two exchange a wry look ---- */
   tl.from(p('visitor'), { y: 440, duration: 0.42, ease: 'power2.out' }, 3.1)
   head('worker', 3.3, 6, 0.2)
   eyes('worker', 3.3, 9, 0, 0.18)
@@ -569,8 +561,7 @@ function build({ tl, p, establish, turn, blink, shake }: SceneApi) {
   eyes('prof', 3.34, -9, 0, 0.18)
   tl.to(p('v-head'), { rotation: -12, x: 788, duration: 0.2, ease: 'power2.inOut' }, 3.58)
   face('worker', 'face-alt-3', 'face-alt', 3.64)
-  face('prof', 'face-alt-3', 'face-alt-2', 3.68)
-  tl.to([p('w-blush'), p('p-blush')], { opacity: 1, duration: 0.2 }, 3.66)
+  face('prof', 'face-alt-3', 'face-alt', 3.68)
   tl.to(p('v-head'), { rotation: 12, x: 812, duration: 0.24, ease: 'power2.inOut' }, 3.84)
   tl.to(p('v-head'), { rotation: 4, x: 804, duration: 0.14, ease: 'power2.inOut' }, 4.08)
   blink('worker', 3.95)
