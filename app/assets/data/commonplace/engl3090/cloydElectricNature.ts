@@ -6,6 +6,7 @@ export default {
     'Electric Nature: (Re)Constructing Wilderness in Do Androids Dream of Electric Sheep',
   author: 'Aaron A. Cloyd',
   period: 'contemporary',
+  school: 'ecocriticism',
   composed: '2015',
   language: 'English',
   assigned: 'Oct 13',

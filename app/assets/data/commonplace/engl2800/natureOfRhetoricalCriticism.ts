@@ -5,6 +5,7 @@ export default {
   title: 'The Nature of Rhetorical Criticism',
   author: 'Sonja K. Foss',
   period: 'contemporary',
+  school: 'rhetorical-theory',
   composed: '1989',
   language: 'English',
   assigned: 'Jul 6',

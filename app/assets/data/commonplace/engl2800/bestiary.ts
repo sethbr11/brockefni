@@ -13,4 +13,9 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
+  link: {
+    url: 'https://www.amazon.com/dp/1555977510',
+    label: 'Amazon',
+    kind: 'purchase',
+  },
 } satisfies Entry

@@ -6,6 +6,7 @@ export default {
     'Beyond the Uncanny Valley: Masahiro Mori and Philip K. Dick’s Do Androids Dream of Electric Sheep?',
   author: 'Jennifer Rhee',
   period: 'contemporary',
+  school: 'psychoanalytic-criticism',
   composed: '2013',
   language: 'English',
   assigned: 'Oct 6 – Oct 8',

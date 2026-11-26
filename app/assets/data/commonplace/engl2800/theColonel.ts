@@ -13,4 +13,9 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
+  link: {
+    url: 'https://poets.org/poem/colonel',
+    label: 'Poets.org',
+    kind: 'free',
+  },
 } satisfies Entry

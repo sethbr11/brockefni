@@ -13,4 +13,9 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
+  link: {
+    url: 'https://www.newyorker.com/magazine/2013/02/11/the-embassy-of-cambodia',
+    label: 'The New Yorker',
+    kind: 'free',
+  },
 } satisfies Entry

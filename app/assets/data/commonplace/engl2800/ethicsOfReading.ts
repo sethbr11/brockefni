@@ -5,6 +5,7 @@ export default {
   title: 'The Ethics of Reading',
   author: 'Jane Gallop',
   period: 'contemporary',
+  school: 'post-structuralism',
   composed: '2000',
   language: 'English',
   assigned: 'Jul 13',
@@ -13,4 +14,9 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
+  link: {
+    url: 'https://www.jstor.org/stable/25595659',
+    label: 'JSTOR',
+    kind: 'purchase',
+  },
 } satisfies Entry

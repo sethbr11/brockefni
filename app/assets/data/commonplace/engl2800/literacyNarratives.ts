@@ -5,6 +5,7 @@ export default {
   title: 'Literacy Narratives',
   author: 'Bronwyn T. Williams',
   period: 'contemporary',
+  school: 'pedagogy-and-literacy',
   composed: '2003',
   language: 'English',
   assigned: 'Jun 25 – Jun 30',

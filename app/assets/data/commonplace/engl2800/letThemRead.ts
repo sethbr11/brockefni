@@ -5,6 +5,7 @@ export default {
   title: 'Let Them Read',
   author: 'Penny Kittle',
   period: 'contemporary',
+  school: 'pedagogy-and-literacy',
   composed: '2013',
   language: 'English',
   assigned: 'Jun 29',
@@ -13,4 +14,9 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
+  link: {
+    url: 'https://www.amazon.com/dp/0325043930',
+    label: 'Amazon',
+    kind: 'purchase',
+  },
 } satisfies Entry

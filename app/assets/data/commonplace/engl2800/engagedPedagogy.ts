@@ -5,6 +5,7 @@ export default {
   title: 'Engaged Pedagogy',
   author: 'bell hooks',
   period: 'contemporary',
+  school: 'pedagogy-and-literacy',
   composed: '1994',
   language: 'English',
   assigned: 'Jun 29',
@@ -13,4 +14,9 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
+  link: {
+    url: 'https://www.amazon.com/dp/0415908086',
+    label: 'Amazon',
+    kind: 'purchase',
+  },
 } satisfies Entry
