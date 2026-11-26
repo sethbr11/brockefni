@@ -3,6 +3,11 @@ import { orderedEntries } from '../entries'
 import husbandStitch from '../engl2600/husbandStitch'
 import jekyllAndHyde from '../engl2600/jekyllAndHyde'
 import howToReadLiterature from '../engl3090/howToReadLiterature'
+import jekyllDoor from '@/assets/images/commonplace/engl2800/jekyll-story-of-the-door.jpg'
+import pauloFreireMural from '@/assets/images/commonplace/engl2800/paulo-freire-mural.jpg'
+import bellHooks from '@/assets/images/commonplace/engl2800/bell-hooks-2014.jpg'
+import antiguaHearne from '@/assets/images/commonplace/engl2800/antigua-hearne.jpg'
+import rayBradbury from '@/assets/images/commonplace/engl2800/ray-bradbury.jpg'
 
 // Each work lives in its own file in this folder (e.g. bestiary.ts) and is picked
 // up automatically; see ../engl2850/index.ts for how to fill one in.
@@ -74,6 +79,60 @@ export const engl2800: Collection = {
   institution: 'UVU',
   institutionColor: '#275d38',
   initial: 'E',
+  covers: [
+    {
+      src: jekyllDoor,
+      title: 'Mr. Hyde at the Door (“Story of the Door”)',
+      artist: 'Charles Raymond Macauley',
+      date: '1904',
+      holder: 'Scott-Thaw Company edition, New York',
+      note: 'For “Story of the Door” and Melissa J. Ganz’s “Carrying On Like a Madman”: Macauley’s 1904 alley drawing shows Hyde unlocking the blistered, knockerless door where Stevenson’s narrative—and its question of Hyde’s accountability—begins.',
+      license: 'Public domain',
+      source:
+        'https://commons.wikimedia.org/wiki/File:Jekyll.and.Hyde.Ch1.Drawing3.jpg',
+    },
+    {
+      src: pauloFreireMural,
+      title: 'Paulo Freire Mural (CEFORTEPE, Campinas)',
+      artist: 'Luiz Carlos Cappellano',
+      date: '2006',
+      note: 'For Pedagogy of the Oppressed, Ch. 2: a mural in Campinas, Brazil depicting Freire alongside Pedagogia do Oprimido.',
+      license: 'Public domain',
+      source: 'https://commons.wikimedia.org/wiki/File:Painel.Paulo.Freire.JPG',
+    },
+    {
+      src: bellHooks,
+      title: 'bell hooks at The New School',
+      artist: 'Alex Lozupone (Tduk)',
+      date: '2014',
+      note: 'For “Engaged Pedagogy”: bell hooks builds on Freire’s work to frame teaching as a practice of freedom.',
+      license: 'CC BY-SA 4.0',
+      source:
+        'https://commons.wikimedia.org/wiki/File:Bell_hooks,_October_2014.jpg',
+    },
+    {
+      src: antiguaHearne,
+      title:
+        'A View on the Island of Antigua, the English Barracks and Saint John’s Church',
+      artist: 'Thomas Hearne',
+      date: '1775',
+      holder: 'Yale Center for British Art',
+      note: 'For A Small Place: Hearne’s 1775 watercolor depicts British barracks and St. John’s Church in colonial Antigua, the island and imperial legacy Kincaid’s essay confronts.',
+      license: 'CC0',
+      source:
+        'https://commons.wikimedia.org/wiki/File:Thomas_Hearne_-_A_View_on_the_Island_of_Antigua,_the_English_Barracks_and_Saint_John%27s_Church_Seen_from_the_Hospital_-_B1993.30.78_-_Yale_Center_for_British_Art.jpg',
+    },
+    {
+      src: rayBradbury,
+      title: 'Ray Bradbury',
+      artist: 'Alan Light',
+      date: '1975',
+      note: 'For “The Flying Machine” and “All Summer in a Day”: two short stories by Bradbury examining invention, memory, and cruelty.',
+      license: 'CC BY 2.0',
+      source:
+        'https://commons.wikimedia.org/wiki/File:Ray_Bradbury_(1975).jpg',
+    },
+  ],
   description:
     'Survey of the four emphases of the English major—English education, writing studies, literary studies, and creative writing—across foundational essays, criticism, poetry, and fiction.',
   grouping: {
