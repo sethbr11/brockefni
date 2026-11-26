@@ -1,4 +1,4 @@
-import type { Entry } from '../../commonplaceData'
+import type { Entry } from '../index'
 import { caesura } from '../formatting'
 
 export default {

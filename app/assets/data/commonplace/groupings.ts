@@ -1,10 +1,7 @@
+// prettier-ignore
 import {
-  periods,
-  schools,
-  type Entry,
-  type Grouping,
-  type GroupingKey,
-} from '../commonplaceData'
+  periods,  schools,  type Entry,  type Grouping,  type GroupingKey,
+} from './index'
 
 /** One section of a contents page. */
 export interface EntryGroup {
@@ -18,7 +15,7 @@ export interface EntryGroup {
 /**
  * Each way of sectioning works: given a work, the section it belongs in, or
  * undefined if it has none (it then goes in the "other" section).
- * To add a categorization, add its key to GroupingKey in ../commonplaceData.ts
+ * To add a categorization, add its key to GroupingKey in ./index.ts
  * and its function here, then set `grouping: { by: '<key>' }` on a collection or theme.
  */
 const groupers: Record<GroupingKey, (entry: Entry) => EntryGroup | undefined> =
@@ -48,7 +45,7 @@ export interface Section<T> {
 const RANK = { otherFirst: 0, picked: 1, grouped: 2, otherLast: 3 }
 
 /**
- * Split items into sections by `grouping` (see Grouping in ../commonplaceData.ts):
+ * Split items into sections by `grouping` (see Grouping in ./index.ts):
  * hand-picked sections first, then the grouper's, with "other" last (or first).
  * Items keep their given order within each section. No grouping → one unheaded section.
  */

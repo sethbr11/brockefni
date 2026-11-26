@@ -3,7 +3,7 @@
 // any trailing parenthetical such as "Variation (apposition)") and opens a
 // definition with an example. Unmatched names still show, just not clickable.
 
-import { caesura } from './commonplace/formatting'
+import { caesura } from './formatting'
 
 export interface DeviceExample {
   text: string // the quoted lines; use \n for line breaks

@@ -1,4 +1,4 @@
-import type { Entry } from '../commonplaceData'
+import type { Entry } from './index'
 
 /**
  * Put a collection's entry files in the given id order. In dev, warns about an

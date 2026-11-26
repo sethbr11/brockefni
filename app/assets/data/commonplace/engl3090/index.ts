@@ -1,6 +1,6 @@
-import type { Collection, Entry } from '../../commonplaceData'
-import androidsCover from '@/assets/images/commonplace/engl3090-do-androids-first-edition.jpg'
-import dubliners from '@/assets/images/commonplace/engl3090-dubliners.jpg'
+import type { Collection, Entry } from '../index'
+import androidsCover from '@/assets/images/commonplace/engl3090/do-androids-first-edition.jpg'
+import dubliners from '@/assets/images/commonplace/engl3090/dubliners.jpg'
 import { orderedEntries } from '../entries'
 
 // Each work lives in its own file in this folder (e.g. clay.ts) and is picked

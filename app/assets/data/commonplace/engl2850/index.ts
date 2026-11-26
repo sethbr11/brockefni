@@ -1,13 +1,13 @@
-import type { Collection, Entry } from '../../commonplaceData'
-import beowulf from '@/assets/images/commonplace/engl2850-beowulf-hwaet.jpg'
-import grendel from '@/assets/images/commonplace/engl2850-beowulf-grendel.jpg'
-import easterWings from '@/assets/images/commonplace/engl2850-easter-wings.jpg'
-import una from '@/assets/images/commonplace/engl2850-faerie-queene-una.jpg'
-import faust from '@/assets/images/commonplace/engl2850-faust-rembrandt.jpg'
-import marie from '@/assets/images/commonplace/engl2850-marie-de-france.jpg'
-import commonplaceBook from '@/assets/images/commonplace/engl2850-commonplace-book.jpg'
-import gawain from '@/assets/images/commonplace/engl2850-gawain-green-knight.jpg'
-import wifeOfBath from '@/assets/images/commonplace/engl2850-wife-of-bath.jpg'
+import type { Collection, Entry } from '../index'
+import beowulf from '@/assets/images/commonplace/engl2850/beowulf-hwaet.jpg'
+import grendel from '@/assets/images/commonplace/engl2850/beowulf-grendel.jpg'
+import easterWings from '@/assets/images/commonplace/engl2850/easter-wings.jpg'
+import una from '@/assets/images/commonplace/engl2850/faerie-queene-una.jpg'
+import faust from '@/assets/images/commonplace/engl2850/faust-rembrandt.jpg'
+import marie from '@/assets/images/commonplace/engl2850/marie-de-france.jpg'
+import commonplaceBook from '@/assets/images/commonplace/engl2850/commonplace-book.jpg'
+import gawain from '@/assets/images/commonplace/engl2850/gawain-green-knight.jpg'
+import wifeOfBath from '@/assets/images/commonplace/engl2850/wife-of-bath.jpg'
 import { orderedEntries } from '../entries'
 
 // Each work lives in its own file in this folder (e.g. beowulf.ts) and is
@@ -19,7 +19,7 @@ import { orderedEntries } from '../entries'
 //                 or [{ text: 'ece Drihten', note: 'Eternal Lord' }] (whole words; every occurrence)
 //   summary:    a short plain-language summary of the work
 //   commentary: your own reading and thoughts
-//   tags:       theme ids from `themes` in ../../commonplaceData.ts
+//   tags:       theme ids from `themes` in ../index.ts
 //   Passages take their own tags?, devices? and link? too; the reader's sidebar
 //   shows the work's tags/devices plus the passage's, and the passage's link
 //   in place of the work's.

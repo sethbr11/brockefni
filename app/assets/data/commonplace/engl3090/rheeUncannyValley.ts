@@ -1,4 +1,4 @@
-import type { Entry } from '../../commonplaceData'
+import type { Entry } from '../index'
 
 export default {
   id: 'rhee-beyond-the-uncanny-valley',

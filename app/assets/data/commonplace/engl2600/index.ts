@@ -1,11 +1,11 @@
-import type { Collection, Entry } from '../../commonplaceData'
-import saussure from '@/assets/images/commonplace/engl2600-saussure-jullien.jpg'
-import mansfield from '@/assets/images/commonplace/engl2600-mansfield-jekyll-hyde.jpg'
-import moreau from '@/assets/images/commonplace/engl2600-moreau-ashbee.jpg'
-import traumdeutung from '@/assets/images/commonplace/engl2600-traumdeutung-title.jpg'
-import manifesto from '@/assets/images/commonplace/engl2600-marx-manifesto.jpg'
-import panopticon from '@/assets/images/commonplace/engl2600-panopticon-reveley.jpg'
-import kaaterskill from '@/assets/images/commonplace/engl2600-cole-kaaterskill.jpg'
+import type { Collection, Entry } from '../index'
+import saussure from '@/assets/images/commonplace/engl2600/saussure-jullien.jpg'
+import mansfield from '@/assets/images/commonplace/engl2600/mansfield-jekyll-hyde.jpg'
+import moreau from '@/assets/images/commonplace/engl2600/moreau-ashbee.jpg'
+import traumdeutung from '@/assets/images/commonplace/engl2600/traumdeutung-title.jpg'
+import manifesto from '@/assets/images/commonplace/engl2600/marx-manifesto.jpg'
+import panopticon from '@/assets/images/commonplace/engl2600/panopticon-reveley.jpg'
+import kaaterskill from '@/assets/images/commonplace/engl2600/cole-kaaterskill.jpg'
 import { orderedEntries } from '../entries'
 
 // Each work lives in its own file in this folder (e.g. deathOfTheAuthor.ts) and
@@ -14,7 +14,7 @@ import { orderedEntries } from '../entries'
 //
 // The critical and theoretical readings carry the 'theory-and-criticism' theme
 // and a `school` (e.g. school: 'feminist-criticism'; see `schools` in
-// ../../commonplaceData.ts). The contents page is sectioned by school; the
+// ../index.ts). The contents page is sectioned by school; the
 // primary works (Jekyll and Hyde, The Island of Doctor Moreau, "The Husband
 // Stitch", "Goblin Market") carry neither and are listed first, in the hand-picked sections below.
 //

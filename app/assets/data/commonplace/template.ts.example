@@ -1,11 +1,11 @@
-import type { Entry } from '../../commonplaceData'
+import type { Entry } from '../index'
 
 export default {
   id: 'name-of-work',
   title: "Name of the Work",
   author: '',
-  period: '', // a PeriodId: see `periods` in ../commonplaceData.ts
-  // school: '', // critical readings only: a SchoolId, see `schools` in ../commonplaceData.ts
+  period: '', // a PeriodId: see `periods` in ./index.ts
+  // school: '', // critical readings only: a SchoolId, see `schools` in ./index.ts
   composed: 'c. ...',
   language: '',
   assigned: '... – ...',
@@ -14,5 +14,5 @@ export default {
   summary: '',
   commentary: '',
   link: { url: '', label: '', kind: 'free' }, // free online text, or kind: 'purchase'
-  scene: '', // ID coinciding with scene in app/components/Commonplace/scenes (or blank for default)
+  scene: '', // ID coinciding with scene in app/commonplace/scenes/<course> (or blank for default)
 } satisfies Entry

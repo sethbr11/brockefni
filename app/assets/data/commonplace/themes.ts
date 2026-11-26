@@ -1,0 +1,41 @@
+import type { Theme } from './types'
+
+export const themes: Theme[] = [
+  {
+    id: 'creation-and-art',
+    label: 'Creation & Poetic Craft',
+    description:
+      'Divine creation, cosmic architecture, and the craft or authority of the maker.',
+  },
+  {
+    id: 'divine-authority',
+    label: 'Divine Authority',
+    description:
+      'God’s sovereignty and command, religious devotion and obedience, and rebellion against heavenly rule.',
+  },
+  {
+    id: 'secular-authority',
+    label: 'Secular Authority',
+    description:
+      'Kings, lords and courts: earthly sovereignty, loyalty and judgment, and the hierarchy of worldly power.',
+  },
+  {
+    id: 'courtly-love',
+    label: 'Courtly Love & Desire',
+    description:
+      'Romance conventions, chivalric devotion, and desire across medieval and Renaissance verse.',
+  },
+  {
+    id: 'theory-and-criticism',
+    label: 'Theory & Criticism',
+    description:
+      'Critical essays, theoretical writing and scholarship about literature and culture, as distinct from the primary works they read.',
+    grouping: { by: 'school', otherLabel: 'General & Introductory' },
+  },
+  {
+    id: 'writing-and-style',
+    label: 'Writing & Style',
+    description:
+      'Guides to the craft of writing about literature: building an argument, organising an essay, and the choices of style and rhetoric.',
+  },
+]
