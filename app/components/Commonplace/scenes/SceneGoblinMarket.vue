@@ -1328,7 +1328,7 @@ function pointAt(id: string) {
 }
 
 function build(api: SceneApi) {
-  const { tl, p, establish, ripple, draw, blink, sway, bob } = api
+  const { tl, p, establish, ripple, draw, blink, sway, bob, zoom } = api
   establish()
   const G = (id: string, ...rest: string[]) => p(`gob-${id}`, ...rest)
   const L = (...rest: string[]) => p('laura', ...rest)
@@ -1613,6 +1613,9 @@ function build(api: SceneApi) {
   to(G('squirrel', 'arm-l'), 3.12, { rotation: 15 }, 0.16)
   to(G('ratel', 'arm-l'), 3.08, { rotation: 15 }, 0.16)
   to(G('snail', 'arm-f'), 3.1, { rotation: 20 }, 0.18)
+
+  /* ---- 2.7–3.4: the camera pushes in on the bargain so the snip, tear and curl read ---- */
+  zoom(2.7, 1.38, 0.7, { x: 950, y: 400 })
 
   /* ---- 2.9–3.5: she clips a precious golden lock, drops a tear, hands it over ---- */
   to(L('pose'), 2.9, { rotation: 2 }, 0.2)
