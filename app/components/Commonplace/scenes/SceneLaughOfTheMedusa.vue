@@ -9,8 +9,9 @@
   flicks its tongue, and her smile starts at one corner of her mouth. "You only have to look at the
   Medusa straight on to see her. And she's not deadly. She's beautiful and she's laughing." She
   stifles a giggle behind her hand, then gives in and throws her head back laughing; her snakes
-  turn white and pour out as looping ribbons of white ink (écriture féminine), each written by a
-  bright travelling nib. The monster in the shield cracks and fades, the stone hero cracks, comes
+  relax into soft white curls, two locks taper into pen tips, and from them two lines of cursive
+  white ink (écriture féminine) write across the sky in thick-thin strokes, a bright nib at each
+  tip, flicking droplets at the end. The monster in the shield cracks and fades, the stone hero cracks, comes
   back to colour from head to toe and stretches his stiff neck, and the young man rubs the back of
   his head sheepishly, then laughs along with her.
 -->
@@ -118,17 +119,55 @@
       </KitPlace>
     </g>
 
-    <!-- the white ink: her snakes poured out as looping ribbons, written across the sky -->
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <g v-for="(r, i) in ribbons" :key="i" :data-part="`ribbon-${i}`">
-        <path :d="r.d" pathLength="1" :stroke="c('ink')" :stroke-width="r.w + 7" opacity="0.28" />
-        <path :d="r.d" pathLength="1" :stroke="c('highlight')" :stroke-width="r.w" />
-      </g>
+    <!-- the white ink: lines of cursive handwriting flowing from two pen-tipped locks.
+         Each stroke is a filled thick-thin calligraphic shape, revealed by a mask path that
+         draw() writes on along the stroke's centre line. -->
+    <defs>
+      <mask
+        v-for="(r, i) in ribbons"
+        :id="`${inkMask}-${i}`"
+        :key="i"
+        maskUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="1600"
+        height="900"
+        style="mask-type: alpha"
+      >
+        <path
+          :data-part="`ink-reveal-${i}`"
+          :d="r.d"
+          pathLength="1"
+          fill="none"
+          :stroke="c('ink')"
+          :stroke-width="r.reveal"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </mask>
+    </defs>
+    <g v-for="(r, i) in ribbons" :key="`ink${i}`" :mask="`url(#${inkMask}-${i})`">
+      <path
+        :d="r.shape"
+        :fill="c('highlight')"
+        :stroke="c('cloth-b')"
+        stroke-width="2.5"
+        stroke-opacity="0.55"
+        stroke-linejoin="round"
+      />
     </g>
+    <!-- ink droplets flicked off at the end of each line -->
+    <template v-for="(r, i) in ribbons" :key="`drops${i}`">
+      <g v-for="(d, k) in r.drops" :key="k" :transform="`translate(${d[0]} ${d[1]})`">
+        <g :data-part="`drop-${i}-${k}`" data-pivot>
+          <circle :r="d[2]" :fill="c('highlight')" :stroke="c('cloth-b')" stroke-width="2" stroke-opacity="0.55" />
+        </g>
+      </g>
+    </template>
     <!-- the bright nib at the head of each stroke -->
     <g v-for="(r, i) in ribbons" :key="`n${i}`" :data-part="`nib-${i}`" style="opacity: 0">
-      <circle r="16" :fill="c('glow')" opacity="0.45" />
-      <circle r="8" :fill="c('highlight')" />
+      <circle r="12" :fill="c('glow')" opacity="0.45" />
+      <circle r="6" :fill="c('highlight')" />
     </g>
 
     <!-- the dais -->
@@ -201,8 +240,8 @@
             </g>
             <g data-part="m-white" style="opacity: 0">
               <g v-for="(l, i) in backLocks" :key="i" :transform="l.t">
-                <path :d="l.dw" fill="none" :stroke="c('ink')" stroke-width="15" stroke-linecap="round" opacity="0.3" />
-                <path :d="l.dw" fill="none" :stroke="c('highlight')" stroke-width="10" stroke-linecap="round" />
+                <path :d="l.d" fill="none" :stroke="c('cloth-b')" stroke-width="14" stroke-linecap="round" opacity="0.35" />
+                <path :d="l.d" fill="none" :stroke="c('highlight')" stroke-width="10" stroke-linecap="round" />
               </g>
             </g>
 
@@ -352,12 +391,25 @@
                 </g>
               </g>
             </g>
-            <!-- the same locks, gone white: where the ribbons of ink start -->
+            <!-- the same locks, relaxed and white: soft curls lying close to her head, and two
+                 locks that taper into fine pen tips, where the lines of ink begin -->
             <g data-part="m-white" style="opacity: 0">
-              <g v-for="(s, i) in snakes" :key="i" :transform="s.t">
-                <path :d="SNAKE_W" fill="none" :stroke="c('ink')" stroke-width="15" stroke-linecap="round" opacity="0.3" />
-                <path :d="SNAKE_W" fill="none" :stroke="c('highlight')" stroke-width="10" stroke-linecap="round" />
-              </g>
+              <template v-for="(s, i) in snakes" :key="i">
+                <g v-if="!PEN_ROOTS.includes(i)" :transform="s.t">
+                  <path :d="SNAKE_W" fill="none" :stroke="c('cloth-b')" stroke-width="14" stroke-linecap="round" opacity="0.35" />
+                  <path :d="SNAKE_W" fill="none" :stroke="c('highlight')" stroke-width="10" stroke-linecap="round" />
+                </g>
+              </template>
+              <path
+                v-for="(d, i) in penLocks"
+                :key="`pen${i}`"
+                :d="d"
+                :fill="c('highlight')"
+                :stroke="c('cloth-b')"
+                stroke-width="2"
+                stroke-opacity="0.55"
+                stroke-linejoin="round"
+              />
             </g>
 
             <!-- her laugh -->
@@ -541,6 +593,7 @@ defineProps<{ period: string; title: string; initial?: string }>()
 const uid = useId()
 const stoneClip = `lom-stone-${uid}`
 const eyeClip = `lom-eyes-${uid}`
+const inkMask = `lom-ink-${uid}`
 
 const columns = [40, 410, 880, 1560]
 
@@ -578,8 +631,10 @@ const FRINGE =
 /** one snake in its own frame: root at 0,0, growing toward -y; a soft S-curl, then the head */
 const SNAKE =
   'M 0 0 C -18 -6 -16 -22 -3 -24 C 10 -26 9 -36 0 -40'
-/** the same lock gone white: a wavy strand without a head */
-const SNAKE_W = 'M 0 0 C -12 -12 10 -24 0 -36 C -8 -46 2 -56 10 -60'
+/** the same lock relaxed and white: no head, a soft curl that lies along her head */
+const SNAKE_W = 'M 0 0 C -2 -10 -12 -16 -22 -14 C -32 -12 -34 -2 -27 2 C -21 5 -17 0 -19 -4'
+/** the crown positions (indices into snakes) that become pen-tipped locks instead of curls */
+const PEN_ROOTS = [2, 3]
 /** which ringlet flicks its tongue at him */
 const TONGUE = 2
 
@@ -604,7 +659,6 @@ const backLocks = (
   [1, -1].map((s) => ({
     t: s < 0 ? 'scale(-1 1)' : '',
     d: l.d,
-    dw: `${l.d} C ${l.end[0] - 2} 30 ${l.end[0] + 6} 36 ${l.end[0] + 2} 42`,
     head: `translate(${l.end[0]} ${l.end[1] + 8})`,
   }))
 )
@@ -661,7 +715,9 @@ interface Stroke {
   side: 1 | -1
   /** closing curl: radius, turns, which side it turns to */
   curl: { r: number; turns: number; side: 1 | -1 }
-  w: number
+  /** calligraphic width: thinnest (along the nib) and thickest (across it) */
+  wMin: number
+  wMax: number
 }
 
 const smooth = (t: number) => t * t * (3 - 2 * t)
@@ -713,60 +769,109 @@ function toPath(pts: Pt[]) {
   return d
 }
 
+/**
+ * A thick-thin calligraphic stroke along a centre line, as a filled outline: a broad nib held
+ * at a fixed angle is thin moving along its edge and thick moving across it (nearly flat here, so
+ * the up- and down-strokes of each loop swell and the joins stay fine). Tapered at both ends.
+ */
+function inkShape(pts: Pt[], wMin: number, wMax: number, nibDeg = 20) {
+  const n = pts.length
+  const phi = (nibDeg * Math.PI) / 180
+  const left: Pt[] = []
+  const right: Pt[] = []
+  for (let i = 0; i < n; i++) {
+    const a = pts[Math.max(0, i - 1)]!
+    const b = pts[Math.min(n - 1, i + 1)]!
+    const tx = b[0] - a[0]
+    const ty = b[1] - a[1]
+    const len = Math.hypot(tx, ty) || 1
+    const t = i / (n - 1)
+    const taper = Math.min(1, 0.25 + (0.75 * t) / 0.08, 0.15 + (0.85 * (1 - t)) / 0.12)
+    const w = ((wMin + (wMax - wMin) * Math.abs(Math.sin(Math.atan2(ty, tx) - phi))) * taper) / 2
+    const [x, y] = pts[i]!
+    left.push([r1(x - (ty / len) * w), r1(y + (tx / len) * w)])
+    right.push([r1(x + (ty / len) * w), r1(y - (tx / len) * w)])
+  }
+  return `${toPath(left)} L${toPath(right.reverse()).slice(1)} Z`
+}
+
 const ribbons = (
   [
-    // the main flourish: leftward over his head, ending in a curl above the stone hero
+    // the main line: from the lower pen-lock, leftward over his head, a curl above the stone hero
     {
-      from: [1238, 336],
-      to: [330, 262],
-      loops: 6,
-      h: 96,
-      back: 46,
-      bow: 46,
+      from: [1122, 316],
+      to: [330, 312],
+      loops: 5,
+      h: 92,
+      back: 54,
+      bow: 14,
       side: 1,
-      curl: { r: 36, turns: 1.15, side: -1 },
-      w: 16,
+      curl: { r: 32, turns: 1.15, side: -1 },
+      wMin: 5,
+      wMax: 17,
     },
-    // a higher, shorter stroke
+    // a shorter line above it, from the upper pen-lock
     {
-      from: [1250, 318],
-      to: [960, 182],
-      loops: 2,
-      h: 66,
-      back: 46,
-      bow: 26,
+      from: [1140, 264],
+      to: [600, 180],
+      loops: 4,
+      h: 62,
+      back: 42,
+      bow: 24,
       side: 1,
-      curl: { r: 28, turns: 1.1, side: 1 },
-      w: 11,
-    },
-    // up and to the right
-    {
-      from: [1286, 318],
-      to: [1440, 205],
-      loops: 1,
-      h: 58,
-      back: 52,
-      bow: -18,
-      side: -1,
-      curl: { r: 30, turns: 1.5, side: -1 },
-      w: 11,
-    },
-    // down and out to the right
-    {
-      from: [1300, 360],
-      to: [1462, 512],
-      loops: 2,
-      h: 46,
-      back: 40,
-      bow: -20,
-      side: -1,
-      curl: { r: 24, turns: 1.1, side: 1 },
-      w: 10,
+      curl: { r: 24, turns: 1.2, side: 1 },
+      wMin: 4,
+      wMax: 14,
     },
   ] as Stroke[]
 ).map((s) => {
   const pts = strokePoints(s)
-  return { d: toPath(pts), w: s.w, pts }
+  const [ex, ey] = pts[pts.length - 1]!
+  return {
+    d: toPath(pts),
+    shape: inkShape(pts, s.wMin, s.wMax),
+    reveal: s.wMax + 8,
+    pts,
+    // droplets flicked off the end of the line
+    drops: [
+      [r1(ex + 22), r1(ey + 18), 5],
+      [r1(ex - 4), r1(ey + 32), 3.5],
+      [r1(ex + 34), r1(ey - 2), 3],
+    ] as [number, number, number][],
+  }
+})
+
+/**
+ * The two locks that taper into pen tips (head coordinates; neck at 0,0). A cubic from the root
+ * under the fringe to a fine point aimed along the line of ink that starts there.
+ */
+const penLocks = (
+  [
+    [[-30, -108], [-44, -132], [-64, -104], [-84, -118]],
+    [[-18, -124], [-30, -152], [-48, -138], [-66, -150]],
+  ] as Pt[][]
+).map(([p0, c1, c2, p3]) => {
+  const at = (t: number): Pt => {
+    const u = 1 - t
+    return [
+      u * u * u * p0![0] + 3 * u * u * t * c1![0] + 3 * u * t * t * c2![0] + t * t * t * p3![0],
+      u * u * u * p0![1] + 3 * u * u * t * c1![1] + 3 * u * t * t * c2![1] + t * t * t * p3![1],
+    ]
+  }
+  const N = 20
+  const left: Pt[] = []
+  const right: Pt[] = []
+  for (let k = 0; k <= N; k++) {
+    const t = k / N
+    const [x, y] = at(t)
+    const [ax, ay] = at(Math.max(0, t - 0.02))
+    const [bx, by] = at(Math.min(1, t + 0.02))
+    const len = Math.hypot(bx - ax, by - ay) || 1
+    const w = 6 * (1 - 0.9 * t)
+    left.push([r1(x - ((by - ay) / len) * w), r1(y + ((bx - ax) / len) * w)])
+    right.push([r1(x + ((by - ay) / len) * w), r1(y - ((bx - ax) / len) * w)])
+  }
+  return `${toPath(left)} L${toPath(right.reverse()).slice(1)} Z`
 })
 
 /**
@@ -795,6 +900,8 @@ function nibFrames(pts: Pt[], dur: number) {
 function build({ tl, p, sway, ripple, draw, turn }: SceneApi) {
   const cam = p('camera')
   const man = (part: string) => p('man', part)
+  // eyes and mouth share one parent offset in the kit face: shift them together so they stay aligned
+  const features = ['eyes', 'face', 'face-alt', 'face-alt-2', 'face-alt-3'].map((f) => man(f)).join(', ')
   const eye1 = `${man('eyes')} > circle:nth-of-type(1)`
   const eye2 = `${man('eyes')} > circle:nth-of-type(2)`
   const eyes = `${eye1}, ${eye2}`
@@ -868,7 +975,7 @@ function build({ tl, p, sway, ripple, draw, turn }: SceneApi) {
   tl.to(p('m-eyes'), { scaleY: 0.1, duration: 0.06, yoyo: true, repeat: 1 }, 2.15)
 
   // he cracks one eye open (the one nearer her), then the other
-  tl.to(man('eyes'), { x: 20, duration: 0.12 }, 2.3)
+  tl.to(features, { x: 20, duration: 0.12 }, 2.3)
   swap(man('face-alt'), man('face-alt-2'), 2.3, 0.08)
   tl.to(eye2, { scaleY: 0.5, duration: 0.08 }, 2.3)
   tl.to(eye2, { scaleY: 1, duration: 0.08 }, 2.42)
@@ -877,7 +984,7 @@ function build({ tl, p, sway, ripple, draw, turn }: SceneApi) {
   // ...and checks his hand: up, palm, back, wiggling fingers. Still flesh, not stone.
   turn(man('arm-r'), 2.6, -128, 0.18, 'power2.out')
   turn(man('head'), 2.6, 24, 0.16)
-  tl.to(man('eyes'), { y: 6, duration: 0.1 }, 2.62)
+  tl.to(features, { y: 6, duration: 0.1 }, 2.62)
   tl.to(p('hand'), { scaleX: -1, duration: 0.1, ease: 'power1.inOut' }, 2.76)
   tl.to(p('palm'), { opacity: 1, duration: 0.01 }, 2.81)
   tl.to(p('hand'), { scaleX: 1, duration: 0.1, ease: 'power1.inOut' }, 2.88)
@@ -890,7 +997,7 @@ function build({ tl, p, sway, ripple, draw, turn }: SceneApi) {
   swap(p('m-lips-1'), p('m-lips-2'), 2.98, 0.12)
 
   // a pat on his own cheek, and relief
-  tl.to(man('eyes'), { y: 0, duration: 0.1 }, 3.2)
+  tl.to(features, { y: 0, duration: 0.1 }, 3.2)
   turn(man('head'), 3.2, 10, 0.18)
   tl.to(man('arm-r'), { rotation: -178, scaleY: 0.72, duration: 0.18, ease: 'power2.out' }, 3.2)
   tl.to(man('arm-r'), { rotation: -171, duration: 0.06, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 3.4)
@@ -908,29 +1015,35 @@ function build({ tl, p, sway, ripple, draw, turn }: SceneApi) {
   tl.to(p('m-arm-r'), { rotation: 34, scaleY: 1, duration: 0.22 }, 3.68)
   turn(p('m-arm-l'), 3.68, 62, 0.28, 'back.out(1.6)')
   swap(p('m-giggle'), p('m-laugh'), 3.7, 0.1)
-  tl.to(p('m-head'), { rotation: -11, y: -5, duration: 0.22, ease: 'back.out(2)' }, 3.7)
-  tl.to(p('m-head'), { rotation: -6, duration: 0.1, yoyo: true, repeat: 9, ease: 'sine.inOut' }, 3.94)
+  tl.to(p('m-head'), { rotation: -10, y: -5, duration: 0.22, ease: 'back.out(2)' }, 3.7)
+  tl.to(p('m-head'), { rotation: -7.5, duration: 0.1, yoyo: true, repeat: 9, ease: 'sine.inOut' }, 3.94)
   tl.to(p('m-pose'), { y: -5, duration: 0.1, yoyo: true, repeat: 9, ease: 'sine.inOut' }, 3.94)
   ripple(p('laugh'), 3.74, { stagger: 0.1, dur: 0.55, grow: 3 })
   ripple(p('laugh-2'), 3.9, { stagger: 0.1, dur: 0.55, grow: 3 })
   ripple(p('laugh-3'), 4.3, { stagger: 0.1, dur: 0.55, grow: 3 })
 
-  // her snakes go white and pour out as ribbons of ink, each written by a bright nib
+  // her snakes relax: they droop and settle, then soften into white hair; two locks taper into
+  // pen tips, and from them lines of white ink write across the sky, a bright nib at each tip
+  snakes.forEach((_, i) => {
+    tl.to(p(`snake-${i}`), { rotation: -34, scale: 0.9, duration: 0.2, ease: 'power2.inOut' }, 3.7)
+    turn(p(`snake-head-${i}`), 3.7, 0, 0.15)
+  })
   swap(p('m-green'), p('m-white'), 3.78, 0.25)
   const writes = [
-    [3.84, 1.15],
-    [3.92, 0.75],
-    [4.0, 0.65],
-    [4.08, 0.65],
+    [3.9, 1.15],
+    [4.02, 0.85],
   ]
   ribbons.forEach((r, i) => {
     const [at, dur] = writes[i]! as [number, number]
     const nib = p(`nib-${i}`)
-    draw(`${p(`ribbon-${i}`)} path`, at, dur)
+    draw(p(`ink-reveal-${i}`), at, dur)
     tl.set(nib, { x: r.pts[0]![0], y: r.pts[0]![1] }, 0)
     tl.to(nib, { opacity: 1, duration: 0.08 }, at + 0.04)
     tl.to(nib, { keyframes: nibFrames(r.pts, dur) }, at)
     tl.to(nib, { opacity: 0, scale: 0.4, duration: 0.18 }, at + dur - 0.04)
+    r.drops.forEach((_, k) =>
+      tl.from(p(`drop-${i}-${k}`), { scale: 0, opacity: 0, duration: 0.25, ease: 'back.out(2.5)' }, at + dur - 0.12 + k * 0.06)
+    )
   })
 
   // the monster in the shield cracks and fades
