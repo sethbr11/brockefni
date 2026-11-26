@@ -1,6 +1,6 @@
+import { engl2600 } from './commonplace/engl2600'
 import { engl2850 } from './commonplace/engl2850'
 import { engl2870 } from './commonplace/engl2870'
-import { engl2600 } from './commonplace/engl2600'
 import { engl3090 } from './commonplace/engl3090'
 
 export type PeriodId =
@@ -339,9 +339,9 @@ export const themes: Theme[] = [
 ]
 
 export const collections: Collection[] = [
+  engl2600,
   engl2850,
   engl2870,
-  engl2600,
   engl3090,
 ]
 
