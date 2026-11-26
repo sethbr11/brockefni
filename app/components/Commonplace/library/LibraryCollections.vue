@@ -31,8 +31,8 @@
 </template>
 
 <script setup lang="ts">
-import { collections, isFilled } from '@/assets/data/commonplaceData'
-import CollectionCover from '@/components/Commonplace/CollectionCover.vue'
+import { collections, isFilled } from '@/assets/data/commonplace'
+import CollectionCover from '@/components/Commonplace/shared/CollectionCover.vue'
 </script>
 
 <style scoped>

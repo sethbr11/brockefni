@@ -98,8 +98,8 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import type { Entry, TextLink } from '@/assets/data/commonplaceData'
-import { findDevice } from '@/assets/data/commonplaceDevices'
+import type { Entry, TextLink } from '@/assets/data/commonplace'
+import { findDevice } from '@/assets/data/commonplace/devices'
 import DeviceModal from './DeviceModal.vue'
 import ContentWarningModal from './ContentWarningModal.vue'
 import './reader-shared.css'

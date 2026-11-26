@@ -37,7 +37,7 @@
       </p>
       <p class="cp-empty__hint">
         Add themes to <code>themes</code> in
-        <code>app/assets/data/commonplaceData.ts</code>, then reference their
+        <code>app/assets/data/commonplace/index.ts</code>, then reference their
         ids in an entry's or passage's <code>tags</code>.
       </p>
     </div>
@@ -46,13 +46,11 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+// prettier-ignore
 import {
-  getEntriesByTag,
-  themeLink,
-  themePassageCount,
-  themes,
-} from '@/assets/data/commonplaceData'
-import IlluminatedInitial from '@/components/Commonplace/IlluminatedInitial.vue'
+  getEntriesByTag,  themeLink,  themePassageCount,  themes,
+} from '@/assets/data/commonplace'
+import IlluminatedInitial from '@/components/Commonplace/shared/IlluminatedInitial.vue'
 
 const themeRows = computed(() =>
   themes.map((theme) => {

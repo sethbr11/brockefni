@@ -35,13 +35,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { createError, definePageMeta, useHead, useRoute } from '#imports'
+// prettier-ignore
 import {
-  getEntriesByTag,
-  getEntry,
-  getTheme,
-  themePassageCount,
-} from '@/assets/data/commonplaceData'
-import IlluminatedInitial from '@/components/Commonplace/IlluminatedInitial.vue'
+  getEntriesByTag,  getEntry,  getTheme,  themePassageCount,
+} from '@/assets/data/commonplace'
+import IlluminatedInitial from '@/components/Commonplace/shared/IlluminatedInitial.vue'
 import ContentsRows, {
   type ContentsRow,
 } from '@/components/Commonplace/library/ContentsRows.vue'

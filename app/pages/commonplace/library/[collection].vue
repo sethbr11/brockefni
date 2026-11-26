@@ -63,16 +63,13 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+// prettier-ignore
 import {
-  createError,
-  definePageMeta,
-  prerenderRoutes,
-  useHead,
-  useRoute,
+  createError,  definePageMeta,  prerenderRoutes,  useHead,  useRoute,
 } from '#imports'
-import { getCollection, isFilled } from '@/assets/data/commonplaceData'
-import CollectionCover from '@/components/Commonplace/CollectionCover.vue'
-import CoverGallery from '@/components/Commonplace/CoverGallery.vue'
+import { getCollection, isFilled } from '@/assets/data/commonplace'
+import CollectionCover from '@/components/Commonplace/shared/CollectionCover.vue'
+import CoverGallery from '@/components/Commonplace/shared/CoverGallery.vue'
 import ContentsRows, {
   type ContentsRow,
 } from '@/components/Commonplace/library/ContentsRows.vue'

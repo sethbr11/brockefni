@@ -133,7 +133,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import type { Passage } from '@/assets/data/commonplaceData'
+import type { Passage } from '@/assets/data/commonplace'
 import { passageLines } from './passageLines'
 
 const props = defineProps<{ passages: Passage[] }>()

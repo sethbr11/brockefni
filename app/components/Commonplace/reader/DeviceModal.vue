@@ -59,8 +59,8 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue'
-import { getEntry } from '@/assets/data/commonplaceData'
-import type { Device } from '@/assets/data/commonplaceDevices'
+import { getEntry } from '@/assets/data/commonplace'
+import type { Device } from '@/assets/data/commonplace/devices'
 import './reader-shared.css'
 
 const props = defineProps<{

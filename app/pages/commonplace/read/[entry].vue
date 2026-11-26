@@ -87,40 +87,27 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+// prettier-ignore
 import {
-  createError,
-  definePageMeta,
-  navigateTo,
-  useHead,
-  useRoute,
+  createError,  definePageMeta,  navigateTo,  useHead,  useRoute,
 } from '#imports'
+// prettier-ignore
 import {
-  formatFrom,
-  getCollection,
-  getEntry,
-  getNeighbors,
-  getSequence,
-  getTheme,
-  parseFrom,
-  passageTags,
-  periods,
-  schools,
-  themeLink,
+  formatFrom,  getCollection,  getEntry,  getNeighbors,  getSequence,
+  getTheme,  parseFrom,  passageTags,  periods,  schools,  themeLink,
   type SequenceSource,
-} from '@/assets/data/commonplaceData'
-import IlluminatedInitial from '@/components/Commonplace/IlluminatedInitial.vue'
-import PassageViewer from '@/components/Commonplace/PassageViewer.vue'
-import RichText from '@/components/Commonplace/RichText.vue'
+} from '@/assets/data/commonplace'
+import IlluminatedInitial from '@/components/Commonplace/shared/IlluminatedInitial.vue'
+import PassageViewer from '@/components/Commonplace/shared/PassageViewer.vue'
+import RichText from '@/components/Commonplace/shared/RichText.vue'
 import ReaderApparatus from '@/components/Commonplace/reader/ReaderApparatus.vue'
 import ReaderPager from '@/components/Commonplace/reader/ReaderPager.vue'
 import '@/components/Commonplace/reader/reader-shared.css'
-import SceneOverlay from '@/components/Commonplace/scenes/SceneOverlay.vue'
+import SceneOverlay from '@/components/Commonplace/reader/SceneOverlay.vue'
+// prettier-ignore
 import {
-  clearScenePending,
-  scenePendingScript,
-  useScenePref,
-  useSceneReplay,
-} from '@/components/Commonplace/useScenePref'
+  clearScenePending,  scenePendingScript,  useScenePref,  useSceneReplay,
+} from '@/components/Commonplace/composables/useScenePref'
 
 definePageMeta({ layout: 'commonplace' })
 

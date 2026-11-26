@@ -75,14 +75,11 @@ import DarkModeSwitch from '@/components/DarkModeSwitch.vue'
 import {
   useScenePref,
   useSceneReplay,
-} from '@/components/Commonplace/useScenePref'
+} from '@/components/Commonplace/composables/useScenePref'
+// prettier-ignore
 import {
-  getCollection,
-  getEntry,
-  getTheme,
-  parseFrom,
-  themeLink,
-} from '@/assets/data/commonplaceData'
+  getCollection,  getEntry,  getTheme,  parseFrom,  themeLink,
+} from '@/assets/data/commonplace'
 import '@/components/Commonplace/commonplace-tokens.css'
 
 // iOS Safari turns date ranges like "650–1066" into tappable phone numbers

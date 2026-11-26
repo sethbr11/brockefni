@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { useNuxtApp, useState } from '#app'
-import type { Collection } from '@/assets/data/commonplaceData'
+import type { Collection } from '@/assets/data/commonplace'
 
 /**
  * False while a prerendered (static) page still shows the cover picked when

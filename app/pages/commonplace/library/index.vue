@@ -30,14 +30,11 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+// prettier-ignore
 import {
-  definePageMeta,
-  prerenderRoutes,
-  useHead,
-  useRoute,
-  useRouter,
+  definePageMeta,  prerenderRoutes,  useHead,  useRoute,  useRouter,
 } from '#imports'
-import { themeLink, themes } from '@/assets/data/commonplaceData'
+import { themeLink, themes } from '@/assets/data/commonplace'
 import LibraryCollections from '@/components/Commonplace/library/LibraryCollections.vue'
 import LibraryIndex from '@/components/Commonplace/library/LibraryIndex.vue'
 import LibraryThemes from '@/components/Commonplace/library/LibraryThemes.vue'

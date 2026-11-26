@@ -55,11 +55,10 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+// prettier-ignore
 import {
-  collections,
-  type Collection,
-  type Entry,
-} from '@/assets/data/commonplaceData'
+  collections,  type Collection,  type Entry,
+} from '@/assets/data/commonplace'
 
 /** Sort key: drop leading articles/quotes/diacritics so "The Altar" files under A. */
 function sortKey(title: string) {

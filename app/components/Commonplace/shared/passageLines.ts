@@ -1,4 +1,4 @@
-import type { Highlight, Passage } from '@/assets/data/commonplaceData'
+import type { Highlight, Passage } from '@/assets/data/commonplace'
 
 /** one emphasized phrase occurrence; its parts share `id` (a phrase may span lines) */
 export interface Mark {

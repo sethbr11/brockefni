@@ -34,7 +34,7 @@
 // Table of contents rows, split into sections by the collection's or theme's
 // `grouping` (see groupings.ts); shared by a collection's page and a theme's page.
 import { computed } from 'vue'
-import type { Entry, Grouping } from '@/assets/data/commonplaceData'
+import type { Entry, Grouping } from '@/assets/data/commonplace'
 import { groupEntries } from '@/assets/data/commonplace/groupings'
 
 export interface ContentsRow {

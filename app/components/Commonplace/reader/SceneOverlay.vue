@@ -32,21 +32,17 @@
 </template>
 
 <script setup lang="ts">
+// prettier-ignore
 import {
-  computed,
-  defineAsyncComponent,
-  inject,
-  onBeforeUnmount,
-  onMounted,
-  provide,
-  ref,
+  computed,  defineAsyncComponent,  inject,  onBeforeUnmount,  onMounted,
+  provide,  ref,
 } from 'vue'
 import type { gsap } from 'gsap'
-import type { PeriodId } from '@/assets/data/commonplaceData'
-import { clearScenePending } from '../useScenePref'
-import { sceneLoader } from './index'
-import { SCENE_CONTROLLER, SCENE_DEBUG } from './kit/useSceneTimeline'
-import './kit/scene-tokens.css'
+import type { PeriodId } from '@/assets/data/commonplace'
+import { clearScenePending } from '../composables/useScenePref'
+import { sceneLoader } from '@/commonplace/scenes'
+import { SCENE_CONTROLLER, SCENE_DEBUG } from '@/commonplace/scenes/kit/useSceneTimeline'
+import '@/commonplace/scenes/kit/scene-tokens.css'
 
 const props = defineProps<{
   sceneId?: string

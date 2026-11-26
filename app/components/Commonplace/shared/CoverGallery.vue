@@ -62,9 +62,9 @@
 
 <script setup lang="ts">
 import { nextTick, ref, useId, watch } from 'vue'
-import type { Collection } from '@/assets/data/commonplaceData'
+import type { Collection } from '@/assets/data/commonplace'
 import CollectionCover from './CollectionCover.vue'
-import { useCollectionCover } from './useCollectionCover'
+import { useCollectionCover } from '../composables/useCollectionCover'
 
 const props = defineProps<{ collection: Collection }>()
 const open = defineModel<boolean>('open', { default: false })

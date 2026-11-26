@@ -15,7 +15,7 @@
         :title="coverTooltip(cover)"
         class="cp-cover__img"
         :class="{ 'cp-cover__img--waiting': !ready }"
-      />
+      >
       <span v-if="showBand && band && size !== 'sm'" class="cp-cover__band">{{
         band
       }}</span>
@@ -32,13 +32,12 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+// prettier-ignore
 import {
-  coverTooltip,
-  describeCover,
-  type Collection,
-} from '@/assets/data/commonplaceData'
+  coverTooltip,  describeCover,  type Collection,
+} from '@/assets/data/commonplace'
 import IlluminatedInitial from './IlluminatedInitial.vue'
-import { useCollectionCover, useCoversReady } from './useCollectionCover'
+import { useCollectionCover, useCoversReady } from '../composables/useCollectionCover'
 
 const props = withDefaults(
   defineProps<{

@@ -43,7 +43,7 @@
 
 <script setup lang="ts">
 import { nextTick, ref, useId, watch } from 'vue'
-import type { TextLink } from '@/assets/data/commonplaceData'
+import type { TextLink } from '@/assets/data/commonplace'
 import './reader-shared.css'
 
 const props = defineProps<{
@@ -53,8 +53,7 @@ const props = defineProps<{
   link?: TextLink
 }>()
 const emit = defineEmits<{
-  (e: 'close'): void
-  (e: 'continue'): void
+  (e: 'close' | 'continue'): void
 }>()
 
 const dialog = ref<HTMLDialogElement | null>(null)

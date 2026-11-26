@@ -23,7 +23,7 @@
       <button type="button" @click="toggleDark">
         {{ isDark ? 'Light' : 'Dark' }}
       </button>
-      <label>hold <input v-model="hold" type="checkbox" /></label>
+      <label>hold <input v-model="hold" type="checkbox"></label>
       <label v-if="id !== 'kit'"
         >t
         <input
@@ -33,7 +33,7 @@
           max="6"
           step="0.05"
           @change="seekTo"
-        />
+        >
         {{ seek ?? '—' }}</label
       >
       <button v-if="seek != null" type="button" @click="clearSeek">play</button>
@@ -587,51 +587,18 @@
 
 <script setup lang="ts">
 import { computed, onMounted, provide, reactive, ref, watch } from 'vue'
-import { allEntries, type PeriodId } from '@/assets/data/commonplaceData'
-import SceneOverlay from '@/components/Commonplace/scenes/SceneOverlay.vue'
-import { SCENE_DEBUG } from '@/components/Commonplace/scenes/kit/useSceneTimeline'
+import { allEntries, type PeriodId } from '@/assets/data/commonplace'
+import SceneOverlay from '@/components/Commonplace/reader/SceneOverlay.vue'
+import { SCENE_DEBUG } from '@/commonplace/scenes/kit/useSceneTimeline'
+// prettier-ignore
 import {
-  Apple,
-  Axe,
-  Backdrop,
-  Bird,
-  Boat,
-  Book,
-  Burst,
-  Candle,
-  Cat,
-  Claw,
-  Door,
-  Figure,
-  Fire,
-  Goblet,
-  Horse,
-  Lamp,
-  Lettering,
-  Mirror,
-  Monster,
-  Mouse,
-  Particles,
-  Quill,
-  Ring,
-  Rood,
-  Rooster,
-  Scroll,
-  Serpent,
-  Shield,
-  Ship,
-  SoundRings,
-  Sword,
-  Table,
-  Threads,
-  Tools,
-  Tree,
-  Wall,
-  c,
-  cast,
-} from '@/components/Commonplace/scenes/kit'
-import Wolf from '@/components/Commonplace/scenes/kit/props/Wolf.vue'
-import '@/components/Commonplace/scenes/kit/scene-tokens.css'
+  Apple,  Axe,  Backdrop,  Bird,  Boat,  Book,  Burst,  Candle,  Cat,  Claw,
+  Door,  Figure,  Fire,  Goblet,  Horse,  Lamp,  Lettering,  Mirror,  Monster,
+  Mouse,  Particles,  Quill,  Ring,  Rood,  Rooster,  Scroll,  Serpent,
+  Shield,  Ship,  SoundRings,  Sword,  Table,  Threads,  Tools,  Tree,  Wall,
+  Wolf,  c,  cast,
+} from '@/commonplace/scenes/kit'
+import '@/commonplace/scenes/kit/scene-tokens.css'
 
 definePageMeta({ layout: false })
 
