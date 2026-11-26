@@ -1,9 +1,7 @@
 <!--
   Sedgwick, Between Men — a Regency drawing room. Two suitors bow and press their gifts on the
-  same woman, and glowing threads show the triangle. The two threads that run to her fade while
-  the one between the men glows brighter; they turn to each other, shake hands and walk off
-  together, leaving her holding the gifts. The erotic triangle: the woman as the conduit of a
-  bond between men.
+  same woman. They turn to each other, shake hands and walk off together, leaving her holding the
+  gifts. The erotic triangle: the woman as the conduit of a bond between men.
 -->
 <template>
   <SceneStage :build="build">
@@ -90,44 +88,6 @@
         </g>
       </template>
     </Figure>
-
-    <!-- the triangle -->
-    <Threads
-      part="ties"
-      :points="[
-        [548, 540],
-        [1052, 540],
-        [800, 530],
-      ]"
-      :pairs="[
-        [0, 2],
-        [1, 2],
-      ]"
-      color="pink"
-      :width="7"
-    />
-    <Threads
-      part="bond"
-      :points="[
-        [1052, 540],
-        [548, 540],
-      ]"
-      :pairs="[[0, 1]]"
-      :bend="0.22"
-      color="pink"
-      :width="7"
-    />
-    <Threads
-      part="bond-bright"
-      :points="[
-        [1052, 540],
-        [548, 540],
-      ]"
-      :pairs="[[0, 1]]"
-      :bend="0.22"
-      color="gold"
-      :width="10"
-    />
   </SceneStage>
 </template>
 
@@ -140,7 +100,6 @@ import {
   Fire,
   Mirror,
   SceneStage,
-  Threads,
   c,
   type SceneApi,
 } from './kit'
@@ -177,8 +136,7 @@ const GiftCase = defineComponent(() => () =>
   ])
 )
 
-function build({ tl, p, establish, turn, blink, bob, draw, flicker }: SceneApi) {
-  tl.set(p('bond-bright'), { opacity: 0 }, 0)
+function build({ tl, p, establish, turn, blink, bob, flicker }: SceneApi) {
   establish()
   flicker(p('hearth', 'flame'), 0)
 
@@ -196,21 +154,13 @@ function build({ tl, p, establish, turn, blink, bob, draw, flicker }: SceneApi) 
   tl.to(`${p('suitor-a', 'pose')}, ${p('suitor-b', 'pose')}`, { rotation: 0, duration: 0.3 }, 0.72)
   blink('lady', 0.8)
 
-  // the triangle draws itself
-  draw(p('ties', 'thread-0'), 0.8, 0.3)
-  draw(p('ties', 'thread-1'), 0.85, 0.3)
-  draw(p('bond', 'thread-0'), 0.95, 0.35)
-
-  // her threads fade; the one between the men glows
-  tl.to(p('ties'), { opacity: 0.12, duration: 0.35 }, 1.3)
-  tl.to(p('bond-bright'), { opacity: 1, duration: 0.35 }, 1.3)
+  // the suitors turn their eyes to each other; she realizes and turns sad
   tl.to(p('suitor-a', 'eyes'), { x: 14, duration: 0.2 }, 1.3)
   tl.to(p('suitor-b', 'eyes'), { x: -14, duration: 0.2 }, 1.3)
   tl.to(p('lady', 'face'), { opacity: 0, duration: 0.15 }, 1.45)
   tl.to(p('lady', 'face-alt'), { opacity: 1, duration: 0.15 }, 1.45)
 
   // they step together and shake hands
-  tl.to(`${p('ties')}, ${p('bond')}, ${p('bond-bright')}`, { opacity: 0, duration: 0.3 }, 1.55)
   tl.to(p('suitor-a'), { x: 950, duration: 0.4, ease: 'power1.inOut' }, 1.5)
   bob(p('suitor-a', 'pose'), 1.5, 0.4, 6, 0.2)
   tl.to(p('suitor-b'), { x: 1204, duration: 0.3, ease: 'power1.inOut' }, 1.6)

@@ -180,6 +180,7 @@ const FRAMES: { x: number; y: number; w: number; h: number; frame: string; bg: s
 
 function build({ tl, p, establish, turn, blink }: SceneApi) {
   establish()
+  tl.set([p('girl', 'eyes'), p('girl', 'face'), p('girl', 'face-alt')].join(', '), { x: 0 }, 0)
   blink('girl', 0.3)
 
   // the ads: one pale, fair-haired picture after another
@@ -197,7 +198,11 @@ function build({ tl, p, establish, turn, blink }: SceneApi) {
 
   // she turns to the mirror, and the girl there looks back
   turn(p('girl', 'arm-l'), 1.2, 0, 0.25)
-  tl.to(p('girl', 'eyes'), { x: 22, duration: 0.2 }, 1.25)
+  tl.to(
+    [p('girl', 'eyes'), p('girl', 'face'), p('girl', 'face-alt')].join(', '),
+    { x: 16, duration: 0.2 },
+    1.25
+  )
   tl.fromTo(
     p('glass-wall', 'sheen'),
     { x: -160 },

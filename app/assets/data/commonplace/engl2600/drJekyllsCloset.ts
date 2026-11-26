@@ -8,7 +8,7 @@ export default {
   school: 'gender-and-sexuality',
   composed: '1990',
   language: 'English',
-  scene: 'dr-jekylls-closet',
+  // scene: 'dr-jekylls-closet', // detached for now; shows default intro
   assigned: 'Oct 22',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

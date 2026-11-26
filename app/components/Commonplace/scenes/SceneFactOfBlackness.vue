@@ -1,14 +1,11 @@
 <!--
   The Fact of Blackness (Fanon) — a cold, modest room in Lyon, early 1950s, a winter street outside.
-  A man in a plain suit stands at the wall mirror over his washstand; his reflection is his own.
-  Then pale outlines of strangers appear at the window, looking in; lines of their gaze cross the
-  room, the glass clouds, and a second, imposed outline settles over his reflection. He raises a
-  hand to his own face, then lays it on the glass: the outline wipes away, the strangers fade, and
-  his own face looks back, steady. (The man in the glass is the same Figure, part "man", flipped,
-  so his hand meets its reflection at the glass.)
+  A man in a plain suit stands at the wall mirror over his washstand, looking at his own reflection.
+  He raises a hand to his own face, then lays it on the glass, meeting his reflection.
+  (The man in the glass is the same Figure, part "man", flipped, so his hand meets its reflection at the glass.)
 -->
 <template>
-  <SceneStage :build="build">
+  <SceneStage :build="build" :caption-at="2.4">
     <!-- cold distempered walls, bare boards -->
     <rect width="1600" height="900" :fill="c('snow-2')" />
     <rect width="1600" height="900" :fill="c('stone-2')" opacity="0.18" />
@@ -34,22 +31,6 @@
       <rect x="140" y="460" width="320" height="60" :fill="c('snow')" />
       <Lamp kind="street" :x="420" :y="490" :scale="0.6" color="ink" :on="false" />
       <Particles part="snow" kind="snow" :x="140" :y="140" :width="320" :height="380" :count="28" />
-      <!-- strangers at the window, looking in: pale outlines only -->
-      <g
-        v-for="(s, i) in STRANGERS"
-        :key="`s${i}`"
-        :data-part="`stranger-${i}`"
-        :transform="`translate(${s[0]} ${s[1]}) scale(${s[2]})`"
-        opacity="0"
-      >
-        <path
-          d="M -62 130 C -62 70 -36 52 0 52 C 36 52 62 70 62 130 Z M 0 46 C -24 46 -36 24 -36 0 C -36 -26 -20 -44 0 -44 C 20 -44 36 -26 36 0 C 36 24 24 46 0 46 Z"
-          :fill="c('highlight')"
-          fill-opacity="0.18"
-          :stroke="c('highlight')"
-          stroke-width="5"
-        />
-      </g>
     </g>
     <path d="M 300 140 L 300 520 M 140 330 L 460 330" :stroke="c('stone-3')" stroke-width="10" />
     <rect x="112" y="530" width="376" height="16" :fill="c('stone')" />
@@ -86,7 +67,7 @@
     <circle cx="820" cy="160" r="14" :fill="c('paper')" />
     <circle cx="820" cy="160" r="40" :fill="c('paper')" opacity="0.15" />
 
-    <!-- the mirror: his reflection, then the outline others lay over it -->
+    <!-- the mirror: his reflection -->
     <Mirror
       part="glass-wall"
       kind="wall"
@@ -94,34 +75,10 @@
       :y="439"
       :scale="1.29"
       frame="wood"
-      fog-color="snow-2"
     >
       <rect x="-110" y="-140" width="220" height="280" :fill="c('snow-2')" opacity="0.6" />
       <Figure v-bind="MAN" part="man" :x="48" :y="229" :scale="0.95" flip />
-      <g transform="translate(48 -20)">
-        <g data-part="imposed" opacity="0">
-          <path
-            d="M -96 200 C -96 120 -60 96 0 96 C 60 96 96 120 96 200 M 0 68 C -40 68 -58 36 -58 0 C -58 -40 -34 -66 0 -66 C 34 -66 58 -40 58 0 C 58 36 40 68 0 68 Z"
-            :fill="c('highlight')"
-            fill-opacity="0.35"
-            :stroke="c('highlight')"
-            stroke-width="6"
-          />
-        </g>
-      </g>
     </Mirror>
-
-    <!-- the lines of their gaze, crossing the room to the glass (behind him) -->
-    <g
-      v-for="(d, i) in GAZE"
-      :key="`g${i}`"
-      :data-part="`gaze-${i}`"
-      fill="none"
-      stroke-linecap="round"
-    >
-      <path :d="d" pathLength="1" :stroke="c('highlight')" stroke-width="14" opacity="0.2" />
-      <path :d="d" pathLength="1" :stroke="c('highlight')" stroke-width="4" opacity="0.8" />
-    </g>
 
     <!-- the man -->
     <Figure v-bind="MAN" part="man" :x="700" :y="740" :scale="1.25" />
@@ -144,7 +101,6 @@ const MAN = {
   hairColor: 'ink',
   look: 0.7,
   mood: 'neutral',
-  moodTo: ['sad', 'neutral'],
 } as const
 
 /** windows in the house fronts opposite: [x, y] */
@@ -156,18 +112,6 @@ const FACADE: [number, number][] = [
   [290, 360],
   [400, 360],
 ]
-/** the strangers' outlines at the panes: [x, y, scale] */
-const STRANGERS: [number, number, number][] = [
-  [215, 300, 0.75],
-  [330, 268, 0.85],
-  [420, 330, 0.7],
-]
-/** gaze lines from each outline, arching over his head to the glass */
-const GAZE = [
-  'M 236 290 Q 640 120 1050 360',
-  'M 352 256 Q 700 90 1080 350',
-  'M 440 318 Q 760 170 1110 370',
-]
 const BOOKS: [number, number, string][] = [
   [1310, 70, 'cloth-a'],
   [1334, 60, 'cloth-b'],
@@ -176,50 +120,32 @@ const BOOKS: [number, number, string][] = [
   [1406, 70, 'paper-2'],
 ]
 
-function build({ tl, p, establish, fall, blink, draw, turn }: SceneApi) {
+function build({ tl, p, establish, fall, blink }: SceneApi) {
   establish()
   fall(p('snow'), 0, undefined, 5, 380)
+  tl.set(p('man', 'arm-r'), { rotation: 0, scaleY: 1 }, 0)
   blink('man', 0.35)
 
-  // strangers at the window, looking in
-  STRANGERS.forEach((_, i) => {
-    tl.to(p(`stranger-${i}`), { opacity: 1, duration: 0.3 }, 0.55 + i * 0.1)
-  })
-  // their gaze crosses the room and lands on the glass
-  GAZE.forEach((_, i) => draw(`${p(`gaze-${i}`)} path`, 0.8 + i * 0.08, 0.35))
-
-  // the glass clouds; a second outline settles over his reflection
-  tl.to(p('glass-wall', 'fog'), { opacity: 0.6, duration: 0.4 }, 1.05)
-  tl.fromTo(
-    p('imposed'),
-    { opacity: 0, x: -50, y: -24, scale: 1.3, transformOrigin: '50% 30%' },
-    { opacity: 1, x: 0, y: 0, scale: 1.05, duration: 0.45, ease: 'power2.out' },
-    1.05
-  )
-  tl.to(p('man', 'face'), { opacity: 0, duration: 0.15 }, 1.2)
-  tl.to(p('man', 'face-alt'), { opacity: 1, duration: 0.15 }, 1.2)
-  tl.to(p('man', 'head'), { rotation: 4, duration: 0.3 }, 1.2)
-
   // he touches his own face…
-  tl.to(p('man', 'arm-r'), { rotation: 158, scaleY: 0.7, duration: 0.28, ease: 'power2.inOut' }, 1.5)
-  // …then lays his hand on the glass
-  tl.to(p('man', 'arm-r'), { rotation: 270, scaleY: 1, duration: 0.3, ease: 'power2.inOut' }, 1.92)
+  tl.to(
+    p('man', 'arm-r'),
+    { rotation: 158, scaleY: 0.7, duration: 0.32, ease: 'power2.inOut' },
+    0.8
+  )
+  // …then lays his hand on the glass, meeting his reflection
+  tl.to(
+    p('man', 'arm-r'),
+    { rotation: 270, scaleY: 1, duration: 0.35, ease: 'power2.inOut' },
+    1.3
+  )
 
-  // the outline wipes away under his hand; the strangers and their gaze fade
+  // light glints across the glass under his hand
   tl.fromTo(
     p('glass-wall', 'sheen'),
     { x: -220 },
     { x: 120, duration: 0.45, ease: 'power2.inOut' },
-    2.18
+    1.65
   )
-  tl.to(p('glass-wall', 'fog'), { opacity: 0, duration: 0.35 }, 2.2)
-  tl.to(p('imposed'), { opacity: 0, x: 60, duration: 0.35, ease: 'power1.in' }, 2.2)
-  GAZE.forEach((_, i) => tl.to(p(`gaze-${i}`), { opacity: 0, duration: 0.3 }, 2.2))
-  STRANGERS.forEach((_, i) => tl.to(p(`stranger-${i}`), { opacity: 0, duration: 0.35 }, 2.25))
-
-  // his own face looks back, steady
-  tl.to(p('man', 'face-alt'), { opacity: 0, duration: 0.15 }, 2.25)
-  tl.to(p('man', 'face-alt-2'), { opacity: 1, duration: 0.15 }, 2.25)
-  turn(p('man', 'head'), 2.25, 0, 0.3)
+  blink('man', 1.8)
 }
 </script>

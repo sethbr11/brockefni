@@ -8,7 +8,7 @@ export default {
   school: 'ecocriticism',
   composed: '2011',
   language: 'English',
-  scene: 'slow-violence',
+  // scene: 'slow-violence', // detached for now; shows default intro
   assigned: 'Nov 10',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary

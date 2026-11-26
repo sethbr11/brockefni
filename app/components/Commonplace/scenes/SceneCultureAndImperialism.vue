@@ -2,9 +2,8 @@
   Said, Culture and Imperialism — Mansfield Park, c. 1810. In the drawing room Fanny pours the tea
   and Lady Bertram drops in a lump of sugar. Then the view through the tall sash window travels:
   the English park gives way to the open sea and a merchantman, then to the cane fields and a
-  stone sugar mill on Antigua (Sir Thomas's estate). A glowing line runs from the cane back across
-  the room into the teacup: the plantation behind the English novel. Landscape and objects only
-  in the colonial part: no figures in the fields.
+  stone sugar mill on Antigua (Sir Thomas's estate): the plantation behind the English novel.
+  Landscape and objects only in the colonial part: no figures in the fields.
 -->
 <template>
   <SceneStage :build="build">
@@ -203,7 +202,7 @@
     >
       <template #hand-l>
         <!-- sugar tongs hanging straight down once the arm is raised to 100 -->
-        <g transform="rotate(-100)">
+        <g data-part="tongs" data-pivot>
           <path
             d="M -3 -8 L -6 26 M 3 -8 L 6 26"
             :stroke="c('metal-2')"
@@ -238,21 +237,6 @@
       stroke-linecap="round"
       pathLength="1"
     />
-
-    <!-- the sugar's route, from the cane back to the cup -->
-    <Threads
-      part="route"
-      :points="[
-        [470, 450],
-        [930, 330],
-        [1312, 586],
-      ]"
-      mode="chain"
-      :bend="0.14"
-      color="gold"
-      :width="8"
-      glow
-    />
   </SceneStage>
 </template>
 
@@ -264,7 +248,6 @@ import {
   Fire,
   SceneStage,
   Table,
-  Threads,
   Tree,
   c,
   type SceneApi,
@@ -302,6 +285,9 @@ function build({ tl, p, establish, turn, draw, flicker, blink }: SceneApi) {
   flicker(p('hearth', 'flame'), 0)
   tl.set(p('tea'), { opacity: 0 }, 0)
   tl.set(p('stream'), { opacity: 0 }, 0)
+  tl.set(p('lady', 'arm-l'), { rotation: 0 }, 0)
+  tl.set(p('lady', 'tongs'), { rotation: 0 }, 0)
+  tl.set(p('lady', 'lump'), { y: 0, opacity: 1 }, 0)
 
   // Fanny pours the tea
   turn(p('fanny', 'arm-r'), 0.1, -110, 0.32, 'power2.out')
@@ -315,27 +301,25 @@ function build({ tl, p, establish, turn, draw, flicker, blink }: SceneApi) {
   turn(p('fanny', 'arm-r'), 0.9, -55, 0.3, 'power2.inOut')
   tl.to(p('fanny', 'pot'), { rotation: -55, duration: 0.3, ease: 'power2.inOut' }, 0.9)
 
-  // Lady Bertram drops in the sugar
-  turn(p('lady', 'arm-l'), 0.62, 100, 0.3, 'power2.out')
-  tl.to(p('lady', 'lump'), { y: 18, duration: 0.14, ease: 'power2.in' }, 0.98)
-  tl.set(p('lady', 'lump'), { opacity: 0 }, 1.12)
+  // Lady Bertram moves her hand up to the cup and drops in the sugar
+  turn(p('lady', 'arm-l'), 0.54, 100, 0.36, 'power2.out')
+  turn(p('lady', 'tongs'), 0.54, -100, 0.36, 'power2.out')
+  tl.to(p('lady', 'lump'), { y: 32, duration: 0.16, ease: 'power2.in' }, 0.92)
+  tl.set(p('lady', 'lump'), { opacity: 0 }, 1.08)
   tl.fromTo(
     p('splash'),
     { opacity: 1, scale: 0.4, transformOrigin: '50% 50%' },
     { opacity: 0, scale: 1.8, duration: 0.35 },
-    1.12
+    1.08
   )
-  turn(p('lady', 'arm-l'), 1.18, 0, 0.3, 'power2.inOut')
+  turn(p('lady', 'arm-l'), 1.18, 0, 0.35, 'power2.inOut')
+  turn(p('lady', 'tongs'), 1.18, 0, 0.35, 'power2.inOut')
   blink('lady', 1.4)
 
   // the view through the window travels: park, ocean, a ship, Antigua's cane fields
   tl.to(p('fanny', 'eyes'), { x: -10, duration: 0.3 }, 1.0)
   tl.to(p('pano'), { x: -1040, duration: 1.15, ease: 'power2.inOut' }, 1.05)
   tl.to(p('merchantman'), { x: '+=60', duration: 1.1, ease: 'none' }, 1.05)
-
-  // and the sugar's route draws itself back from the cane into the cup
-  draw(p('route', 'thread-0'), 2.0, 0.32)
-  draw(p('route', 'thread-1'), 2.28, 0.32)
   tl.to(p('fanny', 'eyes'), { x: 0, duration: 0.25 }, 2.3)
 }
 </script>
