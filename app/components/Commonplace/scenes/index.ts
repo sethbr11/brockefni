@@ -119,8 +119,9 @@ export const sceneRegistry: Record<string, () => Promise<Component>> = {
     import('./SceneDoctorMoreau.vue').then((m) => m.default),
   'goblin-market': () =>
     import('./SceneGoblinMarket.vue').then((m) => m.default),
-  'dr-jekylls-closet': () =>
-    import('./SceneJekyllsCloset.vue').then((m) => m.default),
+  // Detached for now; shows default FallbackScene
+  // 'dr-jekylls-closet': () =>
+  //   import('./SceneJekyllsCloset.vue').then((m) => m.default),
   'the-uncanny': () => import('./SceneUncanny.vue').then((m) => m.default),
   'mirror-stage': () => import('./SceneMirrorStage.vue').then((m) => m.default),
   'loving-blackness': () =>
@@ -154,8 +155,10 @@ export const sceneRegistry: Record<string, () => Promise<Component>> = {
     import('./SceneAgencyOfTheLetter.vue').then((m) => m.default),
   'not-a-woman-writer': () =>
     import('./SceneNotAWomanWriter.vue').then((m) => m.default),
-  'marx-engels-selections': () =>
-    import('./SceneMarxEngels.vue').then((m) => m.default),
+  'manifesto-of-the-communist-party': () =>
+    import('./SceneManifesto.vue').then((m) => m.default),
+  'capital-vol-1': () =>
+    import('./SceneCapital.vue').then((m) => m.default),
   'reproduction-of-capitalism': () =>
     import('./SceneAlthusser.vue').then((m) => m.default),
   distinction: () => import('./SceneDistinction.vue').then((m) => m.default),
@@ -168,14 +171,15 @@ export const sceneRegistry: Record<string, () => Promise<Component>> = {
   'black-english': () =>
     import('./SceneBlackEnglish.vue').then((m) => m.default),
   borderlands: () => import('./SceneBorderlands.vue').then((m) => m.default),
-  'slow-violence': () =>
-    import('./SceneSlowViolence.vue').then((m) => m.default),
-  'marland-ecocriticism': () =>
-    import('./SceneMarlandEcocriticism.vue').then((m) => m.default),
+  // Detached for now; shows default FallbackScene
+  // 'slow-violence': () =>
+  //   import('./SceneSlowViolence.vue').then((m) => m.default),
+  // 'marland-ecocriticism': () =>
+  //   import('./SceneMarlandEcocriticism.vue').then((m) => m.default),
   'climate-of-history': () =>
     import('./SceneClimateOfHistory.vue').then((m) => m.default),
-  'ecological-thought': () =>
-    import('./SceneEcologicalThought.vue').then((m) => m.default),
+  // 'ecological-thought': () =>
+  //   import('./SceneEcologicalThought.vue').then((m) => m.default),
 }
 
 export const loadFallbackScene = (): Promise<Component> =>

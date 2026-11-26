@@ -1,5 +1,5 @@
 <!--
-  Marx & Engels, selections — the table from Capital. A Victorian carpenter in his open workshop
+  Marx, Capital, Vol. 1 — the table from Capital. A Victorian carpenter in his open workshop
   builds a plain wooden table. He slides it along the bench through to the shop window next door,
   where a blank price tag is hung beside it. Then the table stands on its head and begins to dance,
   gleaming, while the carpenter behind it fades to a grey shadow of himself.

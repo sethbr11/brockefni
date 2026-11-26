@@ -1,14 +1,14 @@
 import type { Entry } from '../../commonplaceData'
 
 export default {
-  id: 'marx-engels-selections',
-  title: 'Selected Writings',
+  id: 'manifesto-of-the-communist-party',
+  title: 'Manifesto of the Communist Party',
   author: 'Karl Marx and Friedrich Engels',
   period: 'victorian',
   school: 'marxist-criticism',
-  composed: '1848–1867',
+  composed: '1848',
   language: 'German',
-  scene: 'marx-engels-selections',
+  scene: 'manifesto-of-the-communist-party',
   assigned: 'Sep 29',
   tags: ['theory-and-criticism'],
   // TODO: your passages, summary, commentary
