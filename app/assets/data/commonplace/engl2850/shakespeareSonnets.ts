@@ -2,7 +2,7 @@ import type { Entry } from '../../commonplaceData'
 
 export default {
   id: 'shakespeare-sonnets',
-  title: 'Sonnets 18, 20, 29, 35, 36, 55, 64, 65, 73, 116, 129, 130',
+  title: 'The Sonnets',
   author: 'William Shakespeare',
   period: 'early-modern',
   composed: '1609',
