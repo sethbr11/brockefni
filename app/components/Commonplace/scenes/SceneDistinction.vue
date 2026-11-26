@@ -208,7 +208,7 @@
         hair-color="stone-2"
         :arms="false"
         mood="neutral"
-        :mood-to="['cool', 'happy', 'alarmed']"
+        :mood-to="['neutral', 'happy', 'alarmed']"
       />
       <!-- scarf: wrapped once, both ends hanging -->
       <path d="M -34 -206 Q 0 -190 34 -206 L 36 -190 Q 0 -172 -36 -190 Z" :fill="c('cloth-a')" />
@@ -221,6 +221,16 @@
           <circle cx="20" cy="-60" r="15" />
           <path d="M -5 -62 Q 0 -66 5 -62 M -35 -61 L -47 -58 M 35 -61 L 47 -58" />
         </g>
+        <!-- his smirk (the kit's "cool" face would draw lid bars straight across the lenses) -->
+        <path
+          data-part="p-smirk"
+          d="M -8 -32 Q 6 -30 16 -38"
+          fill="none"
+          :stroke="c('ink')"
+          stroke-width="5"
+          stroke-linecap="round"
+          style="opacity: 0"
+        />
       </KitPlace>
       <!-- a slim book in his jacket pocket -->
       <rect x="18" y="-178" width="26" height="44" rx="2" :fill="c('green-4')" transform="rotate(-6 31 -150)" />
@@ -480,6 +490,7 @@ function build({ tl, p, establish, turn, blink, shake }: SceneApi) {
   head('prof', 0.95, -5, 0.16)
   eyes('prof', 0.95, -9)
   face('prof', 'face', 'face-alt', 1.1)
+  tl.to(p('p-smirk'), { opacity: 1, duration: 0.1 }, 1.1)
   tl.to(
     p('prof', 'eyes'),
     {
@@ -497,6 +508,7 @@ function build({ tl, p, establish, turn, blink, shake }: SceneApi) {
   walk('prof', 1.4, 0.36, 4)
   // the cabbage: rapt; he steps back and frames it with his fingers
   face('prof', 'face-alt', 'face-alt-2', 1.74)
+  tl.to(p('p-smirk'), { opacity: 0, duration: 0.1 }, 1.74)
   head('prof', 1.72, 3)
   eyes('prof', 1.72, 9, 0)
   tl.to(p('prof'), { x: PX, duration: 0.2, ease: 'power2.out' }, 1.8)
@@ -562,6 +574,7 @@ function build({ tl, p, establish, turn, blink, shake }: SceneApi) {
   tl.to(p('v-head'), { rotation: -12, x: 788, duration: 0.2, ease: 'power2.inOut' }, 3.58)
   face('worker', 'face-alt-3', 'face-alt', 3.64)
   face('prof', 'face-alt-3', 'face-alt', 3.68)
+  tl.to(p('p-smirk'), { opacity: 1, duration: 0.1 }, 3.68)
   tl.to(p('v-head'), { rotation: 12, x: 812, duration: 0.24, ease: 'power2.inOut' }, 3.84)
   tl.to(p('v-head'), { rotation: 4, x: 804, duration: 0.14, ease: 'power2.inOut' }, 4.08)
   blink('worker', 3.95)
