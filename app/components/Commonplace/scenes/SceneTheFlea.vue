@@ -1,5 +1,5 @@
 <!--
-  John Donne — "The Flea", then "The Good-morrow". Two lovers face each other in a dim room
+  John Donne — "The Flea". Two lovers face each other in a dim room
   before dawn, each holding out a flat open hand. A flea hops up from the floor onto his hand and
   bites ("it suck'd me first"), hops across onto hers and bites ("and now sucks thee"), swelling;
   she presses it at her fingertip — "purpled thy nail". The flea only ever rests on the floor or

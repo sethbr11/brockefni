@@ -29,7 +29,11 @@ export const sceneRegistry: Record<string, () => Promise<Component>> = {
     import('./SceneFaerieQueene.vue').then((m) => m.default),
   'doctor-faustus': () =>
     import('./SceneDoctorFaustus.vue').then((m) => m.default),
-  'john-donne': () => import('./SceneDonne.vue').then((m) => m.default),
+  'the-flea': () => import('./SceneTheFlea.vue').then((m) => m.default),
+  'the-good-morrow': () =>
+    import('./SceneTheGoodMorrow.vue').then((m) => m.default),
+  'holy-sonnets': () =>
+    import('./SceneHolySonnets.vue').then((m) => m.default),
   'easter-wings': () => import('./SceneEasterWings.vue').then((m) => m.default),
   'the-altar': () => import('./SceneTheAltar.vue').then((m) => m.default),
   'eves-apology': () => import('./SceneEvesApology.vue').then((m) => m.default),
