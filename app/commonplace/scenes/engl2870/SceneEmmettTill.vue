@@ -151,7 +151,7 @@
 
 <script setup lang="ts">
 import { useId } from 'vue'
-import { Backdrop, SceneStage, Table, Tools, c, type SceneApi } from './kit'
+import { Backdrop, SceneStage, Table, Tools, c, type SceneApi } from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

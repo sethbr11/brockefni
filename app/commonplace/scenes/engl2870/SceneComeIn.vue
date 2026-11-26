@@ -75,16 +75,11 @@
 </template>
 
 <script setup lang="ts">
-import Note from './kit/props/Note.vue'
+import Note from '../kit/props/Note.vue'
+// prettier-ignore
 import {
-  Backdrop,
-  Bird,
-  Figure,
-  SceneStage,
-  c,
-  cast,
-  type SceneApi,
-} from './kit'
+  Backdrop,  Bird,  Figure,  SceneStage,  c,  cast,  type SceneApi,
+} from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

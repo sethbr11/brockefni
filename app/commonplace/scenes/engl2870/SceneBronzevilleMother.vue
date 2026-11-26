@@ -345,17 +345,11 @@
 
 <script setup lang="ts">
 import { useId } from 'vue'
+// prettier-ignore
 import {
-  Backdrop,
-  Book,
-  Figure,
-  Horse,
-  KitPlace,
-  SceneStage,
-  Tools,
-  c,
+  Backdrop,  Book,  Figure,  Horse,  KitPlace,  SceneStage,  Tools,  c,
   type SceneApi,
-} from './kit'
+} from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

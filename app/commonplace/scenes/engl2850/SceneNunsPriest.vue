@@ -69,16 +69,11 @@
 </template>
 
 <script setup lang="ts">
+// prettier-ignore
 import {
-  Backdrop,
-  Burst,
-  Rooster,
-  SceneStage,
-  Tree,
-  c,
-  type SceneApi,
-} from './kit'
-import Fox from './kit/props/Fox.vue'
+  Backdrop,  Burst,  Rooster,  SceneStage,  Tree,  c,  type SceneApi,
+} from '../kit'
+import Fox from '../kit/props/Fox.vue'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

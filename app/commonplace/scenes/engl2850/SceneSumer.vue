@@ -105,10 +105,10 @@
 </template>
 
 <script setup lang="ts">
-import { Backdrop, SceneStage, Tree, c, type SceneApi } from './kit'
-import Cow from './kit/props/Cow.vue'
-import Note from './kit/props/Note.vue'
-import Sheep from './kit/props/Sheep.vue'
+import { Backdrop, SceneStage, Tree, c, type SceneApi } from '../kit'
+import Cow from '../kit/props/Cow.vue'
+import Note from '../kit/props/Note.vue'
+import Sheep from '../kit/props/Sheep.vue'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

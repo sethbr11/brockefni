@@ -1,13 +1,9 @@
+// prettier-ignore
 import {
-  inject,
-  onMounted,
-  onUnmounted,
-  shallowRef,
-  type InjectionKey,
-  type Ref,
+  inject,  onMounted,  onUnmounted,  shallowRef,  type InjectionKey,  type Ref,
 } from 'vue'
 import { gsap } from 'gsap'
-import type { PeriodId } from '@/assets/data/commonplaceData'
+import type { PeriodId } from '@/assets/data/commonplace'
 
 /* ------------------------------------------------------------------------------------------
  * Overlay <-> stage wiring

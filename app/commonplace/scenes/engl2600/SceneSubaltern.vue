@@ -156,7 +156,7 @@
 </template>
 
 <script setup lang="ts">
-import { Figure, SceneStage, SoundRings, c, type SceneApi } from './kit'
+import { Figure, SceneStage, SoundRings, c, type SceneApi } from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

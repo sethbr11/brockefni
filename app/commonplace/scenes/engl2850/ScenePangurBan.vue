@@ -55,21 +55,13 @@
 </template>
 
 <script setup lang="ts">
+// prettier-ignore
 import {
-  Backdrop,
-  Book,
-  Burst,
-  Candle,
-  Figure,
-  Mouse,
-  Quill,
-  SceneStage,
-  Table,
-  c,
-  type SceneApi,
-} from './kit'
-import Cat from './kit/props/Cat.vue'
-import { catRig } from './kit/props/catRig'
+  Backdrop,  Book,  Burst,  Candle,  Figure,  Mouse,  Quill,  SceneStage,
+  Table,  c,  type SceneApi,
+} from '../kit'
+import Cat from '../kit/props/Cat.vue'
+import { catRig } from '../kit/props/catRig'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

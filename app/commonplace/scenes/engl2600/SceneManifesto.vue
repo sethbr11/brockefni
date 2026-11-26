@@ -222,18 +222,12 @@
 </template>
 
 <script setup lang="ts">
+// prettier-ignore
 import {
-  Backdrop,
-  Farmhouse,
-  Figure,
-  KitPlace,
-  Meadow,
-  SceneStage,
-  Tree,
-  c,
+  Backdrop,  Farmhouse,  Figure,  KitPlace,  Meadow,  SceneStage,  Tree,  c,
   type SceneApi,
-} from './kit'
-import FigureHeadwear from './kit/figure/FigureHeadwear.vue'
+} from '../kit'
+import FigureHeadwear from '../kit/figure/FigureHeadwear.vue'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

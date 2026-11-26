@@ -93,16 +93,10 @@
 
 <script setup lang="ts">
 import { defineComponent, h } from 'vue'
+// prettier-ignore
 import {
-  Backdrop,
-  Candle,
-  Figure,
-  Fire,
-  Mirror,
-  SceneStage,
-  c,
-  type SceneApi,
-} from './kit'
+  Backdrop,  Candle,  Figure,  Fire,  Mirror,  SceneStage,  c,  type SceneApi,
+} from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

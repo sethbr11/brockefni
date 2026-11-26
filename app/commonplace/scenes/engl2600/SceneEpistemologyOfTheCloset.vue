@@ -113,7 +113,7 @@
 </template>
 
 <script setup lang="ts">
-import { Door, Figure, Lamp, SceneStage, Table, Tree, c, type SceneApi } from './kit'
+import { Door, Figure, Lamp, SceneStage, Table, Tree, c, type SceneApi } from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

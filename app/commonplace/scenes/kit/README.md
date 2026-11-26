@@ -7,10 +7,10 @@ Flat-vector, Crash-Course-ish: bold shapes, limited palette, confident eased mot
 
 ## Adding a scene
 
-1. Copy `../SceneBeowulf.vue` to `../SceneMyWork.vue` (props: `period`, `title`, `initial`).
+1. Copy `../engl2850/SceneBeowulf.vue` to `../<course>/SceneMyWork.vue` (props: `period`, `title`, `initial`).
 2. Inside `<SceneStage :build="build">` draw a `<Backdrop>`, then figures/props, each with a `part="…"` name.
 3. Write `build(api)` – add tweens to `api.tl` at explicit times (see recipe below).
-4. Register it in `../index.ts`: `'my-work': () => import('./SceneMyWork.vue').then((m) => m.default)`
+4. Register it in `../../index.ts`: `'my-work': () => import('./<course>/SceneMyWork.vue').then((m) => m.default)`
    (key = the entry's `scene` id). The title card is appended automatically.
 
 ## Stage & coordinates
@@ -39,7 +39,7 @@ with a night version under `html.darkmode`). In custom shapes use `:fill="c('gol
 
 ## Primitives
 
-All import from `./kit`: `import { SceneStage, Backdrop, Figure, Sword, c, type SceneApi } from './kit'`.
+All import from `../kit`: `import { SceneStage, Backdrop, Figure, Sword, c, type SceneApi } from '../kit'`.
 
 ### `SceneStage`
 

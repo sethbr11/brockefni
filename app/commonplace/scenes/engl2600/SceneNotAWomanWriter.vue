@@ -302,8 +302,8 @@
 
 <script setup lang="ts">
 import { useId } from 'vue'
-import { Burst, Figure, KitPlace, Lamp, SceneStage, c, type SceneApi } from './kit'
-import FigureArm from './kit/figure/FigureArm.vue'
+import { Burst, Figure, KitPlace, Lamp, SceneStage, c, type SceneApi } from '../kit'
+import FigureArm from '../kit/figure/FigureArm.vue'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

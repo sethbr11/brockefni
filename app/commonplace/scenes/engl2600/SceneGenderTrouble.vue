@@ -110,14 +110,10 @@
 
 <script setup lang="ts">
 import { defineComponent, h } from 'vue'
+// prettier-ignore
 import {
-  Figure,
-  KitPlace,
-  SceneStage,
-  SoundRings,
-  c,
-  type SceneApi,
-} from './kit'
+  Figure,  KitPlace,  SceneStage,  SoundRings,  c,  type SceneApi,
+} from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

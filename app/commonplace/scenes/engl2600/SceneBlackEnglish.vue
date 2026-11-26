@@ -246,8 +246,8 @@
 </template>
 
 <script setup lang="ts">
-import Note from './kit/props/Note.vue'
-import { Celestial, Figure, KitPlace, Lamp, SceneStage, SoundRings, c, type SceneApi } from './kit'
+import Note from '../kit/props/Note.vue'
+import { Celestial, Figure, KitPlace, Lamp, SceneStage, SoundRings, c, type SceneApi } from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

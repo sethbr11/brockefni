@@ -55,7 +55,7 @@
 </template>
 
 <script setup lang="ts">
-import { Backdrop, KitPlace, SceneStage, c, type SceneApi } from './kit'
+import { Backdrop, KitPlace, SceneStage, c, type SceneApi } from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

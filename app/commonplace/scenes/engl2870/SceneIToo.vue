@@ -109,15 +109,10 @@
 </template>
 
 <script setup lang="ts">
+// prettier-ignore
 import {
-  Backdrop,
-  Figure,
-  SceneStage,
-  Table,
-  cast,
-  c,
-  type SceneApi,
-} from './kit'
+  Backdrop,  Figure,  SceneStage,  Table,  cast,  c,  type SceneApi,
+} from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

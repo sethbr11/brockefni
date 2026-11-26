@@ -110,19 +110,12 @@
 </template>
 
 <script setup lang="ts">
-import Goblet from './kit/props/Goblet.vue'
+import Goblet from '../kit/props/Goblet.vue'
+// prettier-ignore
 import {
-  Backdrop,
-  Burst,
-  Figure,
-  SceneStage,
-  Meadow,
-  Tree,
-  Wall,
-  c,
-  cast,
+  Backdrop,  Burst,  Figure,  SceneStage,  Meadow,  Tree,  Wall,  c,  cast,
   type SceneApi,
-} from './kit'
+} from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

@@ -109,7 +109,7 @@
 </template>
 
 <script setup lang="ts">
-import type { PeriodId } from '@/assets/data/commonplaceData'
+import type { PeriodId } from '@/assets/data/commonplace'
 import { Backdrop, Quill, SceneStage, c, type SceneApi } from './kit'
 import { hashString, rng } from './kit/util'
 

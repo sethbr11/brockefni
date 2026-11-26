@@ -68,9 +68,9 @@
 </template>
 
 <script setup lang="ts">
-import { Backdrop, KitPlace, SceneStage, c, type SceneApi } from './kit'
-import { rng } from './kit/util'
-import Angel from './kit/props/Angel.vue'
+import { Backdrop, KitPlace, SceneStage, c, type SceneApi } from '../kit'
+import { rng } from '../kit/util'
+import Angel from '../kit/props/Angel.vue'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

@@ -280,7 +280,7 @@
 </template>
 
 <script setup lang="ts">
-import { Backdrop, Burst, Figure, SceneStage, c, type SceneApi } from './kit'
+import { Backdrop, Burst, Figure, SceneStage, c, type SceneApi } from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

@@ -121,18 +121,12 @@
 
 <script setup lang="ts">
 import { useId } from 'vue'
+// prettier-ignore
 import {
-  Backdrop,
-  Burst,
-  Figure,
-  Horse,
-  KitPlace,
-  Ring,
-  SceneStage,
-  c,
+  Backdrop,  Burst,  Figure,  Horse,  KitPlace,  Ring,  SceneStage,  c,
   type SceneApi,
-} from './kit'
-import SaddleLeg from './kit/props/SaddleLeg.vue'
+} from '../kit'
+import SaddleLeg from '../kit/props/SaddleLeg.vue'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

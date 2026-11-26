@@ -141,8 +141,8 @@
 </template>
 
 <script setup lang="ts">
-import Note from './kit/props/Note.vue'
-import { Backdrop, Bird, Figure, SceneStage, c, type SceneApi } from './kit'
+import Note from '../kit/props/Note.vue'
+import { Backdrop, Bird, Figure, SceneStage, c, type SceneApi } from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

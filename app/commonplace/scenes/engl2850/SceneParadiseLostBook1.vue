@@ -175,7 +175,7 @@
 
 <script setup lang="ts">
 import { useId } from 'vue'
-import { Burst, Figure, KitPlace, SceneStage, c, type SceneApi } from './kit'
+import { Burst, Figure, KitPlace, SceneStage, c, type SceneApi } from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 const glowId = `cp-hell-glow-${useId()}`

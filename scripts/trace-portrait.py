@@ -6,7 +6,7 @@ Usage (needs numpy + opencv-python-headless, e.g. in a throwaway venv):
     python scripts/trace-portrait.py <photo> [--preview out.png]
 
 The photo is not committed; only the generated path data is:
-    app/components/Commonplace/scenes/kit/portraits/frost.ts
+    app/commonplace/scenes/kit/portraits/frost.ts
 
 How it works: the photo is downscaled, the subject is cut out (backdrop by colour distance for
 the head, a hand-drawn polygon for the coat, which is as dark as the backdrop), and then split

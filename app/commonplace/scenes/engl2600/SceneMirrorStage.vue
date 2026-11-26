@@ -120,7 +120,7 @@
 </template>
 
 <script setup lang="ts">
-import { Figure, Mirror, SceneStage, c, type SceneApi } from './kit'
+import { Figure, Mirror, SceneStage, c, type SceneApi } from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

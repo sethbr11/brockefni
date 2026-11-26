@@ -106,8 +106,8 @@
 </template>
 
 <script setup lang="ts">
-import Serpent from './kit/props/Serpent.vue'
-import { Backdrop, Figure, KitPlace, SceneStage, c, type SceneApi } from './kit'
+import Serpent from '../kit/props/Serpent.vue'
+import { Backdrop, Figure, KitPlace, SceneStage, c, type SceneApi } from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

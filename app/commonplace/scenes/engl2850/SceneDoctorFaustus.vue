@@ -226,21 +226,12 @@
 </template>
 
 <script setup lang="ts">
+// prettier-ignore
 import {
-  Backdrop,
-  Book,
-  Burst,
-  Candle,
-  Fire,
-  Figure,
-  KitPlace,
-  SceneStage,
-  Scroll,
-  Table,
-  c,
-  type SceneApi,
-} from './kit'
-import Devil from './kit/props/Devil.vue'
+  Backdrop,  Book,  Burst,  Candle,  Fire,  Figure,  KitPlace,  SceneStage,
+  Scroll,  Table,  c,  type SceneApi,
+} from '../kit'
+import Devil from '../kit/props/Devil.vue'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

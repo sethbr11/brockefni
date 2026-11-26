@@ -523,7 +523,7 @@
 
 <script setup lang="ts">
 import { useId } from 'vue'
-import { Backdrop, Bird, Figure, KitPlace, Lamp, SceneStage, SoundRings, Tree, c, type SceneApi } from './kit'
+import { Backdrop, Bird, Figure, KitPlace, Lamp, SceneStage, SoundRings, Tree, c, type SceneApi } from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

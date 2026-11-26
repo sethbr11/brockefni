@@ -169,20 +169,11 @@
 </template>
 
 <script setup lang="ts">
+// prettier-ignore
 import {
-  Backdrop,
-  Candle,
-  Celestial,
-  Figure,
-  Goblet,
-  KitPlace,
-  Quill,
-  Scroll,
-  SceneStage,
-  Table,
-  c,
-  type SceneApi,
-} from './kit'
+  Backdrop,  Candle,  Celestial,  Figure,  Goblet,  KitPlace,  Quill,  Scroll,
+  SceneStage,  Table,  c,  type SceneApi,
+} from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 /** round-headed window outline (open path): half-width `w`, semicircular head with its top at `top`, straight sides down to `bottom` */

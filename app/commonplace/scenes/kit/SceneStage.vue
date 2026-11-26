@@ -50,12 +50,11 @@
 
 <script setup lang="ts">
 import { computed, inject, ref } from 'vue'
-import { periods } from '@/assets/data/commonplaceData'
+import { periods } from '@/assets/data/commonplace'
 import SceneCaption from './SceneCaption.vue'
+// prettier-ignore
 import {
-  SCENE_CONTROLLER,
-  useSceneTimeline,
-  type SceneBuild,
+  SCENE_CONTROLLER,  useSceneTimeline,  type SceneBuild,
 } from './useSceneTimeline'
 import { c } from './util'
 

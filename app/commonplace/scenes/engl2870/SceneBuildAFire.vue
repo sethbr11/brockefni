@@ -136,18 +136,12 @@
 </template>
 
 <script setup lang="ts">
-import Wolf from './kit/props/Wolf.vue'
+import Wolf from '../kit/props/Wolf.vue'
+// prettier-ignore
 import {
-  Backdrop,
-  Burst,
-  Figure,
-  Fire,
-  Particles,
-  SceneStage,
-  Tree,
-  c,
+  Backdrop,  Burst,  Figure,  Fire,  Particles,  SceneStage,  Tree,  c,
   type SceneApi,
-} from './kit'
+} from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

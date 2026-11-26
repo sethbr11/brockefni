@@ -348,7 +348,7 @@
 
 <script setup lang="ts">
 import { useId } from 'vue'
-import { Figure, KitPlace, SceneStage, c, type SceneApi } from './kit'
+import { Figure, KitPlace, SceneStage, c, type SceneApi } from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

@@ -82,15 +82,10 @@
 </template>
 
 <script setup lang="ts">
+// prettier-ignore
 import {
-  Backdrop,
-  Figure,
-  KitPlace,
-  SceneStage,
-  Ship,
-  c,
-  type SceneApi,
-} from './kit'
+  Backdrop,  Figure,  KitPlace,  SceneStage,  Ship,  c,  type SceneApi,
+} from '../kit'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 const starPos = [

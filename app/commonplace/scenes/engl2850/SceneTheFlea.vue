@@ -216,8 +216,8 @@
 
 <script setup lang="ts">
 import { useId } from 'vue'
-import { Burst, Figure, SceneStage, c, type SceneApi } from './kit'
-import Flea from './kit/props/Flea.vue'
+import { Burst, Figure, SceneStage, c, type SceneApi } from '../kit'
+import Flea from '../kit/props/Flea.vue'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

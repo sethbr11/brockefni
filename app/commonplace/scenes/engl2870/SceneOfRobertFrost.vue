@@ -262,17 +262,13 @@
 
 <script setup lang="ts">
 import { useId } from 'vue'
-import type { PeriodId } from '@/assets/data/commonplaceData'
-import { SceneStage, c, type SceneApi } from './kit'
-import { hashString, rng, type ColorRole } from './kit/util'
+import type { PeriodId } from '@/assets/data/commonplace'
+import { SceneStage, c, type SceneApi } from '../kit'
+import { hashString, rng, type ColorRole } from '../kit/util'
+// prettier-ignore
 import {
-  bounds,
-  eyes,
-  face,
-  layers,
-  silhouette,
-  type PortraitLayer,
-} from './kit/portraits/frost'
+  bounds,  eyes,  face,  layers,  silhouette,  type PortraitLayer,
+} from '../kit/portraits/frost'
 
 defineProps<{
   period: PeriodId

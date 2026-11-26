@@ -118,8 +118,8 @@
 
 <script setup lang="ts">
 import { useId } from 'vue'
-import { Backdrop, Burst, Figure, SceneStage, c, type SceneApi } from './kit'
-import Wolf from './kit/props/Wolf.vue'
+import { Backdrop, Burst, Figure, SceneStage, c, type SceneApi } from '../kit'
+import Wolf from '../kit/props/Wolf.vue'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 

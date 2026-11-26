@@ -177,8 +177,8 @@
 </template>
 
 <script setup lang="ts">
-import { Backdrop, Figure, SceneStage, c, type SceneApi } from './kit'
-import Tent from './kit/props/Tent.vue'
+import { Backdrop, Figure, SceneStage, c, type SceneApi } from '../kit'
+import Tent from '../kit/props/Tent.vue'
 
 defineProps<{ period: string; title: string; initial?: string }>()
 
