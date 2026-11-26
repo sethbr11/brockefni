@@ -1,8 +1,9 @@
 # ENGL 2600 intro scenes — plan
 
 Status: **all built 2026-11-25** (kit, then wave A ×15 and wave B ×19). Final choices: Moi = two
-frames; Fanon = the mirror; Lacan = "thirty sails"; Baldwin = concept scene (no portrait); The
-Husband Stitch keeps the fallback.
+frames (revised: she refuses both frames and keeps writing); Fanon = the mirror; Lacan = "thirty
+sails"; Baldwin = concept scene (no portrait); Althusser = switched to the school-bell alternative;
+The Husband Stitch keeps the fallback.
 
 ## Context
 
