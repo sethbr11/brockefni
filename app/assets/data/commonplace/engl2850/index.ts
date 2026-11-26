@@ -80,6 +80,7 @@ export const engl2850: Collection = {
       artist: 'Anonymous scribe',
       date: 'c. 975–1025',
       holder: 'British Library, Cotton MS Vitellius A XV, f. 132r',
+      note: 'For Beowulf: the opening leaf of the sole surviving manuscript of the poem, charred along its edges in the 1731 Cotton Library fire. It begins with “Hwæt!”—a call for silence in the hall.',
       license: 'Public domain',
       source:
         'https://commons.wikimedia.org/wiki/File:Beowulf_Cotton_MS_Vitellius_A_XV_f._132r.jpg',
@@ -90,6 +91,7 @@ export const engl2850: Collection = {
       artist: 'J. R. Skelton',
       date: '1908',
       holder: 'from H. E. Marshall, Stories of Beowulf',
+      note: 'For Beowulf: Skelton’s illustration of Grendel stalking the moor toward Heorot, from H. E. Marshall’s 1908 retelling of the poem.',
       license: 'Public domain',
       source:
         'https://commons.wikimedia.org/wiki/File:Stories_of_beowulf_grendel.jpg',
@@ -100,6 +102,7 @@ export const engl2850: Collection = {
       artist: 'Charles Chasselat',
       date: '1820',
       holder: 'frontispiece, Poésies de Marie de France (Paris)',
+      note: 'For Bisclavret and Lanval: a nineteenth-century frontispiece imagining Marie de France presenting her Lais to “the noble king” of the Prologue, usually identified with Henry II.',
       license: 'Public domain',
       source: 'https://commons.wikimedia.org/wiki/File:Marie_de_France.jpg',
     },
@@ -109,6 +112,7 @@ export const engl2850: Collection = {
       artist: 'Anonymous illustrator',
       date: 'late 14th c.',
       holder: 'British Library, Cotton MS Nero A X',
+      note: 'For Sir Gawain and the Green Knight: one of the four miniatures bound with the poem’s only surviving manuscript, showing the Green Knight holding up his severed head before Arthur’s court.',
       license: 'Public domain',
       source:
         'https://commons.wikimedia.org/wiki/File:Sir_Gawain_and_the_Green_Knight,_from_Pearl_Manuscript.jpg',
@@ -119,6 +123,7 @@ export const engl2850: Collection = {
       artist: 'Anonymous illuminator',
       date: 'c. 1400–1410',
       holder: 'Huntington Library, EL 26 C 9',
+      note: 'For “The Wife of Bath’s Prologue and Tale”: her portrait in the margin of the Ellesmere manuscript, wearing her broad hat, scarlet hose, and riding spurs—matching Chaucer’s General Prologue.',
       license: 'Public domain',
       source: 'https://commons.wikimedia.org/wiki/File:Wife-of-Bath-ms.jpg',
     },
@@ -128,6 +133,7 @@ export const engl2850: Collection = {
       artist: 'William Bell Scott',
       date: 'c. 1860',
       holder: 'National Galleries of Scotland',
+      note: 'For Spenser’s The Faerie Queene: from Book I, Canto iii, where the fierce lion forgets his rage at the sight of Una’s innocence and walks beside her as her protector.',
       license: 'Public domain',
       source:
         'https://commons.wikimedia.org/wiki/File:William_Bell_Scott_-_Una_and_the_Lion.jpg',
@@ -138,6 +144,7 @@ export const engl2850: Collection = {
       artist: 'Rembrandt',
       date: 'c. 1652',
       holder: 'Metropolitan Museum of Art',
+      note: 'For Marlowe’s Doctor Faustus: Rembrandt’s etching of a scholar interrupted in his study by a glowing, inscribed mirror—long titled “Faust” for its kinship with the legend of forbidden knowledge.',
       license: 'CC0',
       source:
         "https://commons.wikimedia.org/wiki/File:A_Scholar_in_His_Study_('Faust')_MET_DP814791.jpg",
@@ -148,6 +155,7 @@ export const engl2850: Collection = {
       title: '“Easter Wings”, as first printed in The Temple',
       artist: 'George Herbert',
       date: '1633',
+      note: 'For Herbert’s “Easter Wings”: the first printing in The Temple (1633), laid sideways across two facing pages so the stanzas form two pairs of wings on the open book.',
       license: 'Public domain',
       source:
         'https://commons.wikimedia.org/wiki/File:GeorgeHerbertUprightVersionEasterWings1633.jpg',
@@ -158,6 +166,7 @@ export const engl2850: Collection = {
       title: 'A commonplace book page (“Thus think, then drink tobacco”)',
       date: 'mid-17th c.',
       holder: 'Beinecke Library, Yale (photo: Beinecke Flickr Laboratory)',
+      note: 'For the collection itself: a seventeenth-century commonplace book—a personal notebook where readers copied out poems, proverbs, and passages to keep and revisit.',
       license: 'CC BY 2.0',
       source:
         'https://commons.wikimedia.org/wiki/File:Commonplace_book_mid_17th_century.jpg',
