@@ -70,9 +70,9 @@ import {
 defineProps<{ period: string; title: string; initial?: string }>()
 
 const rayPolys = [
-  '1440,60 1510,60 1120,610 1050,570',
-  '1520,120 1580,150 1160,650 1100,620',
-  '1360,20 1420,20 1070,560 1015,525',
+  '1490,-20 1565,-20 1120,610 1050,570',
+  '1600,-20 1665,10 1160,650 1100,620',
+  '1385,-20 1445,-20 1070,560 1015,525',
 ]
 
 function build({ tl, p, establish, pop, exit, turn }: SceneApi) {
