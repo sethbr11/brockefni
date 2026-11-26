@@ -335,8 +335,8 @@ function split(words: string[], n: number) {
 const layout = computed(() => {
   void fontTick.value
   const t = props.title.trim().replace(/\s+/g, ' ')
-  // a quoted phrase ("The Flea,") is one unbreakable unit
-  const words = t.match(/["“][^"”]*["”]|\S+/g) ?? [t]
+  // a quoted phrase ("The Flea," or "I am not a woman writer":) is one unbreakable unit
+  const words = t.match(/["“][^"”]*["”]\S*|\S+/g) ?? [t]
   const caps = [80, 60, 48]
   const minGood = [54, 44, 0]
   let pick: { lines: string[]; fs: number } | null = null
