@@ -61,11 +61,9 @@
         </h2>
         <p class="overview-text">
           Returning to Utah Valley University in June 2026, I have been pursuing
-          a Bachelor of Arts in English with a Literature emphasis. This degree
-          focuses on advanced text analysis, critical literary theory, creative
-          and expository writing, and historical literary movements—merging my
-          technical background in Information Systems and software automation
-          with analytical and communication skills from literary studies.
+          a Bachelor of Arts in English with a Literature emphasis out of
+          personal interest. The coursework explores critical literary theory,
+          historical literary movements, close reading, and academic writing.
           Coursework is currently paused after Fall 2026 as I transition into
           full-time work at Utah County, with plans to resume and complete the
           degree.
@@ -73,8 +71,8 @@
 
         <div class="academic-focus-pills">
           <span class="focus-pill">Literary Criticism</span>
-          <span class="focus-pill">Technical &amp; Expository Writing</span>
-          <span class="focus-pill">Digital Humanities</span>
+          <span class="focus-pill">Close Reading</span>
+          <span class="focus-pill">Academic Writing</span>
           <span class="focus-pill">Narrative Theory</span>
         </div>
 
