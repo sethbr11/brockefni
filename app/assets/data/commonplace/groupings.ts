@@ -34,6 +34,10 @@ const groupers: Record<GroupingKey, (entry: Entry) => EntryGroup | undefined> =
       const s = entry.school && schools[entry.school]
       return s ? { id: s.id, label: s.label, order: s.order } : undefined
     },
+    'school-chrono': (entry) => {
+      const s = entry.school && schools[entry.school]
+      return s ? { id: s.id, label: s.label, order: s.chronoOrder } : undefined
+    },
   }
 
 export interface Section<T> {

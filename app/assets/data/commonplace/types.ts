@@ -29,6 +29,9 @@ export type SchoolId =
   | 'postcolonial-studies'
   | 'race-and-ethnic-studies'
   | 'ecocriticism'
+  | 'rhetorical-theory'
+  | 'pedagogy-and-literacy'
+  | 'new-historicism'
 
 /** A school of theory or criticism: what a critical reading is filed under (Entry.school). */
 export interface School {
@@ -36,6 +39,7 @@ export interface School {
   label: string
   description: string
   order: number // the order the schools are introduced (ENGL 2600's syllabus)
+  chronoOrder: number // chronological order across literary criticism
 }
 
 /**
@@ -136,7 +140,7 @@ export interface Grouping {
   otherLabel?: string
   otherFirst?: boolean
 }
-export type GroupingKey = 'period' | 'school'
+export type GroupingKey = 'period' | 'school' | 'school-chrono'
 
 /** A hand-picked section of a contents page (see Grouping). */
 export interface CustomSection {

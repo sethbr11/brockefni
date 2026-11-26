@@ -30,7 +30,11 @@ export const themes: Theme[] = [
     label: 'Theory & Criticism',
     description:
       'Critical essays, theoretical writing and scholarship about literature and culture, as distinct from the primary works they read.',
-    grouping: { by: 'school', otherLabel: 'General & Introductory' },
+    grouping: {
+      by: 'school-chrono',
+      otherLabel: 'General & Introductory',
+      otherFirst: true,
+    },
   },
   {
     id: 'writing-and-style',

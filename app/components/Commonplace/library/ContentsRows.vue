@@ -46,11 +46,21 @@ export interface ContentsRow {
   empty?: boolean // status shown faint and italic
 }
 
-const props = defineProps<{ rows: ContentsRow[]; grouping?: Grouping }>()
+const props = defineProps<{
+  rows: ContentsRow[]
+  grouping?: Grouping
+  renumber?: boolean
+}>()
 
-const sections = computed(() =>
-  groupEntries(props.rows, (row) => row.entry, props.grouping)
-)
+const sections = computed(() => {
+  const grouped = groupEntries(props.rows, (row) => row.entry, props.grouping)
+  if (!props.renumber) return grouped
+  let n = 0
+  return grouped.map((sec) => ({
+    ...sec,
+    items: sec.items.map((item) => ({ ...item, n: ++n })),
+  }))
+})
 </script>
 
 <style scoped>

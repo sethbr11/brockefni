@@ -25,7 +25,12 @@
       </div>
     </header>
 
-    <ContentsRows v-if="rows.length" :rows="rows" :grouping="theme.grouping" />
+    <ContentsRows
+      v-if="rows.length"
+      :rows="rows"
+      :grouping="theme.grouping"
+      renumber
+    />
     <p v-else class="cp-theme__empty">
       No passages filed under this heading yet.
     </p>
