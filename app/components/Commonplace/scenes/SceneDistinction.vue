@@ -219,7 +219,7 @@
         <g fill="none" :stroke="c('ink')" stroke-width="4">
           <circle cx="-20" cy="-60" r="15" />
           <circle cx="20" cy="-60" r="15" />
-          <path d="M -5 -62 Q 0 -66 5 -62 M -35 -62 L -58 -66 M 35 -62 L 58 -66" />
+          <path d="M -5 -62 Q 0 -66 5 -62 M -35 -61 L -47 -58 M 35 -61 L 47 -58" />
         </g>
       </KitPlace>
       <!-- a slim book in his jacket pocket -->
