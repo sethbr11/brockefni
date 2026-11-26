@@ -107,17 +107,17 @@
     <rect x="684" y="400" width="72" height="272" :fill="c('cloth-d')" opacity="0.9" />
     <path d="M 700 400 L 700 672 M 720 400 L 720 672 M 740 400 L 740 672" :stroke="c('ink')" stroke-width="3" opacity="0.2" />
 
-    <!-- the penitent, a woman in shawl and bonnet, at the grille -->
+    <!-- the penitent, a grown man in a plain coat, at the grille -->
     <Figure
       part="penitent"
       :x="262"
       :y="700"
       :scale="0.74"
-      body="robe"
+      body="coat"
       robe="cloth-d"
-      sleeve="cloth-d"
-      hat="bonnet"
-      hat-color="cloth-c"
+      legs="wood-3"
+      shirt="highlight"
+      trim="ink"
       hair="short"
       hair-color="hair"
       :look="0.8"
@@ -156,8 +156,14 @@
       :look="-0.5"
       mood="neutral"
     >
-      <template #hand-l>
+      <template #hand-r>
         <Tools kind="handbag" :scale="0.9" />
+      </template>
+      <template #hand-l>
+        <g data-part="held-doctor" style="opacity: 0" transform="rotate(-55)">
+          <rect x="-32" y="-74" width="64" height="84" :fill="c('paper')" :stroke="c('wood-3')" stroke-width="3" />
+          <path :d="squiggle" transform="translate(0 -32) scale(1.05)" fill="none" :stroke="c('paper-ink')" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+        </g>
       </template>
     </Figure>
     <Figure
@@ -174,7 +180,14 @@
       hair-color="hair"
       :look="-0.5"
       mood="stern"
-    />
+    >
+      <template #hand-l>
+        <g data-part="held-master" style="opacity: 0" transform="rotate(-55)">
+          <rect x="-32" y="-74" width="64" height="84" :fill="c('paper')" :stroke="c('wood-3')" stroke-width="3" />
+          <path :d="squiggle" transform="translate(0 -32) scale(1.05)" fill="none" :stroke="c('paper-ink')" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+        </g>
+      </template>
+    </Figure>
     <Figure
       part="clerk"
       :x="1200"
@@ -190,7 +203,14 @@
       hair-color="hair"
       :look="-0.5"
       mood="neutral"
-    />
+    >
+      <template #hand-l>
+        <g data-part="held-clerk" style="opacity: 0" transform="rotate(-55)">
+          <rect x="-32" y="-74" width="64" height="84" :fill="c('paper')" :stroke="c('wood-3')" stroke-width="3" />
+          <path :d="squiggle" transform="translate(0 -32) scale(1.05)" fill="none" :stroke="c('paper-ink')" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+        </g>
+      </template>
+    </Figure>
 
     <!-- the sheet: squiggles only -->
     <KitPlace part="sheet" :x="555" :y="440">
@@ -228,6 +248,13 @@ const squiggle = [-26, -14, -2, 10, 22, 34]
   .map((y, i) => `M -20 ${y} q 5 -7 10 0 t 10 0 t 10 0 ${i % 2 ? 't 5 0' : ''}`)
   .join(' ')
 
+/** where each man's held page sits on stage once his arm is raised (centre, stage units) */
+const HELD: Record<string, [number, number]> = {
+  doctor: [792, 588],
+  master: [942, 588],
+  clerk: [1092, 588],
+}
+const HELD_SCALE = 0.83
 const cols = ['paper', 'paper-2', 'cloth-c', 'paper', 'gold-2', 'paper-2']
 function holes(cols_: number, rows: number) {
   const out: { x: number; y: number; h: number; col: string }[] = []
@@ -263,16 +290,20 @@ function build({ tl, p, establish, turn, flicker, ripple, blink }: SceneApi) {
 
   // copies go to the doctor, the schoolmaster and the clerk
   ;[
-    ['copy-1', 900, 'doctor', 0],
-    ['copy-2', 1050, 'master', 0.14],
-    ['copy-3', 1200, 'clerk', 0.28],
-  ].forEach(([part, x, who, d]) => {
+    ['copy-1', 'doctor', 0],
+    ['copy-2', 'master', 0.14],
+    ['copy-3', 'clerk', 0.28],
+  ].forEach(([part, who, d]) => {
     const t = 1.5 + (d as number)
+    const [hx, hy] = HELD[who as string]
     tl.set(p(part as string), { opacity: 1, scale: 1, x: 555, y: 370 }, t)
-    tl.to(p(part as string), { x: (x as number) + 64, duration: 0.6, ease: 'power1.inOut' }, t)
+    tl.to(p(part as string), { x: hx, duration: 0.65, ease: 'power1.inOut' }, t)
     tl.to(p(part as string), { y: 300, duration: 0.3, ease: 'sine.out' }, t)
-    tl.to(p(part as string), { y: 520, scale: 0.8, duration: 0.3, ease: 'sine.in' }, t + 0.3)
-    turn(p(who as string, 'arm-r'), t + 0.4, -55, 0.25, 'back.out(2)')
+    tl.to(p(part as string), { y: hy, scale: HELD_SCALE, duration: 0.35, ease: 'sine.in' }, t + 0.3)
+    turn(p(who as string, 'arm-l'), t + 0.4, 55, 0.25, 'back.out(2)')
+    // the flying copy lands in his raised hand and becomes the page he holds
+    tl.set(p(part as string), { opacity: 0 }, t + 0.66)
+    tl.set(p(`held-${who}`), { opacity: 1 }, t + 0.66)
   })
   tl.to(p('sheet'), { opacity: 0, duration: 0.2 }, 1.9)
 
