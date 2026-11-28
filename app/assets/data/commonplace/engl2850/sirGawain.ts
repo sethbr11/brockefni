@@ -9,8 +9,21 @@ export default {
   language: 'Middle English',
   assigned: 'Sept 8 – Sept 15',
   tags: ['courtly-love', 'secular-authority'],
-  // TODO: your passages, summary, commentary
-  passages: [],
+  passages: [
+    {
+      text:
+        'On the morne, as uch mon mynez that tyme\n' +
+        'That Dryghtyn for oure destyné to deye watz borne,\n' +
+        'Wele waxez in uche a won in world for his sake;',
+      translation:
+        'On the next day, when everyone remembers the time\n' +
+        'When God who died for our salation was born,\n' +
+        'Joy spreads through every dwelling on earth for his sake.',
+      citation: 'lines 995–97',
+      startLine: 995,
+      tags: ['divine-authority'],
+    },
+  ],
   summary: '',
   commentary: '',
   link: {
