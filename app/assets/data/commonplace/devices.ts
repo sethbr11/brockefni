@@ -421,37 +421,41 @@ export const devices: Device[] = [
   {
     id: 'parallelism',
     label: 'Parallelism',
-    aliases: [''],
-    definition: '',
+    definition:
+      'Repeating a grammatical structure, rhythm, or pattern of ideas across lines or clauses to balance, compare, or contrast two subjects.',
     example: {
-      text: '',
-      work: '',
-      entryId: '',
-      citation: '',
+      text: 'Maith la cechtar nár a dán,\nsubaigthius a óenurán.',
+      work: 'Pangur Bán',
+      entryId: 'pangur-ban',
+      citation: 'lines 27–28',
+      translation: 'each of us likes his craft,\nseverally rejoicing in them.',
     },
   },
   {
     id: 'ring-composition',
     label: 'Ring Composition',
     aliases: ['chiasmus'],
-    definition: '',
+    definition:
+      'A symmetrical, mirror-like structure (A–B–C–B′–A′) in which themes, motifs, or phrases introduced in the first half of a passage or work return in reverse order in the second half.',
     example: {
-      text: '',
-      work: '',
-      entryId: '',
-      citation: '',
+      text: "The mind is its own place, and in it self\nCan make a Heav'n of Hell, a Hell of Heav'n.",
+      work: 'Paradise Lost, Book 1',
+      entryId: 'paradise-lost-book-1',
+      citation: 'lines 254–255',
     },
   },
   {
     id: 'circular-structure',
     label: 'Circular Structure',
     aliases: ['epanadiplosis', 'inclusio'],
-    definition: '',
+    definition:
+      'A poetic or narrative design that returns at the end to the word, image, or situation with which it began, giving the work a closed, cyclical frame.',
     example: {
-      text: '',
-      work: '',
-      entryId: '',
-      citation: '',
+      text: 'Messe ocus Pangur Bán …\nfor mu mud céin am messe.',
+      work: 'Pangur Bán',
+      entryId: 'pangur-ban',
+      citation: 'lines 1 & 32',
+      translation: 'I and Pangur Bán …\nI can perform my own work',
     },
   },
 ]
