@@ -56,6 +56,7 @@ export interface Passage {
   citation: string // e.g. 'lines 1–9'
   translation?: string // optional modern translation; enables a toggle in the UI
   note?: string // optional short gloss for this passage
+  comment?: string // optional personal comment on this passage, shown beneath it
   tags?: string[] // optional theme ids specific to this passage
   collections?: string[] // optional collection ids this passage belongs to; omit → all collections
   link?: TextLink // optional edition of this passage; the reader falls back to the work's link

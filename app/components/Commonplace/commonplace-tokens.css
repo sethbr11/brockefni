@@ -41,6 +41,11 @@
   --cp-on-accent: #ffffff;
   --cp-focus: #a4501a;
 
+  /* personal passage comments */
+  --cp-comment-border: #6ba3d6;
+  --cp-comment-bg: rgba(91, 155, 213, 0.08);
+  --cp-comment-accent: #2b6cb0;
+
   /* chips & controls */
   --cp-chip-bg: rgba(42, 37, 32, 0.05);
   --cp-control-bg: rgba(42, 37, 32, 0.06);
@@ -99,6 +104,10 @@ html.darkmode .cp-root {
   --cp-gilt-shine: #fff1c4;
   --cp-on-accent: #ffffff;
   --cp-focus: #f2a05e;
+
+  --cp-comment-border: rgba(125, 185, 240, 0.5);
+  --cp-comment-bg: rgba(125, 185, 240, 0.08);
+  --cp-comment-accent: #8ec5fc;
 
   --cp-chip-bg: rgba(238, 231, 218, 0.07);
   --cp-control-bg: rgba(238, 231, 218, 0.07);

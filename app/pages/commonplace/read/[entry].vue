@@ -343,7 +343,6 @@ onBeforeUnmount(() => {
 
 .cp-page__section {
   margin-top: 2.25rem;
-  max-width: 62ch;
 }
 .cp-page__label {
   margin-bottom: 0.85rem;

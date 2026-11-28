@@ -131,6 +131,29 @@
         </Transition>
         <figcaption class="cp-pv__cite">{{ current.citation }}</figcaption>
         <p v-if="current.note" class="cp-pv__note">{{ current.note }}</p>
+        <fieldset v-if="current.comment" class="cp-pv__comment">
+          <legend class="cp-pv__comment-legend">
+            <svg
+              class="cp-pv__comment-icon"
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>My Comment</span>
+          </legend>
+          <div class="cp-pv__comment-body">
+            <RichText :text="current.comment" />
+          </div>
+        </fieldset>
       </figure>
     </Transition>
   </div>
@@ -143,6 +166,7 @@ import {
   getCollection,  passageInCollection,  type Passage,
 } from '@/assets/data/commonplace'
 import { passageLines } from './passageLines'
+import RichText from './RichText.vue'
 
 const props = defineProps<{
   passages: Passage[]
@@ -575,6 +599,43 @@ defineExpose({
   font-size: 0.85rem;
   line-height: 1.55;
   color: var(--cp-text-muted);
+}
+
+.cp-pv__comment {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 1.15rem 0 0;
+  padding: 0.55rem 0.95rem 0.75rem;
+  border: 1.5px dashed var(--cp-comment-border);
+  border-radius: 8px;
+  background: var(--cp-comment-bg);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--cp-text);
+}
+.cp-pv__comment-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cp-comment-accent);
+}
+.cp-pv__comment-icon {
+  flex: 0 0 auto;
+}
+.cp-pv__comment-body {
+  min-width: 0;
+}
+.cp-pv__comment-body :deep(.cp-rich > :first-child) {
+  margin-top: 0;
+}
+.cp-pv__comment-body :deep(.cp-rich > :last-child) {
+  margin-bottom: 0;
 }
 
 .cp-fade-enter-active,
