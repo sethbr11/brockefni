@@ -216,7 +216,7 @@ export const devices: Device[] = [
     label: 'Conceit',
     aliases: ['metaphysical conceit'],
     definition:
-      'An extended, clever and often surprising comparison followed through a whole poem, a favorite move of Donne’s.',
+      'An extended, clever and often surprising comparison followed through a whole poem.',
     example: {
       text: 'This flea is you and I, and this\nOur marriage bed, and marriage temple is;',
       work: 'The Flea',
@@ -228,7 +228,7 @@ export const devices: Device[] = [
     id: 'apostrophe',
     label: 'Apostrophe',
     definition:
-      'Speaking directly to someone absent or something that cannot answer, such as Death.',
+      'Speaking directly to someone absent or something that cannot answer.',
     example: {
       text: 'Death, be not proud, though some have callèd thee\nMighty and dreadful, for thou art not so;',
       work: 'Holy Sonnet 10',
@@ -265,7 +265,7 @@ export const devices: Device[] = [
     id: 'blank-verse',
     label: 'Blank verse',
     definition:
-      'Unrhymed lines of iambic pentameter (ten syllables, alternating unstressed and stressed). Used by Marlowe, Shakespeare and Milton.',
+      'Unrhymed lines of iambic pentameter (ten syllables, alternating unstressed and stressed).',
     example: {
       text: "Of Man's first disobedience, and the fruit\nOf that forbidden tree whose mortal taste",
       work: 'Paradise Lost, Book 1',
@@ -351,7 +351,7 @@ export const devices: Device[] = [
   {
     id: 'rhyme-scheme',
     label: 'Rhyme scheme',
-    aliases: ['rhyme', 'rhyme/rhyme scheme', 'end rhyme'],
+    aliases: ['rhyme', 'rhyme/rhyme scheme', 'end rhyme', 'deibide'],
     definition:
       'The pattern of rhyming line endings in a stanza or poem, marked with letters: a quatrain rhyming abab pairs lines 1 and 3, 2 and 4.',
     example: {
@@ -416,6 +416,42 @@ export const devices: Device[] = [
       work: 'Sonnet 130',
       entryId: 'shakespeare-sonnets',
       citation: 'lines 7–8',
+    },
+  },
+  {
+    id: 'parallelism',
+    label: 'Parallelism',
+    aliases: [''],
+    definition: '',
+    example: {
+      text: '',
+      work: '',
+      entryId: '',
+      citation: '',
+    },
+  },
+  {
+    id: 'ring-composition',
+    label: 'Ring Composition',
+    aliases: ['chiasmus'],
+    definition: '',
+    example: {
+      text: '',
+      work: '',
+      entryId: '',
+      citation: '',
+    },
+  },
+  {
+    id: 'circular-structure',
+    label: 'Circular Structure',
+    aliases: ['epanadiplosis', 'inclusio'],
+    definition: '',
+    example: {
+      text: '',
+      work: '',
+      entryId: '',
+      citation: '',
     },
   },
 ]

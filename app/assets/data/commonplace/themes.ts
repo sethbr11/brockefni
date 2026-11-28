@@ -42,4 +42,10 @@ export const themes: Theme[] = [
     description:
       'Guides to the craft of writing about literature: building an argument, organising an essay, and the choices of style and rhetoric.',
   },
+  {
+    id: 'scholarship',
+    label: 'Scholarship',
+    description:
+      'Human pursuit of knowledge and study for edification of self and community.',
+  },
 ]
