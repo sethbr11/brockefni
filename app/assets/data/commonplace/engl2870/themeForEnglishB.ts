@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'theme-for-english-b',
   assigned: 'Oct 27 – Oct 29',
-  tags: [],
+  tags: ['scholarship', 'writing-and-style'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

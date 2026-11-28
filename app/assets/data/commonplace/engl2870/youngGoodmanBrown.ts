@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'young-goodman-brown',
   assigned: 'Sep 3 – Sep 8',
-  tags: [],
+  tags: ['divine-authority', 'solitude-and-companionship'],
   // TODO: your passages, summary, commentary
   passages: [
     {

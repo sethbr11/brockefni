@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'song-of-myself',
   assigned: 'Sep 15',
-  tags: [],
+  tags: ['nature-and-creatures', 'solitude-and-companionship'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

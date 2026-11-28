@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'my-last-duchess',
   assigned: 'Sep 17',
-  tags: [],
+  tags: ['secular-authority'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'criticism-and-fiction',
   assigned: 'Sep 22 – Sep 24',
-  tags: [],
+  tags: ['writing-and-style'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

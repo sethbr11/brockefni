@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'short-happy-life-of-francis-macomber',
   assigned: 'Oct 13 – Oct 20',
-  tags: [],
+  tags: ['nature-and-creatures'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

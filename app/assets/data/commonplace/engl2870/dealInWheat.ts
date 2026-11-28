@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'deal-in-wheat',
   assigned: 'Sep 29 – Oct 1',
-  tags: [],
+  tags: ['secular-authority'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

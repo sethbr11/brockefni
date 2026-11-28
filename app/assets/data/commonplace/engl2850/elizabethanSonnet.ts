@@ -8,7 +8,7 @@ export default {
   composed: 'c. 1580–1600',
   language: 'Early Modern English',
   assigned: 'Oct 1',
-  tags: [],
+  tags: ['courtly-love'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

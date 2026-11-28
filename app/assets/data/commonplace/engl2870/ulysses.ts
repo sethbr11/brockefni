@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'ulysses',
   assigned: 'Sep 17',
-  tags: [],
+  tags: ['solitude-and-companionship', 'secular-authority'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

@@ -8,7 +8,7 @@ export default {
   composed: 'c. 1590s',
   language: 'Early Modern English',
   assigned: 'Oct 27',
-  tags: [],
+  tags: ['courtly-love', 'solitude-and-companionship'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

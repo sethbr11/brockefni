@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'crossing-brooklyn-ferry',
   assigned: 'Sep 15',
-  tags: [],
+  tags: ['solitude-and-companionship'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

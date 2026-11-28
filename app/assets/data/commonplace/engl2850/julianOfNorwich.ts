@@ -8,7 +8,7 @@ export default {
   composed: 'c. 1395',
   language: 'Middle English',
   assigned: 'Sept 29',
-  tags: [],
+  tags: ['solitude-and-companionship', 'divine-authority'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

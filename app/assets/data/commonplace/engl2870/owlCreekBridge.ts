@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'owl-creek-bridge',
   assigned: 'Sep 22 – Sep 24',
-  tags: [],
+  tags: ['solitude-and-companionship'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

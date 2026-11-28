@@ -8,7 +8,7 @@ export default {
   composed: '1963',
   language: 'English',
   assigned: 'Oct 27 – Oct 29',
-  tags: [],
+  tags: ['writing-and-style'],
   scene: 'of-robert-frost',
   // TODO: your passages, summary, commentary
   passages: [],

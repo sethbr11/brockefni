@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'big-two-hearted-river',
   assigned: 'Oct 13 – Oct 20',
-  tags: [],
+  tags: ['solitude-and-companionship', 'nature-and-creatures'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

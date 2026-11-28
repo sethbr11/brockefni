@@ -8,7 +8,7 @@ export default {
   composed: '1666',
   language: 'Early Modern English',
   assigned: 'Nov 3',
-  tags: [],
+  tags: ['secular-authority', 'scholarship'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

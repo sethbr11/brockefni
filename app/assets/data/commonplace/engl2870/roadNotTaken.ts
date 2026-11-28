@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'road-not-taken',
   assigned: 'Oct 20 – Oct 22',
-  tags: [],
+  tags: ['solitude-and-companionship', 'nature-and-creatures'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

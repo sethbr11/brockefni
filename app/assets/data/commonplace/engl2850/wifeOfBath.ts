@@ -8,7 +8,7 @@ export default {
   composed: 'c. 1395',
   language: 'Middle English',
   assigned: 'Sept 17 – Sept 22',
-  tags: [],
+  tags: ['courtly-love', 'secular-authority'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

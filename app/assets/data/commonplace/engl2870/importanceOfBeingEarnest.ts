@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'importance-of-being-earnest',
   assigned: 'Oct 6',
-  tags: [],
+  tags: ['courtly-love', 'secular-authority'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

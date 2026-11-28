@@ -8,7 +8,7 @@ export default {
   composed: 'c. 1000',
   language: 'Old English',
   assigned: 'Aug 27 – Sept 1',
-  tags: [],
+  tags: ['secular-authority', 'divine-authority'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

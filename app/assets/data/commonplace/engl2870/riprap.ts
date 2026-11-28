@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'riprap',
   assigned: 'Nov 3 – Nov 12',
-  tags: [],
+  tags: ['nature-and-creatures', 'solitude-and-companionship'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

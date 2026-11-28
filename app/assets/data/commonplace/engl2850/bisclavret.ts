@@ -8,7 +8,7 @@ export default {
   composed: 'c. 1170',
   language: 'Anglo-Norman',
   assigned: 'Sept 3',
-  tags: [],
+  tags: ['nature-and-creatures', 'secular-authority'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

@@ -8,7 +8,7 @@ export default {
   composed: '1633',
   language: 'Early Modern English',
   assigned: 'Oct 29',
-  tags: [],
+  tags: ['divine-authority', 'creation-and-art'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

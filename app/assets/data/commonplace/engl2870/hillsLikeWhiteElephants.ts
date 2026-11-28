@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'hills-like-white-elephants',
   assigned: 'Oct 13 – Oct 20',
-  tags: [],
+  tags: ['solitude-and-companionship'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

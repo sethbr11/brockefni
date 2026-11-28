@@ -8,7 +8,7 @@ export default {
   composed: 'c. 1260',
   language: 'Middle English',
   assigned: 'Sept 8',
-  tags: [],
+  tags: ['nature-and-creatures'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'come-in',
   assigned: 'Oct 20 – Oct 22',
-  tags: [],
+  tags: ['nature-and-creatures', 'solitude-and-companionship'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

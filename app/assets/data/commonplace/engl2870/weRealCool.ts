@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'we-real-cool',
   assigned: 'Oct 27 – Oct 29',
-  tags: [],
+  tags: ['solitude-and-companionship'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

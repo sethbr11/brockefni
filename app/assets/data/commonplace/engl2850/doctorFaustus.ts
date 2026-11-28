@@ -8,7 +8,7 @@ export default {
   composed: 'c. 1592',
   language: 'Early Modern English',
   assigned: 'Oct 20 – Oct 22',
-  tags: [],
+  tags: ['divine-authority', 'scholarship'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

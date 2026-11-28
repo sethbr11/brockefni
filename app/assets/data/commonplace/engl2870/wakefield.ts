@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'wakefield',
   assigned: 'Sep 3 – Sep 8',
-  tags: [],
+  tags: ['solitude-and-companionship'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'open-boat',
   assigned: 'Sep 29 – Oct 1',
-  tags: [],
+  tags: ['nature-and-creatures', 'solitude-and-companionship'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',

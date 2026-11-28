@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'franklin-autobiography',
   assigned: 'Aug 25 – Sep 1',
-  tags: [],
+  tags: ['divine-authority', 'scholarship'],
   // TODO: your passages, summary, commentary
   passages: [
     {

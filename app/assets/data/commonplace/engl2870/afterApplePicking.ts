@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'after-apple-picking',
   assigned: 'Oct 20 – Oct 22',
-  tags: [],
+  tags: ['nature-and-creatures'],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',
