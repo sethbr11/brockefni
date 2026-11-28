@@ -48,4 +48,16 @@ export const themes: Theme[] = [
     description:
       'Human pursuit of knowledge and study for edification of self and community.',
   },
+  {
+    id: 'solitude-and-companionship',
+    label: 'Solitude & Companionship',
+    description:
+      'Isolation, quiet reflection, and the bonds—or distances—between self and others.',
+  },
+  {
+    id: 'nature-and-creatures',
+    label: 'Nature & Creatures',
+    description:
+      'Animals, the natural world, and human kinship or comparison with non-human life.',
+  },
 ]

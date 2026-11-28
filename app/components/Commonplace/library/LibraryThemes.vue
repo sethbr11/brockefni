@@ -53,14 +53,16 @@ import {
 import IlluminatedInitial from '@/components/Commonplace/shared/IlluminatedInitial.vue'
 
 const themeRows = computed(() =>
-  themes.map((theme) => {
-    const list = getEntriesByTag(theme.id)
-    return {
-      theme,
-      works: list.length,
-      passages: list.reduce((n, e) => n + themePassageCount(e, theme.id), 0),
-    }
-  })
+  [...themes]
+    .sort((a, b) => a.label.localeCompare(b.label))
+    .map((theme) => {
+      const list = getEntriesByTag(theme.id)
+      return {
+        theme,
+        works: list.length,
+        passages: list.reduce((n, e) => n + themePassageCount(e, theme.id), 0),
+      }
+    })
 )
 </script>
 
