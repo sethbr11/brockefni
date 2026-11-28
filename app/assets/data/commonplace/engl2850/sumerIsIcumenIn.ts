@@ -69,6 +69,7 @@ export default {
         'and he brings back the half-dead prisoners from torment\n' +
         'to life, and crowns them with himself on the throne of heaven.',
       citation: 'Latin lyrics (Perspice Christicola)',
+      tags: ['divine-authority'],
     },
   ],
   summary: '',
