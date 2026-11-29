@@ -58,6 +58,22 @@
             >&nbsp;{{ scenes.enabled.value ? 'on' : 'off' }}</span
           >
         </button>
+        <button
+          type="button"
+          class="cp-bar__btn"
+          :aria-pressed="comments.enabled.value"
+          title="Show personal commentary"
+          @click="comments.toggle()"
+        >
+          <span
+            class="cp-bar__dot"
+            :class="{ 'is-on': comments.enabled.value }"
+            aria-hidden="true"
+          />
+          My Comment<span class="cp-bar__state"
+            >&nbsp;{{ comments.enabled.value ? 'on' : 'off' }}</span
+          >
+        </button>
         <div class="cp-bar__theme"><DarkModeSwitch /></div>
       </div>
     </header>
@@ -76,6 +92,7 @@ import {
   useScenePref,
   useSceneReplay,
 } from '@/components/Commonplace/composables/useScenePref'
+import { useCommentPref } from '@/components/Commonplace/composables/useCommentPref'
 // prettier-ignore
 import {
   getCollection,  getEntry,  getTheme,  parseFrom,  themeLink,
@@ -87,6 +104,7 @@ useHead({ meta: [{ name: 'format-detection', content: 'telephone=no' }] })
 
 const route = useRoute()
 const scenes = useScenePref()
+const comments = useCommentPref()
 const replay = useSceneReplay()
 
 const isReader = computed(() =>

@@ -155,7 +155,10 @@
         </Transition>
         <figcaption class="cp-pv__cite">{{ current.citation }}</figcaption>
         <p v-if="current.note" class="cp-pv__note">{{ current.note }}</p>
-        <fieldset v-if="current.comment" class="cp-pv__comment">
+        <fieldset
+          v-if="current.comment && commentPref.enabled.value"
+          class="cp-pv__comment"
+        >
           <legend class="cp-pv__comment-legend">
             <svg
               class="cp-pv__comment-icon"
@@ -191,6 +194,9 @@ import {
 } from '@/assets/data/commonplace'
 import { passageLines } from './passageLines'
 import RichText from './RichText.vue'
+import { useCommentPref } from '../composables/useCommentPref'
+
+const commentPref = useCommentPref()
 
 const props = defineProps<{
   passages: Passage[]
