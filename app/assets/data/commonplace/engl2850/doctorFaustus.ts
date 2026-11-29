@@ -20,8 +20,15 @@ export default {
         "  Wherein all nature's treasury is contain'd:\n" +
         '  Be thou on earth as Jove is in the sky,\n' +
         '  Lord and commander of these elements!',
-      citation: 'lines 71–78',
+      citation: 'Act I, Scene i, lines 71–78',
       startLine: 71,
+      devices: [
+        'Blank verse',
+        'Allegory',
+        'Allusion',
+        'Alliteration',
+        'Syncretism',
+      ],
       highlights: [
         'GOOD ANGEL',
         "God's heavy wrath",
@@ -38,6 +45,8 @@ export default {
   summary:
     "Christopher Marlowe's tragedy follows John Faustus, a brilliant scholar who grows dissatisfied with traditional academic disciplines and turns to necromancy and satanic magic. Early in the play, as Faustus considers signing away his soul to Lucifer for twenty-four years of knowledge and power, a Good Angel and an Evil Angel appear to pull him toward repentance or ambition. Throughout the rest of the play, Faustus enjoys worldly spectacle while repeatedly ignoring chances to repent before his time runs out.",
   commentary: '',
+  notes:
+    "Survives in two distinct posthumous quartos—the shorter A-text (1604) and expanded B-text (1616)—following Marlowe's death in 1593. Written primarily in blank verse (unrhymed iambic pentameter) with prose comic scenes, the play fuses Renaissance tragedy with the medieval morality-play tradition.",
   link: {
     url: 'https://www.gutenberg.org/ebooks/779',
     label: 'Project Gutenberg',
