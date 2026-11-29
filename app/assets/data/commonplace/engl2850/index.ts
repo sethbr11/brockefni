@@ -1,4 +1,5 @@
 import type { Collection, Entry } from '../index'
+import ruthwellCross from '@/assets/images/commonplace/engl2850/ruthwell-cross.jpg'
 import beowulf from '@/assets/images/commonplace/engl2850/beowulf-hwaet.jpg'
 import grendel from '@/assets/images/commonplace/engl2850/beowulf-grendel.jpg'
 import easterWings from '@/assets/images/commonplace/engl2850/easter-wings.jpg'
@@ -75,6 +76,16 @@ export const engl2850: Collection = {
   initial: 'L',
   // UVU green tints the black-ink pages; illustrated pages keep their colour
   covers: [
+    {
+      src: ruthwellCross,
+      title: 'The Ruthwell Cross',
+      artist: 'PaulT (Gunther Tschuch)',
+      date: '2023 (cross c. 8th c.)',
+      holder: 'Ruthwell Church, Dumfries and Galloway, Scotland',
+      note: 'For The Dream of the Rood: an eighth-century Northumbrian stone cross whose vine-scroll borders carry runic verses closely related to the poem’s Crucifixion passage.',
+      license: 'CC BY-SA 4.0',
+      source: 'https://commons.wikimedia.org/wiki/File:Ruthwell_Cross_01.jpg',
+    },
     {
       src: beowulf,
       tint: UVU_GREEN,
