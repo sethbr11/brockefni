@@ -1,7 +1,7 @@
 import type { Entry } from '../index'
 
 export default {
-  id: 'julian-of-norwich',
+  id: 'revelations-of-divine-love',
   title: 'Revelations of Divine Love',
   author: 'Julian of Norwich',
   period: 'middle-english',

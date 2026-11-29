@@ -48,7 +48,7 @@ const order = [
   'sumer-is-icumen-in',
   'wife-of-bath',
   'nuns-priests-tale',
-  'julian-of-norwich',
+  'revelations-of-divine-love',
   'elizabethan-sonnet',
   'shakespeare-sonnets',
   'faerie-queene',
