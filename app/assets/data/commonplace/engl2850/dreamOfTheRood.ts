@@ -46,7 +46,7 @@ export default {
         'Epithet',
       ],
       comment:
-        "This passage was one of my favorites when reading through the first time. It paints such a different perspective of Jesus Christ's crucifixion, making it to be an eager, even exciting experience. In addition, it underscores the power God has over his creations, His love for them, and all of creation's love for him.",
+        "This passage was one of my favorites when reading through the first time. It paints such a different perspective of Jesus Christ's crucifixion, making it an eager, even exciting experience. In addition, it underscores the power God has over his creations, His love for them, and all of creation's love for him.",
       summary:
         "In this Old English dream vision, a narrator wakes at midnight to behold the Cross, shining with gold and gems yet stained with blood. The Rood itself speaks, recounting how it was cut from the forest to serve as a gallows and watched Christ—depicted like a heroic warrior—hasten eagerly to climb upon it while the earth trembled. Bound by the Lord's word not to bow or break, the Cross shares in Christ's triumph and charges the dreamer to proclaim the hope of redemption.",
     },

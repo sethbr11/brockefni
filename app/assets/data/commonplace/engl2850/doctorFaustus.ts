@@ -39,7 +39,7 @@ export default {
         },
       ],
       comment:
-        "This is the first instance in the play of the shoulder angel and shoulder devil trope being acted out. I chose to highlight this passage because the trope acts as a vehicle throughout the play to show the good and bad in a person that can be appealed to, as well as the opportunity for redemption that Faustus still has throughout the play—it is ultimately in God's power to save, not in the law of quid pro quo.",
+        "This is the first instance in the play of the shoulder angel and shoulder devil trope being acted out. I chose to highlight this passage because the trope acts as a vehicle throughout the play to show the good and bad in a person that can be appealed to, as well as the opportunity for redemption that Faustus still has—it is ultimately in God's power to save, not in the law of quid pro quo.",
     },
   ],
   summary:

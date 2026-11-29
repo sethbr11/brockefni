@@ -14,7 +14,7 @@ export default {
     {
       text: "As in the first, methought I had some feeling in the passion of Christ but yet I desired more by the grace of God. Methought I would have been that time with Mary Magdalene and with other that were Christ's lovers, and therefore I desired a bodily sight wherein I might have more knowledge of the bodily pains of our Saviour, and of the compassion of Our Lady and of all his true lovers that seen that time his pains, for I would be one of them and suffer with Him.",
       citation:
-        'Chapter 2, of the time of these revelations, and how she asked three petitions',
+        'Chapter 2, Of the time of these revelations, and how she asked three petitions',
       devices: ['Allusion'],
       highlights: [
         'by the grace of God',

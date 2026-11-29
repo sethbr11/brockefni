@@ -7,7 +7,7 @@ export default {
   period: 'restoration',
   composed: '1667',
   language: 'Early Modern English',
-  assigned: 'Nov 5',
+  assigned: 'Nov 5 – Nov 10',
   tags: ['divine-authority'],
   devices: ['Blank verse', 'Apostrophe', 'Enjambment'],
   passages: [
@@ -68,7 +68,7 @@ export default {
     kind: 'free',
   },
   summary:
-    "John Milton's epic Paradise Lost opens Book 1 by invoking the Heavenly Muse to \"justify the ways of God to men,\" then plunges into Hell where Satan and the fallen angels lie stunned in a lake of fire. Rising from the flames, Satan refuses to accept defeat and rallies his legions by reframing their banishment as freedom from God's rule. In this speech, Satan claims that the mind alone—not Heaven or Hell—determines one's state, launching his rebellion against divine sovereignty.",
+    "John Milton's epic *Paradise Lost* opens Book 1 by invoking the Heavenly Muse to \"justify the ways of God to men,\" then plunges into Hell where Satan and the fallen angels lie stunned in a lake of fire. Rising from the flames, Satan refuses to accept defeat and rallies his legions by reframing their banishment as freedom from God's rule. In this speech, Satan claims that the mind alone—not Heaven or Hell—determines one's state, launching his rebellion against divine sovereignty.",
   commentary: '',
   notes:
     'First published in 1667 in ten books (and reissued in twelve books in 1674). Written in unrhymed iambic pentameter (*blank verse*), which Milton famously defended in a prefatory note as "ancient liberty recover’d to Heroic Poem from the troublesome and modern bondage of Riming."',

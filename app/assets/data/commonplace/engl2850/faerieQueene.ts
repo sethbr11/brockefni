@@ -41,9 +41,9 @@ export default {
           note: 'Chest or shrine where Clio preserves the ancient scrolls of history.',
         },
       ],
-      note: 'Only Cantos I-IV, IX, and XI (with the Proem) were assigned readings in ENGL 2850',
+      note: 'Only Cantos I–IV, IX, and XI (with the Proem) were assigned readings in ENGL 2850',
       comment:
-        'This invocation is another form of syncretism, though this time blending in classical Greek epic convention with Christian devotion rather than Germanic paganism. Spenser calls on Clio ("chiefe of nine") like Homer or Virgil would, yet addresses her as "O holy Virgin" and humbles himself as her "weaker Novice to performe thy will," framing his poetic authority as submission to a higher, sacred power.',
+        'This invocation is another form of syncretism, though this time blending classical Greek epic convention with Christian devotion rather than Germanic paganism. Spenser calls on Clio ("chiefe of nine") like Homer or Virgil would, yet addresses her as "O holy Virgin" and humbles himself as her "weaker Novice to performe thy will," framing his poetic authority as submission to a higher, sacred power.',
     },
     {
       text:
@@ -66,7 +66,7 @@ export default {
         'glorious badge',
         'dead as living',
       ],
-      note: 'Only Cantos I-IV, IX, and XI (with the Proem) were assigned readings in ENGL 2850',
+      note: 'Only Cantos I–IV, IX, and XI (with the Proem) were assigned readings in ENGL 2850',
       comment:
         'Here, Spenser fuses Christian devotion with national and political allegiance. The "bloudie Crosse" on Redcrosse\'s breast is both the cross of Christ and the cross of St. George, England\'s patron saint. This turns English knighthood under Queen Elizabeth I into a sacred calling. Even so, it grounds that political service in divine authority: his "glorious badge" belongs to his "dying Lord," whom he worships "dead as living."',
     },
@@ -75,6 +75,6 @@ export default {
     "Edmund Spenser's Renaissance epic allegory The Faerie Queene opens Book I—the Legend of Holiness—by invoking the Muse of history and introducing the Redcrosse Knight riding across the plain in battered armor marked with a red cross. Guided by Una (Truth), Redcrosse must confront error, deception, and a dragon while learning that his strength depends on divine grace rather than his own pride. Together, these opening passages frame both the poet's calling and the knight's quest under higher authority.",
   commentary: '',
   notes:
-    'First published in 1590 (Books I-III) and expanded in 1596 (Books I-VI), Spenser invented the nine-line "Spenserian stanza" for the poem—eight lines of iambic pentameter followed by a twelve-syllable alexandrine, rhyming *ababbcbcc*. Written in deliberately archaic, Chaucerian-flavored diction as a political commentary to support the crown (Queen Elizabeth I).',
+    'First published in 1590 (Books I–III) and expanded in 1596 (Books I–VI), the poem uses the nine-line "Spenserian stanza" that Spenser invented for it—eight lines of iambic pentameter followed by a twelve-syllable alexandrine, rhyming *ababbcbcc*. Written in deliberately archaic, Chaucerian-flavored diction as a political commentary to support the crown (Queen Elizabeth I).',
   scene: 'faerie-queene',
 } satisfies Entry

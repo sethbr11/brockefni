@@ -7,7 +7,7 @@ export default {
   period: 'early-modern',
   composed: '1611',
   language: 'Early Modern English',
-  assigned: 'Oct 29 – Nov 3',
+  assigned: 'Nov 3',
   tags: ['divine-authority', 'secular-authority', 'feminism'],
   passages: [
     {
@@ -47,7 +47,7 @@ export default {
       comment:
         "In all of Aemilia Lanyer's arguments for women and for Eve, this passage is the most compelling and powerful to me. In this passage, she takes Eve's/women's \"evil\" and puts it next to the evil that men committed in crucifying the Savior of the world. At the very least, she makes the point that both sexes have their histories of evil, undercutting men's claim to spiritual authority over women and keeping God as the sole and rightful commander.",
       summary:
-        "Excerpted from Aemilia Lanyer's 1611 volume Salve Deus Rex Judaeorum, \"Eve's Apology in Defense of Women\" pauses a meditation on Christ's Passion so Pontius Pilate's wife can speak in defense of Eve. Arguing that Eve sinned out of simplicity/ignorance rather than malice, the speaker turns the charge back on men, who received God's command directly and later condemned Christ himself. In this stanza, Lanyer brings that contrast to a head to challenge using the Fall as justification for women's subordination.",
+        "Excerpted from Aemilia Lanyer's 1611 volume *Salve Deus Rex Judaeorum*, \"Eve's Apology in Defense of Women\" pauses a meditation on Christ's Passion so Pontius Pilate's wife can speak in defense of Eve. Arguing that Eve sinned out of simplicity or ignorance rather than malice, the speaker turns the charge back on men, who received God's command directly and later condemned Christ himself. In this stanza, Lanyer brings that contrast to a head to challenge using the Fall as justification for women's subordination.",
     },
   ],
   commentary: '',

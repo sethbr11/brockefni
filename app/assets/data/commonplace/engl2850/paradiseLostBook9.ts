@@ -7,7 +7,7 @@ export default {
   period: 'restoration',
   composed: '1667',
   language: 'Early Modern English',
-  assigned: 'Nov 12',
+  assigned: 'Nov 10 – Nov 12',
   tags: ['divine-authority'],
   passages: [
     {
@@ -42,11 +42,11 @@ export default {
         'all the faded roses shed',
       ],
       comment:
-        "If Book 9 is the climax, then this passage, to me, is the climax of the climax. Sure you could choose when Eve actually partakes of the fruit, or even when Adam does, but to imagine the initial horror on Adam's face accompanied by Eve's shameful fluster is really when things start to feel real.",
+        "If Book 9 is the climax, then this passage, to me, is the climax of the climax. Sure, you could choose when Eve actually partakes of the fruit, or even when Adam does, but to imagine the initial horror on Adam's face accompanied by Eve's shameful fluster is really when things start to feel real.",
     },
   ],
   summary:
-    "Book 9 of Milton's Paradise Lost brings the epic to its tragic climax: the Fall of Humanity. Returning to Eden in the form of a serpent, Satan flatters Eve and persuades her to eat the forbidden fruit of the Tree of Knowledge, promising wisdom and godhood. When Eve returns to Adam with the fruit and tells him what she has done, Adam stands horrified as the garland of roses he wove for her drops from his hand. Just a few moments later, he chooses to disobey God and share in her fate.",
+    "Book 9 of Milton's *Paradise Lost* brings the epic to its tragic climax: the Fall of Humanity. Returning to Eden in the form of a serpent, Satan flatters Eve and persuades her to eat the forbidden fruit of the Tree of Knowledge, promising wisdom and godhood. When Eve returns to Adam with the fruit and tells him what she has done, Adam stands horrified as the garland of roses he wove for her drops from his hand. Just a few moments later, he chooses to disobey God and share in her fate.",
   commentary: '',
   notes:
     "First published in 1667 in ten books (and reissued in twelve books in 1674). Written in unrhymed iambic pentameter (*blank verse*), Book 9 shifts Milton's tone from heroic battle and cosmic counsel to intimate domestic tragedy.",

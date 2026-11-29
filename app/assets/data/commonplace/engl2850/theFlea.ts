@@ -7,7 +7,7 @@ export default {
   period: 'early-modern',
   composed: 'c. 1590s',
   language: 'Early Modern English',
-  assigned: 'Oct 27',
+  assigned: 'Oct 29',
   tags: ['courtly-love'],
   // TODO: your passages, summary, commentary
   passages: [],

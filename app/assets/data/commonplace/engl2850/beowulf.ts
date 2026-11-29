@@ -60,7 +60,7 @@ export default {
         'Wielder of glory',
       ],
       comment:
-        "While many historic poems are Christian-themed, Beowulf is just early enough of an epic that it seems to be more rooted in the pagan traditions. I chose this passage, one of the more overtly Christian passages, to highlight the narrator's tendency to seemingly insert their own lines to an established work to make it read and align more Christian.",
+        "While many historic poems are Christian-themed, *Beowulf* is just early enough of an epic that it seems to be more rooted in the pagan traditions. I chose this passage, one of the more overtly Christian passages, to highlight the narrator's tendency to seemingly insert their own lines into an established work to make it read and align more Christian.",
     },
     {
       text:
@@ -80,7 +80,7 @@ export default {
       highlights: ['snotere ceorlas', 'higerofne'],
       translationHighlights: ['Wise men', 'bold spirit'],
       comment:
-        'I chose this passage because of the bit of wisdom it alluded to—wise men do not try to dissuade someone from their duty, even when that person is dear to them and has to take a different, and even dangerous, path.',
+        'I chose this passage because of the bit of wisdom it alludes to—wise men do not try to dissuade someone from their duty, even when that person is dear to them and has to take a different, and even dangerous, path.',
     },
   ],
   devices: ['Alliterative verse', 'Caesura'],
@@ -90,7 +90,7 @@ export default {
     kind: 'free',
   },
   summary:
-    "The Old English epic Beowulf follows a Geatish hero who sails to Denmark to deliver King Hrothgar's great hall Heorot from the monster Grendel and Grendel's mother, before later dying in old age defending his own kingdom from a dragon. Preserved in a Christian manuscript world yet set in pagan Scandinavia, the poem repeatedly balances Germanic heroic codes of loyalty, kingship, and omens against the narrator's Christian commentary on God's sovereignty.",
+    "The Old English epic *Beowulf* follows a Geatish hero who sails to Denmark to deliver King Hrothgar's great hall Heorot from the monster Grendel and Grendel's mother, before later dying in old age defending his own kingdom from a dragon. Preserved in a Christian manuscript world yet set in pagan Scandinavia, the poem repeatedly balances Germanic heroic codes of loyalty, kingship, and omens against the narrator's Christian commentary on God's sovereignty.",
   notes:
     'Preserved in a single surviving manuscript, the Nowell Codex (British Library, Cotton MS Vitellius A.xv, c. 1000), charred along its edges in the 1731 Cotton Library fire. Composed in Old English alliterative four-stress verse with medial caesuras, kennings, and poetic variation.',
   scene: 'beowulf',

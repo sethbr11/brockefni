@@ -39,11 +39,11 @@ export default {
       ],
       translationHighlights: ['God', 'salvation', 'Joy spreads'],
       comment:
-        'In contrast to Beowulf, Sir Gawain is more intentional with its use of Christian Deity in the story as a whole, as the setting for the opening scene is a Christmas celebration. However, I chose this passage because it still draws upon the pagan traditions, using "Dryghtyn" as a term for God, which is also seen in *Cædmon\'s Hymn*, *The Dream of the Rood*, and *Beowulf*.',
+        'In contrast to *Beowulf*, *Sir Gawain* is more intentional with its use of the Christian Deity in the story as a whole, as the setting for the opening scene is a Christmas celebration. However, I chose this passage because it still draws upon the pagan traditions, using "Dryghtyn" as a term for God, which is also seen in *Cædmon\'s Hymn*, *The Dream of the Rood*, and *Beowulf*.',
     },
   ],
   summary:
-    "In the Middle English chivalric romance Sir Gawain and the Green Knight, King Arthur's nephew Sir Gawain accepts a mysterious Green Knight's Christmas \"beheading game\" and sets out a year later to keep his pledge. Taking shelter at Lord Bertilak's castle Hautdesert during Christmas week, Gawain is tested in faith, courtesy, and honesty before facing the Green Chapel. These lines open Christmas morning at the castle, pausing the courtly festivities to recall Christ's birth and sacrifice for human salvation.",
+    "In the Middle English chivalric romance *Sir Gawain and the Green Knight*, King Arthur's nephew Sir Gawain accepts a mysterious Green Knight's Christmas \"beheading game\" and sets out a year later to keep his pledge. Taking shelter at Lord Bertilak's castle Hautdesert during Christmas week, Gawain is tested in faith, courtesy, and honesty before facing the Green Chapel. These lines open Christmas morning at the castle, pausing the courtly festivities to recall Christ's birth and sacrifice for human salvation.",
   commentary: '',
   notes:
     'Preserved solely in the British Library, Cotton MS Nero A.x (c. 1390), the Pearl Manuscript, written in a Northwest Midlands dialect of Middle English. The poem pairs unrhymed alliterative long lines with a closing five-line rhyming "bob and wheel" (*ababa*) at the end of each stanza.',

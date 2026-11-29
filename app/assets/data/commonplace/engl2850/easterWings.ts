@@ -59,7 +59,7 @@ export default {
         'Affliction shall advance the flight in me.',
       ],
       comment:
-        'This stanza has the focus on personal sin, shrinking here in personal sin (or weaknesses) and punishment in the first five lines before growing towards redemption and newfound purpose in the last five.',
+        'This stanza focuses on personal sin, shrinking in personal sin (or weaknesses) and punishment in the first five lines before growing towards redemption and newfound purpose in the last five.',
     },
   ],
   summary:
