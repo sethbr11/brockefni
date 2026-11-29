@@ -9,7 +9,7 @@ export default {
   language: 'Early Modern English',
   assigned: 'Oct 8 – Oct 13',
   tags: ['divine-authority', 'creation-and-art'],
-  // TODO: your passages, summary, commentary
+  devices: ['Rhyme scheme'],
   passages: [
     {
       text:
@@ -19,19 +19,31 @@ export default {
         'The antique rolles, which there lye hidden still,\n',
       after: 'Of Faerie knights and fairest Tanaquill,',
       citation: 'Proem, lines 10–13',
+      startLine: 10,
       link: {
         url: 'https://rpo.library.utoronto.ca/content/faerie-queene-book-i-canto-i',
-        label: 'Representative Poetry Online · Book I',
+        label: 'Representative Poetry Online · Book I Canto I',
         kind: 'free',
       },
-      startLine: 10,
-      highlights: [
-        { text: 'O holy Virgin', note: '' },
-        { text: 'chiefe of nine', note: '' },
-      ],
-      note: '',
       tags: ['divine-authority', 'creation-and-art'],
-      devices: ['Invocation'],
+      devices: ['Invocation', 'Apostrophe', 'Allusion', 'Syncretism'],
+      highlights: [
+        {
+          text: 'O holy Virgin',
+          note: 'Clio, the Muse of history. Addressed with Christian-sounding reverence as a sacred authority with allusions to Mary the mother of Jesus.',
+        },
+        {
+          text: 'chiefe of nine',
+          note: 'The nine Muses of Greek mythology, daughters of Zeus and Mnemosyne (Memory).',
+        },
+        {
+          text: 'everlasting scryne',
+          note: 'Chest or shrine where Clio preserves the ancient scrolls of history.',
+        },
+      ],
+      note: 'Only Cantos I-IV, IX, and XI (with the Proem) were assigned readings in ENGL 2850',
+      comment:
+        'This invocation is another form of syncretism, though this time blending in classical Greek epic convention with Christian devotion rather than Germanic paganism. Spenser calls on Clio ("chiefe of nine") like Homer or Virgil would, yet addresses her as "O holy Virgin" and humbles himself as her "weaker Novice to performe thy will," framing his poetic authority as submission to a higher, sacred power.',
     },
     {
       text:
@@ -40,17 +52,29 @@ export default {
         'For whose sweete sake that glorious badge he wore,\n' +
         "And dead as living ever him ador'd",
       citation: 'Canto I, lines 10–13',
+      startLine: 10,
       link: {
         url: 'https://rpo.library.utoronto.ca/content/faerie-queene-book-i-canto-i',
-        label: 'Representative Poetry Online · Book I',
+        label: 'Representative Poetry Online · Book I Canto I',
         kind: 'free',
       },
-      startLine: 10,
-      note: '',
       tags: ['divine-authority'],
+      devices: ['Allegory', 'Allusion', 'Diction'],
+      highlights: [
+        'bloudie Crosse',
+        'dying Lord',
+        'glorious badge',
+        'dead as living',
+      ],
+      note: 'Only Cantos I-IV, IX, and XI (with the Proem) were assigned readings in ENGL 2850',
+      comment:
+        'Here, Spenser fuses Christian devotion with national and political allegiance. The "bloudie Crosse" on Redcrosse\'s breast is both the cross of Christ and the cross of St. George, England\'s patron saint. This turns English knighthood under Queen Elizabeth I into a sacred calling. Even so, it grounds that political service in divine authority: his "glorious badge" belongs to his "dying Lord," whom he worships "dead as living."',
     },
   ],
-  summary: '',
+  summary:
+    "Edmund Spenser's Renaissance epic allegory The Faerie Queene opens Book I—the Legend of Holiness—by invoking the Muse of history and introducing the Redcrosse Knight riding across the plain in battered armor marked with a red cross. Guided by Una (Truth), Redcrosse must confront error, deception, and a dragon while learning that his strength depends on divine grace rather than his own pride. Together, these opening passages frame both the poet's calling and the knight's quest under higher authority.",
   commentary: '',
+  notes:
+    'First published in 1590 (Books I-III) and expanded in 1596 (Books I-VI), Spenser invented the nine-line "Spenserian stanza" for the poem—eight lines of iambic pentameter followed by a twelve-syllable alexandrine, rhyming ababbcbcc. Written in deliberately archaic, Chaucerian-flavored diction as a political commentary to support the crown (Queen Elizabeth I).',
   scene: 'faerie-queene',
 } satisfies Entry
