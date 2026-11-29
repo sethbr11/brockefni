@@ -1,15 +1,17 @@
 <!-- Cow facing right. Anchor = ground under body. ~190 tall, ~300 long. Parts: head, tail. -->
 <template>
   <KitPlace v-bind="place(props)">
-    <path
-      data-part="tail"
-      data-pivot
-      d="M -130 -120 C -160 -100 -165 -50 -150 -10"
-      fill="none"
-      :stroke="c(color)"
-      stroke-width="10"
-      stroke-linecap="round"
-    />
+    <g transform="translate(-130 -120)">
+      <path
+        data-part="tail"
+        data-pivot
+        d="M 0 0 C -30 20 -35 70 -20 110"
+        fill="none"
+        :stroke="c(color)"
+        stroke-width="10"
+        stroke-linecap="round"
+      />
+    </g>
     <path
       d="M -110 -50 L -110 0 L -84 0 L -84 -50 Z M -50 -50 L -50 0 L -24 0 L -24 -50 Z M 40 -50 L 40 0 L 66 0 L 66 -50 Z M 96 -50 L 96 0 L 122 0 L 122 -50 Z"
       :fill="c(color)"

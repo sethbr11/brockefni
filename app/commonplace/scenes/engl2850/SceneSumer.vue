@@ -17,42 +17,44 @@
       stroke-linecap="round"
     />
     <g data-part="cuckoo" data-pivot transform="translate(1250 420)">
-      <!-- tail: its root sits inside the body (drawn first, so the body covers the join) and it pivots there -->
-      <g data-part="cuckoo-tail" data-pivot transform="translate(-30 4)">
-        <path
-          d="M 6 -14 C -34 -16 -76 -2 -112 24 C -116 32 -108 38 -98 36 C -62 32 -22 28 10 16 Z"
-          :fill="c('stone')"
+      <g transform="scale(-1 1)">
+        <!-- tail: its root sits inside the body (drawn first, so the body covers the join) and it pivots there -->
+        <g data-part="cuckoo-tail" data-pivot transform="translate(-30 4)">
+          <path
+            d="M 6 -14 C -34 -16 -76 -2 -112 24 C -116 32 -108 38 -98 36 C -62 32 -22 28 10 16 Z"
+            :fill="c('stone')"
+          />
+          <path
+            d="M 8 -4 C -30 -2 -66 12 -100 36 C -62 34 -22 30 10 16 Z"
+            :fill="c('stone-2')"
+          />
+          <path
+            d="M -60 6 L -52 26 M -82 18 L -72 32 M -100 28 L -92 36"
+            fill="none"
+            :stroke="c('ink')"
+            stroke-width="5"
+            stroke-linecap="round"
+            opacity="0.35"
+          />
+        </g>
+        <ellipse cx="0" cy="0" rx="46" ry="30" :fill="c('stone-2')" />
+        <ellipse
+          cx="-6"
+          cy="8"
+          rx="30"
+          ry="16"
+          :fill="c('stone-3')"
+          opacity="0.5"
         />
-        <path
-          d="M 8 -4 C -30 -2 -66 12 -100 36 C -62 34 -22 30 10 16 Z"
-          :fill="c('stone-2')"
-        />
-        <path
-          d="M -60 6 L -52 26 M -82 18 L -72 32 M -100 28 L -92 36"
-          fill="none"
-          :stroke="c('ink')"
-          stroke-width="5"
-          stroke-linecap="round"
-          opacity="0.35"
-        />
-      </g>
-      <ellipse cx="0" cy="0" rx="46" ry="30" :fill="c('stone-2')" />
-      <ellipse
-        cx="-6"
-        cy="8"
-        rx="30"
-        ry="16"
-        :fill="c('stone-3')"
-        opacity="0.5"
-      />
-      <g data-part="cuckoo-head" data-pivot transform="translate(34 -22)">
-        <circle r="22" :fill="c('stone-2')" />
-        <path
-          d="M -18 -8 L -48 0 L -18 8 Z"
-          :fill="c('gold')"
-          transform="scale(-1 1)"
-        />
-        <circle cx="6" cy="-4" r="4" :fill="c('ink')" />
+        <g data-part="cuckoo-head" data-pivot transform="translate(34 -22)">
+          <circle r="22" :fill="c('stone-2')" />
+          <path
+            d="M -18 -8 L -48 0 L -18 8 Z"
+            :fill="c('gold')"
+            transform="scale(-1 1)"
+          />
+          <circle cx="6" cy="-4" r="4" :fill="c('ink')" />
+        </g>
       </g>
     </g>
     <Note
