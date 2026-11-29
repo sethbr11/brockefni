@@ -9,7 +9,7 @@ export default {
   language: 'English',
   scene: 'song-of-solomon',
   assigned: 'Nov 17 – Dec 1',
-  tags: ['divine-authority'],
+  tags: [],
   // TODO: your passages, summary, commentary
   passages: [],
   summary: '',
