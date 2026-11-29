@@ -71,11 +71,11 @@
           :stroke="c('gold-2')"
           stroke-width="4"
         />
+        <Apple :y="64" :scale="0.7" color="red" />
         <path
           d="M -70 80 L 70 80 Q 60 110 0 110 Q -60 110 -70 80 Z"
           :fill="c('gold')"
         />
-        <Apple :y="76" :scale="0.7" color="red" />
       </KitPlace>
       <KitPlace part="pan-r" :x="1440" :y="410">
         <path
