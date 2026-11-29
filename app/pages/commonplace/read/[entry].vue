@@ -26,16 +26,16 @@
               :active-collection-id="activeCollectionId"
             />
 
-            <section v-if="entry.summary" class="cp-page__section">
+            <section v-if="shownSummary" class="cp-page__section">
               <h2 class="cp-label cp-page__label">Summary</h2>
-              <RichText :text="entry.summary" />
+              <RichText :text="shownSummary" />
             </section>
-            <section v-if="entry.commentary" class="cp-page__section">
+            <section v-if="shownCommentary" class="cp-page__section">
               <h2 class="cp-label cp-page__label">Commentary</h2>
-              <RichText :text="entry.commentary" />
+              <RichText :text="shownCommentary" />
             </section>
             <p
-              v-if="!entry.summary && !entry.commentary"
+              v-if="!shownSummary && !shownCommentary"
               class="cp-page__tocome"
             >
               Summary and commentary to come.
@@ -211,6 +211,16 @@ const shownTags = computed(() => {
 /** the passage on show's own edition, else the work's */
 const shownLink = computed(
   () => shownPassages.value[passageIndex.value]?.link ?? entry.value.link
+)
+
+/** the passage on show's own summary/commentary, falling back to the work's */
+const shownSummary = computed(
+  () => shownPassages.value[passageIndex.value]?.summary || entry.value.summary
+)
+const shownCommentary = computed(
+  () =>
+    shownPassages.value[passageIndex.value]?.commentary ||
+    entry.value.commentary
 )
 
 /** devices for the whole work plus those of the passage on show */

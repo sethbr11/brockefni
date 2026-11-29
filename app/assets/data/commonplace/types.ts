@@ -57,6 +57,8 @@ export interface Passage {
   translation?: string // optional modern translation; enables a toggle in the UI
   note?: string // optional short gloss for this passage
   comment?: string // optional personal comment on this passage, shown beneath it
+  summary?: string // optional summary specific to this passage; falls back to Entry.summary
+  commentary?: string // optional commentary specific to this passage; falls back to Entry.commentary
   tags?: string[] // optional theme ids specific to this passage
   collections?: string[] // optional collection ids this passage belongs to; omit → all collections
   link?: TextLink // optional edition of this passage; the reader falls back to the work's link
@@ -80,8 +82,8 @@ export interface Entry {
   assigned?: string | Record<string, string> // class reading date, or per-collection dates keyed by collection id
   tags: string[] // theme ids
   passages: Passage[] // empty = not yet filled in
-  summary: string
-  commentary: string
+  summary?: string
+  commentary?: string
   devices?: string[] // formal/poetic devices across the whole work; prefer Passage.devices
   notes?: string // manuscript & form notes
   scene?: string // intro animation scene id; omit → fallback scene
