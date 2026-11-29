@@ -20,6 +20,12 @@ export const themes: Theme[] = [
       'Kings, lords and courts: earthly sovereignty, loyalty and judgment, and the hierarchy of worldly power.',
   },
   {
+    id: 'feminism',
+    label: 'Feminism',
+    description:
+      'Women’s voices, agency, and challenges to patriarchal authority across literature and criticism.',
+  },
+  {
     id: 'courtly-love',
     label: 'Courtly Love & Desire',
     description:
