@@ -49,7 +49,7 @@ export default {
         "A mind not to be chang'd by Place or Time.\n" +
         'The mind is its own place, and in it self\n' +
         "Can make a Heav'n of Hell, a Hell of Heav'n.",
-      citation: 'lines 249–55',
+      citation: 'lines 249–255',
       startLine: 249,
       tags: ['divine-authority'],
       devices: ['Ring Composition', 'Paradox', 'Alliteration'],

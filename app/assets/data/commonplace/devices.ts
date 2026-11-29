@@ -141,7 +141,7 @@ export const devices: Device[] = [
       text: 'His voys was murier than the myrie orgon\nOn messe-dayes that in the chirche gon.',
       work: "The Nun's Priest's Tale",
       entryId: 'nuns-priests-tale',
-      citation: 'VII.2851–52',
+      citation: 'Fragment VII, lines 2851–2852',
       translation:
         'His voice was merrier than the merry organ\nthat plays in church on mass-days.',
     },
@@ -270,7 +270,7 @@ export const devices: Device[] = [
       text: "Of Man's first disobedience, and the fruit\nOf that forbidden tree whose mortal taste",
       work: 'Paradise Lost, Book 1',
       entryId: 'paradise-lost-book-1',
-      citation: 'I.1–2',
+      citation: 'lines 1–2',
     },
   },
   {
@@ -282,7 +282,7 @@ export const devices: Device[] = [
       text: "Him the Almighty Power\nHurld headlong flaming from th' Ethereal Skie",
       work: 'Paradise Lost, Book 1',
       entryId: 'paradise-lost-book-1',
-      citation: 'I.44–45',
+      citation: 'lines 44–45',
     },
   },
   {
@@ -294,7 +294,7 @@ export const devices: Device[] = [
       text: 'Was this the face that launched a thousand ships,\nAnd burnt the topless towers of Ilium?',
       work: 'Doctor Faustus',
       entryId: 'doctor-faustus',
-      citation: 'scene 13',
+      citation: 'Scene 13',
     },
   },
   {
@@ -319,7 +319,7 @@ export const devices: Device[] = [
       text: 'Hail horrours, hail\nInfernal world, and thou profoundest Hell\nReceive thy new Possessor',
       work: 'Paradise Lost, Book 1',
       entryId: 'paradise-lost-book-1',
-      citation: 'I.250–52',
+      citation: 'lines 250–252',
     },
   },
   {
@@ -345,7 +345,7 @@ export const devices: Device[] = [
       text: "Sing Heav'nly Muse, that on the secret top\nOf Oreb, or of Sinai, didst inspire",
       work: 'Paradise Lost, Book 1',
       entryId: 'paradise-lost-book-1',
-      citation: 'I.6–7',
+      citation: 'lines 6–7',
     },
   },
   {
@@ -358,7 +358,7 @@ export const devices: Device[] = [
       text: 'A Gentle Knight was pricking on the plaine,\nYcladd in mightie armes and siluer shielde,\nWherein old dints of deepe wounds did remaine,\nThe cruell markes of many’ a bloudy fielde;',
       work: 'The Faerie Queene',
       entryId: 'faerie-queene',
-      citation: 'I.i.1, lines 1–4 (abab)',
+      citation: 'Book I, Canto I, Stanza 1, lines 1–4 (abab)',
     },
   },
   {
@@ -371,7 +371,7 @@ export const devices: Device[] = [
       text: 'Thick as Autumnal Leaves that strow the Brooks\nIn Vallombrosa',
       work: 'Paradise Lost, Book 1',
       entryId: 'paradise-lost-book-1',
-      citation: 'I.302–3',
+      citation: 'lines 302–303',
     },
   },
   {

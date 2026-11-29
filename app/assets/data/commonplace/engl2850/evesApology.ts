@@ -20,7 +20,7 @@ export default {
         'What will so foul a fault amonst you all?\n' +
         "    Her weakness did the serpent's words obey,\n" +
         "    But you in malice God's dear Son betray",
-      citation: 'lines 809–16',
+      citation: 'lines 809–816',
       startLine: 809,
       note: 'Line numbers are in relation to Salve Deus Rex Judaeorum, so "1" does not represent the beginning of Eve\'s apology.',
       highlights: [
