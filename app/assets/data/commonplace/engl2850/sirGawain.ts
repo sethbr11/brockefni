@@ -20,7 +20,7 @@ export default {
         'On the next day, when everyone remembers the time\n' +
         'When God who died for our salvation was born,\n' +
         'Joy spreads through every dwelling on earth for his sake.',
-      citation: 'lines 995–97',
+      citation: 'Fitt II, lines 995–97',
       startLine: 995,
       tags: ['divine-authority'],
       devices: [
