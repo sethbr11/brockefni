@@ -71,6 +71,8 @@ export default {
         'Heroic-Christian syncretism',
         'Architectural kenning (heofon to hrofe)',
       ],
+      comment:
+        'I chose to transcribe the whole poem here since it is pretty short, but also because this poem works well as one whole unit. The nine epithets work together in the stanza, building off of each other and forming an image of just how grand the Biblical God is. This is also an early example of the blending of Christianity and pagan cultures, which is a theme throughout the earlier works discussed in ENGL 2850.',
     },
   ],
   summary:
