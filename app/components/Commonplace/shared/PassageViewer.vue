@@ -9,7 +9,19 @@
         aria-label="Previous passage"
         @click="go(index - 1)"
       >
-        <span aria-hidden="true">‹</span>
+        <svg
+          viewBox="0 0 24 24"
+          width="14"
+          height="14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
       </button>
       <span class="cp-pv__count" aria-live="polite"
         >Passage {{ index + 1 }} / {{ passages.length }}</span
@@ -38,7 +50,19 @@
         aria-label="Next passage"
         @click="go(index + 1)"
       >
-        <span aria-hidden="true">›</span>
+        <svg
+          viewBox="0 0 24 24"
+          width="14"
+          height="14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 18l6-6-6-6" />
+        </svg>
       </button>
     </div>
 
@@ -315,14 +339,13 @@ defineExpose({
 .cp-pv__arrow {
   width: 28px;
   height: 28px;
+  padding: 0;
   display: inline-grid;
   place-items: center;
   border: 1px solid var(--cp-rule-strong);
   border-radius: 50%;
   background: transparent;
   color: var(--cp-text);
-  font-size: 1.1rem;
-  line-height: 1;
   cursor: pointer;
 }
 @media (hover: hover) {
