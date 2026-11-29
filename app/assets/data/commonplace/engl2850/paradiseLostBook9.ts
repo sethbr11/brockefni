@@ -9,7 +9,6 @@ export default {
   language: 'Early Modern English',
   assigned: 'Nov 12',
   tags: ['divine-authority'],
-  // TODO: your passages, summary, commentary
   passages: [
     {
       text:
@@ -23,18 +22,33 @@ export default {
         "Down dropp'd, and all the faded roses shed.\n" +
         'Speechless he stood and pale',
       after: ', till thus at length',
-      citation: '',
+      citation: 'lines 886–894',
+      startLine: 886,
       link: {
         url: 'https://rpo.library.utoronto.ca/content/paradise-lost-book-ix',
         label: 'Representative Poetry Online · Book IX',
         kind: 'free',
       },
-      startLine: 886,
-      note: '',
       tags: ['divine-authority'],
+      devices: ['Blank verse', 'Enjambment', 'Imagery', 'Diction', 'Allusion'],
+      highlights: [
+        "count'nance blithe",
+        {
+          text: 'distemper flushing',
+          note: 'A physical sign of inward disorder—Eve\'s "blithe" (happy, carefree) face is betrayed by the feverish flush of sin.',
+        },
+        'fatal trespass',
+        'Astonied stood and blank',
+        'all the faded roses shed',
+      ],
+      comment:
+        "If Book 9 is the climax, then this passage, to me, is the climax of the climax. Sure you could choose when Eve actually partakes of the fruit, or even when Adam does, but to imagine the initial horror on Adam's face accompanied by Eve's shameful fluster is really when things start to feel real.",
     },
   ],
-  summary: '',
+  summary:
+    "Book 9 of Milton's Paradise Lost brings the epic to its tragic climax: the Fall of Humanity. Returning to Eden in the form of a serpent, Satan flatters Eve and persuades her to eat the forbidden fruit of the Tree of Knowledge, promising wisdom and godhood. When Eve returns to Adam with the fruit and tells him what she has done, Adam stands horrified as the garland of roses he wove for her drops from his hand. Just a few moments later, he chooses to disobey God and share in her fate.",
   commentary: '',
+  notes:
+    "First published in 1667 in ten books (and reissued in twelve books in 1674). Written in unrhymed iambic pentameter (*blank verse*), Book 9 shifts Milton's tone from heroic battle and cosmic counsel to intimate domestic tragedy.",
   scene: 'paradise-lost-book-9',
 } satisfies Entry
