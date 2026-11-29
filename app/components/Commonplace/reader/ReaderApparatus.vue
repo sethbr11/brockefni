@@ -91,7 +91,7 @@
 
     <div v-if="entry.notes" class="cp-app__group">
       <h2 class="cp-label">Notes</h2>
-      <p class="cp-app__notes">{{ entry.notes }}</p>
+      <RichText class="cp-app__notes" :text="entry.notes" />
     </div>
   </aside>
 </template>
@@ -102,6 +102,7 @@ import type { Entry, TextLink } from '@/assets/data/commonplace'
 import { findDevice } from '@/assets/data/commonplace/devices'
 import DeviceModal from './DeviceModal.vue'
 import ContentWarningModal from './ContentWarningModal.vue'
+import RichText from '../shared/RichText.vue'
 import './reader-shared.css'
 
 type DeviceMatch = NonNullable<ReturnType<typeof findDevice>>
@@ -291,10 +292,10 @@ watch(
 }
 .cp-app__notes {
   margin: 0;
+  font-family: var(--cp-sans);
   font-size: 0.85rem;
   line-height: 1.55;
   color: var(--cp-text-muted);
-  white-space: pre-line;
 }
 
 .cp-chips {

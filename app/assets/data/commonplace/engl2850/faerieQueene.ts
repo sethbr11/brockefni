@@ -75,6 +75,6 @@ export default {
     "Edmund Spenser's Renaissance epic allegory The Faerie Queene opens Book I—the Legend of Holiness—by invoking the Muse of history and introducing the Redcrosse Knight riding across the plain in battered armor marked with a red cross. Guided by Una (Truth), Redcrosse must confront error, deception, and a dragon while learning that his strength depends on divine grace rather than his own pride. Together, these opening passages frame both the poet's calling and the knight's quest under higher authority.",
   commentary: '',
   notes:
-    'First published in 1590 (Books I-III) and expanded in 1596 (Books I-VI), Spenser invented the nine-line "Spenserian stanza" for the poem—eight lines of iambic pentameter followed by a twelve-syllable alexandrine, rhyming ababbcbcc. Written in deliberately archaic, Chaucerian-flavored diction as a political commentary to support the crown (Queen Elizabeth I).',
+    'First published in 1590 (Books I-III) and expanded in 1596 (Books I-VI), Spenser invented the nine-line "Spenserian stanza" for the poem—eight lines of iambic pentameter followed by a twelve-syllable alexandrine, rhyming *ababbcbcc*. Written in deliberately archaic, Chaucerian-flavored diction as a political commentary to support the crown (Queen Elizabeth I).',
   scene: 'faerie-queene',
 } satisfies Entry

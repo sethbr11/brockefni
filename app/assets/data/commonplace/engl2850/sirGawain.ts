@@ -46,7 +46,7 @@ export default {
     "In the Middle English chivalric romance Sir Gawain and the Green Knight, King Arthur's nephew Sir Gawain accepts a mysterious Green Knight's Christmas \"beheading game\" and sets out a year later to keep his pledge. Taking shelter at Lord Bertilak's castle Hautdesert during Christmas week, Gawain is tested in faith, courtesy, and honesty before facing the Green Chapel. These lines open Christmas morning at the castle, pausing the courtly festivities to recall Christ's birth and sacrifice for human salvation.",
   commentary: '',
   notes:
-    'Preserved solely in the British Library, Cotton MS Nero A.x (c. 1390), the Pearl Manuscript, written in a Northwest Midlands dialect of Middle English. The poem pairs unrhymed alliterative long lines with a closing five-line rhyming "bob and wheel" (ababa) at the end of each stanza.',
+    'Preserved solely in the British Library, Cotton MS Nero A.x (c. 1390), the Pearl Manuscript, written in a Northwest Midlands dialect of Middle English. The poem pairs unrhymed alliterative long lines with a closing five-line rhyming "bob and wheel" (*ababa*) at the end of each stanza.',
   link: {
     url: 'https://www.gutenberg.org/ebooks/14568',
     label: 'Project Gutenberg · Middle English, ed. Morris',

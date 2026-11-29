@@ -52,7 +52,7 @@ export default {
   ],
   commentary: '',
   notes:
-    'First printed in London in 1611 inside Salve Deus Rex Judaeorum, one of the earliest published volumes of original English poetry by a woman. Written in iambic pentameter ottava rima stanzas (abababcc), using the closing couplet to drive home each turn in the argument.',
+    'First printed in London in 1611 inside *Salve Deus Rex Judaeorum*, one of the earliest published volumes of original English poetry by a woman. Written in iambic pentameter *ottava rima* stanzas (*abababcc*), using the closing couplet to drive home each turn in the argument.',
   link: {
     url: 'http://faculty.fairfield.edu/repstein/apology.pdf',
     label: 'Fairfield University · PDF',

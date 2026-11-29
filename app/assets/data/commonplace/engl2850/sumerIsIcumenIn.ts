@@ -105,7 +105,7 @@ export default {
     "Preserved in a thirteenth-century Reading Abbey manuscript, *Sumer is icumen in* is the oldest surviving English six-part musical round (rota). Its Middle English lyrics celebrate the arrival of summer with growing seeds, blooming meadows, lowing cattle, and the cuckoo's call, accompanied by a repeating two-part refrain (pes). Written directly beneath the same musical notation in red ink is a second Latin text, *Perspice Christicola*, which recasts the spring song's natural imagery into a Christian meditation on Christ's Passion and redemption.",
   commentary: '',
   notes:
-    'Preserved in the British Library, Harley MS 978, fol. 11v (c. 1260), a miscellany compiled at Reading Abbey. The Middle English text is written in black ink with the Latin contrafactum (Perspice Christicola) entered beneath it in red ink, sharing the same four-voice canon and two-voice repeating pes.',
+    'Preserved in the British Library, Harley MS 978, fol. 11v (c. 1260), a miscellany compiled at Reading Abbey. The Middle English text is written in black ink with the Latin contrafactum (*Perspice Christicola*) entered beneath it in red ink, sharing the same four-voice canon and two-voice repeating *pes*.',
   link: {
     url: 'https://en.wikisource.org/wiki/Sumer_is_icumen_in',
     label: 'Wikisource',

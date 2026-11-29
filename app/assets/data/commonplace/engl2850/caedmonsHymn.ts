@@ -95,6 +95,6 @@ export default {
     'COMMONPLACE REFLECTION & TEXTUAL PRODUCTION\n' +
     'Cædmon’s story also inaugurates our reflection on the commonplace book as a medium. Bede’s Latin narrative frames an illiterate cowherd whose oral song was originally preserved in manuscript margins and vernacular glosses. Transcribing and annotating it here in a digital miscellany mirrors that historical act of textual preservation, initiating our ongoing study of how English writers from Bede to Milton and Cavendish conceptualize divine inspiration, poetic making, and vernacular authority.',
   notes:
-    'Preserved in the margins and Old English translation of Bede’s Historia ecclesiastica gentis Anglorum (completed 731). Composed orally in Northumbrian dialect during the abbacy of Hild at Whitby (657–680); preserved here in the standard West Saxon dialect.',
+    'Preserved in the margins and Old English translation of Bede’s *Historia ecclesiastica gentis Anglorum* (completed 731). Composed orally in Northumbrian dialect during the abbacy of Hild at Whitby (657–680); preserved here in the standard West Saxon dialect.',
   scene: 'caedmons-hymn',
 } satisfies Entry

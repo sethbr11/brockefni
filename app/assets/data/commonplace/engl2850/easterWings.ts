@@ -66,7 +66,7 @@ export default {
     'George Herbert\'s "Easter Wings" is a two-stanza pattern poem celebrating Christ\'s Resurrection by mirroring humanity\'s fall and redemption in its shape on the page. Each stanza narrows syllable by syllable down to its center ("Most poore" / "Most thinne") as the speaker traces both mankind\'s Fall and his own sorrowful, sin-punished life, then widens back out as he asks to rise "With thee" in Christ\'s victory. In the closing lines, Herbert turns the paradox of the Fortunate Fall into flight, hoping that "the fall" and "Affliction" themselves will "further" and "advance" his spiritual ascent.',
   commentary: '',
   notes:
-    'First published posthumously in The Temple: Sacred Poems and Private Ejaculations (1633). In the 1633 edition, the two stanzas were printed sideways across two facing pages so the open book forms a pair of spread wings. The text is rotated against the flow of reading so it is unclear which stanza is meant to come first. Each ten-line stanza shrinks from ten syllables down to two and expands back to ten, rhyming ababacdcdc.',
+    'First published posthumously in *The Temple: Sacred Poems and Private Ejaculations* (1633). In the 1633 edition, the two stanzas were printed sideways across two facing pages so the open book forms a pair of spread wings. The text is rotated against the flow of reading so it is unclear which stanza is meant to come first. Each ten-line stanza shrinks from ten syllables down to two and expands back to ten, rhyming *ababacdcdc*.',
   link: {
     url: 'https://rpo.library.utoronto.ca/content/easter-wings-2',
     label: 'Representative Poetry Online',

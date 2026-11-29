@@ -72,7 +72,7 @@ export default {
     },
   ],
   notes:
-    'Circulated in manuscript among Donne’s acquaintances during his lifetime and first printed posthumously in Poems, by J. D. (1633; expanded in 1635). Written in iambic pentameter, the Holy Sonnets blend Italian (Petrarchan) octave rhyme with an English closing couplet (abba abba cddc ee).',
+    'Circulated in manuscript among Donne’s acquaintances during his lifetime and first printed posthumously in *Poems, by J. D.* (1633; expanded in 1635). Written in iambic pentameter, the *Holy Sonnets* blend Italian (Petrarchan) octave rhyme with an English closing couplet (*abba abba cddc ee*).',
   link: {
     url: 'https://rpo.library.utoronto.ca/poets/donne-john',
     label: 'Representative Poetry Online',
