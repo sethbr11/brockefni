@@ -17,7 +17,7 @@ export default {
         'If one of many worlds could lay a stain\n' +
         'Upon our sex, and work so great a fall\n' +
         "To wretched man by Satan's subtle train,\n" +
-        'What will so foul a fault amonst you all?\n' +
+        'What will so foul a fault amongst you all?\n' +
         "    Her weakness did the serpent's words obey,\n" +
         "    But you in malice God's dear Son betray",
       citation: 'lines 809–816',
