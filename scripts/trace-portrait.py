@@ -5,17 +5,21 @@ Trace a portrait photo into stacked watercolor layers for a Commonplace intro sc
 Usage (needs numpy + opencv-python-headless, e.g. in a throwaway venv):
     python scripts/trace-portrait.py <photo> [--preview out.png]
 
+Only use public-domain photos. The current one is Ray Fisher's 1959 portrait of Robert Frost
+(The Miami Herald; public domain in the US, published without a copyright notice):
+    https://commons.wikimedia.org/wiki/File:Robert_Frost_by_Ray_Fisher.jpg
+
 The photo is not committed; only the generated path data is:
     app/commonplace/scenes/kit/portraits/frost.ts
 
-How it works: the photo is downscaled, the subject is cut out (backdrop by colour distance for
-the head, a hand-drawn polygon for the coat, which is as dark as the backdrop), and then split
-into tonal bands. Warm pixels feed the skin washes, neutral pixels (hair, scarf) feed cool grey
-washes, and the darkest local detail becomes an ink layer. Each band is warped by a smooth noise
-field before tracing so the outlines come out ragged like a real wash. The brightest areas
-(hair, brows, scarf whites) are left as unpainted paper.
+How it works: the photo is black and white and its white hair melts into a pale wall, so the
+subject and its materials (hair, skin, cloth) are cut out with hand-drawn polygons. Each material's
+tones are stretched on their own (half the face is in shadow) and split into bands: skin feeds the
+warm washes, hair and cloth the cool grey ones, and the darkest local detail becomes an ink layer.
+Each band is warped by a smooth noise field before tracing so the outlines come out ragged like a
+real wash. The brightest areas (hair, shirt, the sunlit cheek) are left as unpainted paper.
 
-The thresholds and polygon below are tuned for the Frost photo (1936 x 1293).
+The polygons and thresholds below are tuned for that photo (1928 x 1664).
 """
 import argparse
 import os
@@ -25,29 +29,57 @@ import numpy as np
 
 W = 800  # working width
 
-# the photo stops at the chest and at his left shoulder: pad it (edge pixels, softened) so the
-# coat runs off the bottom of the stage instead of ending in a hard line
-PAD_L = 140
-PAD_B = 200
+# the photo crops the top of his hair and his far shoulder: pad it (edge pixels, softened) so the
+# hair rounds off and the shoulder runs off the stage instead of ending in straight lines
+PAD_T = 50
+PAD_R = 130
 
-# subject below the head (coat + scarf), in working coords of the unpadded photo (x < 0 and
-# y > 534 reach into the padding); the head is found by colour
-BODY = [
-    # his left shoulder rounds down and away instead of meeting the pad in a corner
-    (-150, 734), (-148, 660), (-140, 610), (-124, 565), (-100, 526),
-    (-70, 494), (-36, 470), (0, 452), (60, 418), (120, 392),
-    (160, 360), (178, 300), (300, 240), (470, 240), (520, 380), (515, 420),
-    (560, 440), (615, 472), (680, 560), (730, 734),
+# all polygons are in working coords of the unpadded photo (y < 0 and x > 800 reach into the pads)
+HEAD = [
+    (440, -22), (380, -38), (300, -36), (235, -24), (185, -4), (150, 24), (124, 52), (110, 88),
+    (100, 122), (88, 152), (79, 192), (73, 232), (75, 288), (98, 312), (120, 350), (146, 386),
+    (153, 402), (157, 426), (184, 456), (228, 474), (246, 512), (292, 552), (340, 582),
+    (410, 616), (470, 640), (502, 600), (532, 560), (566, 500), (575, 470), (566, 420),
+    (567, 372), (560, 330), (545, 285), (524, 245), (501, 210), (482, 160), (470, 110),
+    (472, 60), (464, 8),
+]
+FACE = [
+    (205, 396), (203, 300), (214, 222), (236, 156), (260, 108), (300, 97), (360, 103),
+    (410, 124), (432, 150), (458, 152), (501, 210), (524, 245), (545, 285), (560, 330),
+    (567, 372), (566, 420), (575, 470), (566, 500), (532, 560), (502, 600), (470, 640),
+    (410, 616), (340, 582), (292, 552), (246, 512), (228, 474), (184, 456), (157, 426),
+    (153, 402), (170, 396),
+]
+HAND = [
+    (567, 372), (598, 342), (624, 313), (660, 307), (704, 307), (722, 312), (738, 292),
+    (754, 290), (767, 300), (766, 312), (748, 350), (758, 386), (774, 418), (786, 444),
+    (776, 458), (756, 459), (742, 452), (736, 466), (728, 492), (722, 520), (692, 550),
+    (676, 572), (668, 602), (660, 650), (652, 692), (430, 692), (462, 646), (502, 600),
+    (532, 560), (566, 500), (575, 470), (566, 420),
+]
+# the pen in his hand (and the gap of shadow under it): cloth-coloured, not skin
+PEN = [(706, 350), (738, 292), (754, 290), (767, 300), (766, 312), (736, 362), (720, 372)]
+CLOTH = [
+    (246, 512), (236, 538), (170, 546), (130, 552), (113, 574), (108, 596), (60, 648),
+    (26, 692), (430, 692), (480, 640), (410, 616), (340, 582), (292, 552),
+]
+SHOULDER = [
+    (736, 466), (752, 440), (782, 429), (820, 432), (860, 452), (894, 490), (916, 560),
+    (928, 692), (652, 692), (660, 650), (668, 602), (676, 572), (692, 550), (722, 520), (728, 492),
 ]
 
-# stage placement: working-coord anchor (the nose line, top of the hair) -> stage point, scale
-ANCHOR = (372 + PAD_L, 20)
-STAGE = (800, 40)
-K = 1.25
+SHOULDER_TONE = 98  # grey level of the far shoulder in the pad
+
+# stage placement: working-coord anchor -> stage point, scale
+ANCHOR = (390, 0)
+STAGE = (800, 16)
+K = 0.9
+EYES = ((341, 333), (467, 263))
+FACE_CENTRE = (390, 330)
 
 OUT = os.path.join(
     os.path.dirname(__file__),
-    '..', 'app', 'components', 'Commonplace', 'scenes', 'kit', 'portraits', 'frost.ts',
+    '..', 'app', 'commonplace', 'scenes', 'kit', 'portraits', 'frost.ts',
 )
 
 
@@ -89,7 +121,7 @@ def clean(mask, min_area, close=2):
 
 
 def to_stage(x, y):
-    return ((x - ANCHOR[0]) * K + STAGE[0], (y - ANCHOR[1]) * K + STAGE[1])
+    return ((x - ANCHOR[0]) * K + STAGE[0], (y - PAD_T - ANCHOR[1]) * K + STAGE[1])
 
 
 def fmt(v):
@@ -127,65 +159,72 @@ def main():
     im = cv2.imread(args.photo)
     h0, w0 = im.shape[:2]
     im = cv2.resize(im, (W, round(h0 * W / w0)), interpolation=cv2.INTER_AREA)
-    h_photo = im.shape[0]
-    im = cv2.copyMakeBorder(im, 0, PAD_B, PAD_L, 0, cv2.BORDER_REPLICATE)
+    im = cv2.copyMakeBorder(im, PAD_T, 0, 0, PAD_R, cv2.BORDER_REPLICATE)
     h, w = im.shape[:2]
-    photo = im[:h_photo].astype(np.float32)
-    # a touch lighter than the tweed, so the coat simplifies into one wash as it leaves the photo
-    coat = np.median(photo[460:, PAD_L:PAD_L + 150].reshape(-1, 3), axis=0) * 1.22
-    # left pad: rows of the first column (backdrop above, coat below), softened and fading
-    # sideways into the same coat tone, so the shoulder has no dark slab with a straight edge
-    soft = cv2.GaussianBlur(im, (0, 0), sigmaX=9, sigmaY=3).astype(np.float32)
-    nl = noise_field((h_photo, PAD_L), 12, 1.0, 4)
-    tl = np.clip((PAD_L - np.arange(PAD_L))[None, :] / (PAD_L * 0.6) + 0.4 * nl, 0, 1)[..., None]
-    im[:h_photo, :PAD_L] = (soft[:h_photo, :PAD_L] * (1 - tl) + coat * tl).clip(0, 255).astype(np.uint8)
-    photo = im[:h_photo].astype(np.float32)
-    # bottom pad: the photo's last rows, blurred sideways, fading into the plain coat tone
-    last = cv2.GaussianBlur(photo[-6:].mean(axis=0, keepdims=True), (0, 0), sigmaX=20, sigmaY=0.1)[0]
-    n = noise_field((PAD_B, w), 14, 1.0, 5)
-    t = np.clip(np.arange(PAD_B)[:, None] / 120 + 0.45 * n, 0, 1)[..., None]
-    grain = noise_field((PAD_B, w), 8, 3.0, 6)[..., None]
-    im[h_photo:] = (last[None] * (1 - t) + coat * t + grain).clip(0, 255).astype(np.uint8)
-    lab = cv2.cvtColor(im, cv2.COLOR_BGR2LAB).astype(np.float32)
-    gray = cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (0, 0), 1.2).astype(np.float32)
+    # soften the pads along their edge, so replicated rows and columns don't show as streaks
+    soft = cv2.GaussianBlur(im, (0, 0), 9)
+    im[:PAD_T] = soft[:PAD_T]
+    im[:, W:] = soft[:, W:]
+    raw = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
 
-    # --- subject mask -------------------------------------------------------------------------
-    corners = np.concatenate(
-        [lab[:40, PAD_L:PAD_L + 40].reshape(-1, 3), lab[:40, -40:].reshape(-1, 3)]
-    )
-    bg = np.median(corners, axis=0)
-    dist = np.linalg.norm(cv2.GaussianBlur(lab, (0, 0), 3) - bg, axis=2)
-    head = clean(((dist > 22) * 255).astype(np.uint8), 4000, 4)
-    head[h_photo:, :] = 0
-    head[:, :PAD_L] = 0
-    body = np.zeros((h, w), np.uint8)
-    cv2.fillPoly(body, [np.array([(x + PAD_L, y) for x, y in BODY], np.int32)], 255)
-    subject = cv2.bitwise_or(head, body)
-    subject = cv2.erode(subject, np.ones((3, 3), np.uint8))
+    # --- masks --------------------------------------------------------------------------------
+    def poly(*shapes):
+        m = np.zeros((h, w), np.uint8)
+        for pts in shapes:
+            cv2.fillPoly(m, [np.array([(x, y + PAD_T) for x, y in pts], np.int32)], 255)
+        return m
 
-    # the photo is dim: stretch the subject's tones and lift the mids (hair -> ~225, coat -> ~70)
-    lo, hi = np.percentile(gray[subject > 0], [1, 99])
-    gray = (np.clip((gray - lo) / (hi - lo), 0, 1) ** 0.6) * 255
-    fine = cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (0, 0), 0.8).astype(np.float32)
-    fine = (np.clip((fine - lo) / (hi - lo), 0, 1) ** 0.6) * 255
+    pen = poly(PEN) > 0
+    # ragged hairline: hair strands cross onto the forehead and temple
+    face = warp(poly(FACE), 81, 16, 5)
+    face = cv2.bitwise_and(face, cv2.bitwise_or(poly(HEAD), poly(HAND)))
+    skin = ((face > 127) | (poly(HAND) > 0)) & ~pen
+    cloth = ((poly(CLOTH, SHOULDER) > 0) & ~skin) | pen
+    subject = poly(HEAD, FACE, HAND, PEN, CLOTH, SHOULDER)
+    hair = (subject > 0) & ~skin & ~cloth
 
-    chroma = np.hypot(lab[..., 1] - 128, lab[..., 2] - 128)
-    chroma = cv2.GaussianBlur(chroma, (0, 0), 2)
-    warm = chroma > 14
-    local = cv2.GaussianBlur(fine, (0, 0), 5)
-    head_only = cv2.erode(head, np.ones((7, 7), np.uint8)) > 0
+    # the far shoulder is half outside the photo: calm it into one soft wash, pads included
+    sh = cv2.GaussianBlur(poly(SHOULDER), (0, 0), 3).astype(np.float32) / 255 * (~skin & ~pen)
+    soft_raw = cv2.GaussianBlur(raw, (0, 0), 12).astype(np.float32)
+    grain = noise_field((h, w), 22, 26, 5)
+    tone = np.where(np.arange(w)[None, :] < W, 0.3 * np.minimum(soft_raw, 130), 0.3 * SHOULDER_TONE)
+    tone = cv2.GaussianBlur(tone.astype(np.float32), (0, 0), 10) + 0.7 * SHOULDER_TONE + grain
+    raw = (raw * (1 - sh) + tone * sh).clip(0, 255).astype(np.uint8)
+
+    # stretch each material's tones on its own, lifting the mids of the shadowed face
+    def stretch(src):
+        out = np.full((h, w), 255, np.float32)
+        for m, gamma in ((skin, 0.62), (hair, 0.6), (cloth, 0.8)):
+            lo, hi = np.percentile(src[m], [1, 98])
+            out[m] = ((np.clip((src - lo) / (hi - lo), 0, 1) ** gamma) * 255)[m]
+        return out
+
+    # blur inside the photo first, so the tones follow the forms and not the film grain
+    gray = stretch(cv2.GaussianBlur(raw, (0, 0), 2.0).astype(np.float32))
+    fine = stretch(cv2.GaussianBlur(raw, (0, 0), 1.0).astype(np.float32))
+    local = cv2.GaussianBlur(fine, (0, 0), 6)
+    # half the face is in shadow: even out the large-scale light so the features keep their modelling
+    broad = cv2.GaussianBlur(np.where(skin, gray, np.median(gray[skin])).astype(np.float32), (0, 0), 55)
+    gray = np.where(skin, gray - 0.5 * (broad - np.median(broad[skin])), gray)
+    # fine light strands (the brows, hair across the forehead) stay bare paper
+    strands = cv2.GaussianBlur(stretch(cv2.GaussianBlur(raw, (0, 0), 1.2).astype(np.float32)), (0, 0), 0.6)
+    lift = skin & (strands > cv2.GaussianBlur(strands, (0, 0), 7) + 24)
+    inner = cv2.erode(subject, np.ones((15, 15), np.uint8)) > 0
 
     def band(cond):
         return (cond & (subject > 0)).astype(np.uint8) * 255
 
     layers = [
         # id, role, opacity, mask, warp seed, min area, eps
-        ('wash', 'skin', 0.7, band(warm & (gray < 236)), 11, 60, 1.0),
-        ('cool', 'snow-2', 0.8, band(~warm & (gray < 216)), 21, 60, 1.0),
-        ('mid', 'skin-2', 0.5, band(warm & (gray < 168)), 31, 30, 0.9),
-        ('cool-mid', 'metal-2', 0.45, band(~warm & (gray < 140)), 41, 30, 0.9),
-        ('dark', 'skin-3', 0.75, band(gray < 102), 51, 30, 0.9),
-        ('ink', 'ink', 0.8, band((head_only & (fine < local - 11) & (fine < 190)) | (gray < 52)), 61, 10, 0.85),
+        ('wash', 'skin', 0.7, band(skin & ~lift & (gray < 226)), 11, 60, 1.0),
+        ('cool', 'snow-2', 0.8, band(~skin & (gray < 190)), 21, 60, 1.0),
+        ('mid', 'skin-2', 0.5, band(skin & ~lift & (gray < 132)), 31, 40, 0.9),
+        ('cool-mid', 'metal-2', 0.45, band(~skin & (gray < 120)), 41, 40, 0.9),
+        ('dark', 'skin-3', 0.75, band((skin & ~lift & (gray < 76)) | (cloth & (sh < 0.5) & (gray < 52))), 51, 40, 0.9),
+        ('ink', 'ink', 0.8, band(
+            (inner & ~hair & (fine < local - 16) & (fine < 150))
+            | (inner & hair & (fine < local - 30)) | (skin & (gray < 40)) | (cloth & (gray < 24))
+        ), 61, 26, 0.9),
     ]
 
     out_layers = []
@@ -204,27 +243,21 @@ def main():
         preview = preview * (1 - a + a * col)
         print(f'{lid:9s} {len(d) / 1024:6.1f} KB')
 
-    # silhouette (head + coat), for knocking the background washes out behind the figure
+    # silhouette (the whole figure), for knocking the background washes out behind the figure
     sil = clean(warp(subject, 71, 3.0), 400, 3)
     sil_d = trace(sil, 1.4)
     print(f'silhouette {len(sil_d) / 1024:6.1f} KB')
 
-    # eyes: darkest point in a window around each pupil (working coords)
-    eyes = []
-    for ex, ey in ((318 + PAD_L, 243), (432 + PAD_L, 259)):
-        win = gray[ey - 12:ey + 12, ex - 16:ex + 16]
-        yy, xx = np.unravel_index(np.argmin(win), win.shape)
-        eyes.append(to_stage(ex - 16 + xx, ey - 12 + yy))
-
+    eyes = [to_stage(x, y + PAD_T) for x, y in EYES]
     x0, y0 = to_stage(0, 0)
     x1, y1 = to_stage(w, h)
-    face = to_stage(372 + PAD_L, 300)
+    centre = to_stage(FACE_CENTRE[0], FACE_CENTRE[1] + PAD_T)
     with open(OUT, 'w') as f:
-        f.write('/* Generated by scripts/trace-portrait.py from a colour photo of Robert Frost. Do not edit. */\n')
+        f.write('/* Generated by scripts/trace-portrait.py from Ray Fisher\'s 1959 photo of Robert Frost (public domain in the US). Do not edit. */\n')
         f.write("import type { ColorRole } from '../util'\n\n")
         f.write('export interface PortraitLayer {\n  id: string\n  role: ColorRole\n  opacity: number\n  d: string\n}\n\n')
         f.write('export const bounds = ' + f'[{x0:.0f}, {y0:.0f}, {x1:.0f}, {y1:.0f}] as const\n')
-        f.write(f'export const face = [{face[0]:.0f}, {face[1]:.0f}] as const\n')
+        f.write(f'export const face = [{centre[0]:.0f}, {centre[1]:.0f}] as const\n')
         f.write('export const eyes = [' + ', '.join(f'[{x:.0f}, {y:.0f}]' for x, y in eyes) + '] as const\n\n')
         f.write(f"export const silhouette = '{sil_d}'\n\n")
         f.write('export const layers: PortraitLayer[] = [\n')

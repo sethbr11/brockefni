@@ -33,7 +33,7 @@
         gradientUnits="userSpaceOnUse"
         :cx="face[0]"
         :cy="face[1] + 40"
-        r="780"
+        r="620"
       >
         <stop offset="0.55" :stop-color="c('highlight')" stop-opacity="1" />
         <stop offset="0.98" :stop-color="c('highlight')" stop-opacity="0" />
@@ -42,9 +42,9 @@
         :id="`${uid}-fade-y-g`"
         gradientUnits="userSpaceOnUse"
         x1="0"
-        y1="760"
+        y1="566"
         x2="0"
-        y2="905"
+        y2="636"
       >
         <stop offset="0" :stop-color="c('highlight')" stop-opacity="1" />
         <stop offset="1" :stop-color="c('highlight')" stop-opacity="0" />
@@ -204,10 +204,10 @@
           <!-- some glowing in the common blood -->
           <ellipse
             data-part="warm"
-            :cx="face[0] - 10"
-            :cy="face[1] - 20"
-            rx="290"
-            ry="330"
+            :cx="face[0] - 6"
+            :cy="face[1] - 14"
+            rx="200"
+            ry="230"
             :fill="`url(#${uid}-warm)`"
             style="mix-blend-mode: multiply"
           />
@@ -235,25 +235,23 @@
         />
       </g>
 
-      <!-- a little lightning in his eyes: light glances across his right eye (viewer's left) -->
-      <g
-        :transform="`translate(${eyes[0][0] + 2} ${eyes[0][1] + 1}) rotate(9)`"
-      >
+      <!-- a little lightning in his eyes: light glances across his left eye (viewer's right) -->
+      <g :transform="`translate(${eyes[1][0]} ${eyes[1][1]}) rotate(-14)`">
         <clipPath :id="`${uid}-eye`">
-          <ellipse rx="21" ry="10" />
+          <ellipse rx="14" ry="7" />
         </clipPath>
         <g :clip-path="`url(#${uid}-eye)`">
           <path
             data-part="glance"
-            d="M0 -18 Q2 0 0 18 Q-2 0 0 -18Z"
+            d="M0 -12 Q1.4 0 0 12 Q-1.4 0 0 -12Z"
             transform="rotate(28)"
             :fill="c('highlight')"
             opacity="0"
           />
         </g>
         <g data-part="catchlight" opacity="0">
-          <circle r="7" :fill="`url(#${uid}-spark)`" />
-          <circle cx="2" cy="-1.5" r="2.2" :fill="c('highlight')" />
+          <circle r="5" :fill="`url(#${uid}-spark)`" />
+          <circle cx="1.4" cy="-1" r="1.6" :fill="c('highlight')" />
         </g>
       </g>
     </g>
@@ -313,28 +311,22 @@ const tooth = Array.from({ length: 70 }, () => ({
   dark: rand() < 0.55,
 }))
 
-/* ---- coloured washes (behind the head, framing the white hair) ---- */
+/* ---- coloured washes: one deep pool right behind the head, so the white hair (bare paper)
+   reads against colour, and lighter ones further out ---- */
 const washes = (
   [
-    [540, 240, 260, 'pink'],
-    [830, 40, 220, 'cloth-d'],
-    [1140, 200, 230, 'cloth-b'],
-    [1360, 500, 260, 'water-2'],
-    [300, 540, 250, 'gold'],
-    [1210, 760, 210, 'pink'],
-    [210, 130, 170, 'cloth-b'],
-    [1500, 120, 140, 'gold'],
-    [130, 840, 190, 'water-2'],
-    [780, 880, 250, 'cloth-d'],
-  ] as [number, number, number, ColorRole][]
-).map(([x, y, r, role]) => ({
+    [630, 230, 270, 'water-2', 0.4],
+    [960, 90, 220, 'water-2', 0.3],
+    [1220, 330, 210, 'gold', 0.26],
+    [360, 470, 200, 'pink', 0.2],
+    [260, 130, 150, 'gold', 0.18],
+    [1430, 110, 140, 'cloth-b', 0.13],
+  ] as [number, number, number, ColorRole, number][]
+).map(([x, y, r, role, alpha]) => ({
   x,
   y,
   role,
-  alpha:
-    { 'cloth-b': 0.16, 'cloth-d': 0.16, pink: 0.3, gold: 0.24 }[
-      role as string
-    ] ?? 0.24,
+  alpha,
   rings: [blob(r, 0.34), blob(r * 0.62, 0.4)],
 }))
 
@@ -353,8 +345,8 @@ const EDGE: Record<string, ColorRole | undefined> = {
 }
 const [X0, Y0, X1, Y1] = bounds
 function blooms() {
-  const cols = 6
-  const rows = 5
+  const cols = 5
+  const rows = 4
   const cw = (X1 - X0) / cols
   const ch = (Y1 - Y0) / rows
   const out: { x: number; y: number; d: string; dist: number }[] = []
@@ -365,7 +357,7 @@ function blooms() {
       out.push({
         x,
         y,
-        d: blob(225 + rand() * 60, 0.2),
+        d: blob(150 + rand() * 40, 0.2),
         dist: Math.hypot(x - face[0], y - face[1]),
       })
     }
@@ -392,7 +384,7 @@ const sweepPath = (() => {
 const SPLAT_ROLES: ColorRole[] = ['ink', 'pink', 'cloth-b', 'gold-2', 'ink']
 const splat = Array.from({ length: 84 }, (_, i) => {
   const a = rand() * TAU
-  const dist = 300 + Math.pow(rand(), 0.7) * 560
+  const dist = 240 + Math.pow(rand(), 0.7) * 460
   const r = 1.4 + Math.pow(rand(), 4) * 10
   const role = SPLAT_ROLES[i % SPLAT_ROLES.length]!
   const sat =
@@ -464,7 +456,7 @@ function build({ tl, p, root, establish, zoom }: SceneApi) {
     st.blooms.forEach((b, i) => {
       const el = els[i]
       if (!el) return
-      const at = t0 + (b.dist / 700) * 0.26 + rand() * 0.06
+      const at = t0 + (b.dist / 460) * 0.26 + rand() * 0.06
       tl.fromTo(
         el,
         { attr: { transform: `translate(${b.x} ${b.y}) scale(0.001)` } },
@@ -526,7 +518,8 @@ function build({ tl, p, root, establish, zoom }: SceneApi) {
 
   // a warm glaze, then the lightning in his eyes
   tl.from(p('warm'), { opacity: 0, duration: 0.5, ease: 'power1.out' }, 1.35)
-  zoom(1.25, 1.05, 1.0, {
+  // a gentle push in that keeps the chin clear of the title card
+  zoom(1.25, 1.04, 1.0, {
     x: (eyes[0][0] + eyes[1][0]) / 2,
     y: (eyes[0][1] + eyes[1][1]) / 2,
   })
@@ -534,8 +527,8 @@ function build({ tl, p, root, establish, zoom }: SceneApi) {
   // catchlight for an instant, then both are gone
   const glance = root.querySelector(p('glance'))
   if (glance) {
-    tl.set(glance, { x: -26, opacity: 0 }, 0)
-    tl.to(glance, { x: 26, duration: 0.3, ease: 'power1.inOut' }, 1.95)
+    tl.set(glance, { x: -17, opacity: 0 }, 0)
+    tl.to(glance, { x: 17, duration: 0.3, ease: 'power1.inOut' }, 1.95)
     tl.to(glance, { opacity: 0.75, duration: 0.1, ease: 'sine.out' }, 1.95)
     tl.to(glance, { opacity: 0, duration: 0.12, ease: 'sine.in' }, 2.13)
   }

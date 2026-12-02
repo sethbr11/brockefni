@@ -147,7 +147,7 @@ Parts: `pose` `head` `eyes` `jaw` `arm-l` `arm-r`.
 | `KitPlace`   | —                                                           | plain group with placement props (`part`, `x`, `y`…) — group a rider + horse, etc.                                                                                                                                                                                                                                                                                                                                                                                                   | —                                                                                                                                                                        |
 
 **Portraits** (`kit/portraits/`): generated tonal-layer path data for photo-based scenes, written by
-`scripts/trace-portrait.py <photo>` (photo not committed). See `SceneOfRobertFrost.vue` for the
+`scripts/trace-portrait.py <photo>` (public-domain photos only; photo not committed). See `SceneOfRobertFrost.vue` for the
 watercolour bloom-mask reveal that uses it.
 
 ## Reserved part names
