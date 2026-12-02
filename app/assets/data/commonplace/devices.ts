@@ -61,7 +61,7 @@ export const devices: Device[] = [
       entryId: 'caedmons-hymn',
       citation: 'lines 7–9',
       translation:
-        "then middle-earth mankind's guardian,\neternal Lord, afterwards prepared,\nthe earth for men, the Lord almighty.",
+        'The King of mankind then created for mortals\nThe world in its beauty, the earth spread beneath them,\nHe, Lord everlasting, omnipotent God.',
     },
   },
   {
@@ -74,7 +74,7 @@ export const devices: Device[] = [
       work: "Cædmon's Hymn",
       entryId: 'caedmons-hymn',
       citation: 'line 1',
-      translation: "Now we ought to praise heaven-kingdom's guardian",
+      translation: 'Now must we hymn the Master of heaven',
     },
   },
   {
@@ -427,7 +427,7 @@ export const devices: Device[] = [
       text: 'Maith la cechtar nár a dán,\nsubaigthius a óenurán.',
       work: 'Pangur Bán',
       entryId: 'pangur-ban',
-      citation: 'lines 27–28',
+      citation: 'lines 27–28, trans. Gerard Murphy',
       translation: 'each of us likes his craft,\nseverally rejoicing in them.',
     },
   },

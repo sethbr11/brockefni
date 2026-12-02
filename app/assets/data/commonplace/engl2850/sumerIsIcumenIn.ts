@@ -19,16 +19,16 @@ export default {
         'and springth the wde nu.\n' +
         'Sing cuccu!',
       translation:
-        'Summer has arrived,\n' +
-        'Sing loudly, cuckoo!\n' +
-        'The seed is growing\n' +
-        'And the meadow is blooming,\n' +
-        'And the wood is coming into leaf now,\n' +
-        'Sing, cuckoo!',
+        'Summer is come in,\n' +
+        'Loud sing Cuckoo!\n' +
+        'Groweth seed,\n' +
+        'and bloweth mead\n' +
+        "And spring'th the wood now\n" +
+        'Sing Cuckoo.',
       citation: 'lines 1–6',
       startLine: 1,
       devices: ['Refrain', 'Rhyme scheme', 'Imagery'],
-      note: 'Also known as the Summer Canon and the Cuckoo Song. Modern English translation by Bella Millett, Wessex Parallel WebTexts (University of Southampton, 2003).',
+      note: 'Also known as the Summer Canon and the Cuckoo Song. Words modernized by William Chappell, Popular Music of the Olden Time (1855), with lines divided to match the original. The class translation is Bella Millett’s (Wessex Parallel WebTexts, 2003).',
     },
     {
       text:
@@ -43,19 +43,32 @@ export default {
         'Sing cuccu nu, Sing cuccu!\n' +
         'Sing cuccu, Sing cuccu nu!',
       translation:
-        'The ewe is bleating after her lamb,\n' +
-        'The cow is lowing after her calf;\n' +
-        'The bullock is prancing,\n' +
-        'The billy-goat farting,\n' +
-        'Sing merrily, cuckoo!\n' +
-        'Cuckoo, cuckoo,\n' +
-        'You sing well, cuckoo,\n' +
-        'Never stop now.\n\n' +
-        'Sing, cuckoo, now; sing, cuckoo;\n' +
-        'Sing, cuckoo; sing, cuckoo, now!',
+        'Ewe bleateth after lamb,\n' +
+        'Loweth after calf [the] cow.\n' +
+        'Bullock starteth,\n' +
+        'buck verteth\n' +
+        'Merry sing, Cuckoo;\n' +
+        'Cuckoo, Cuckoo!\n' +
+        "Well sing'st thou Cuckoo\n" +
+        'Nor cease thou never now.\n\n' +
+        '[Sing cuckoo now, sing cuckoo!\n' +
+        'Sing cuckoo, sing cuckoo now!]',
       citation: 'lines 7–16 (with repeating pes refrain)',
       devices: ['Refrain', 'Imagery'],
       startLine: 7,
+      note: 'Words modernized by William Chappell, Popular Music of the Olden Time (1855), with lines divided to match the original. Chappell keeps the word “verteth” and does not modernize the pes refrain; the bracketed refrain is added here. The class translation is Bella Millett’s (Wessex Parallel WebTexts, 2003).',
+      highlights: [
+        {
+          text: 'bucke uerteth',
+          note: 'Other translations render this as the buck (or billy-goat) farting.',
+        },
+      ],
+      translationHighlights: [
+        {
+          text: 'buck verteth',
+          note: 'Other translations render this as the buck (or billy-goat) farting.',
+        },
+      ],
     },
     {
       text:
@@ -65,12 +78,13 @@ export default {
         'Qui captivos semivivos a supplicio\n' +
         'Vite donat et secum coronat in celi solio.',
       translation:
-        'Look, O lover of Christ, what condescension!\n' +
-        'The heavenly husbandman, because of a fault in the vine,\n' +
-        'not sparing his son, exposed him to the ordeal of death;\n' +
-        'and he brings back the half-dead prisoners from torment\n' +
-        'to life, and crowns them with himself on the throne of heaven.',
+        'Observe, Christian, such honour!\n' +
+        'The heavenly farmer, owing to a defect in the vine,\n' +
+        'not sparing the Son, exposed him to the destruction of death.\n' +
+        'To the captives half-dead from torment,\n' +
+        'He gives them life and crowns them with himself on the throne of heaven.',
       citation: 'Latin lyrics (Perspice Christicola)',
+      note: 'Translation from Wikipedia contributors, “Sumer is icumen in,” CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), with lines joined to match the Latin. Replaces an earlier translation whose source is unconfirmed.',
       tags: ['divine-authority'],
       devices: [
         'Apostrophe',
@@ -92,9 +106,9 @@ export default {
         'in celi solio',
       ],
       translationHighlights: [
-        'heavenly husbandman',
-        'fault in the vine',
-        'not sparing his son',
+        'heavenly farmer',
+        'defect in the vine',
+        'not sparing the Son',
         'throne of heaven',
       ],
       comment:

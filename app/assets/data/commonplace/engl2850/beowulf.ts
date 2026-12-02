@@ -35,6 +35,7 @@ export default {
         'Wielder of glory.',
       translationAfter: ' Woe unto him',
       citation: 'lines 175–183',
+      note: 'Translation by R. M. Liuzza (Broadview Press).',
       startLine: 175,
       tags: ['divine-authority'],
       devices: [
@@ -74,6 +75,7 @@ export default {
         'they encouraged his bold spirit',
       translationAfter: ', inspected the omens.',
       citation: 'lines 202–204',
+      note: 'Translation by R. M. Liuzza (Broadview Press).',
       startLine: 202,
       tags: ['solitude-and-companionship'],
       devices: ['Diction'],

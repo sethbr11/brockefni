@@ -32,6 +32,7 @@ export default {
         'is very sorrowful in another land\n' +
         'when he does not know where to seek help.',
       citation: 'lines 30–38',
+      note: 'Translation by Claire M. Waters (Broadview Press).',
       startLine: 30,
     },
   ],

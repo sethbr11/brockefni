@@ -27,6 +27,7 @@ export default {
         'how she could get away;\n' +
         'she did not want to lie beside him any more.',
       citation: 'lines 97–102',
+      note: 'Translation by Claire M. Waters (Broadview Press).',
       startLine: 97,
     },
   ],

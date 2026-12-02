@@ -38,7 +38,7 @@ export default {
         'I never saw a goddess walking,',
         'my love as rare',
       ],
-      note: '',
+      note: 'Modern English version from LitCharts, Shakescleare.',
       tags: ['courtly-love'],
     },
   ],

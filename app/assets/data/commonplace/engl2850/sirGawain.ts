@@ -21,6 +21,7 @@ export default {
         'When God who died for our salvation was born,\n' +
         'Joy spreads through every dwelling on earth for his sake.',
       citation: 'Fitt II, lines 995–997',
+      note: 'Translation by James Winny (Broadview Press).',
       startLine: 995,
       tags: ['divine-authority'],
       devices: [

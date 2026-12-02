@@ -29,6 +29,7 @@ export default {
         'the ends of the earth tremble.',
       translationAfter: ' All I might',
       citation: 'lines 33–37',
+      note: 'Translation by R. M. Liuzza (Broadview Press).',
       startLine: 33,
       highlights: ['efstan elne mycle', 'wolde', 'berstan', 'bifian'],
       translationHighlights: ['hasten eagerly', 'wanted', 'break', 'tremble'],
