@@ -1,6 +1,7 @@
 import type { Badge } from './badges'
 import { b } from './badges'
 import chromeWebStoreIcon from '@/assets/icons/chrome-web-store.webp'
+import firefoxIcon from '@/assets/icons/firefox.svg'
 import githubIcon from '@/assets/icons/github.webp'
 import youtubeIcon from '@/assets/icons/youtube.webp'
 import downloadIcon from '@/assets/icons/download.png'
@@ -64,15 +65,21 @@ const cardData: CardData[] = [
   {
     title: 'LCR Tools',
     description:
-      'A Google Chrome extension for enhancing the functionality and user experience of LCR (Leader and Clerk Resources) for The Church of Jesus Christ of Latter-day Saints. Fixing bugs and adding quality-of-life features.',
+      'A Chrome and Firefox extension for enhancing the functionality and user experience of LCR (Leader and Clerk Resources) for The Church of Jesus Christ of Latter-day Saints. Fixing bugs and adding quality-of-life features.',
     badges: [b.html, b.javascript, b.css, b.nodejs],
     link: createLink('/lcr/', 'Product Page', false),
     actions: [
       createAction(
-        'Store',
+        'Chrome',
         '#2dafed',
         chromeWebStoreIcon,
         'https://chromewebstore.google.com/detail/lcr-tools/camjilfjkjmgcpmnheoeoomfndedpmbn'
+      ),
+      createAction(
+        'Firefox',
+        '#ff7139',
+        firefoxIcon,
+        'https://addons.mozilla.org/en-US/firefox/addon/lcr-tools/'
       ),
       defaultActions.github('https://github.com/sethbr11/lcr-tools'),
       defaultActions.youtube(

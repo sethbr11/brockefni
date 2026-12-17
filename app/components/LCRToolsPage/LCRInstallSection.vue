@@ -14,32 +14,48 @@
           <div class="step-single">
             <div class="step-number">1</div>
             <div class="step-content">
-              <h3>Visit Chrome Web Store</h3>
-              <p>
-                Click the "Open Chrome Web Store" button to open the extension
-                listing
-              </p>
-              <a
-                href="https://chromewebstore.google.com/detail/lcr-tools/camjilfjkjmgcpmnheoeoomfndedpmbn"
-                target="_blank"
-                class="step-button"
-              >
-                <img
-                  loading="lazy"
-                  src="@/assets/icons/chrome-web-store.webp"
-                  alt="Chrome Web Store"
-                  class="step-icon"
-                />
-                Open Chrome Web Store
-              </a>
+              <h3>Visit Your Browser's Store</h3>
+              <p>Open the LCR Tools listing for Chrome or Firefox</p>
+              <div class="store-links">
+                <a
+                  href="https://chromewebstore.google.com/detail/lcr-tools/camjilfjkjmgcpmnheoeoomfndedpmbn"
+                  target="_blank"
+                  class="step-button"
+                >
+                  <img
+                    loading="lazy"
+                    src="@/assets/icons/chrome-web-store.webp"
+                    alt="Chrome Web Store"
+                    class="step-icon"
+                  />
+                  Chrome Web Store
+                </a>
+                <a
+                  href="https://addons.mozilla.org/en-US/firefox/addon/lcr-tools/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="step-button"
+                >
+                  <img
+                    loading="lazy"
+                    src="@/assets/icons/firefox.svg"
+                    alt="Firefox"
+                    class="step-icon"
+                  />
+                  Firefox Add-ons
+                </a>
+              </div>
             </div>
           </div>
 
           <div class="step-single">
             <div class="step-number">2</div>
             <div class="step-content">
-              <h3>Add to Chrome</h3>
-              <p>Click "Add to Chrome" and confirm the installation</p>
+              <h3>Add the Extension</h3>
+              <p>
+                Click "Add to Chrome" or "Add to Firefox" and confirm the
+                installation
+              </p>
               <div class="step-visual">
                 <div class="chrome-button-demo-disabled">
                   <img
@@ -59,8 +75,8 @@
             <div class="step-content">
               <h3>Start Using LCR Tools</h3>
               <p>
-                Visit any LCR page and click the puzzle piece icon in Chrome's
-                toolbar to access LCR Tools
+                Visit any LCR page and click the puzzle piece icon in your
+                browser's toolbar to access LCR Tools
               </p>
               <div class="step-visual">
                 <div class="extension-demo">
@@ -155,19 +171,35 @@
             Join other clerks and leaders who are already using LCR Tools to
             streamline their workflow
           </p>
-          <a
-            href="https://chromewebstore.google.com/detail/lcr-tools/camjilfjkjmgcpmnheoeoomfndedpmbn"
-            target="_blank"
-            class="install-button"
-          >
-            <img
-              loading="lazy"
-              src="@/assets/icons/chrome-web-store.webp"
-              alt="Chrome Web Store"
-              class="button-icon"
-            />
-            Install LCR Tools
-          </a>
+          <div class="cta-buttons">
+            <a
+              href="https://chromewebstore.google.com/detail/lcr-tools/camjilfjkjmgcpmnheoeoomfndedpmbn"
+              target="_blank"
+              class="install-button"
+            >
+              <img
+                loading="lazy"
+                src="@/assets/icons/chrome-web-store.webp"
+                alt="Chrome Web Store"
+                class="button-icon"
+              />
+              Add to Chrome
+            </a>
+            <a
+              href="https://addons.mozilla.org/en-US/firefox/addon/lcr-tools/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="install-button firefox"
+            >
+              <img
+                loading="lazy"
+                src="@/assets/icons/firefox.svg"
+                alt="Firefox Add-ons"
+                class="button-icon"
+              />
+              Add to Firefox
+            </a>
+          </div>
         </div>
         <div class="cta-stats">
           <div class="stat">
@@ -333,6 +365,13 @@ export default defineComponent({
   font-weight: 500;
   border: 2px solid var(--outline-color);
   transition: all 0.3s ease;
+}
+
+.store-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .step-button:hover {
@@ -630,6 +669,18 @@ export default defineComponent({
   font-size: 1rem;
   transition: all 0.3s ease;
   box-shadow: 0 4px 16px rgba(66, 133, 244, 0.3);
+}
+
+.install-button.firefox {
+  background: linear-gradient(135deg, #5b2bb5 0%, #c2410c 100%);
+  box-shadow: 0 4px 16px rgba(194, 65, 12, 0.3);
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
   margin-bottom: 2rem;
 }
 

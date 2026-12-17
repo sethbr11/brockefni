@@ -14,7 +14,7 @@
               />
             </div>
             <div class="portfolio-overlay">
-              <h3>LCR Tools: Custom Chrome Extension</h3>
+              <h3>LCR Tools: Custom Browser Extension</h3>
               <p>
                 Improves the usability of the Church of Jesus Christ of
                 Latter-day Saints' LCR tool

@@ -39,6 +39,19 @@
           Add to Chrome
         </a>
         <a
+          href="https://addons.mozilla.org/en-US/firefox/addon/lcr-tools/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="firefox-button"
+        >
+          <img
+            src="@/assets/icons/firefox.svg"
+            alt="Firefox Add-ons"
+            class="chrome-icon"
+          />
+          Add to Firefox
+        </a>
+        <a
           href="https://github.com/sethbr11/lcr-tools"
           target="_blank"
           rel="noopener noreferrer"
@@ -120,14 +133,18 @@ export default defineComponent({
   animation: floatingBubbles 25s ease-in-out infinite;
 }
 
+/* Starts one cell outside the hero, so drifting by a full cell loops seamlessly */
 .lcr-hero::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
+  top: -40px;
+  left: -40px;
   right: 0;
   bottom: 0;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M 15 0 L 0 0 0 15" fill="none" stroke="var(--outline-color)" stroke-width="0.8"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  background-image:
+    linear-gradient(var(--outline-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--outline-color) 1px, transparent 1px);
+  background-size: 40px 40px;
   opacity: 0.2;
   animation: gridMove 40s linear infinite;
 }
@@ -179,6 +196,7 @@ export default defineComponent({
 }
 
 .chrome-store-button,
+.firefox-button,
 .github-button {
   display: inline-flex;
   align-items: center;
@@ -197,6 +215,12 @@ export default defineComponent({
   color: white;
 }
 
+.firefox-button {
+  background: linear-gradient(135deg, #5b2bb5 0%, #c2410c 100%);
+  color: white;
+}
+
+.firefox-button:hover,
 .chrome-store-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 25px var(--heavy-shadow);
@@ -303,7 +327,7 @@ export default defineComponent({
     transform: translate(0, 0);
   }
   100% {
-    transform: translate(10px, 10px);
+    transform: translate(40px, 40px);
   }
 }
 
@@ -441,9 +465,11 @@ export default defineComponent({
   }
 
   .chrome-store-button,
+  .firefox-button,
   .github-button {
     width: 100%;
     max-width: 300px;
+    box-sizing: border-box;
     justify-content: center;
   }
 

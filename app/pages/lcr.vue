@@ -31,7 +31,7 @@ export default defineComponent({
         {
           name: 'keywords',
           content:
-            'LCR Tools, LCR Tools Chrome Extension, Leader and Clerk Resources, LDS Leaders, LDS Clerks, LDS Secretary Tools, LDS Data Export, Brockefni LCR Tools',
+            'LCR Tools, LCR Tools Chrome Extension, LCR Tools Firefox Add-on, Leader and Clerk Resources, LDS Leaders, LDS Clerks, LDS Secretary Tools, LDS Data Export, Brockefni LCR Tools',
         },
         {
           name: 'author',
@@ -45,7 +45,7 @@ export default defineComponent({
         {
           property: 'og:description',
           content:
-            'LCR Tools by Brockefni: A free Chrome extension that enhances the LDS Leader and Clerk Resources (LCR) portal with attendance exporting and advanced member management tools.',
+            'LCR Tools by Brockefni: A free Chrome and Firefox extension that enhances the LDS Leader and Clerk Resources (LCR) portal with attendance exporting and advanced member management tools.',
         },
         {
           property: 'og:image',
@@ -78,7 +78,7 @@ export default defineComponent({
             '@type': 'SoftwareApplication',
             name: 'LCR Tools',
             description:
-              'A Chrome extension to enhance the Leader and Clerk Resources (LCR) experience.',
+              'A Chrome and Firefox extension to enhance the Leader and Clerk Resources (LCR) experience.',
             applicationCategory: 'BrowserApplication',
             operatingSystem: 'Windows, macOS, ChromeOS',
             offers: {

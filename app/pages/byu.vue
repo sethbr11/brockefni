@@ -353,7 +353,7 @@ export default defineComponent({
           {
             name: 'LCR Tools',
             description:
-              'A Google Chrome extension for enhancing the functionality and user experience of LCR (Leader and Clerk Resources).',
+              'A Chrome and Firefox extension for enhancing the functionality and user experience of LCR (Leader and Clerk Resources).',
             url: '/lcr',
           },
         ],
