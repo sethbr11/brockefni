@@ -6,9 +6,20 @@
           <a
             :href="`#${s.id}`"
             :aria-current="s.id === current ? 'true' : undefined"
+            :class="{ 'is-within': s.subs.some((h) => h.id === current) }"
             @click.prevent="jump(s.id)"
             ><EssayText :inlines="s.heading"
           /></a>
+          <ol v-if="s.subs.length">
+            <li v-for="h in s.subs" :key="h.id">
+              <a
+                :href="`#${h.id}`"
+                :aria-current="h.id === current ? 'true' : undefined"
+                @click.prevent="jump(h.id)"
+                ><EssayText :inlines="h.inlines"
+              /></a>
+            </li>
+          </ol>
         </li>
       </ol>
     </nav>
@@ -58,10 +69,12 @@
         </p>
       </section>
 
-      <section v-for="s in sections" :id="s.id" :key="s.id" data-section>
+      <section v-for="s in sections" :id="s.id" :key="s.id">
         <h2 v-if="s.heading"><EssayText :inlines="s.heading" /></h2>
         <template v-for="(b, i) in s.blocks" :key="i">
-          <h3 v-if="b.type === 'h3'"><EssayText :inlines="b.inlines" /></h3>
+          <h3 v-if="b.type === 'h3'" :id="b.id">
+            <EssayText :inlines="b.inlines" />
+          </h3>
           <blockquote v-else-if="b.type === 'quote'">
             <p v-for="(line, j) in b.lines" :key="j">
               <EssayText :inlines="line" />
@@ -71,7 +84,7 @@
         </template>
       </section>
 
-      <section id="works-cited" class="cp-essay__cited" data-section>
+      <section id="works-cited" class="cp-essay__cited">
         <h2>Works Cited</h2>
         <ul>
           <li
@@ -166,8 +179,12 @@ const works = essay.works.flatMap((id) => getEntry(id)?.entry ?? [])
 const others = essays.filter((e) => e.id !== essay.id)
 
 const toc = [
-  ...sections.flatMap(({ id, heading }) => (heading ? [{ id, heading }] : [])),
-  { id: 'works-cited', heading: [{ text: 'Works Cited' }] },
+  ...sections.flatMap(({ id, heading, blocks }) =>
+    heading
+      ? [{ id, heading, subs: blocks.filter((b) => b.type === 'h3') }]
+      : []
+  ),
+  { id: 'works-cited', heading: [{ text: 'Works Cited' }], subs: [] },
 ]
 
 usePageSeo({
@@ -277,7 +294,30 @@ function goBack() {
 
 /* ── the section being read, for the contents list ── */
 const current = ref(toc[0]!.id)
-let observer: IntersectionObserver | undefined
+const places = toc.flatMap((s) => [s.id, ...s.subs.map((h) => h.id)])
+
+/** the last heading above a line a quarter of the way down, or the first;
+    at the foot of the page the last of all, which may never get that high */
+function findCurrent() {
+  const el = pane()
+  if (!el) return
+  if (
+    el.scrollTop > 0 &&
+    el.scrollHeight - el.clientHeight - el.scrollTop < 2
+  ) {
+    current.value = places.at(-1)!
+    return
+  }
+  const line = el.getBoundingClientRect().top + el.clientHeight / 4
+  current.value =
+    places.findLast(
+      (id) => document.getElementById(id)!.getBoundingClientRect().top <= line
+    ) ?? places[0]!
+}
+function onScroll() {
+  hideCard()
+  findCurrent()
+}
 
 function onKey(e: KeyboardEvent) {
   if (e.key !== 'Escape' || e.defaultPrevented) return
@@ -286,26 +326,12 @@ function onKey(e: KeyboardEvent) {
 }
 
 onMounted(() => {
-  // a section is current while it crosses a line a quarter of the way down
-  observer = new IntersectionObserver(
-    (seen) => {
-      const now = seen.find((s) => s.isIntersecting)
-      if (now) current.value = now.target.id
-      // above them all, at the title
-      else if (seen.some((s) => s.boundingClientRect.top > s.rootBounds!.top))
-        current.value = toc[0]!.id
-    },
-    { root: pane(), rootMargin: '-25% 0px -74% 0px' }
-  )
-  article.value
-    ?.querySelectorAll('[data-section]')
-    .forEach((el) => observer!.observe(el))
-  pane()?.addEventListener('scroll', hideCard, { passive: true })
+  findCurrent()
+  pane()?.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('keydown', onKey)
 })
 onBeforeUnmount(() => {
-  observer?.disconnect()
-  pane()?.removeEventListener('scroll', hideCard)
+  pane()?.removeEventListener('scroll', onScroll)
   window.removeEventListener('keydown', onKey)
 })
 </script>
@@ -458,6 +484,7 @@ onBeforeUnmount(() => {
   font-weight: 400;
   font-style: italic;
   font-size: 1em;
+  scroll-margin-top: 2rem;
 }
 .cp-essay__page blockquote {
   margin: 1.1rem 1.8rem;
@@ -589,6 +616,17 @@ onBeforeUnmount(() => {
   color: var(--cp-text-muted);
   text-decoration: none;
   transition: color var(--cp-dur) ease;
+}
+.cp-essay__toc ol ol {
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+  font-size: 0.95em;
+}
+.cp-essay__toc ol ol a {
+  padding-left: 1.7rem;
+}
+.cp-essay__toc a.is-within {
+  color: var(--cp-text);
 }
 .cp-essay__toc a[aria-current] {
   border-color: var(--cp-accent);

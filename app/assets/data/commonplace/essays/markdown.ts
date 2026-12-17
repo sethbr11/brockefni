@@ -21,7 +21,8 @@ export interface EssaySection {
   blocks: EssayBlock[]
 }
 export type EssayBlock =
-  | { type: 'p' | 'h3'; inlines: Inline[] }
+  | { type: 'p'; inlines: Inline[] }
+  | { type: 'h3'; id: string; inlines: Inline[] }
   | { type: 'quote'; lines: Inline[][] }
 
 export interface Source {
@@ -83,9 +84,10 @@ export function parseBody(body: string) {
     }
     if (!sections.length) sections.push({ id: 'opening', blocks: [] })
     const { blocks } = sections.at(-1)!
-    if (block.startsWith('### '))
-      blocks.push({ type: 'h3', inlines: parseInline(block.slice(4)) })
-    else if (block.startsWith('> '))
+    if (block.startsWith('### ')) {
+      const inlines = parseInline(block.slice(4))
+      blocks.push({ type: 'h3', id: slug(plain(inlines)), inlines })
+    } else if (block.startsWith('> '))
       blocks.push({
         type: 'quote',
         lines: block
