@@ -13,9 +13,18 @@ export default defineNuxtConfig({
   },
   vite: {
     optimizeDeps: {
-      include: ['@vue/devtools-core', '@vue/devtools-kit', 'gsap'],
+      include: [
+        '@vue/devtools-core',
+        '@vue/devtools-kit',
+        'gsap',
+        'jspdf',
+        'lucide-vue-next',
+      ],
     },
     build: {
+      // only needed by browsers from before 2023, which still work without it;
+      // Nuxt's plugin for it logs a needless sourcemap warning on every build
+      modulePreload: { polyfill: false },
       // keep small icons as files: inlined, each one is repeated in the HTML
       // everywhere it appears (undefined = Vite's default for the rest)
       assetsInlineLimit: (file) =>
