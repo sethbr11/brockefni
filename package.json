@@ -10,7 +10,6 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@botpoison/browser": "^0.1.30",
     "@nuxt/eslint": "^1.7.1",
     "eslint": "^9.32.0",
     "gsap": "^3.15.0",

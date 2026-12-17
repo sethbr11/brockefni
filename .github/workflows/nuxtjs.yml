@@ -44,9 +44,6 @@ jobs:
         run: npm ci
       - name: Static HTML export with Nuxt
         run: npm run generate
-      - name: Create _headers file for GitHub Pages
-        run: |
-          echo "Content-Security-Policy: frame-src https://challenges.cloudflare.com; script-src https://challenges.cloudflare.com" >> dist/_headers
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
