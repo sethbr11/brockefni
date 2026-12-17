@@ -6,7 +6,7 @@
     <!-- Tab Control & Content Area -->
     <main class="container page-content">
       <!-- Tabs Navigation -->
-      <div class="tabs-nav glass-panel">
+      <div ref="tabsNav" class="tabs-nav glass-panel">
         <button
           class="tab-btn"
           :class="{ active: activeTab === 'overview' }"
@@ -42,8 +42,8 @@
         <transition name="fade-slide" mode="out-in">
           <IntexOverviewTab
             v-if="activeTab === 'overview'"
-            @explore="setTab"
             key="overview"
+            @explore="exploreTab"
           />
           <IntexOneTab v-else-if="activeTab === 'intex1'" key="intex1" />
           <IntexTwoTab v-else-if="activeTab === 'intex2'" key="intex2" />
@@ -152,6 +152,14 @@ export default defineComponent({
       }
     }
 
+    const tabsNav = ref<HTMLElement | null>(null)
+    /** from the links further down the overview: start at the top of the tab */
+    const exploreTab = (tabName: string) => {
+      setTab(tabName)
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      tabsNav.value?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+    }
+
     // Follow the hash, but only once mounted: the server can't see it and always
     // renders the overview, so switching any sooner blends the two tabs. Watched
     // because on prerendered pages Nuxt restores the hash shortly after mounting
@@ -188,6 +196,8 @@ export default defineComponent({
     return {
       activeTab,
       setTab,
+      tabsNav,
+      exploreTab,
       cssVars,
     }
   },
@@ -228,6 +238,7 @@ export default defineComponent({
 }
 
 .tabs-nav {
+  scroll-margin-top: 1rem;
   display: flex;
   padding: 0.5rem;
   gap: 0.5rem;

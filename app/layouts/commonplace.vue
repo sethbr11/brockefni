@@ -78,7 +78,7 @@
       </div>
     </header>
 
-    <main class="cp-main">
+    <main class="cp-main" data-scroll-pane>
       <slot />
     </main>
   </div>
