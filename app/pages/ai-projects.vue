@@ -131,6 +131,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
 import { useHead, useSeoMeta } from '#app'
+import { seededRandom } from '@/assets/scripts/seededRandom'
 import SharedHeroSection from '@/components/SharedProject/SharedHeroSection.vue'
 import SharedScrollProgress from '@/components/SharedProject/SharedScrollProgress.vue'
 import SharedProjectSection from '@/components/SharedProject/SharedProjectSection.vue'
@@ -168,10 +169,11 @@ export default defineComponent({
     })
 
     const nodeStyle = (n: number) => {
-      const top = Math.random() * 100
-      const left = Math.random() * 100
-      const delay = Math.random() * 2
-      const size = 4 + Math.random() * 8
+      const random = seededRandom(n)
+      const top = random() * 100
+      const left = random() * 100
+      const delay = random() * 2
+      const size = 4 + random() * 8
       return {
         top: `${top}%`,
         left: `${left}%`,

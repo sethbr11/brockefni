@@ -48,6 +48,7 @@
 
 <script lang="ts">
 import { defineComponent, ref, onMounted, onUnmounted } from 'vue'
+import { seededRandom } from '@/assets/scripts/seededRandom'
 
 export default defineComponent({
   name: 'HeroSection',
@@ -61,17 +62,18 @@ export default defineComponent({
     }
 
     const packetStyle = (n: number) => {
-      const duration = 10 + Math.random() * 20
-      const delay = Math.random() * -20
-      const left = Math.random() * 100
-      const size = 2 + Math.random() * 4
+      const random = seededRandom(n)
+      const duration = 10 + random() * 20
+      const delay = random() * -20
+      const left = random() * 100
+      const size = 2 + random() * 4
       return {
         left: `${left}%`,
         width: `${size}px`,
         height: `${size}px`,
         animationDuration: `${duration}s`,
         animationDelay: `${delay}s`,
-        opacity: 0.1 + Math.random() * 0.4,
+        opacity: 0.1 + random() * 0.4,
       }
     }
 

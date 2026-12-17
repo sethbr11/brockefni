@@ -138,6 +138,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
 import { useHead, useSeoMeta } from '#app'
+import { seededRandom } from '@/assets/scripts/seededRandom'
 import SharedHeroSection from '@/components/SharedProject/SharedHeroSection.vue'
 import SharedScrollProgress from '@/components/SharedProject/SharedScrollProgress.vue'
 import SharedProjectSection from '@/components/SharedProject/SharedProjectSection.vue'
@@ -173,11 +174,12 @@ export default defineComponent({
     })
 
     const streamStyle = (n: number) => {
-      const top = Math.random() * 100
-      const duration = 15 + Math.random() * 20
-      const delay = Math.random() * -20
-      const opacity = 0.05 + Math.random() * 0.15
-      const width = 50 + Math.random() * 150
+      const random = seededRandom(n)
+      const top = random() * 100
+      const duration = 15 + random() * 20
+      const delay = random() * -20
+      const opacity = 0.05 + random() * 0.15
+      const width = 50 + random() * 150
       return {
         top: `${top}%`,
         animationDuration: `${duration}s`,
