@@ -7,6 +7,7 @@
     "dev": "TMPDIR=/tmp nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "test": "node --test tests/site.test.mjs",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
