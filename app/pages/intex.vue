@@ -54,9 +54,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, onMounted, computed } from 'vue'
-import { useRoute, useRouter } from '#app'
-import { useHead, useSeoMeta } from '#app'
+import { computed, defineComponent, onMounted, ref, watch } from 'vue'
+import { useHead, useRoute, useRouter, useSeoMeta } from '#app'
 import { GraduationCapIcon, CodeIcon, ShieldAlertIcon } from 'lucide-vue-next'
 import IntexHeroSection from '@/components/IntexPage/IntexHeroSection.vue'
 import IntexOverviewTab from '@/components/IntexPage/IntexOverviewTab.vue'
@@ -138,7 +137,6 @@ export default defineComponent({
       twitterImage: 'https://brockefni.com/og/intex.jpg',
     })
 
-    const route = useRoute()
     const router = useRouter()
     const activeTab = ref('overview')
 
@@ -154,16 +152,21 @@ export default defineComponent({
       }
     }
 
-    // Sync tab on mount based on hash
+    // Follow the hash, but only once mounted: the server can't see it and always
+    // renders the overview, so switching any sooner blends the two tabs. Watched
+    // because on prerendered pages Nuxt restores the hash shortly after mounting
+    const route = useRoute()
     onMounted(() => {
-      const hash = route.hash
-      if (hash === '#intex1') {
-        activeTab.value = 'intex1'
-      } else if (hash === '#intex2') {
-        activeTab.value = 'intex2'
-      } else {
-        activeTab.value = 'overview'
-      }
+      watch(
+        () => route.hash,
+        (hash) => {
+          const tab = hash.slice(1)
+          activeTab.value = ['intex1', 'intex2'].includes(tab)
+            ? tab
+            : 'overview'
+        },
+        { immediate: true }
+      )
     })
 
     const cssVars = computed(() => {
