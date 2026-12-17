@@ -154,9 +154,6 @@ export default defineComponent({
     // Rich SEO Meta Tags for Search Engines & Social Media Previewing
     useHead({
       title: 'AI & Deep Learning Projects | Seth Brock Portfolio',
-      link: [
-        { rel: 'canonical', href: 'https://brockefni.com/ai-projects' }
-      ]
     })
 
     useSeoMeta({
@@ -165,7 +162,6 @@ export default defineComponent({
       description: 'Explore custom PyTorch transformers, fine-tuned NLP models, and computer vision architectures built by Seth Brock.',
       ogDescription: 'Explore custom PyTorch transformers, fine-tuned NLP models, and computer vision architectures built by Seth Brock.',
       ogType: 'website',
-      ogUrl: 'https://brockefni.com/ai-projects',
       twitterCard: 'summary_large_image',
       twitterTitle: 'AI & Deep Learning Projects | Seth Brock Portfolio',
       twitterDescription: 'Explore custom PyTorch transformers, fine-tuned NLP models, and computer vision architectures built by Seth Brock.'

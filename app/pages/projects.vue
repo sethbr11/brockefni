@@ -51,7 +51,7 @@ import CardList from '../components/ProjectsPage/CardList.vue'
 import BadgeFilter from '../components/ProjectsPage/BadgeFilter.vue'
 import cardData from '../assets/data/projectsCardData'
 import type { Badge } from '../assets/data/badges'
-import { useHead } from '#app'
+import { usePageSeo } from '@/composables/usePageSeo'
 
 export default defineComponent({
   components: {
@@ -62,28 +62,10 @@ export default defineComponent({
     const route = useRoute()
     const router = useRouter()
 
-    useHead({
+    usePageSeo({
       title: 'Portfolio & Open Source Projects | Brockefni',
-      meta: [
-        {
-          name: 'description',
-          content:
-            'Explore the portfolio of web development, design, and open-source projects by Seth Brock on Brockefni. Discover custom desktop apps, Chrome extensions, and developer tooling.',
-        },
-        {
-          name: 'author',
-          content: 'Seth Brock',
-        },
-        {
-          name: 'keywords',
-          content:
-            'brockefni projects, seth brock portfolio, web development portfolio, open source developer tools, software projects, chrome extensions, custom web applications',
-        },
-        {
-          name: 'viewport',
-          content: 'width=device-width, initial-scale=1.0',
-        },
-      ],
+      description:
+        'Explore the portfolio of web development, design, and open-source projects by Seth Brock on Brockefni. Discover custom desktop apps, Chrome extensions, and developer tooling.',
     })
 
     const selectedBadges = ref<string[]>([])

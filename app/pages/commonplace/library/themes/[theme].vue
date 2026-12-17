@@ -39,11 +39,12 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { createError, definePageMeta, useHead, useRoute } from '#imports'
+import { createError, definePageMeta, useRoute } from '#imports'
 // prettier-ignore
 import {
   getCollectionsForEntry,  getEntriesByTag,  getTheme,  themePassageCount,
 } from '@/assets/data/commonplace'
+import { usePageSeo } from '@/composables/usePageSeo'
 import IlluminatedInitial from '@/components/Commonplace/shared/IlluminatedInitial.vue'
 import ContentsRows, {
   type ContentsRow,
@@ -63,7 +64,11 @@ if (!found) {
 }
 const theme = found
 
-useHead({ title: `${theme.label} | Commonplace Book` })
+usePageSeo({
+  title: `${theme.label} | Commonplace Book`,
+  description:
+    theme.description ?? `Works on ${theme.label} in Seth Brock's commonplace book.`,
+})
 
 /** works under this theme, in the order the reader steps through them */
 const works = getEntriesByTag(theme.id)

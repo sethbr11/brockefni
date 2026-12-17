@@ -38,10 +38,8 @@ useHead({
     { name: 'description', content: description },
     { property: 'og:title', content: 'Commonplace Book' },
     { property: 'og:description', content: description },
-    { property: 'og:url', content: 'https://brockefni.com/commonplace' },
     { property: 'og:type', content: 'website' },
   ],
-  link: [{ rel: 'canonical', href: 'https://brockefni.com/commonplace' }],
 })
 </script>
 

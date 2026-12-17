@@ -65,12 +65,13 @@
 import { computed, ref } from 'vue'
 // prettier-ignore
 import {
-  createError,  definePageMeta,  prerenderRoutes,  useHead,  useRoute,
+  createError,  definePageMeta,  prerenderRoutes,  useRoute,
 } from '#imports'
 // prettier-ignore
 import {
   entryAssigned,  getCollection,  isFilled,  passageInCollection,
 } from '@/assets/data/commonplace'
+import { usePageSeo } from '@/composables/usePageSeo'
 import CollectionCover from '@/components/Commonplace/shared/CollectionCover.vue'
 import CoverGallery from '@/components/Commonplace/shared/CoverGallery.vue'
 import ContentsRows, {
@@ -97,8 +98,9 @@ prerenderRoutes(collection.entries.map((e) => `/commonplace/read/${e.id}`))
 const coverCount = collection.covers?.length ?? 0
 const galleryOpen = ref(false)
 
-useHead({
+usePageSeo({
   title: `${collection.title}: ${collection.subtitle} | Commonplace Book`,
+  description: collection.description,
 })
 
 const filledCount = computed(

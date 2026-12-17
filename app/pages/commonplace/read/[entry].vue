@@ -98,6 +98,7 @@ import {
   getSequence,  getTheme,  orderedPassages,  parseFrom,  passageTags,
   periods,  schools,  themeLink,  type SequenceSource,
 } from '@/assets/data/commonplace'
+import { usePageSeo } from '@/composables/usePageSeo'
 import IlluminatedInitial from '@/components/Commonplace/shared/IlluminatedInitial.vue'
 import PassageViewer from '@/components/Commonplace/shared/PassageViewer.vue'
 import RichText from '@/components/Commonplace/shared/RichText.vue'
@@ -240,8 +241,20 @@ const tagChips = computed(() =>
   }))
 )
 
+/** nothing written yet: passages, summary and commentary are all blank */
+const isBlank = computed(() => {
+  const { passages, summary, commentary } = entry.value
+  return !passages.length && !summary && !commentary
+})
+
+usePageSeo({
+  title: () => `${entry.value.title} | Commonplace Book`,
+  description: () =>
+    `${entry.value.title} (${entry.value.author}): passages, close reading and notes from Seth Brock's commonplace book.`,
+  // blank works stay out of search results until they are filled in
+  noindex: isBlank,
+})
 useHead({
-  title: computed(() => `${entry.value.title} | Commonplace Book`),
   // runs before the page paints, so a due scene never shows the content first
   script: [{ innerHTML: scenePendingScript, tagPosition: 'head' }],
 })

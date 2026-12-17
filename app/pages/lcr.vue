@@ -22,12 +22,6 @@ export default defineComponent({
   setup() {
     useHead({
       title: 'LCR Tools - LDS Leader & Clerk Chrome Extension | Brockefni',
-      link: [
-        {
-          rel: 'canonical',
-          href: 'https://brockefni.com/lcr',
-        },
-      ],
       meta: [
         {
           name: 'description',
@@ -55,11 +49,7 @@ export default defineComponent({
         },
         {
           property: 'og:image',
-          content: 'https://brockefni.com/_nuxt/lcrToolsThumbnail.jpg',
-        },
-        {
-          property: 'og:url',
-          content: 'https://brockefni.com/lcr',
+          content: 'https://brockefni.com/og/lcr-tools.jpg',
         },
         {
           property: 'og:type',

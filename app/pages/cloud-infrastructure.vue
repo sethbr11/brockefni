@@ -156,12 +156,6 @@ export default defineComponent({
   setup() {
     useHead({
       title: 'Cloud Infrastructure & DevOps | Seth Brock Portfolio',
-      link: [
-        {
-          rel: 'canonical',
-          href: 'https://brockefni.com/cloud-infrastructure',
-        },
-      ],
     })
 
     useSeoMeta({
@@ -172,7 +166,6 @@ export default defineComponent({
       ogDescription:
         'Explore serverless architectures, AWS CDK, and automated container orchestration with Terraform built by Seth Brock.',
       ogType: 'website',
-      ogUrl: 'https://brockefni.com/cloud-infrastructure',
       twitterCard: 'summary_large_image',
       twitterTitle: 'Cloud Infrastructure & DevOps | Seth Brock Portfolio',
       twitterDescription:

@@ -39,7 +39,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
-import { useHead } from '#app'
+import { usePageSeo } from '@/composables/usePageSeo'
 import { MailIcon, LinkedinIcon } from 'lucide-vue-next'
 
 export default defineComponent({
@@ -49,22 +49,10 @@ export default defineComponent({
     LinkedinIcon,
   },
   setup() {
-    useHead({
-      title: 'Contact',
-      meta: [
-        {
-          name: 'description',
-          content: 'Get in touch with Seth Brock for web development, design, and consulting services. Available for new projects.',
-        },
-        {
-          name: 'author',
-          content: 'Seth Brock',
-        },
-        {
-          name: 'keywords',
-          content: 'Contact Seth Brock, web development, design, consulting, freelance projects',
-        }
-      ],
+    usePageSeo({
+      title: 'Contact Seth Brock | Brockefni',
+      description:
+        'Get in touch with Seth Brock for web development, design, and consulting services. Available for new projects.',
     })
   },
 })

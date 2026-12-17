@@ -78,7 +78,6 @@ export default defineComponent({
     // Rich SEO Meta Tags for Search Engines & Social Media Previewing
     useHead({
       title: 'BYU Junior Core INTEX Capstone Projects | Seth Brock Portfolio',
-      link: [{ rel: 'canonical', href: 'https://brockefni.com/intex' }],
       script: [
         {
           type: 'application/ld+json',
@@ -88,7 +87,7 @@ export default defineComponent({
             name: 'BYU Junior Core INTEX Capstone Projects',
             description:
               'Exploration of BYU MISM Junior Core INTEX projects: full-stack systems engineering, secure data pipelines, cloud deployment, and real-time ONNX machine learning fraud predictions.',
-            url: 'https://brockefni.com/intex',
+            url: 'https://brockefni.com/intex/',
             breadcrumb: {
               '@type': 'BreadcrumbList',
               itemListElement: [
@@ -102,13 +101,13 @@ export default defineComponent({
                   '@type': 'ListItem',
                   position: 2,
                   name: 'BYU Experience',
-                  item: 'https://brockefni.com/byu',
+                  item: 'https://brockefni.com/byu/',
                 },
                 {
                   '@type': 'ListItem',
                   position: 3,
                   name: 'INTEX',
-                  item: 'https://brockefni.com/intex',
+                  item: 'https://brockefni.com/intex/',
                 },
               ],
             },
@@ -130,14 +129,13 @@ export default defineComponent({
       ogDescription:
         'Exploration of BYU MISM Junior Core INTEX projects: full-stack systems engineering, secure data pipelines, cloud deployment, and real-time ONNX machine learning fraud predictions.',
       ogType: 'website',
-      ogUrl: 'https://brockefni.com/intex',
-      ogImage: 'https://brockefni.com/_nuxt/intex2-screenshot.png',
+      ogImage: 'https://brockefni.com/og/intex.jpg',
       twitterCard: 'summary_large_image',
       twitterTitle:
         'BYU Junior Core INTEX Capstone Projects | Seth Brock Portfolio',
       twitterDescription:
         'Exploration of BYU MISM Junior Core INTEX projects: full-stack systems engineering, secure data pipelines, cloud deployment, and real-time ONNX machine learning fraud predictions.',
-      twitterImage: 'https://brockefni.com/_nuxt/intex2-screenshot.png',
+      twitterImage: 'https://brockefni.com/og/intex.jpg',
     })
 
     const route = useRoute()

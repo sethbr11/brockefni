@@ -29,12 +29,6 @@ export default defineComponent({
   setup() {
     useHead({
       title: 'UptimeRobot SDK, CLI, & Backstage Plugins - UptimeRobot Suite',
-      link: [
-        {
-          rel: 'canonical',
-          href: 'https://brockefni.com/uptimerobot',
-        },
-      ],
       meta: [
         {
           name: 'description',
@@ -63,10 +57,6 @@ export default defineComponent({
         {
           property: 'og:image',
           content: 'https://brockefni.com/og_image.png',
-        },
-        {
-          property: 'og:url',
-          content: 'https://brockefni.com/uptimerobot',
         },
         {
           property: 'og:type',

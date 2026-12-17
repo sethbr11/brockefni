@@ -26,12 +26,6 @@ export default defineComponent({
   setup() {
     useHead({
       title: 'Phishing Demo - Interactive Cybersecurity Simulation | Brockefni',
-      link: [
-        {
-          rel: 'canonical',
-          href: 'https://brockefni.com/phishing-demo',
-        },
-      ],
       meta: [
         {
           name: 'description',
@@ -60,10 +54,6 @@ export default defineComponent({
         {
           property: 'og:image',
           content: 'https://brockefni.com/og_image.png',
-        },
-        {
-          property: 'og:url',
-          content: 'https://brockefni.com/phishing-demo',
         },
         {
           property: 'og:type',

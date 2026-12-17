@@ -9,6 +9,12 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 
+const SITE = 'https://brockefni.com'
+
+// GitHub Pages serves each page from a folder, so its real URL ends in a slash
+const route = useRoute()
+const pageUrl = computed(() => `${SITE}${route.path.replace(/\/*$/, '/')}`)
+
 const isDark = useState('isDark', () => false)
 
 onMounted(() => {
@@ -53,7 +59,7 @@ useHead({
     },
     {
       property: 'og:url',
-      content: 'https://brockefni.com',
+      content: pageUrl,
     },
     {
       property: 'og:type',
@@ -72,7 +78,7 @@ useHead({
     },
     {
       rel: 'canonical',
-      href: 'https://brockefni.com',
+      href: pageUrl,
     },
   ],
   script: [
@@ -114,11 +120,6 @@ useHead({
           '@type': 'Person',
           name: 'Seth Brock',
           url: 'https://brockefni.com',
-        },
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: 'https://brockefni.com/search?q={search_term_string}',
-          'query-input': 'required name=search_term_string',
         },
       }),
     },

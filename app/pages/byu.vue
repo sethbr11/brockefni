@@ -248,7 +248,7 @@ import {
 } from 'lucide-vue-next'
 
 import { defineComponent, ref } from 'vue'
-import { useHead } from '#app'
+import { usePageSeo } from '@/composables/usePageSeo'
 
 interface Course {
   code: string
@@ -292,15 +292,10 @@ export default defineComponent({
   },
   name: 'ByuExperiencePage',
   setup() {
-    useHead({
+    usePageSeo({
       title: 'BYU MISM Experience | Seth Brock Portfolio',
-      meta: [
-        {
-          name: 'description',
-          content:
-            "Detailed breakdown of Seth Brock's courses, projects, and semesters at Brigham Young University Marriott School of Business.",
-        },
-      ],
+      description:
+        "Detailed breakdown of Seth Brock's courses, projects, and semesters at Brigham Young University Marriott School of Business.",
     })
 
     const expandedSemesters = ref<number[]>([]) // All semesters start collapsed

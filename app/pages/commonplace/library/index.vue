@@ -32,15 +32,20 @@
 import { computed } from 'vue'
 // prettier-ignore
 import {
-  definePageMeta,  prerenderRoutes,  useHead,  useRoute,  useRouter,
+  definePageMeta,  prerenderRoutes,  useRoute,  useRouter,
 } from '#imports'
+import { usePageSeo } from '@/composables/usePageSeo'
 import { themeLink, themes } from '@/assets/data/commonplace'
 import LibraryCollections from '@/components/Commonplace/library/LibraryCollections.vue'
 import LibraryIndex from '@/components/Commonplace/library/LibraryIndex.vue'
 import LibraryThemes from '@/components/Commonplace/library/LibraryThemes.vue'
 
 definePageMeta({ layout: 'commonplace' })
-useHead({ title: 'Library | Commonplace Book' })
+usePageSeo({
+  title: 'Library | Commonplace Book',
+  description:
+    "Browse Seth Brock's commonplace book by course, by theme, or alphabetically: literature and criticism from Old English verse to the present.",
+})
 // the Themes tab is a ?view= the static export never renders: list each theme's page
 prerenderRoutes(themes.map((t) => themeLink(t.id)))
 

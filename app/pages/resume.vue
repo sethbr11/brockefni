@@ -131,10 +131,6 @@ export default defineComponent({
             'Interactive professional resume of Seth Brock, Software Engineer and DevOps Specialist. Explore work history, education, and technical expertise.',
         },
         {
-          property: 'og:url',
-          content: 'https://brockefni.com/resume',
-        },
-        {
           property: 'og:type',
           content: 'profile',
         },
@@ -158,12 +154,6 @@ export default defineComponent({
         {
           name: 'twitter:image',
           content: 'https://brockefni.com/og_image.png',
-        },
-      ],
-      link: [
-        {
-          rel: 'canonical',
-          href: 'https://brockefni.com/resume',
         },
       ],
     })

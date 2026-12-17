@@ -45,10 +45,6 @@ export default defineComponent({
           property: 'og:type',
           content: 'website',
         },
-        {
-          property: 'og:url',
-          content: 'https://brockefni.com/rodun',
-        },
         // Twitter
         {
           name: 'twitter:card',
@@ -62,12 +58,6 @@ export default defineComponent({
           name: 'twitter:description',
           content:
             'Minimize workshop scrap. Try the browser version or download the native C++ desktop application.',
-        },
-      ],
-      link: [
-        {
-          rel: 'canonical',
-          href: 'https://brockefni.com/rodun',
         },
       ],
     })

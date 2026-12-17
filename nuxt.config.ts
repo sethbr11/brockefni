@@ -7,7 +7,7 @@ export default defineNuxtConfig({
         lang: 'en',
       },
       link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
-      charset: 'utf-16',
+      charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
     },
   },
