@@ -66,7 +66,7 @@ const cardData: CardData[] = [
     description:
       'A Google Chrome extension for enhancing the functionality and user experience of LCR (Leader and Clerk Resources) for The Church of Jesus Christ of Latter-day Saints. Fixing bugs and adding quality-of-life features.',
     badges: [b.html, b.javascript, b.css, b.nodejs],
-    link: createLink('/lcr', 'Product Page', false),
+    link: createLink('/lcr/', 'Product Page', false),
     actions: [
       createAction(
         'Store',
@@ -86,7 +86,7 @@ const cardData: CardData[] = [
     description:
       'A community-maintained TypeScript/Node.js client for the Uptime Robot REST API v3. Full coverage, ESM only, and built for modern environments. Explore the suite in the showcase!',
     badges: [b.typescript, b.nodejs],
-    link: createLink('/uptimerobot', 'Suite Page', false),
+    link: createLink('/uptimerobot/', 'Suite Page', false),
     actions: [
       defaultActions.github('https://github.com/sethbr11/uptime-robot-v3'),
       createAction(
@@ -102,7 +102,7 @@ const cardData: CardData[] = [
     description:
       'A local, Python-based phishing simulation environment for academic demonstrations. Developed as part of a Capstone project for presenting cybersecurity concepts to 5th graders. Experience the interactive simulation to see how it works!',
     badges: [b.python, b.bash],
-    link: createLink('/phishing-demo', 'Interactive Demo', false),
+    link: createLink('/phishing-demo/', 'Interactive Demo', false),
     actions: [
       createAction(
         'Email Me',
@@ -117,7 +117,7 @@ const cardData: CardData[] = [
     description:
       'A fast, simple desktop app to help optimize the use of materials by planning cuts based on user-provided specifications. Features clean PDF exports. This app was commissioned and is now free to use.',
     badges: [b.cpp, b.bash],
-    link: createLink('/rodun', 'Info and Installation', false),
+    link: createLink('/rodun/', 'Info and Installation', false),
     actions: [
       defaultActions.github('https://github.com/sethbr11/Rodun'),
       createAction(
@@ -133,7 +133,7 @@ const cardData: CardData[] = [
     description:
       'A full-stack Node.js Express survey web application deployed on AWS Elastic Beanstalk using PostgreSQL RDS (3NF normalized). Tracks citizen data origins (Provo vs. Plainsville) and features automated Certbot SSL triggers and embedded Tableau dashboards.',
     badges: [b.nodejs, b.javascript, b.html, b.css, b.postgresql, b.aws],
-    link: createLink('/intex#intex1', 'Explore Project', false),
+    link: createLink('/intex/#intex1', 'Explore Project', false),
     actions: [
       defaultActions.github(
         'https://github.com/prestonfitz/intex',
@@ -146,7 +146,7 @@ const cardData: CardData[] = [
     description:
       'An enterprise C# ASP.NET Core MVC Lego storefront featuring collaborative filtering recommendations, Google Authenticator MFA, and real-time ONNX Gradient Boosting fraud checkpoints intercepting checkouts via soft flags.',
     badges: [b.cs, b.python, b.jupyter, b.azure],
-    link: createLink('/intex#intex2', 'Explore Project', false),
+    link: createLink('/intex/#intex2', 'Explore Project', false),
     actions: [
       defaultActions.github(
         'https://github.com/sethbr11/INTEXII',
@@ -165,7 +165,7 @@ const cardData: CardData[] = [
     description:
       "An educational BYU IS project exploring diffusion models and Stable Diffusion. Includes a from‑scratch U‑Net and experiments with Hugging Face's UNet2DModel and VAE-based latent pipelines for text-to-image generation. Explore the generative model in the showcase!",
     badges: [b.python, b.pytorch, b.huggingface, b.jupyter],
-    link: createLink('/ai-projects', 'Explore Showcase', false),
+    link: createLink('/ai-projects/', 'Explore Showcase', false),
     actions: [
       defaultActions.github('https://github.com/sethbr11/DiffusionModel'),
       createAction(
@@ -181,7 +181,7 @@ const cardData: CardData[] = [
     description:
       'An example serverless web application built with the AWS Cloud Development Kit for a BYU IS Masters-level class. Configured for serverless static hosting and compute APIs. Explore the interactive CDK orchestration in the showcase!',
     badges: [b.cs, b.javascript, b.vue, b.typescript],
-    link: createLink('/cloud-infrastructure', 'Explore Showcase', false),
+    link: createLink('/cloud-infrastructure/', 'Explore Showcase', false),
     actions: [
       defaultActions.github(
         'https://github.com/sethbr11/CdkExample',
@@ -198,7 +198,7 @@ const cardData: CardData[] = [
     description:
       'A transformer made in PyTorch to handle language translation. This project was for a BYU IS Masters-level class I took and was meant to be more educational than practical. Experience the interactive translation workflow in the showcase!',
     badges: [b.python, b.pytorch],
-    link: createLink('/ai-projects', 'Explore Showcase', false),
+    link: createLink('/ai-projects/', 'Explore Showcase', false),
     actions: [
       defaultActions.github('https://github.com/sethbr11/PyTorch-Transformer'),
       defaultActions.youtube(
@@ -212,7 +212,7 @@ const cardData: CardData[] = [
     description:
       'The frontend component of the UptimeRobot Backstage plugin. Displays monitor health, uptime trends, and response times on catalog entities. Explore the suite in the showcase!',
     badges: [b.typescript, b.react],
-    link: createLink('/uptimerobot', 'Suite Page', false),
+    link: createLink('/uptimerobot/', 'Suite Page', false),
     actions: [
       defaultActions.github(
         'https://github.com/sethbr11/uptimerobot-backstage-plugin'
@@ -238,7 +238,7 @@ const cardData: CardData[] = [
     description:
       'An example project demonstrating serverless container deployment in AWS Fargate for a .NET application using multi-stage Terraform deployment. Created for a BYU IS Masters-level class. Explore the interactive Terraform orchestration in the showcase!',
     badges: [b.terraform, b.docker, b.cs, b.bash, b.html],
-    link: createLink('/cloud-infrastructure', 'Explore Showcase', false),
+    link: createLink('/cloud-infrastructure/', 'Explore Showcase', false),
     actions: [
       defaultActions.github(
         'https://github.com/sethbr11/dotnet-serverless-example',
@@ -255,7 +255,7 @@ const cardData: CardData[] = [
     description:
       'A project to learn building transformers for image classification. The model was improved from 10% (random) accuracy to over 80%. This was created for a BYU IS Masters-level class as an educational exercise. Explore the vision transformer model in the showcase!',
     badges: [b.python, b.pytorch],
-    link: createLink('/ai-projects', 'Explore Showcase', false),
+    link: createLink('/ai-projects/', 'Explore Showcase', false),
     actions: [
       defaultActions.github(
         'https://github.com/sethbr11/PyTorch-ImgClassification'
@@ -273,7 +273,7 @@ const cardData: CardData[] = [
     description:
       'The backend component for the Backstage plugin. Handles secure API integration, data caching, and permission framework support. Explore the suite in the showcase!',
     badges: [b.typescript, b.nodejs],
-    link: createLink('/uptimerobot', 'Suite Page', false),
+    link: createLink('/uptimerobot/', 'Suite Page', false),
     actions: [
       defaultActions.github(
         'https://github.com/sethbr11/uptimerobot-backend-backstage-plugin'
@@ -291,7 +291,7 @@ const cardData: CardData[] = [
     description:
       'A pre-trained Text-to-Text Transfer Transformer (T5) fine-tuned for the specific task of converting normal text into KJV-style English. This project was for a BYU IS Masters-level class I took and was meant to be more educational than practical. Explore the styling model in the showcase!',
     badges: [b.python, b.pytorch, b.huggingface, b.jupyter],
-    link: createLink('/ai-projects', 'Explore Showcase', false),
+    link: createLink('/ai-projects/', 'Explore Showcase', false),
     actions: [
       defaultActions.github('https://github.com/sethbr11/t5-bible-styling'),
       createAction(
@@ -319,7 +319,7 @@ const cardData: CardData[] = [
     description:
       'An interactive Node.js REPL for exploring and testing the Uptime Robot API. Exposes the SDK as a global service for rapid prototyping. Explore the suite in the showcase!',
     badges: [b.typescript, b.nodejs],
-    link: createLink('/uptimerobot', 'Suite Page', false),
+    link: createLink('/uptimerobot/', 'Suite Page', false),
     actions: [
       defaultActions.github('https://github.com/sethbr11/uptime-robot-v3-repl'),
       createAction(

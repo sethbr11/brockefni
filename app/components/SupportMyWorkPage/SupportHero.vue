@@ -19,7 +19,7 @@
             </span>
             Become a GitHub Sponsor
           </a>
-          <a href="/contact" class="btn btn-secondary"> Get in Touch </a>
+          <a href="/contact/" class="btn btn-secondary"> Get in Touch </a>
         </div>
       </div>
     </div>

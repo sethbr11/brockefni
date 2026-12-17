@@ -64,7 +64,7 @@ export const jobs: Job[] = [
       {
         value: 'UptimeRobot Tooling',
         label: 'Software Suite',
-        url: '/uptimerobot',
+        url: '/uptimerobot/',
         type: 'uptimerobot',
       },
     ],

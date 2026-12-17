@@ -5,7 +5,7 @@
         <h2>Ready to Start Your Project?</h2>
         <p>Let's collaborate and bring your vision to life</p>
         <div class="cta-buttons">
-          <a class="btn btn-primary" href="/contact">Get In Touch</a>
+          <a class="btn btn-primary" href="/contact/">Get In Touch</a>
           <a
             class="btn btn-outline"
             href="/resume.pdf"

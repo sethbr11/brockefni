@@ -37,6 +37,12 @@ export default defineNuxtConfig({
       }
     },
   },
+  experimental: {
+    defaults: {
+      // GitHub Pages redirects /page to /page/, so link straight to the latter
+      nuxtLink: { trailingSlash: 'append' },
+    },
+  },
   features: {
     // link CSS files rather than inlining styles into server-rendered HTML:
     // the static 404/200 fallback pages aren't server-rendered, and with

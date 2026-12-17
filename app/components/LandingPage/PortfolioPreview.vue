@@ -3,7 +3,7 @@
     <div class="container">
       <h2 class="section-title">Featured Work</h2>
       <div class="portfolio-grid">
-        <a href="/lcr">
+        <a href="/lcr/">
           <div class="portfolio-item">
             <div class="portfolio-image">
               <img
@@ -22,7 +22,7 @@
             </div>
           </div>
         </a>
-        <a href="/rodun">
+        <a href="/rodun/">
           <div class="portfolio-item">
             <div class="portfolio-image">
               <img
@@ -41,7 +41,7 @@
             </div>
           </div>
         </a>
-        <a href="/phishing-demo">
+        <a href="/phishing-demo/">
           <div class="portfolio-item">
             <div class="portfolio-image">
               <img
@@ -59,7 +59,7 @@
         </a>
       </div>
       <div class="portfolio-cta">
-        <router-link to="/projects" class="btn btn-primary">
+        <router-link to="/projects/" class="btn btn-primary">
           View All Projects
         </router-link>
       </div>
