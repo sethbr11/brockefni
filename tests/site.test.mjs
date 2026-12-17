@@ -49,6 +49,15 @@ test('robots.txt points to the sitemap', () => {
   assert.ok(read('robots.txt').includes(`Sitemap: ${SITE}/sitemap.xml`))
 })
 
+test('every page ends where its HTML does', () => {
+  const bad = failing(
+    pages,
+    ({ html }) =>
+      html.trimEnd().indexOf('</html>') === html.trimEnd().length - 7
+  )
+  assert.deepEqual(paths(bad), [])
+})
+
 test('every page names its own address as canonical', () => {
   const bad = failing(
     pages,
