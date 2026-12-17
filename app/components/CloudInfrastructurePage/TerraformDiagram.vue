@@ -110,6 +110,16 @@
           marker-end="url(#arrow-purple)"
         />
 
+        <!-- Terraform -> VPC (provisions everything inside) -->
+        <path
+          d="M 70,310 L 130,310"
+          fill="none"
+          stroke="#844fba"
+          stroke-width="1.8"
+          stroke-dasharray="4,4"
+          marker-end="url(#arrow-purple)"
+        />
+
         <!-- ALB -> ECS Task A -->
         <path
           d="M 210,180 L 270,180"
@@ -257,6 +267,9 @@
         </text>
         <text x="105" y="125" text-anchor="middle" class="line-label">
           Deploy
+        </text>
+        <text x="100" y="300" text-anchor="middle" class="line-label">
+          Provision
         </text>
 
         <!-- RDS MySQL Database (RDS Module) -->
@@ -513,8 +526,8 @@ const steps: Step[] = [
   },
   {
     id: 4,
-    cx: 345,
-    cy: 165,
+    cx: 355,
+    cy: 155,
     title: 'ECS Fargate Serverless Cluster',
     placement: 'top',
     text: 'Orchestrator manages Fargate tasks. It monitors task health, automatically replacing crashed containers and scaling up tasks to meet demands.',
@@ -529,8 +542,8 @@ const steps: Step[] = [
   },
   {
     id: 6,
-    cx: 485,
-    cy: 260,
+    cx: 500,
+    cy: 250,
     title: 'Amazon RDS MySQL Database',
     placement: 'bottom',
     text: 'A dedicated relational database instance provisioned by the RDS Terraform module, running MySQL 8.0 securely inside the private subnets to store application state.',
@@ -787,12 +800,12 @@ const onStepClick = (id: number) => {
 }
 
 /* Interactive indicators */
+/* Covers exactly the svg (inside the wrapper's padding), so percentages line up */
 .tooltip-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 1rem 0;
+  max-width: 540px;
+  margin: 0 auto;
   pointer-events: none;
   z-index: 10;
 }
@@ -808,6 +821,10 @@ const onStepClick = (id: number) => {
   transition: all 0.2s ease;
 }
 
+.darkmode .tooltip-circle {
+  stroke: #a78bfa;
+}
+
 .step-trigger:hover .tooltip-circle,
 .step-trigger.active .tooltip-circle {
   fill: #844fba;
@@ -821,6 +838,10 @@ const onStepClick = (id: number) => {
   font-weight: 700;
   pointer-events: none;
   transition: all 0.2s ease;
+}
+
+.darkmode .tooltip-num {
+  fill: #c4b5fd;
 }
 
 .step-trigger:hover .tooltip-num,
@@ -869,6 +890,11 @@ const onStepClick = (id: number) => {
   transition: all 0.2s ease;
 }
 
+.darkmode .mobile-step-btn:not(.active) {
+  border-color: #a78bfa;
+  color: #c4b5fd;
+}
+
 .mobile-step-btn.active {
   background: #844fba;
   color: #fff;
@@ -903,9 +929,17 @@ const onStepClick = (id: number) => {
   border: 1px solid rgba(132, 79, 186, 0.3);
 }
 
+.darkmode .step-badge {
+  color: #c4b5fd;
+}
+
 .card-header h4 {
   margin: 0;
   font-size: 1rem;
+  color: #b35900;
+}
+
+.darkmode .card-header h4 {
   color: #ff9900;
 }
 

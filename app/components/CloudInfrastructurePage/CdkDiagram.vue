@@ -258,7 +258,7 @@
         <text x="105" y="125" text-anchor="middle" class="line-label">
           Assets
         </text>
-        <text x="105" y="255" text-anchor="middle" class="line-label">
+        <text x="199" y="193" text-anchor="start" class="line-label">
           API Calls
         </text>
 
@@ -585,12 +585,12 @@ const onStepClick = (id: number) => {
 }
 
 /* Interactive indicators */
+/* Covers exactly the svg (inside the wrapper's padding), so percentages line up */
 .tooltip-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 1rem 0;
+  max-width: 540px;
+  margin: 0 auto;
   pointer-events: none;
   z-index: 10;
 }
@@ -606,6 +606,10 @@ const onStepClick = (id: number) => {
   transition: all 0.2s ease;
 }
 
+.darkmode .tooltip-circle {
+  stroke: #a78bfa;
+}
+
 .step-trigger:hover .tooltip-circle,
 .step-trigger.active .tooltip-circle {
   fill: #844fba;
@@ -619,6 +623,10 @@ const onStepClick = (id: number) => {
   font-weight: 700;
   pointer-events: none;
   transition: all 0.2s ease;
+}
+
+.darkmode .tooltip-num {
+  fill: #c4b5fd;
 }
 
 .step-trigger:hover .tooltip-num,
@@ -667,6 +675,11 @@ const onStepClick = (id: number) => {
   transition: all 0.2s ease;
 }
 
+.darkmode .mobile-step-btn:not(.active) {
+  border-color: #a78bfa;
+  color: #c4b5fd;
+}
+
 .mobile-step-btn.active {
   background: #844fba;
   color: #fff;
@@ -701,9 +714,17 @@ const onStepClick = (id: number) => {
   border: 1px solid rgba(132, 79, 186, 0.3);
 }
 
+.darkmode .step-badge {
+  color: #c4b5fd;
+}
+
 .card-header h4 {
   margin: 0;
   font-size: 1rem;
+  color: #b35900;
+}
+
+.darkmode .card-header h4 {
   color: #ff9900;
 }
 
