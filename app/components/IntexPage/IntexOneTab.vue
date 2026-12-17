@@ -30,7 +30,7 @@
           </div>
           <div class="browser-address">
             <GlobeIcon class="address-icon" />
-            <span>https://survey.smu-study.is404.net</span>
+            <span>https://mentalhealthprovo.is404.net</span>
           </div>
         </div>
         <div class="browser-content no-scroll">

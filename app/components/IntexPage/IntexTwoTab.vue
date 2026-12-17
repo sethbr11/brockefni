@@ -262,7 +262,7 @@
               Rather than executing intensive sparse matrix operations
               dynamically at request time (which increases server CPU loads and
               response times), recommendation mappings were pre-computed in
-              Jupyter and cached as relational SQLite tables.
+              Jupyter and stored as tables in Azure SQL.
             </p>
           </div>
         </div>

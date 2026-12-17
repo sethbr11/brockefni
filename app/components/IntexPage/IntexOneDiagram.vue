@@ -1,329 +1,244 @@
+<!--
+  How the INTEX I site ran, taken from its repo: index.js, .ebextensions,
+  .platform/hooks/postdeploy and the README.
+-->
 <template>
   <div class="diagram-section glass-panel">
     <h3>System &amp; Data Pipeline Architecture</h3>
     <div class="svg-container">
       <svg viewBox="0 0 860 440" class="architecture-svg">
         <defs>
-          <linearGradient
-            id="aws-region-grad"
-            x1="0%"
-            y1="0%"
-            x2="100%"
-            y2="100%"
-          >
-            <stop offset="0%" stop-color="#ff9900" stop-opacity="0.07" />
-            <stop offset="100%" stop-color="#ff9900" stop-opacity="0.02" />
-          </linearGradient>
-          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="3" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
           <marker
-            id="arrowhead"
-            markerWidth="8"
-            markerHeight="6"
+            id="intex1-side"
+            markerWidth="13"
+            markerHeight="10"
             refX="8"
             refY="3"
             orient="auto"
+            markerUnits="userSpaceOnUse"
+            viewBox="0 0 8 6"
           >
             <polygon points="0 0, 8 3, 0 6" fill="#888" />
           </marker>
           <marker
-            id="arrowhead-accent"
-            markerWidth="8"
-            markerHeight="6"
+            id="intex1-main"
+            markerWidth="13"
+            markerHeight="10"
             refX="8"
             refY="3"
             orient="auto"
+            markerUnits="userSpaceOnUse"
+            viewBox="0 0 8 6"
           >
             <polygon points="0 0, 8 3, 0 6" fill="var(--theme-accent)" />
           </marker>
         </defs>
 
-        <!-- AWS Cloud Region box -->
         <rect
-          x="280"
-          y="30"
-          width="560"
-          height="390"
+          x="275"
+          y="16"
+          width="570"
+          height="408"
           rx="14"
-          fill="url(#aws-region-grad)"
+          fill="#ff9900"
+          fill-opacity="0.05"
           stroke="#ff9900"
           stroke-width="1.5"
           stroke-dasharray="6,4"
         />
-        <!-- AWS badge -->
-        <rect x="292" y="42" width="72" height="22" rx="4" fill="#ff9900" />
+        <rect x="287" y="390" width="76" height="22" rx="4" fill="#ff9900" />
         <text
-          x="328"
-          y="57"
+          x="325"
+          y="405"
+          class="cloud-name"
           text-anchor="middle"
           font-size="10"
           font-weight="900"
           fill="white"
-          font-family="Arial, sans-serif"
         >
           AWS Cloud
         </text>
-        <!-- us-east-1 in top-right corner -->
-        <text
-          x="828"
-          y="57"
-          text-anchor="end"
-          font-size="9"
-          fill="#ff9900"
-          font-weight="700"
-          opacity="0.7"
-        >
-          us-east-1
+
+        <!-- Elastic Beanstalk environment: Nginx in front of the Express app -->
+        <rect
+          x="310"
+          y="170"
+          width="290"
+          height="124"
+          rx="12"
+          class="group-box"
+        />
+        <text x="455" y="191" class="title">Elastic Beanstalk</text>
+
+        <!-- Connections -->
+        <path
+          d="M 165 238 H 324"
+          class="main-flow"
+          marker-end="url(#intex1-main)"
+        />
+        <text x="232" y="230" text-anchor="middle" class="line-label">
+          HTTPS
+        </text>
+        <path
+          d="M 434 238 H 464"
+          class="main-flow"
+          marker-end="url(#intex1-main)"
+        />
+        <path
+          d="M 585 238 H 674"
+          class="main-flow"
+          marker-end="url(#intex1-main)"
+        />
+        <text x="639" y="230" text-anchor="middle" class="line-label">SQL</text>
+        <path
+          d="M 165 218 Q 235 125 308 118"
+          class="side-flow"
+          marker-end="url(#intex1-side)"
+        />
+        <text x="212" y="136" text-anchor="end" class="line-label">
+          DNS lookup
+        </text>
+        <path
+          d="M 45 206 V 96"
+          class="side-flow"
+          marker-end="url(#intex1-side)"
+        />
+        <text x="54" y="178" text-anchor="start" class="line-label">
+          embedded dashboard
+        </text>
+        <path
+          d="M 755 206 V 62 H 169"
+          class="side-flow"
+          marker-end="url(#intex1-side)"
+        />
+        <text x="560" y="54" text-anchor="middle" class="line-label">
+          survey form responses
+        </text>
+        <path
+          d="M 165 358 H 374"
+          class="side-flow"
+          marker-end="url(#intex1-side)"
+        />
+        <text x="220" y="350" text-anchor="middle" class="line-label">
+          git push
+        </text>
+        <path
+          d="M 455 328 V 298"
+          class="side-flow"
+          marker-end="url(#intex1-side)"
+        />
+        <text x="464" y="316" text-anchor="start" class="line-label">
+          deploys
         </text>
 
-        <!-- Connection Paths -->
-        <g stroke="#888" stroke-dasharray="5,4" stroke-width="1.5" fill="none">
-          <!-- Client -> Route 53 -->
-          <path d="M 145 178 Q 220 115, 310 105" marker-end="url(#arrowhead)" />
-          <!-- Client -> Tableau -->
-          <path d="M 145 178 Q 220 320, 310 351" marker-end="url(#arrowhead)" />
-          <!-- Beanstalk -> Certbot -->
-          <path d="M 555 158 L 445 250" marker-end="url(#arrowhead)" />
-          <!-- Postgres -> Tableau (data feed) -->
-          <path d="M 535 310 L 450 351" marker-end="url(#arrowhead)" />
-        </g>
-        <g stroke="var(--theme-accent)" stroke-width="2" fill="none">
-          <!-- Route 53 -> Beanstalk -->
-          <path d="M 450 105 L 535 115" marker-end="url(#arrowhead-accent)" />
-          <!-- Beanstalk -> RDS Postgres -->
-          <path d="M 615 158 L 615 262" marker-end="url(#arrowhead-accent)" />
-        </g>
-
-        <!-- Node: Client Browser -->
+        <!-- Outside AWS -->
         <g class="node-group">
           <rect
             x="15"
-            y="148"
-            width="130"
+            y="32"
+            width="150"
             height="60"
-            rx="10"
-            fill="var(--background-lighter-variant)"
-            stroke="#666"
-            stroke-width="1.5"
+            rx="9"
+            class="node"
+            stroke="#4e79a7"
           />
-          <text
-            x="80"
-            y="173"
-            text-anchor="middle"
-            font-size="12"
-            font-weight="700"
-            fill="var(--text-color)"
-          >
-            Client Browser
-          </text>
-          <text
-            x="80"
-            y="189"
-            text-anchor="middle"
-            font-size="10"
-            fill="var(--text-color-muted)"
-          >
-            Surveys &amp; Data
-          </text>
+          <text x="90" y="58" class="title">Tableau Public</text>
+          <text x="90" y="74" class="sub">Interactive dashboard</text>
+        </g>
+        <g class="node-group">
+          <rect
+            x="15"
+            y="208"
+            width="150"
+            height="60"
+            rx="9"
+            class="node"
+            stroke="#888"
+          />
+          <text x="90" y="234" class="title">Visitor&#39;s Browser</text>
+          <text x="90" y="250" class="sub">Survey, data &amp; admin pages</text>
+        </g>
+        <g class="node-group">
+          <rect
+            x="15"
+            y="328"
+            width="150"
+            height="60"
+            rx="9"
+            class="node"
+            stroke="#888"
+          />
+          <text x="90" y="354" class="title">GitHub</text>
+          <text x="90" y="370" class="sub">Source code</text>
         </g>
 
-        <!-- Node: Route 53 DNS -->
+        <!-- Inside AWS -->
         <g class="node-group">
           <rect
             x="310"
-            y="72"
-            width="140"
-            height="66"
-            rx="8"
-            fill="var(--background-lighter-variant)"
+            y="90"
+            width="150"
+            height="56"
+            rx="9"
+            class="node"
             stroke="#ff9900"
-            stroke-width="1.5"
           />
-          <circle cx="327" cy="85" r="4" fill="#ff9900" opacity="0.9" />
-          <text
-            x="380"
-            y="100"
-            text-anchor="middle"
-            font-size="11"
-            font-weight="700"
-            fill="var(--text-color)"
-          >
-            Route 53 DNS
-          </text>
-          <text
-            x="380"
-            y="116"
-            text-anchor="middle"
-            font-size="9"
-            fill="var(--text-color-muted)"
-          >
-            is404.net Subdomain
-          </text>
+          <text x="385" y="114" class="title">Route 53</text>
+          <text x="385" y="130" class="sub">Points the domain at the app</text>
         </g>
-
-        <!-- Node: Elastic Beanstalk (highlighted) -->
-        <g class="node-group highlighted">
-          <rect
-            x="535"
-            y="72"
-            width="160"
-            height="86"
-            rx="10"
-            fill="var(--background-lighter-variant)"
-            stroke="var(--theme-accent)"
-            stroke-width="2.5"
-            filter="url(#glow)"
-          />
-          <circle cx="553" cy="86" r="4" fill="#76a03f" />
-          <text
-            x="615"
-            y="102"
-            text-anchor="middle"
-            font-size="12"
-            font-weight="800"
-            fill="var(--text-color)"
-          >
-            Node.js Express
-          </text>
-          <text
-            x="615"
-            y="118"
-            text-anchor="middle"
-            font-size="10"
-            fill="var(--text-color-muted)"
-          >
-            Elastic Beanstalk
-          </text>
-          <text
-            x="615"
-            y="134"
-            text-anchor="middle"
-            font-size="9"
-            fill="var(--theme-accent)"
-            font-weight="700"
-          >
-            CodePipeline CI/CD
-          </text>
-        </g>
-
-        <!-- Node: Certbot SSL -->
         <g class="node-group">
           <rect
-            x="310"
-            y="250"
-            width="140"
-            height="58"
-            rx="8"
-            fill="var(--background-lighter-variant)"
+            x="326"
+            y="206"
+            width="108"
+            height="72"
+            rx="9"
+            class="node"
             stroke="#2196f3"
-            stroke-width="1.5"
           />
-          <circle cx="327" cy="263" r="4" fill="#2196f3" opacity="0.9" />
-          <text
-            x="380"
-            y="274"
-            text-anchor="middle"
-            font-size="11"
-            font-weight="700"
-            fill="var(--text-color)"
-          >
-            Certbot / SSL
-          </text>
-          <text
-            x="380"
-            y="290"
-            text-anchor="middle"
-            font-size="9"
-            fill="var(--text-color-muted)"
-          >
-            Let's Encrypt Hook
-          </text>
+          <text x="380" y="230" class="title">Nginx</text>
+          <text x="380" y="246" class="sub">HTTPS certificate</text>
+          <text x="380" y="262" class="sub">from Certbot</text>
         </g>
-
-        <!-- Node: RDS PostgreSQL (highlighted) -->
         <g class="node-group highlighted">
           <rect
-            x="535"
-            y="262"
-            width="160"
-            height="76"
-            rx="10"
-            fill="var(--background-lighter-variant)"
-            stroke="#336791"
-            stroke-width="2.5"
+            x="466"
+            y="206"
+            width="119"
+            height="72"
+            rx="9"
+            class="node"
+            stroke="var(--theme-accent)"
           />
-          <circle cx="553" cy="276" r="4" fill="#336791" />
-          <text
-            x="615"
-            y="287"
-            text-anchor="middle"
-            font-size="12"
-            font-weight="800"
-            fill="var(--text-color)"
-          >
-            PostgreSQL
-          </text>
-          <text
-            x="615"
-            y="303"
-            text-anchor="middle"
-            font-size="10"
-            fill="var(--text-color-muted)"
-          >
-            AWS RDS Serverless
-          </text>
-          <text
-            x="615"
-            y="319"
-            text-anchor="middle"
-            font-size="9"
-            fill="#336791"
-            font-weight="700"
-          >
-            3NF Schema
-          </text>
+          <text x="525.5" y="230" class="title">Node.js Express</text>
+          <text x="525.5" y="246" class="sub">EJS pages, logins</text>
+          <text x="525.5" y="262" class="sub">Knex queries</text>
         </g>
-
-        <!-- Node: Tableau Dashboard -->
+        <g class="node-group highlighted">
+          <rect
+            x="676"
+            y="208"
+            width="150"
+            height="60"
+            rx="9"
+            class="node"
+            stroke="#336791"
+          />
+          <text x="751" y="234" class="title">PostgreSQL on RDS</text>
+          <text x="751" y="250" class="sub">Surveys &amp; admin accounts</text>
+        </g>
         <g class="node-group">
           <rect
-            x="310"
-            y="322"
-            width="140"
-            height="58"
-            rx="8"
-            fill="var(--background-lighter-variant)"
-            stroke="var(--theme-accent)"
-            stroke-width="1.5"
+            x="376"
+            y="330"
+            width="158"
+            height="56"
+            rx="9"
+            class="node"
+            stroke="#ff9900"
           />
-          <circle
-            cx="327"
-            cy="335"
-            r="4"
-            fill="var(--theme-accent)"
-            opacity="0.9"
-          />
-          <text
-            x="380"
-            y="346"
-            text-anchor="middle"
-            font-size="11"
-            font-weight="700"
-            fill="var(--text-color)"
-          >
-            Tableau Dashboard
-          </text>
-          <text
-            x="380"
-            y="362"
-            text-anchor="middle"
-            font-size="9"
-            fill="var(--text-color-muted)"
-          >
-            Live Storytelling
-          </text>
+          <text x="455" y="354" class="title">CodePipeline</text>
+          <text x="455" y="370" class="sub">Deploys each new version</text>
         </g>
       </svg>
     </div>
@@ -383,8 +298,60 @@ export default defineComponent({
   display: block;
 }
 
-.node-group rect,
-.node-group circle {
+.node {
+  fill: var(--background-lighter-variant);
+  stroke-width: 1.5;
+}
+
+.highlighted .node {
+  stroke-width: 2.5;
+}
+
+.group-box {
+  fill: var(--background-color);
+  stroke: var(--theme-accent);
+  stroke-width: 2;
+}
+
+.title,
+.sub {
+  text-anchor: middle;
+}
+
+.title {
+  fill: var(--text-color);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.sub {
+  fill: var(--secondary-text-color);
+  font-size: 10.5px;
+}
+
+.line-label {
+  fill: var(--secondary-text-color);
+  font-size: 10.5px;
+  font-style: italic;
+}
+
+.main-flow,
+.side-flow {
+  fill: none;
+}
+
+.main-flow {
+  stroke: var(--theme-accent);
+  stroke-width: 2;
+}
+
+.side-flow {
+  stroke: #888;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.node-group rect {
   transition: all 0.25s ease;
 }
 
