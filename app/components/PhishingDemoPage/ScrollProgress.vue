@@ -1,6 +1,6 @@
 <template>
   <div class="scroll-progress">
-    <div class="progress-bar" :style="{ width: progress + '%' }"></div>
+    <div class="progress-bar" :style="{ width: progress + '%' }" />
   </div>
 </template>
 

@@ -8,7 +8,7 @@
           alt="UVU Clark Building"
           class="hero-bg-image"
         />
-        <div class="hero-overlay"></div>
+        <div class="hero-overlay" />
       </div>
 
       <div class="container hero-content-wrapper">
@@ -101,8 +101,8 @@
 
             <!-- Expanded Contents -->
             <div
-              class="semester-body"
               v-if="expandedSemesters.includes('ba-' + index)"
+              class="semester-body"
             >
               <div class="body-grid">
                 <!-- Coursework -->
@@ -204,8 +204,8 @@
 
             <!-- Expanded Contents -->
             <div
-              class="semester-body"
               v-if="expandedSemesters.includes('as-' + index)"
+              class="semester-body"
             >
               <div class="body-grid">
                 <!-- Coursework -->
@@ -274,6 +274,7 @@ interface Semester {
 }
 
 export default defineComponent({
+  name: 'UvuExperiencePage',
   components: {
     ArrowLeftIcon,
     CalendarIcon,
@@ -286,7 +287,6 @@ export default defineComponent({
     GraduationCapIcon,
     LinkIcon,
   },
-  name: 'UvuExperiencePage',
   setup() {
     usePageSeo({
       title: 'UVU Experience | Seth Brock Portfolio',

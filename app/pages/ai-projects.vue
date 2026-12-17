@@ -5,12 +5,12 @@
     <SharedHeroSection 
       label="AI & Deep Learning"
       title="Building the "
-      highlightText="Future."
-      themeColor="#ff8008"
+      highlight-text="Future."
+      theme-color="#ff8008"
     >
       <template #background-animation>
         <div class="neural-network">
-          <div v-for="n in 30" :key="n" class="node" :style="nodeStyle(n)"></div>
+          <div v-for="n in 30" :key="n" class="node" :style="nodeStyle(n)" />
           <svg class="connections" width="100%" height="100%">
             <line x1="10%" y1="20%" x2="40%" y2="50%" stroke="rgba(255, 128, 8, 0.2)" stroke-width="2" />
             <line x1="40%" y1="50%" x2="80%" y2="30%" stroke="rgba(255, 128, 8, 0.2)" stroke-width="2" />
@@ -31,7 +31,7 @@
       <SharedProjectSection 
         title="Sequence-to-Sequence Transformer" 
         subtitle="PyTorch Custom Architecture"
-        themeColor="#ff8008"
+        theme-color="#ff8008"
         :features="[
           'Built completely from scratch using standard PyTorch nn.Module',
           'Implements full Multi-Head Attention mechanisms',
@@ -55,7 +55,7 @@
       <SharedProjectSection 
         title="Vision Transformer (ViT)" 
         subtitle="Computer Vision"
-        themeColor="#ff8008"
+        theme-color="#ff8008"
         :reverse="true"
         :features="[
           'Custom patch embedding layers',
@@ -80,7 +80,7 @@
       <SharedProjectSection 
         title="T5 Text Styling Model" 
         subtitle="Hugging Face Fine-Tuning"
-        themeColor="#ff8008"
+        theme-color="#ff8008"
         :features="[
           'Fine-tuned Google T5 (Text-to-Text Transfer Transformer)',
           'Translates modern English into KJV-style prose',
@@ -104,7 +104,7 @@
       <SharedProjectSection 
         title="Diffusion Generative Models" 
         subtitle="Latent Space Generation"
-        themeColor="#ff8008"
+        theme-color="#ff8008"
         :reverse="true"
         :features="[
           'Built a from-scratch U-Net architecture',

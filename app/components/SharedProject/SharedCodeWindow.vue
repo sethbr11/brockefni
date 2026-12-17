@@ -1,13 +1,13 @@
 <template>
   <div class="code-window">
     <div class="window-header">
-      <span class="dot red"></span>
-      <span class="dot yellow"></span>
-      <span class="dot green"></span>
+      <span class="dot red" />
+      <span class="dot yellow" />
+      <span class="dot green" />
       <span class="file-name">{{ filename }}</span>
     </div>
     <div class="code-body">
-      <pre><code><slot></slot></code></pre>
+      <pre><code><slot /></code></pre>
     </div>
   </div>
 </template>

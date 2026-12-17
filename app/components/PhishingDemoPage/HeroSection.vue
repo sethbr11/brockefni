@@ -6,8 +6,8 @@
         :key="n"
         class="data-packet"
         :style="packetStyle(n)"
-      ></div>
-      <div class="grid-overlay"></div>
+      />
+      <div class="grid-overlay" />
     </div>
 
     <div ref="container" class="hero-container">
@@ -26,7 +26,7 @@
     </div>
 
     <div class="hero-scroll-indicator">
-      <div v-if="!isMobile" class="mouse"></div>
+      <div v-if="!isMobile" class="mouse" />
       <div v-else class="hand-swipe">
         <svg
           viewBox="0 0 24 24"

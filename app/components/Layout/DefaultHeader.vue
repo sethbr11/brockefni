@@ -13,15 +13,15 @@
     <!-- Mobile hamburger button -->
     <button
       class="mobile-menu-toggle"
-      @click="toggleMobileMenu"
       :class="{ active: isMobileMenuOpen }"
       aria-label="Menu"
       :aria-expanded="isMobileMenuOpen"
       aria-controls="site-nav"
+      @click="toggleMobileMenu"
     >
-      <span></span>
-      <span></span>
-      <span></span>
+      <span />
+      <span />
+      <span />
     </button>
 
     <nav id="site-nav" :class="{ 'mobile-open': isMobileMenuOpen }">

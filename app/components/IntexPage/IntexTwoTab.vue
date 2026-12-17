@@ -1,5 +1,5 @@
 <template>
-  <div class="tab-pane details-pane" id="intex2">
+  <div id="intex2" class="tab-pane details-pane">
     <div class="project-hero glass-panel">
       <div class="hero-meta-row">
         <span class="term-badge">Winter 2024 • Integrated Exercise II</span>
@@ -25,9 +25,9 @@
       <div class="browser-mockup">
         <div class="browser-header">
           <div class="browser-buttons">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
+            <span class="dot red" />
+            <span class="dot yellow" />
+            <span class="dot green" />
           </div>
           <div class="browser-address">
             <GlobeIcon class="address-icon" />

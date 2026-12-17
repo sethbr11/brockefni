@@ -14,9 +14,38 @@ Example Usage:
 <template>
   <label class="switch" :title="tooltip">
     <input type="checkbox" :checked="checked" @change="handleToggle" />
-    <span class="slider round"></span>
+    <span class="slider round" />
   </label>
 </template>
+
+<script lang="ts">
+import { defineComponent } from 'vue'
+
+export default defineComponent({
+  name: 'ToggleSlider',
+  props: {
+    checked: {
+      type: Boolean,
+      default: false,
+    },
+    onToggle: {
+      type: Function,
+      default: null,
+    },
+    tooltip: {
+      type: String,
+      default: null,
+    },
+  },
+  methods: {
+    handleToggle(event: Event) {
+      if (this.onToggle) {
+        this.onToggle(event)
+      }
+    },
+  },
+})
+</script>
 
 <style scoped>
 .switch {
@@ -90,32 +119,3 @@ input:checked + .slider:before {
   border-radius: 50%;
 }
 </style>
-
-<script lang="ts">
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  name: 'ToggleSlider',
-  props: {
-    checked: {
-      type: Boolean,
-      default: false,
-    },
-    onToggle: {
-      type: Function,
-      default: null,
-    },
-    tooltip: {
-      type: String,
-      default: null,
-    },
-  },
-  methods: {
-    handleToggle(event: Event) {
-      if (this.onToggle) {
-        this.onToggle(event)
-      }
-    },
-  },
-})
-</script>

@@ -7,8 +7,8 @@
         :card="card"
         :badges-expanded="expandedBadges[index]"
         :show-badges="true"
-        @toggle-badges="toggleBadges(index)"
         project-card-mode
+        @toggle-badges="toggleBadges(index)"
       />
     </div>
   </div>

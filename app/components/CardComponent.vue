@@ -39,7 +39,7 @@
         <p v-if="card.description" class="card-description">
           {{ card.description }}
         </p>
-        <slot name="body"></slot>
+        <slot name="body" />
       </div>
 
       <!-- Card Footer -->
@@ -88,13 +88,13 @@
             </button>
           </div>
         </div>
-        <slot name="footer"></slot>
+        <slot name="footer" />
       </div>
     </template>
 
     <!-- Standard Mode - Custom Content -->
     <template v-else>
-      <slot></slot>
+      <slot />
     </template>
   </div>
 </template>

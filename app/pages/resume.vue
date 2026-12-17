@@ -2,7 +2,7 @@
   <div class="resume-page">
     <!-- Scroll Progress indicator -->
     <div class="scroll-progress-container">
-      <div class="scroll-bar" :style="{ width: scrollProgress + '%' }"></div>
+      <div class="scroll-bar" :style="{ width: scrollProgress + '%' }" />
     </div>
 
     <!-- Resume Header / Hero -->

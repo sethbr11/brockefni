@@ -122,8 +122,8 @@ import type { PropType } from 'vue'
 import type { Job } from '../../assets/data/resumeData'
 
 export default defineComponent({
-  components: { MapPinIcon, ChevronDownIcon, ExternalLinkIcon, GithubIcon },
   name: 'ResumeJobCard',
+  components: { MapPinIcon, ChevronDownIcon, ExternalLinkIcon, GithubIcon },
   props: {
     job: {
       type: Object as PropType<Job>,

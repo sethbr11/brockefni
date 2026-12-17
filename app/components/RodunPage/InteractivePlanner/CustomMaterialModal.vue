@@ -2,7 +2,7 @@
   <Transition name="modal-fade">
     <div v-if="show" class="modal-overlay" @click.self="$emit('close')">
       <div class="modal-card">
-        <div class="blueprint-theme-grid"></div>
+        <div class="blueprint-theme-grid" />
 
         <div class="modal-header">
           <h3 class="modal-title">🎨 Create Custom Material</h3>
@@ -16,10 +16,10 @@
             <label class="form-label">Material Name</label>
             <input
               :value="name"
-              @input="onNameInput"
               type="text"
               class="form-input"
               placeholder="e.g. Purpleheart Wood, T-6061 Aluminum"
+              @input="onNameInput"
             />
           </div>
 
@@ -28,16 +28,16 @@
             <div class="color-picker-row">
               <input
                 :value="color"
-                @input="onColorInput"
                 type="color"
                 class="color-picker-large"
+                @input="onColorInput"
               />
               <input
                 :value="color"
-                @input="onColorInput"
                 type="text"
                 class="form-input color-hex-text"
                 placeholder="#hexcolor"
+                @input="onColorInput"
               />
             </div>
           </div>
@@ -49,8 +49,8 @@
           </button>
           <button
             class="btn btn-primary"
-            @click="$emit('create')"
             :disabled="!name.trim()"
+            @click="$emit('create')"
           >
             Create Material
           </button>

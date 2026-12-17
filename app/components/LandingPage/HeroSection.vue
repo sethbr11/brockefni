@@ -40,7 +40,7 @@
     </div>
 
     <div class="scroll-indicator">
-      <div class="scroll-arrow"></div>
+      <div class="scroll-arrow" />
     </div>
   </section>
 </template>

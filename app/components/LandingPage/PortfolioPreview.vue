@@ -1,5 +1,5 @@
 <template>
-  <section class="portfolio-preview" id="portfolio">
+  <section id="portfolio" class="portfolio-preview">
     <div class="container">
       <h2 class="section-title">Featured Work</h2>
       <div class="portfolio-grid">

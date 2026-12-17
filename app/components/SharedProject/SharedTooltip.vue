@@ -10,10 +10,10 @@
         '--accent-color': themeColor,
       }"
     >
-      <div class="tooltip-header" v-if="title || stepNumber">
+      <div v-if="title || stepNumber" class="tooltip-header">
         <span
-          class="step-badge"
           v-if="stepNumber"
+          class="step-badge"
           :style="{
             backgroundColor: themeColor + '15',
             color: themeColor,

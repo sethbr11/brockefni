@@ -3,7 +3,7 @@
     <div 
       class="progress-bar" 
       :style="{ width: progress + '%' }"
-    ></div>
+    />
   </div>
 </template>
 

@@ -5,8 +5,8 @@
     <SharedHeroSection
       label="Cloud & DevOps"
       title="Architecting the "
-      highlightText="Cloud."
-      themeColor="#844fba"
+      highlight-text="Cloud."
+      theme-color="#844fba"
     >
       <template #background-animation>
         <div class="cloud-background">
@@ -15,7 +15,7 @@
             :key="n"
             class="data-stream"
             :style="streamStyle(n)"
-          ></div>
+          />
           <svg class="cloud-grid" width="100%" height="100%">
             <defs>
               <pattern
@@ -55,7 +55,7 @@
       <SharedProjectSection
         title="Serverless AWS CDK App"
         subtitle="C# Infrastructure as Code"
-        themeColor="#844fba"
+        theme-color="#844fba"
         :features="[
           'AWS CDK deployment stacks written in C# (.NET)',
           'Automated CodePipeline with Source, Build, and Deploy stages',
@@ -95,7 +95,7 @@
       <SharedProjectSection
         title="ECS Fargate Orchestration"
         subtitle="Multi-Stage Terraform Provisioning"
-        themeColor="#844fba"
+        theme-color="#844fba"
         :reverse="true"
         :features="[
           'Modular Terraform templates splitting ECR, Fargate, Networking, and RDS',

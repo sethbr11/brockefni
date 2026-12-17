@@ -8,7 +8,7 @@
           alt="BYU Tanner Building"
           class="hero-bg-image"
         />
-        <div class="hero-overlay"></div>
+        <div class="hero-overlay" />
       </div>
 
       <div class="container hero-content-wrapper">
@@ -117,7 +117,7 @@
                 <h3 class="semester-focus">{{ sem.focus }}</h3>
               </div>
               <div class="header-action">
-                <span class="credits-indicator" v-if="sem.credits"
+                <span v-if="sem.credits" class="credits-indicator"
                   >{{ sem.credits }} Credits</span
                 >
                 <button class="expand-btn">
@@ -127,7 +127,7 @@
             </div>
 
             <!-- Expanded Contents -->
-            <div class="semester-body" v-if="expandedSemesters.includes(index)">
+            <div v-if="expandedSemesters.includes(index)" class="semester-body">
               <div class="body-grid">
                 <!-- Coursework -->
                 <div class="detail-column courses-col">
@@ -152,14 +152,14 @@
 
                   <!-- Projects if applicable -->
                   <div
-                    class="semester-projects-container"
                     v-if="sem.projects && sem.projects.length"
+                    class="semester-projects-container"
                   >
                     <h5 class="projects-section-header">Featured Projects</h5>
                     <div
-                      class="semester-project"
                       v-for="(proj, pIdx) in sem.projects"
                       :key="pIdx"
+                      class="semester-project"
                     >
                       <h6 class="project-title">
                         <GitForkIcon class="proj-icon" />
@@ -272,6 +272,7 @@ interface Semester {
 }
 
 export default defineComponent({
+  name: 'ByuExperiencePage',
   components: {
     ArrowLeftIcon,
     CalendarIcon,
@@ -290,7 +291,6 @@ export default defineComponent({
     ExternalLinkIcon,
     BookIcon,
   },
-  name: 'ByuExperiencePage',
   setup() {
     usePageSeo({
       title: 'BYU MISM Experience | Seth Brock Portfolio',

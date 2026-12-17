@@ -12,7 +12,7 @@
         animationDelay: shape.delay + 's',
         animationDuration: shape.duration + 's',
       }"
-    ></div>
+    />
   </div>
 </template>
 

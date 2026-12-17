@@ -1,7 +1,7 @@
 <template>
   <section class="hero-section" :class="{ 'is-visible': isVisible }">
     <div class="bg-animation-container">
-      <slot name="background-animation"></slot>
+      <slot name="background-animation" />
     </div>
     <div ref="container" class="hero-container">
       <h1 class="hero-title">
@@ -18,7 +18,7 @@
 
     <div class="hero-scroll-indicator">
       <div v-if="!isMobile" class="mouse" :style="{ borderColor: 'var(--outline-color)' }">
-        <div class="mouse-wheel" :style="{ background: themeColor }"></div>
+        <div class="mouse-wheel" :style="{ background: themeColor }" />
       </div>
       <div v-else class="hand-swipe">
         <svg

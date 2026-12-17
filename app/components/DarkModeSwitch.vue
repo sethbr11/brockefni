@@ -18,8 +18,8 @@ const toggleDarkMode = () => {
 <template>
   <button
     id="theme-switch"
-    @click="toggleDarkMode"
     aria-label="Toggle dark mode"
+    @click="toggleDarkMode"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"

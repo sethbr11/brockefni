@@ -181,6 +181,11 @@ export default defineComponent({
       clearSearch,
     }
   },
+  data() {
+    return {
+      searchTimeout: null as NodeJS.Timeout | null,
+    }
+  },
   watch: {
     searchQuery() {
       if (this.searchTimeout) {
@@ -190,11 +195,6 @@ export default defineComponent({
         this.updateURL()
       }, 500)
     },
-  },
-  data() {
-    return {
-      searchTimeout: null as NodeJS.Timeout | null,
-    }
   },
   methods: {
     updateURL() {

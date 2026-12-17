@@ -1,7 +1,7 @@
 <template>
   <section class="planner-section" :class="{ 'is-visible': isVisible }">
     <!-- Blueprint Theme Grid Background -->
-    <div class="blueprint-theme-grid"></div>
+    <div class="blueprint-theme-grid" />
 
     <!-- Mobile Portrait Hero Section -->
     <div class="mobile-portrait-hero">
@@ -19,8 +19,8 @@
 
     <!-- Mobile Portrait Rotate Prompt / Desktop Resize Prompt -->
     <div class="rotate-prompt">
-      <div v-if="isMobileDevice" class="phone-icon"></div>
-      <div v-else class="resize-icon"></div>
+      <div v-if="isMobileDevice" class="phone-icon" />
+      <div v-else class="resize-icon" />
       <h3>
         {{ isMobileDevice ? 'Rotate Your Device' : 'Expand Your Window' }}
       </h3>
@@ -36,7 +36,7 @@
     <div class="content-container">
       <!-- Unified Header Block (Title, Icelandic notes, Presets, and PDF Export) -->
       <PlannerHeader
-        :isGeneratingPDF="isGeneratingPDF"
+        :is-generating-p-d-f="isGeneratingPDF"
         @show-tooltip="showGlobalTooltip"
         @hide-tooltip="hideGlobalTooltip"
         @load-preset="loadPreset"
@@ -51,9 +51,9 @@
           <MaterialsTable
             :dimensions="dimensions"
             :materials="materials"
-            :commonDims="commonDims"
-            :isCustomMaterial="isCustomMaterial"
-            :getMaterialRef="getMaterialRef"
+            :common-dims="commonDims"
+            :is-custom-material="isCustomMaterial"
+            :get-material-ref="getMaterialRef"
             @add-material-type="showAddMaterialModal = true"
             @add-dimension-row="addDimensionRow"
             @remove-dimension="removeDimension"
@@ -66,7 +66,7 @@
           <PartsTable
             :parts="parts"
             :dimensions="dimensions"
-            :getDimensionProfileLabel="getDimensionProfileLabel"
+            :get-dimension-profile-label="getDimensionProfileLabel"
             @clear-parts="clearParts"
             @remove-part="removePart"
             @add-part-row="addPartRow"
@@ -81,24 +81,24 @@
           <div class="results-column">
             <!-- Overall Stats Summary -->
             <OverallStats
-              :activeDimensionGroupsLength="activeDimensionGroups.length"
-              :totalBoardsNeeded="totalBoardsNeeded"
-              :averageYield="averageYield"
+              :active-dimension-groups-length="activeDimensionGroups.length"
+              :total-boards-needed="totalBoardsNeeded"
+              :average-yield="averageYield"
               @show-tooltip="showGlobalTooltip"
               @hide-tooltip="hideGlobalTooltip"
             />
 
             <!-- Visualizer Panel -->
             <VisualizerPanel
-              v-model:selectedFilter="selectedFilter"
-              :activeDimensionGroups="activeDimensionGroups"
-              :filteredDimensionGroups="filteredDimensionGroups"
-              :filterTabs="filterTabs"
-              :isFlashing="isFlashing"
-              :getMaterialRef="getMaterialRef"
-              :getMaterialClass="getMaterialClass"
-              :getMaterialStyle="getMaterialStyle"
-              :getSegmentTooltipHtml="getSegmentTooltipHtml"
+              v-model:selected-filter="selectedFilter"
+              :active-dimension-groups="activeDimensionGroups"
+              :filtered-dimension-groups="filteredDimensionGroups"
+              :filter-tabs="filterTabs"
+              :is-flashing="isFlashing"
+              :get-material-ref="getMaterialRef"
+              :get-material-class="getMaterialClass"
+              :get-material-style="getMaterialStyle"
+              :get-segment-tooltip-html="getSegmentTooltipHtml"
               @show-tooltip="showGlobalTooltip"
               @hide-tooltip="hideGlobalTooltip"
             />
@@ -109,9 +109,9 @@
 
     <!-- Create Custom Material Modal -->
     <CustomMaterialModal
-      :show="showAddMaterialModal"
       v-model:name="newMaterialName"
       v-model:color="newMaterialColor"
+      :show="showAddMaterialModal"
       @close="showAddMaterialModal = false"
       @create="addCustomMaterial"
     />
@@ -122,7 +122,7 @@
         class="global-term-tooltip"
         :style="globalTooltipStyle"
         v-html="globalTooltipText"
-      ></div>
+      />
     </Teleport>
   </section>
 </template>

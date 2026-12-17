@@ -356,8 +356,8 @@
           :placement="activeStep?.placement"
           :left="activeStep ? getTooltipStyle(activeStep).left : '0%'"
           :top="activeStep ? getTooltipStyle(activeStep).top : '0%'"
-          :stepNumber="activeStep?.id"
-          themeColor="#ff8008"
+          :step-number="activeStep?.id"
+          theme-color="#ff8008"
         />
       </div>
     </div>
@@ -378,7 +378,7 @@
       </div>
 
       <transition name="tooltip-fade" mode="out-in">
-        <div v-if="activeStep" class="mobile-details-card" :key="activeStep.id">
+        <div v-if="activeStep" :key="activeStep.id" class="mobile-details-card">
           <div class="card-header">
             <span class="step-badge">Step {{ activeStep.id }}</span>
             <h4>{{ activeStep.title }}</h4>

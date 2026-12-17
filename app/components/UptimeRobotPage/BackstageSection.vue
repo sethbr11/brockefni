@@ -31,7 +31,7 @@
             class="backstage-logo"
           />
           <span class="plus-sign">+</span>
-          <span class="ur-dot pulse"></span>
+          <span class="ur-dot pulse" />
         </div>
         <p class="description">
           Seamlessly integrate monitor health into your portal with the

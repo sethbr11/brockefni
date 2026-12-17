@@ -23,7 +23,7 @@
 
         <!-- Connection Lines -->
         <div class="lines lines-top">
-          <div class="line vertical"></div>
+          <div class="line vertical" />
         </div>
 
         <!-- Middle Level: Tooling -->
@@ -36,7 +36,7 @@
 
         <!-- Connection Lines -->
         <div class="lines lines-bottom">
-          <div class="line vertical"></div>
+          <div class="line vertical" />
         </div>
 
         <!-- Bottom Level: Core -->

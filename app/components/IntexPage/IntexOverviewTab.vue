@@ -31,7 +31,7 @@
             <div class="timeline-badge-col">
               <div class="step-num">01</div>
             </div>
-            <div class="step-line"></div>
+            <div class="step-line" />
             <div class="step-details">
               <h4>First Semester Courses</h4>
               <p>
@@ -46,14 +46,14 @@
                 <span class="step-label">I</span>
               </div>
             </div>
-            <div class="step-line"></div>
+            <div class="step-line" />
             <div class="step-details">
               <h4>Provo Mental Health Survey</h4>
               <p>
                 Node.js, PostgreSQL, AWS Beanstalk deployment, and Tableau
                 dashboards.
               </p>
-              <button @click="$emit('explore', 'intex1')" class="text-link">
+              <button class="text-link" @click="$emit('explore', 'intex1')">
                 Explore INTEX I →
               </button>
             </div>
@@ -62,7 +62,7 @@
             <div class="timeline-badge-col">
               <div class="step-num">02</div>
             </div>
-            <div class="step-line"></div>
+            <div class="step-line" />
             <div class="step-details">
               <h4>Second Semester Courses</h4>
               <p>
@@ -83,7 +83,7 @@
                 ASP.NET Core MVC, ONNX Runtime, MFA logins, and similarity
                 recommendation engine.
               </p>
-              <button @click="$emit('explore', 'intex2')" class="text-link">
+              <button class="text-link" @click="$emit('explore', 'intex2')">
                 Explore INTEX II →
               </button>
             </div>

@@ -3,7 +3,7 @@
     <div 
       class="progress-bar" 
       :style="{ width: progress + '%', background: `linear-gradient(to right, ${color1}, ${color2})`, boxShadow: `0 0 10px ${color2}80` }"
-    ></div>
+    />
   </div>
 </template>
 

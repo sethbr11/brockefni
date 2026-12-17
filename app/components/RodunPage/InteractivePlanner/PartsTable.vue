@@ -41,7 +41,7 @@
                 >Qty</span
               >
             </th>
-            <th style="width: 5%"></th>
+            <th style="width: 5%" />
           </tr>
         </thead>
         <tbody>
@@ -86,8 +86,8 @@
             <td>
               <button
                 class="delete-row-btn"
-                @click="$emit('remove-part', idx)"
                 title="Delete row"
+                @click="$emit('remove-part', idx)"
               >
                 &times;
               </button>

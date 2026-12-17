@@ -43,14 +43,14 @@
         <CardComponent class="terminal-card">
           <div class="terminal-wrapper">
             <div class="terminal-header">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
+              <span class="dot red" />
+              <span class="dot yellow" />
+              <span class="dot green" />
               <span class="terminal-title">macOS Gatekeeper Bypass</span>
             </div>
             <div class="terminal-body">
               <code id="terminal-code">sudo xattr -r -d com.apple.quarantine /Applications/Rodun.app</code>
-              <button class="copy-btn" @click="copyCommand" title="Copy to clipboard">
+              <button class="copy-btn" title="Copy to clipboard" @click="copyCommand">
                 <img src="@/assets/icons/copy.webp" class="copy-img" alt="Copy" />
                 <span class="copy-text">{{ copied ? 'Copied!' : 'Copy' }}</span>
               </button>

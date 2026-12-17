@@ -6,7 +6,7 @@
         alt="BYU Tanner Building"
         class="hero-bg-image"
       />
-      <div class="hero-overlay"></div>
+      <div class="hero-overlay" />
     </div>
 
     <div class="container hero-content-wrapper">

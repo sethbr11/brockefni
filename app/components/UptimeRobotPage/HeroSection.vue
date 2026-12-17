@@ -1,10 +1,10 @@
 <template>
   <section class="hero-section" :class="{ 'is-visible': isVisible }">
     <div class="bg-animation">
-      <div class="circle circle-1"></div>
-      <div class="circle circle-2"></div>
-      <div class="circle circle-3"></div>
-      <div class="circle circle-4"></div>
+      <div class="circle circle-1" />
+      <div class="circle circle-2" />
+      <div class="circle circle-3" />
+      <div class="circle circle-4" />
     </div>
     <div ref="container" class="hero-container">
       <h1 class="hero-title">
@@ -21,7 +21,7 @@
       </p>
     </div>
     <div class="hero-scroll-indicator">
-      <div v-if="!isMobile" class="mouse"></div>
+      <div v-if="!isMobile" class="mouse" />
       <div v-else class="hand-swipe">
         <svg
           viewBox="0 0 24 24"

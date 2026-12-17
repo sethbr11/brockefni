@@ -23,7 +23,7 @@
 
     <!-- Overlay -->
     <transition name="fade">
-      <div v-if="isOpen" class="modal-overlay" @click="closeModal"></div>
+      <div v-if="isOpen" class="modal-overlay" @click="closeModal" />
     </transition>
 
     <!-- Slide-out Panel -->
@@ -87,8 +87,8 @@
               @click="toggleBadge(badge.name)"
             >
               <img
-                loading="lazy"
                 v-if="badge.icon"
+                loading="lazy"
                 :src="badge.icon"
                 :alt="badge.name"
                 class="badge-icon"

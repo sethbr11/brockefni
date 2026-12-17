@@ -59,7 +59,7 @@ onMounted(() => {
   <div class="error-page">
     <FloatingShapes :shapes="floatingShapes" />
 
-    <div class="error-container" ref="errorRef">
+    <div ref="errorRef" class="error-container">
       <div class="error-content">
         <div class="logo-container">
           <img
@@ -100,7 +100,7 @@ onMounted(() => {
             Go Home
           </NuxtLink>
 
-          <button @click="$router.go(-1)" class="btn btn-secondary">
+          <button class="btn btn-secondary" @click="$router.go(-1)">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="20"
@@ -119,7 +119,7 @@ onMounted(() => {
           </button>
         </div>
 
-        <div class="error-details" v-if="error?.message">
+        <div v-if="error?.message" class="error-details">
           <details>
             <summary>Technical Details</summary>
             <pre>{{ error.message }}</pre>

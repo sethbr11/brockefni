@@ -8,8 +8,8 @@
       <template v-for="(edu, idx) in education" :key="idx">
         <NuxtLink
           v-if="edu.link"
-          :to="edu.link"
           :id="edu.id"
+          :to="edu.link"
           class="edu-card glass-panel clickable-card"
           :class="{
             'highlighted-edu': isSkillInEdu(edu, hoveredSkill),
@@ -33,11 +33,11 @@
             </div>
           </div>
           <div class="edu-details">
-            <div class="gpa-badge" v-if="edu.gpa">
+            <div v-if="edu.gpa" class="gpa-badge">
               <span class="gpa-num">{{ edu.gpa }}</span>
               <span class="gpa-label">{{ edu.gpaLabel || 'GPA' }}</span>
             </div>
-            <ul class="edu-bullets" v-if="edu.bullets && edu.bullets.length">
+            <ul v-if="edu.bullets && edu.bullets.length" class="edu-bullets">
               <li v-for="(bullet, bIdx) in edu.bullets" :key="bIdx">
                 {{ bullet }}
               </li>
@@ -75,11 +75,11 @@
             </div>
           </div>
           <div class="edu-details">
-            <div class="gpa-badge" v-if="edu.gpa">
+            <div v-if="edu.gpa" class="gpa-badge">
               <span class="gpa-num">{{ edu.gpa }}</span>
               <span class="gpa-label">{{ edu.gpaLabel || 'GPA' }}</span>
             </div>
-            <ul class="edu-bullets" v-if="edu.bullets && edu.bullets.length">
+            <ul v-if="edu.bullets && edu.bullets.length" class="edu-bullets">
               <li v-for="(bullet, bIdx) in edu.bullets" :key="bIdx">
                 {{ bullet }}
               </li>
@@ -99,8 +99,8 @@ import type { PropType } from 'vue'
 import type { Education } from '../../assets/data/resumeData'
 
 export default defineComponent({
-  components: { GraduationCapIcon, MapPinIcon, ArrowRightIcon },
   name: 'ResumeEducation',
+  components: { GraduationCapIcon, MapPinIcon, ArrowRightIcon },
   props: {
     education: {
       type: Array as PropType<Education[]>,

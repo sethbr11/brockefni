@@ -167,8 +167,8 @@ import bsaPng from '@/assets/icons/bsa.webp'
 import htbPng from '@/assets/icons/htb.webp'
 
 export default defineComponent({
-  components: { AwardIcon },
   name: 'ResumeAchievements',
+  components: { AwardIcon },
   props: {
     interests: {
       type: Array as PropType<Interest[]>,

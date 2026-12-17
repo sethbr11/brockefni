@@ -7,7 +7,7 @@
           :key="i"
           class="patch"
           :style="{ animationDelay: `${i * 0.1}s` }"
-        ></div>
+        />
       </div>
     </div>
   </div>

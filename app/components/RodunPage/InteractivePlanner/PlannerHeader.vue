@@ -63,29 +63,29 @@
         <div class="presets-buttons">
           <button
             class="preset-btn"
-            @click="$emit('load-preset', 'workbench')"
             title="Load Workbench project"
+            @click="$emit('load-preset', 'workbench')"
           >
             Workbench
           </button>
           <button
             class="preset-btn"
-            @click="$emit('load-preset', 'tech-desk')"
             title="Load Tech Desk project"
+            @click="$emit('load-preset', 'tech-desk')"
           >
             Tech Desk
           </button>
           <button
             class="preset-btn"
-            @click="$emit('load-preset', 'shelving-unit')"
             title="Load Shelving Unit project"
+            @click="$emit('load-preset', 'shelving-unit')"
           >
             Shelving Unit
           </button>
           <button
             class="preset-btn"
-            @click="$emit('load-preset', 'blank')"
             title="Start with a blank template"
+            @click="$emit('load-preset', 'blank')"
           >
             Blank
           </button>
@@ -94,8 +94,8 @@
 
       <button
         class="btn btn-primary btn-export"
-        @click="$emit('export-pdf')"
         :disabled="isGeneratingPDF"
+        @click="$emit('export-pdf')"
       >
         <span v-if="isGeneratingPDF">Generating PDF...</span>
         <span v-else>💾 Export PDF</span>

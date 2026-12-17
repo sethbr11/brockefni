@@ -41,8 +41,8 @@ import type { PropType } from 'vue'
 import type { Job, Education } from '../../assets/data/resumeData'
 
 export default defineComponent({
-  components: { Code2Icon },
   name: 'ResumeSkillsSidebar',
+  components: { Code2Icon },
   props: {
     skillCategories: {
       type: Object as PropType<Record<string, string[]>>,

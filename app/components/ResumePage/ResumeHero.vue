@@ -44,8 +44,8 @@ import { MailIcon, LinkedinIcon, DownloadIcon } from 'lucide-vue-next'
 import { defineComponent } from 'vue'
 
 export default defineComponent({
-  components: { MailIcon, LinkedinIcon, DownloadIcon },
   name: 'ResumeHero',
+  components: { MailIcon, LinkedinIcon, DownloadIcon },
 })
 </script>
 

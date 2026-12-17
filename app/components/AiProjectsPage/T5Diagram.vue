@@ -9,7 +9,7 @@
       >
         <div class="t5-bubble input-bubble">{{ pair.input }}</div>
         <div class="t5-processing">
-          <div class="pulse-ring"></div>
+          <div class="pulse-ring" />
           <div class="t5-center">T5</div>
         </div>
         <div class="t5-bubble output-bubble">{{ pair.output }}</div>
@@ -21,9 +21,9 @@
           :key="idx"
           class="t5-dot"
           :class="{ active: activeExample === idx }"
-          @click="selectExample(idx)"
           aria-label="Select translation example"
-        ></button>
+          @click="selectExample(idx)"
+        />
       </div>
     </div>
   </div>

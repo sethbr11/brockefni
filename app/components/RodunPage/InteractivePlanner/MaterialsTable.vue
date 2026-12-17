@@ -46,7 +46,7 @@
               >
             </th>
             <th style="width: 23%">Material Type</th>
-            <th style="width: 5%"></th>
+            <th style="width: 5%" />
           </tr>
         </thead>
         <tbody>
@@ -55,8 +55,8 @@
               <div class="dim-select-group">
                 <div class="combobox-container">
                   <input
-                    type="text"
                     v-model="dim.dim1"
+                    type="text"
                     class="table-input dim-part-input combobox-input"
                     placeholder="W"
                     @input="$emit('trigger-recalculate-flash')"
@@ -65,7 +65,7 @@
                     class="combobox-select"
                     @change="onDim1Change(dim, $event)"
                   >
-                    <option value="" disabled selected></option>
+                    <option value="" disabled selected />
                     <option v-for="opt in commonDims" :key="opt" :value="opt">
                       {{ opt }}
                     </option>
@@ -74,8 +74,8 @@
                 <span class="dim-separator">x</span>
                 <div class="combobox-container">
                   <input
-                    type="text"
                     v-model="dim.dim2"
+                    type="text"
                     class="table-input dim-part-input combobox-input"
                     placeholder="H"
                     @input="$emit('trigger-recalculate-flash')"
@@ -84,7 +84,7 @@
                     class="combobox-select"
                     @change="onDim2Change(dim, $event)"
                   >
-                    <option value="" disabled selected></option>
+                    <option value="" disabled selected />
                     <option v-for="opt in commonDims" :key="opt" :value="opt">
                       {{ opt }}
                     </option>
@@ -138,9 +138,9 @@
             <td>
               <button
                 class="delete-row-btn"
-                @click="$emit('remove-dimension', idx)"
                 :disabled="dimensions.length <= 1"
                 title="Delete row"
+                @click="$emit('remove-dimension', idx)"
               >
                 &times;
               </button>

@@ -1,5 +1,5 @@
 <template>
-  <section class="cta" id="contact">
+  <section id="contact" class="cta">
     <div class="container">
       <div class="cta-content">
         <h2>Ready to Start Your Project?</h2>

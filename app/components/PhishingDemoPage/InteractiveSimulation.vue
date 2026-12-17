@@ -17,7 +17,7 @@
       <div class="simulation-container">
         <!-- Mobile Rotate Prompt -->
         <div class="rotate-prompt">
-          <div class="phone-icon"></div>
+          <div class="phone-icon" />
           <h3>Rotate Your Device</h3>
           <p>
             Please turn your phone sideways to experience the interactive
@@ -33,9 +33,9 @@
           >
             <div class="mock-browser-chrome">
               <div class="browser-controls">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
+                <span class="dot red" />
+                <span class="dot yellow" />
+                <span class="dot green" />
                 <div class="browser-nav">
                   <span class="nav-arrow">←</span>
                   <span class="nav-arrow">→</span>
@@ -137,7 +137,7 @@
                   </div>
                   <div class="email-body-wrapper">
                     <div class="security-card">
-                      <div class="card-top-border"></div>
+                      <div class="card-top-border" />
                       <div class="card-content">
                         <h2>Security Alert</h2>
                         <p>

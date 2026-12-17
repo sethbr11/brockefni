@@ -66,9 +66,9 @@
                 <div class="extension-demo">
                   <div class="browser-bar">
                     <div class="browser-dots">
-                      <span></span>
-                      <span></span>
-                      <span></span>
+                      <span />
+                      <span />
+                      <span />
                     </div>
                     <div class="url-bar">lcr.churchofjesuschrist.org</div>
                     <div class="extension-toolbar">

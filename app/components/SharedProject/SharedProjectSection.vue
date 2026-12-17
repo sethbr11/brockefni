@@ -14,30 +14,30 @@
       :class="{ 'is-hovered': isHovered }"
       :style="{ '--x': mouseX + 'px', '--y': mouseY + 'px' }"
     >
-      <pre><code><slot name="background-code"></slot></code></pre>
+      <pre><code><slot name="background-code" /></code></pre>
     </div>
 
     <div class="content-wrapper">
       <div class="visual-content">
-        <slot name="visual"></slot>
+        <slot name="visual" />
       </div>
       <div class="text-content">
         <h2 class="section-subtitle" :style="{ color: themeColor }">{{ subtitle }}</h2>
         <h3 class="section-title">{{ title }}</h3>
         <div class="description">
-          <slot name="description"></slot>
+          <slot name="description" />
         </div>
         
         <ul v-if="features && features.length > 0" class="features-list">
           <li v-for="(feature, idx) in features" :key="idx">{{ feature }}</li>
         </ul>
 
-        <div class="actions" v-if="$slots.actions">
-          <slot name="actions"></slot>
+        <div v-if="$slots.actions" class="actions">
+          <slot name="actions" />
         </div>
         
-        <div class="install-wrapper" v-if="$slots.install">
-          <slot name="install"></slot>
+        <div v-if="$slots.install" class="install-wrapper">
+          <slot name="install" />
         </div>
       </div>
     </div>
