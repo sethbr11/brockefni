@@ -95,15 +95,18 @@ useHead({
       type: 'text/javascript',
     },
     {
-      async: true,
-      src: 'https://www.googletagmanager.com/gtag/js?id=G-ZKM1D60PQ6',
-    },
-    {
+      // Google Analytics, on the live site only: not in dev or a local build
       innerHTML: `
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-ZKM1D60PQ6');
+        if (/^(www\\.)?brockefni\\.com$/.test(location.hostname)) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-ZKM1D60PQ6');
+          var ga = document.createElement('script');
+          ga.async = true;
+          ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZKM1D60PQ6';
+          document.head.appendChild(ga);
+        }
       `,
       type: 'text/javascript',
     },
