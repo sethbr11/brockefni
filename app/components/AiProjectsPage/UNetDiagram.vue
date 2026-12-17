@@ -1,318 +1,173 @@
+<!--
+  The from-scratch U-Net (BasicUNet in the DiffusionModel repo), drawn with its
+  real shapes: a noisy digit goes in, and the predicted clean digit comes out.
+-->
 <template>
   <div class="diagram-container">
     <div class="diagram-wrapper">
       <svg
         class="unet-svg"
-        viewBox="-5 -5 520 380"
+        viewBox="0 0 540 345"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
+          <!-- Heads point along +x; orient="auto" turns them to follow each line -->
           <marker
-            id="uDown"
+            v-for="kind in ['conv', 'pool', 'up', 'skip']"
+            :id="`unet-${kind}`"
+            :key="kind"
             markerWidth="6"
             markerHeight="6"
-            refX="3"
-            refY="0"
-            orient="auto"
-          >
-            <path
-              d="M 0 0 L 3 6 L 6 0"
-              fill="none"
-              stroke="#ff8008"
-              stroke-width="1.2"
-            />
-          </marker>
-          <marker
-            id="uUp"
-            markerWidth="6"
-            markerHeight="6"
-            refX="3"
-            refY="6"
-            orient="auto"
-          >
-            <path
-              d="M 0 6 L 3 0 L 6 6"
-              fill="none"
-              stroke="#27c93f"
-              stroke-width="1.2"
-            />
-          </marker>
-          <marker
-            id="skipArr"
-            markerWidth="6"
-            markerHeight="6"
-            refX="0"
+            refX="5"
             refY="3"
             orient="auto"
           >
             <path
-              d="M 0 0 L 6 3 L 0 6"
+              d="M 1 1 L 5 3 L 1 5"
               fill="none"
-              stroke="#888"
-              stroke-width="1"
+              stroke-width="1.2"
+              :class="kind"
             />
           </marker>
         </defs>
 
-        <!-- ═══ CONTRACTING PATH (left, going down) ═══ -->
-        <!-- Level 1: 64-channel -->
-        <rect x="12" y="10" width="16" height="80" rx="3" class="ub c1" />
-        <rect x="32" y="10" width="16" height="80" rx="3" class="ub c1" />
-        <line
-          x1="29"
-          y1="50"
-          x2="32"
-          y2="50"
-          stroke="#3355aa"
-          stroke-width="1.5"
-        />
-        <line
-          x1="30"
-          y1="94"
-          x2="55"
-          y2="114"
-          stroke="#ff8008"
-          stroke-width="1.5"
-          marker-end="url(#uDown)"
-        />
-
-        <!-- Level 2: 128-channel -->
-        <rect x="52" y="118" width="20" height="64" rx="3" class="ub c2" />
-        <rect x="76" y="118" width="20" height="64" rx="3" class="ub c2" />
-        <line
-          x1="73"
-          y1="150"
-          x2="76"
-          y2="150"
-          stroke="#3355aa"
-          stroke-width="1.5"
-        />
-        <line
-          x1="75"
-          y1="186"
-          x2="105"
-          y2="208"
-          stroke="#ff8008"
-          stroke-width="1.5"
-          marker-end="url(#uDown)"
-        />
-
-        <!-- Level 3: 256-channel -->
-        <rect x="102" y="212" width="24" height="50" rx="3" class="ub c3" />
-        <rect x="130" y="212" width="24" height="50" rx="3" class="ub c3" />
-        <line
-          x1="127"
-          y1="237"
-          x2="130"
-          y2="237"
-          stroke="#3355aa"
-          stroke-width="1.5"
-        />
-        <line
-          x1="130"
-          y1="266"
-          x2="158"
-          y2="282"
-          stroke="#ff8008"
-          stroke-width="1.5"
-          marker-end="url(#uDown)"
-        />
-
-        <!-- Level 4: 512-channel -->
-        <rect x="155" y="286" width="28" height="38" rx="3" class="ub c4" />
-        <rect x="187" y="286" width="28" height="38" rx="3" class="ub c4" />
-        <line
-          x1="184"
-          y1="305"
-          x2="187"
-          y2="305"
-          stroke="#3355aa"
-          stroke-width="1.5"
-        />
-        <line
-          x1="190"
-          y1="328"
-          x2="215"
-          y2="340"
-          stroke="#ff8008"
-          stroke-width="1.5"
-          marker-end="url(#uDown)"
-        />
-
-        <!-- ═══ BOTTLENECK ═══ -->
-        <rect x="218" y="334" width="30" height="24" rx="3" class="ub bn" />
-        <rect x="252" y="334" width="30" height="24" rx="3" class="ub bn" />
-        <line
-          x1="249"
-          y1="346"
-          x2="252"
-          y2="346"
-          stroke="#3355aa"
-          stroke-width="1.5"
-        />
-
-        <!-- ═══ EXPANDING PATH (right, going up) ═══ -->
-        <line
-          x1="283"
-          y1="340"
-          x2="307"
-          y2="328"
-          stroke="#27c93f"
-          stroke-width="1.5"
-          marker-end="url(#uUp)"
-        />
-
-        <!-- Level 4: 512-channel (expanding) -->
-        <rect x="285" y="286" width="28" height="38" rx="3" class="ub e4" />
-        <rect x="317" y="286" width="28" height="38" rx="3" class="ub e4" />
-        <line
-          x1="314"
-          y1="305"
-          x2="317"
-          y2="305"
-          stroke="#3355aa"
-          stroke-width="1.5"
-        />
-        <line
-          x1="330"
-          y1="284"
-          x2="351"
-          y2="266"
-          stroke="#27c93f"
-          stroke-width="1.5"
-          marker-end="url(#uUp)"
-        />
-
-        <!-- Level 3: 256-channel (expanding) -->
-        <rect x="344" y="212" width="24" height="50" rx="3" class="ub e3" />
-        <rect x="372" y="212" width="24" height="50" rx="3" class="ub e3" />
-        <line
-          x1="369"
-          y1="237"
-          x2="372"
-          y2="237"
-          stroke="#3355aa"
-          stroke-width="1.5"
-        />
-        <line
-          x1="383"
-          y1="210"
-          x2="405"
-          y2="186"
-          stroke="#27c93f"
-          stroke-width="1.5"
-          marker-end="url(#uUp)"
-        />
-
-        <!-- Level 2: 128-channel (expanding) -->
-        <rect x="402" y="118" width="20" height="64" rx="3" class="ub e2" />
-        <rect x="426" y="118" width="20" height="64" rx="3" class="ub e2" />
-        <line
-          x1="423"
-          y1="150"
-          x2="426"
-          y2="150"
-          stroke="#3355aa"
-          stroke-width="1.5"
-        />
-        <line
-          x1="438"
-          y1="116"
-          x2="453"
-          y2="94"
-          stroke="#27c93f"
-          stroke-width="1.5"
-          marker-end="url(#uUp)"
-        />
-
-        <!-- Level 1: 64-channel (expanding) -->
-        <rect x="450" y="10" width="16" height="80" rx="3" class="ub e1" />
-        <rect x="470" y="10" width="16" height="80" rx="3" class="ub e1" />
-        <line
-          x1="467"
-          y1="50"
-          x2="470"
-          y2="50"
-          stroke="#3355aa"
-          stroke-width="1.5"
-        />
-
-        <!-- Output 1x1 conv bar -->
-        <rect x="490" y="10" width="8" height="80" rx="2" class="ub out" />
-
-        <!-- ═══ SKIP CONNECTIONS ═══ -->
-        <line
-          x1="50"
-          y1="50"
-          x2="448"
-          y2="50"
-          stroke="#888"
-          stroke-width="1.2"
-          stroke-dasharray="6 4"
-          marker-end="url(#skipArr)"
-          class="skip"
-        >
-          <animate
-            attributeName="stroke-dashoffset"
-            values="0;-20"
-            dur="2s"
-            repeatCount="indefinite"
+        <!-- ═══ OPERATIONS ═══ -->
+        <g fill="none" stroke-width="1.8">
+          <path
+            v-for="arrow in arrows"
+            :key="arrow.d"
+            :d="arrow.d"
+            :class="arrow.kind"
+            :marker-end="`url(#unet-${arrow.kind})`"
           />
-        </line>
-        <line
-          x1="98"
-          y1="150"
-          x2="400"
-          y2="150"
-          stroke="#888"
-          stroke-width="1.2"
-          stroke-dasharray="6 4"
-          marker-end="url(#skipArr)"
-          class="skip"
-        >
-          <animate
-            attributeName="stroke-dashoffset"
-            values="0;-20"
-            dur="2s"
-            repeatCount="indefinite"
+        </g>
+
+        <!-- Where a shrunken map waits for the next convolution -->
+        <circle cx="132" cy="207" r="3" class="joint" />
+        <circle cx="190" cy="300" r="3" class="joint" />
+
+        <!-- Where skipped maps are added to the upsampled ones -->
+        <g v-for="sum in sums" :key="sum.x" class="sum">
+          <circle :cx="sum.x" :cy="sum.y" r="9" />
+          <path
+            :d="`M ${sum.x - 5} ${sum.y} h 10 M ${sum.x} ${sum.y - 5} v 10`"
           />
-        </line>
-        <line
-          x1="156"
-          y1="237"
-          x2="342"
-          y2="237"
-          stroke="#888"
-          stroke-width="1.2"
-          stroke-dasharray="6 4"
-          marker-end="url(#skipArr)"
-          class="skip"
-        >
-          <animate
-            attributeName="stroke-dashoffset"
-            values="0;-20"
-            dur="2s"
-            repeatCount="indefinite"
+        </g>
+
+        <!-- ═══ DATA: images and stacks of feature maps ═══ -->
+        <g v-for="tile in tiles" :key="tile.label + tile.x">
+          <rect
+            v-for="n in tile.sheets"
+            :key="n"
+            :x="tile.x + (tile.sheets - n + 1) * 3"
+            :y="tile.y - (tile.sheets - n + 1) * 3"
+            :width="tile.size"
+            :height="tile.size"
+            rx="2"
+            class="sheet"
           />
-        </line>
-        <line
-          x1="217"
-          y1="305"
-          x2="283"
-          y2="305"
-          stroke="#888"
-          stroke-width="1.2"
-          stroke-dasharray="6 4"
-          marker-end="url(#skipArr)"
-          class="skip"
-        >
-          <animate
-            attributeName="stroke-dashoffset"
-            values="0;-20"
-            dur="2s"
-            repeatCount="indefinite"
+          <rect
+            :x="tile.x"
+            :y="tile.y"
+            :width="tile.size"
+            :height="tile.size"
+            rx="2"
+            :class="tile.sheets ? 'sheet' : 'image'"
           />
-        </line>
+          <path
+            v-for="shade in tile.shades"
+            :key="shade.opacity"
+            :d="shade.d"
+            :fill-opacity="shade.opacity"
+            :transform="`translate(${tile.x} ${tile.y}) scale(${tile.size / tile.cells})`"
+            :class="tile.sheets ? 'map-pixels' : 'image-pixels'"
+          />
+          <text
+            :x="tile.labelX"
+            :y="tile.labelY"
+            text-anchor="middle"
+            class="shape-label"
+          >
+            {{ tile.label }}
+          </text>
+        </g>
+
+        <!-- ═══ LABELS ═══ -->
+        <text x="34" y="48" text-anchor="middle" class="end-label">INPUT</text>
+        <text x="34" y="62" text-anchor="middle" class="op-label">
+          Noisy digit
+        </text>
+        <text x="506" y="48" text-anchor="middle" class="end-label">
+          OUTPUT
+        </text>
+        <text x="506" y="62" text-anchor="middle" class="op-label">
+          Clean digit
+        </text>
+        <text x="270" y="28" text-anchor="middle" class="op-label">
+          repeat in small steps to draw a new digit
+        </text>
+        <text x="270" y="82" text-anchor="middle" class="op-label">
+          detail skips across
+        </text>
+        <text x="118" y="169" text-anchor="end" class="op-label">shrink ½</text>
+        <text x="180" y="262" text-anchor="end" class="op-label">shrink ½</text>
+        <text x="364" y="259" class="op-label">grow 2×</text>
+        <text x="418" y="162" class="op-label">grow 2×</text>
+
+        <!-- ═══ DATA MOVING THROUGH: shrinks going down, grows coming up ═══ -->
+        <g class="flow">
+          <rect x="-6" y="-6" width="12" height="12" rx="2" class="packet">
+            <animateMotion
+              dur="9s"
+              repeatCount="indefinite"
+              path="M 62 100 H 132 V 207 H 190 V 300 H 350 V 207 H 408 V 100 H 478"
+            />
+            <animateTransform
+              attributeName="transform"
+              type="scale"
+              dur="9s"
+              repeatCount="indefinite"
+              values="1;1;0.7;0.7;0.45;0.45;0.7;0.7;1;1"
+              keyTimes="0;0.086;0.217;0.288;0.402;0.598;0.712;0.783;0.914;1"
+            />
+            <animate
+              attributeName="opacity"
+              dur="9s"
+              repeatCount="indefinite"
+              values="0;1;1;0"
+              keyTimes="0;0.03;0.97;1"
+            />
+          </rect>
+          <!-- Skipped copies leave and arrive in step with the main one -->
+          <rect
+            v-for="skip in skips"
+            :key="skip.path"
+            :x="-skip.size / 2"
+            :y="-skip.size / 2"
+            :width="skip.size"
+            :height="skip.size"
+            rx="2"
+            opacity="0"
+            class="packet skipped"
+          >
+            <animateMotion
+              dur="9s"
+              repeatCount="indefinite"
+              calcMode="linear"
+              :path="skip.path"
+              keyPoints="0;0;1;1"
+              :keyTimes="`0;${skip.leaves};${skip.arrives};1`"
+            />
+            <animate
+              attributeName="opacity"
+              dur="9s"
+              repeatCount="indefinite"
+              calcMode="discrete"
+              values="0;1;0"
+              :keyTimes="`0;${skip.leaves};${skip.arrives}`"
+            />
+          </rect>
+        </g>
 
         <!-- ═══ TOOLTIP STEP INDICATORS ═══ -->
         <g
@@ -362,6 +217,21 @@
       </div>
     </div>
 
+    <ul class="legend">
+      <li v-for="item in legend" :key="item.kind">
+        <svg viewBox="0 0 24 8" aria-hidden="true">
+          <path d="M 0 4 H 24" :class="item.kind" />
+        </svg>
+        <span
+          ><strong>{{ item.name }}</strong> {{ item.does }}</span
+        >
+      </li>
+    </ul>
+    <p class="diagram-note">
+      Labels show maps × height × width, for the from-scratch model trained on
+      MNIST digits.
+    </p>
+
     <!-- Mobile Panel explanation below diagram -->
     <div class="mobile-details-panel">
       <span class="mobile-details-title">Tap steps to explore sequence:</span>
@@ -395,6 +265,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { seededRandom } from '@/assets/scripts/seededRandom'
 import SharedTooltip from '@/components/SharedProject/SharedTooltip.vue'
 
 interface Step {
@@ -409,44 +280,181 @@ interface Step {
 const steps: Step[] = [
   {
     id: 1,
-    cx: 30,
-    cy: 100,
-    title: 'Contracting Path',
+    cx: 34,
+    cy: 164,
+    title: 'Input: a Noisy Digit',
     placement: 'right',
-    text: 'Each level applies two 3×3 convolutions followed by ReLU, then a 2×2 max-pool that halves spatial dimensions while doubling channel depth.',
+    text: "One 28×28 grayscale digit, blended with random noise. This is all the model sees; it isn't told how much noise was added.",
   },
   {
     id: 2,
-    cx: 250,
-    cy: 365,
-    title: 'Bottleneck',
-    placement: 'top',
-    text: 'The deepest layer captures the highest-level features at the lowest resolution. In diffusion models, the timestep embedding is injected here.',
+    cx: 83,
+    cy: 120,
+    title: 'Convolution',
+    placement: 'right',
+    text: 'Small 5×5 filters slide across the image, each making a map of where its pattern shows up. The first layer turns 1 image into 32 maps.',
   },
   {
     id: 3,
-    cx: 250,
-    cy: 50,
-    title: 'Skip Connections',
-    placement: 'bottom',
-    text: 'Feature maps from each contracting level are concatenated with the corresponding expanding level, preserving spatial detail that would otherwise be lost.',
+    cx: 132,
+    cy: 165,
+    title: 'Max Pooling',
+    placement: 'right',
+    text: 'Keeps only the strongest value in each 2×2 patch, halving the width and height. The next filters then cover a wider area of the digit.',
   },
   {
     id: 4,
-    cx: 470,
-    cy: 100,
-    title: 'Expanding Path',
-    placement: 'left',
-    text: 'Up-convolutions (transposed convolutions) double the spatial resolution at each step while halving channel depth, progressively reconstructing the output.',
+    cx: 300,
+    cy: 300,
+    title: 'Bottleneck',
+    placement: 'top',
+    text: 'At 7×7, with 64 maps, the model works with the overall shape of the digit rather than individual pixels.',
   },
   {
     id: 5,
-    cx: 504,
-    cy: 50,
-    title: '1×1 Output Conv',
+    cx: 350,
+    cy: 255,
+    title: 'Upsampling',
     placement: 'left',
-    text: 'A final 1×1 convolution maps the feature channels to the desired output — in diffusion models, this predicts the noise to be subtracted.',
+    text: 'Repeats each value into a 2×2 patch, doubling the size on the way back to 28×28. On its own this would look blocky.',
   },
+  {
+    id: 6,
+    cx: 270,
+    cy: 100,
+    title: 'Skip Connections',
+    placement: 'bottom',
+    text: 'Maps saved on the way down are added to the upsampled maps of the same size, bringing back fine detail that pooling threw away.',
+  },
+  {
+    id: 7,
+    cx: 506,
+    cy: 164,
+    title: 'Output: the Clean Digit',
+    placement: 'left',
+    text: "The model's guess at the digit without noise, the same size as the input. To draw a new digit, start from pure noise and move a little toward each guess, over and over.",
+  },
+]
+
+/* ── Pictures: a handwritten 7, sampled down to each level's resolution ── */
+const DIGIT = [
+  '00000000000000',
+  '00000000000000',
+  '00379999999600',
+  '00599999999800',
+  '00123333389600',
+  '00000000079200',
+  '00000000295000',
+  '00000000791000',
+  '00000003960000',
+  '00000008920000',
+  '00000029700000',
+  '00000069400000',
+  '00000079200000',
+  '00000000000000',
+].map((row) => [...row].map((value) => Number(value) / 9))
+
+// Same mix as the notebook's corrupt(); seeded so server and client agree
+const random = seededRandom(7)
+const NOISE = 0.6
+const noisyDigit = DIGIT.map((row) =>
+  row.map((value) => value * (1 - NOISE) + random() * NOISE)
+)
+
+/** Averages a square grid down to `cells` × `cells` */
+const shrink = (grid: number[][], cells: number) => {
+  const block = grid.length / cells
+  return Array.from({ length: cells }, (_, y) =>
+    Array.from({ length: cells }, (_, x) => {
+      const values = grid
+        .slice(Math.floor(y * block), Math.ceil((y + 1) * block))
+        .flatMap((row) =>
+          row.slice(Math.floor(x * block), Math.ceil((x + 1) * block))
+        )
+      return values.reduce((sum, value) => sum + value, 0) / values.length
+    })
+  )
+}
+
+/** One path per shade, rather than one element per pixel */
+const toShades = (grid: number[][]) =>
+  [0.2, 0.4, 0.6, 0.8, 1]
+    .map((opacity) => ({
+      opacity,
+      d: grid
+        .flatMap((row, y) =>
+          row.map((value, x) =>
+            Math.round(value * 5) === Math.round(opacity * 5)
+              ? `M${x} ${y}h1v1h-1z`
+              : ''
+          )
+        )
+        .join(''),
+    }))
+    .filter((shade) => shade.d)
+
+// Tile size follows resolution; the number of sheets behind follows channels
+const makeTile = (
+  label: string,
+  [x, y, size]: [number, number, number],
+  [labelX, labelY]: [number, number],
+  sheets: number,
+  grid: number[][],
+  cells: number
+) => ({
+  label,
+  x,
+  y,
+  size,
+  labelX,
+  labelY,
+  sheets,
+  cells,
+  shades: toShades(shrink(grid, cells)),
+})
+
+const tiles = [
+  makeTile('1 × 28×28', [6, 72, 56], [34, 143], 0, noisyDigit, 14),
+  makeTile('32 × 28×28', [104, 72, 56], [136, 58], 2, noisyDigit, 14),
+  makeTile('64 × 14×14', [172, 189, 36], [200, 170], 4, noisyDigit, 7),
+  makeTile('64 × 7×7', [234, 290, 20], [248, 326], 4, noisyDigit, 4),
+  makeTile('64 × 7×7', [340, 290, 20], [354, 326], 4, DIGIT, 4),
+  makeTile('32 × 14×14', [390, 189, 36], [411, 241], 2, DIGIT, 7),
+  makeTile('1 × 28×28', [478, 72, 56], [506, 143], 0, DIGIT, 14),
+]
+
+const sums = [
+  { x: 350, y: 207 },
+  { x: 408, y: 100 },
+]
+
+const arrows = [
+  // Generating: each guess feeds the next pass
+  { kind: 'skip', d: 'M 506 36 V 14 H 34 V 36' },
+  { kind: 'skip', d: 'M 168 100 H 397' },
+  { kind: 'skip', d: 'M 222 207 H 339' },
+  { kind: 'conv', d: 'M 65 100 H 101' },
+  { kind: 'conv', d: 'M 137 207 H 169' },
+  { kind: 'conv', d: 'M 195 300 H 231' },
+  { kind: 'conv', d: 'M 268 300 H 337' },
+  { kind: 'conv', d: 'M 361 207 H 387' },
+  { kind: 'conv', d: 'M 419 100 H 475' },
+  { kind: 'pool', d: 'M 132 131 V 202' },
+  { kind: 'pool', d: 'M 190 228 V 295' },
+  { kind: 'up', d: 'M 350 275 V 218' },
+  { kind: 'up', d: 'M 408 180 V 111' },
+]
+
+const skips = [
+  { path: 'M 132 100 H 408', size: 12, leaves: 0.086, arrives: 0.914 },
+  { path: 'M 190 207 H 350', size: 8, leaves: 0.288, arrives: 0.712 },
+]
+
+const legend = [
+  { kind: 'conv', name: 'Convolution', does: 'finds patterns' },
+  { kind: 'pool', name: 'Max pool', does: 'halves the size' },
+  { kind: 'up', name: 'Upsample', does: 'doubles the size' },
+  { kind: 'skip', name: 'Skip', does: 'copies detail, then adds it' },
 ]
 
 const activeStepId = ref<number | null>(null)
@@ -469,12 +477,12 @@ if (typeof window !== 'undefined') {
 }
 
 // Calculate the percentage styles for the tooltip absolute placement
-// viewBox dimensions: minX=-5, minY=-5, width=520, height=380
+// viewBox dimensions: minX=0, minY=0, width=540, height=345
 const getTooltipStyle = (step: Step) => {
-  const minX = -5
-  const minY = -5
-  const width = 520
-  const height = 380
+  const minX = 0
+  const minY = 0
+  const width = 540
+  const height = 345
 
   const xPercent = ((step.cx - minX) / width) * 100
   const yPercent = ((step.cy - minY) / height) * 100
@@ -528,53 +536,144 @@ const onStepClick = (id: number) => {
   display: block;
 }
 
-.ub {
-  stroke: none;
-  opacity: 0.85;
+/* Operations, shared by the arrows, their heads and the legend */
+.conv {
+  stroke: #3b82f6;
 }
-
-.ub.c1 {
-  fill: #7eb4d8;
+.pool {
+  stroke: #ff8008;
 }
-.ub.c2 {
-  fill: #6fa0c8;
+.up {
+  stroke: #1fa535;
 }
-.ub.c3 {
-  fill: #5e8db8;
-}
-.ub.c4 {
-  fill: #4d7aa8;
-}
-.ub.bn {
-  fill: #3c6898;
-}
-.ub.e4 {
-  fill: #4d7aa8;
-}
-.ub.e3 {
-  fill: #5e8db8;
-}
-.ub.e2 {
-  fill: #6fa0c8;
-}
-.ub.e1 {
-  fill: #7eb4d8;
-}
-.ub.out {
-  fill: #27c93f;
-}
-
 .skip {
-  opacity: 0.35;
+  stroke: #7b8794;
+  stroke-dasharray: 5 4;
+}
+marker .skip {
+  stroke-dasharray: none;
 }
 
-/* Tooltip overlay styling */
+.darkmode .conv {
+  stroke: #7db4ff;
+}
+.darkmode .up {
+  stroke: #3fd95a;
+}
+.darkmode .skip {
+  stroke: #a9b5c1;
+}
+
+.joint {
+  fill: #3b82f6;
+}
+.darkmode .joint {
+  fill: #7db4ff;
+}
+
+.sum circle {
+  fill: var(--background-color, #fff);
+  stroke: #1fa535;
+  stroke-width: 1.5;
+}
+.sum path {
+  stroke: #1fa535;
+  stroke-width: 1.5;
+}
+.darkmode .sum circle,
+.darkmode .sum path {
+  stroke: #3fd95a;
+}
+
+/* Data */
+.image {
+  fill: #fff;
+  stroke: #7b8794;
+}
+.image-pixels {
+  fill: #1f2937;
+}
+.sheet {
+  fill: #dcebfa;
+  stroke: #5e8db8;
+}
+.map-pixels {
+  fill: #2f6299;
+}
+
+.packet {
+  fill: #ff8008;
+  stroke: #fff;
+}
+.packet.skipped {
+  fill: #7b8794;
+  stroke-dasharray: none;
+}
+
+.end-label {
+  fill: #b35900;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.darkmode .end-label {
+  fill: #ffc837;
+}
+.op-label {
+  fill: var(--text-color, #1f2937);
+  font-size: 11px;
+  font-weight: 500;
+}
+.shape-label {
+  fill: var(--secondary-text-color, #4b5563);
+  font-size: 11px;
+}
+
+/* Legend */
+.legend {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0.35rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  text-align: left;
+  color: var(--secondary-text-color, #4b5563);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.legend svg {
+  flex: none;
+  width: 24px;
+  height: 8px;
+  stroke-width: 2;
+}
+.legend strong {
+  color: var(--text-color, #1f2937);
+}
+.diagram-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--secondary-text-color, #4b5563);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow {
+    display: none;
+  }
+}
+
+/* Covers exactly the svg (inside the wrapper's padding), so percentages line up */
 .tooltip-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 1rem 0;
+  max-width: 540px;
+  margin: 0 auto;
   pointer-events: none;
   z-index: 10;
 }
@@ -687,6 +786,10 @@ const onStepClick = (id: number) => {
 .card-header h4 {
   margin: 0;
   font-size: 1.05rem;
+  color: #b35900;
+}
+
+.darkmode .card-header h4 {
   color: #ffc837;
 }
 
@@ -744,8 +847,10 @@ const onStepClick = (id: number) => {
   .mobile-details-panel {
     display: block;
   }
-  .unet-svg {
-    max-width: 380px;
+  .op-label,
+  .end-label,
+  .shape-label {
+    font-size: 13px;
   }
 }
 </style>

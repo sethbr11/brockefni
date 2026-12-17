@@ -1,18 +1,20 @@
 <template>
   <div class="diagram-wrapper">
     <div class="t5-visual">
-      <div
-        v-for="(pair, idx) in t5Examples"
-        :key="idx"
-        class="t5-pair"
-        :class="{ active: activeExample === idx }"
-      >
-        <div class="t5-bubble input-bubble">{{ pair.input }}</div>
-        <div class="t5-processing">
-          <div class="pulse-ring" />
-          <div class="t5-center">T5</div>
+      <div class="t5-stage">
+        <div
+          v-for="(pair, idx) in t5Examples"
+          :key="idx"
+          class="t5-pair"
+          :class="{ active: activeExample === idx }"
+        >
+          <div class="t5-bubble input-bubble">{{ pair.input }}</div>
+          <div class="t5-processing">
+            <div class="pulse-ring" />
+            <div class="t5-center">T5</div>
+          </div>
+          <div class="t5-bubble output-bubble">{{ pair.output }}</div>
         </div>
-        <div class="t5-bubble output-bubble">{{ pair.output }}</div>
       </div>
 
       <div class="t5-dots">
@@ -25,6 +27,7 @@
           @click="selectExample(idx)"
         />
       </div>
+      <p class="t5-note">Real outputs from the fine-tuned model, unedited.</p>
     </div>
   </div>
 </template>
@@ -32,18 +35,17 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 
+// Real outputs from the fine-tuned t5-small model, copied from main.ipynb
 const t5Examples = [
   {
     input: '"Love your enemies and do good to those who hate you."',
-    output: '"Love ye your enemies, and do good unto them which hate you."',
+    output: '"Love thy enemies, and do good unto them that hate thee."',
   },
   {
-    input: '"He went to the store and bought bread."',
-    output: '"And he went unto the market, and purchased bread thereof."',
-  },
-  {
-    input: '"Do not be afraid, for I am with you always."',
-    output: '"Fear not; for I am with thee alway, even unto the end."',
+    input:
+      '"As you go to your knees in fasting prayer, God will make known to you what you can do to help others."',
+    output:
+      '"And as ye go to your knees in fasting prayer, God shall make known unto you what thou canst do to help others."',
   },
 ]
 
@@ -98,15 +100,19 @@ onUnmounted(() => {
   min-height: 260px;
 }
 
+/* Examples share one grid cell, so the tallest sets the height for all */
+.t5-stage {
+  display: grid;
+  width: 100%;
+}
+
 .t5-pair {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.5rem;
   width: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
   opacity: 0;
   transform: translateY(10px);
   transition: all 0.6s ease;
@@ -117,7 +123,6 @@ onUnmounted(() => {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
-  position: relative;
 }
 
 .t5-bubble {
@@ -219,6 +224,12 @@ onUnmounted(() => {
   cursor: pointer;
   padding: 0;
   transition: all 0.2s;
+}
+
+.t5-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.75rem;
+  color: var(--secondary-text-color, #4b5563);
 }
 
 .t5-dot.active {

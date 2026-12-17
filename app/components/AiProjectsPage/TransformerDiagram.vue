@@ -3,22 +3,23 @@
     <div class="diagram-wrapper">
       <svg
         class="transformer-svg"
-        viewBox="-30 170 600 600"
+        viewBox="-30 180 620 620"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
+          <!-- Heads point along +x; orient="auto" turns them to follow each line -->
           <marker
             id="arrUp"
             markerWidth="8"
             markerHeight="8"
-            refX="4"
-            refY="8"
+            refX="7"
+            refY="4"
             orient="auto"
           >
             <path
-              d="M 1 8 L 4 1 L 7 8"
+              d="M 1 1 L 7 4 L 1 7"
               fill="none"
-              stroke="#555"
+              class="flow-line"
               stroke-width="1.2"
             />
           </marker>
@@ -33,7 +34,7 @@
           y1="745"
           x2="130"
           y2="730"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -55,7 +56,7 @@
           y1="698"
           x2="130"
           y2="680"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -78,7 +79,7 @@
           y1="658"
           x2="130"
           y2="638"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -111,7 +112,7 @@
         </text>
         <path
           d="M 58 612 L 48 612 L 48 568 L 58 568"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1"
           fill="none"
           stroke-dasharray="3 2"
@@ -122,7 +123,7 @@
           y1="598"
           x2="130"
           y2="578"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -144,7 +145,7 @@
           y1="550"
           x2="130"
           y2="530"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -163,7 +164,7 @@
         </text>
         <path
           d="M 58 514 L 48 514 L 48 470 L 58 470"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1"
           fill="none"
           stroke-dasharray="3 2"
@@ -174,7 +175,7 @@
           y1="500"
           x2="130"
           y2="480"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -204,7 +205,7 @@
           y1="745"
           x2="370"
           y2="730"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -226,7 +227,7 @@
           y1="698"
           x2="370"
           y2="680"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -249,7 +250,7 @@
           y1="658"
           x2="370"
           y2="638"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -257,16 +258,16 @@
         <!-- Decoder Nx box -->
         <rect
           x="284"
-          y="308"
+          y="354"
           width="172"
-          height="328"
+          height="282"
           rx="8"
           fill="none"
           class="dashed-boundary"
           stroke-width="1"
           stroke-dasharray="5 3"
         />
-        <text x="466" y="476" text-anchor="middle" class="nx-label">N×</text>
+        <text x="466" y="500" text-anchor="middle" class="nx-label">N×</text>
 
         <!-- Masked Multi-Head Attention -->
         <rect
@@ -285,7 +286,7 @@
         </text>
         <path
           d="M 298 612 L 288 612 L 288 568 L 298 568"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1"
           fill="none"
           stroke-dasharray="3 2"
@@ -296,7 +297,7 @@
           y1="598"
           x2="370"
           y2="578"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -318,7 +319,7 @@
           y1="550"
           x2="370"
           y2="530"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -331,13 +332,14 @@
           height="28"
           rx="5"
           class="blk attention"
+          :class="{ meeting: isMeeting }"
         />
         <text x="370" y="518" text-anchor="middle" class="blk-txt">
           Multi-Head Attention
         </text>
         <path
           d="M 298 514 L 288 514 L 288 470 L 298 470"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1"
           fill="none"
           stroke-dasharray="3 2"
@@ -348,7 +350,7 @@
           y1="500"
           x2="370"
           y2="480"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -370,7 +372,7 @@
           y1="454"
           x2="370"
           y2="434"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -389,7 +391,7 @@
         </text>
         <path
           d="M 298 418 L 288 418 L 288 374 L 298 374"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1"
           fill="none"
           stroke-dasharray="3 2"
@@ -400,7 +402,7 @@
           y1="404"
           x2="370"
           y2="384"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -422,7 +424,7 @@
           y1="358"
           x2="370"
           y2="318"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -443,7 +445,7 @@
           y1="288"
           x2="370"
           y2="268"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -465,7 +467,7 @@
           y1="240"
           x2="370"
           y2="220"
-          stroke="#555"
+          class="flow-line"
           stroke-width="1.2"
           marker-end="url(#arrUp)"
         />
@@ -485,46 +487,85 @@
           class="cross-path"
         />
 
-        <!-- ═════════ ANIMATED FLOW PARTICLES ═════════ -->
-        <circle r="3" fill="#ffc837" opacity="0">
-          <animateMotion
-            dur="4s"
-            repeatCount="indefinite"
-            path="M 130 750 L 130 638"
+        <!-- ═════════ ONE WORD AT A TIME: the decoding loop ═════════ -->
+        <path :d="loopPath" class="loop-line" marker-end="url(#arrUp)" />
+        <text
+          x="0"
+          y="0"
+          text-anchor="middle"
+          class="loop-label"
+          transform="translate(560 430) rotate(90)"
+        >
+          add the chosen word, run the decoder again
+        </text>
+        <text
+          v-if="prediction"
+          x="370"
+          y="196"
+          text-anchor="middle"
+          class="prediction"
+        >
+          next word: “{{ prediction }}”
+        </text>
+
+        <!-- What each dot carries -->
+        <g class="key">
+          <circle cx="-14" cy="204" r="5" class="packet source" />
+          <text x="-4" y="207.5">English sentence (encoder)</text>
+          <circle cx="-14" cy="222" r="5" class="packet target" />
+          <text x="-4" y="226">Italian so far (decoder)</text>
+          <circle cx="-14" cy="240" r="5" class="packet mixed" />
+          <text x="-4" y="244">Italian after reading the English</text>
+        </g>
+
+        <!-- Example sentence going in, and the translation so far -->
+        <g v-for="chip in inputChips" :key="`in-${chip.x}`">
+          <rect
+            :x="chip.x"
+            y="779"
+            :width="chip.width"
+            height="15"
+            rx="3"
+            class="chip"
           />
-          <animate
-            attributeName="opacity"
-            values="0;1;1;0"
-            dur="4s"
-            repeatCount="indefinite"
+          <text
+            :x="chip.x + chip.width / 2"
+            y="790"
+            text-anchor="middle"
+            class="chip-txt"
+          >
+            {{ chip.text }}
+          </text>
+        </g>
+        <g v-for="(chip, i) in outputChips" :key="`out-${chip.text}`">
+          <rect
+            :x="chip.x"
+            y="779"
+            :width="chip.width"
+            height="15"
+            rx="3"
+            class="chip"
+            :class="{ newest: i > 0 && i === outputChips.length - 1 }"
           />
-        </circle>
-        <circle r="3" fill="#ff8008" opacity="0">
-          <animateMotion
-            dur="6s"
-            repeatCount="indefinite"
-            path="M 370 750 L 370 638 L 370 318 L 370 210"
-          />
-          <animate
-            attributeName="opacity"
-            values="0;1;1;0"
-            dur="6s"
-            repeatCount="indefinite"
-          />
-        </circle>
-        <circle r="3" fill="#ff8008" opacity="0">
-          <animateMotion
-            dur="3s"
-            repeatCount="indefinite"
-            path="M 202 466 L 240 466 L 240 514 L 298 514"
-          />
-          <animate
-            attributeName="opacity"
-            values="0;1;1;0"
-            dur="3s"
-            repeatCount="indefinite"
-          />
-        </circle>
+          <text
+            :x="chip.x + chip.width / 2"
+            y="790"
+            text-anchor="middle"
+            class="chip-txt"
+          >
+            {{ chip.text }}
+          </text>
+        </g>
+
+        <!-- Packets: the sentence, the encoder's output, the next word -->
+        <circle
+          v-for="packet in packets"
+          :key="packet.kind"
+          :cx="packet.x"
+          :cy="packet.y"
+          :r="packet.r ?? 4"
+          :class="['packet', packet.kind]"
+        />
 
         <!-- ═════════ TOOLTIP STEP INDICATORS ═════════ -->
         <g
@@ -606,7 +647,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import SharedTooltip from '@/components/SharedProject/SharedTooltip.vue'
 
 interface Step {
@@ -683,7 +724,204 @@ const steps: Step[] = [
     placement: 'left',
     text: 'The linear layer maps to vocabulary size, then softmax normalizes into a probability distribution for the next token prediction.',
   },
+  {
+    id: 9,
+    cx: 574,
+    cy: 290,
+    title: 'One Word at a Time',
+    placement: 'left',
+    text: "The encoder reads the English sentence once. The decoder then runs once per word: it takes the Italian so far, reads the encoder's output, and picks the likeliest next word, which is added to its input for the next run. It stops at [EOS] (end of sentence).",
+  },
 ]
+
+/* ── Example run: English in, Italian out, as the model was trained (en → it) ── */
+const SOURCE = ['The', 'house', 'is', 'small']
+const TARGET = ['La', 'casa', 'è', 'piccola', '[EOS]']
+
+/** Lays out words as chips in a row centered on `center` */
+const layoutChips = (words: string[], center: number) => {
+  const widths = words.map((word) => 8 + word.length * 5.4)
+  const total = widths.reduce((sum, w) => sum + w, 0) + (words.length - 1) * 4
+  let x = center - total / 2
+  return words.map((text, i) => {
+    const chip = { text, x, width: widths[i] as number }
+    x += chip.width + 4
+    return chip
+  })
+}
+
+/** The point a fraction of the way along a path of straight segments */
+type Point = [number, number]
+const along = (points: Point[], fraction: number) => {
+  const lengths = points
+    .slice(1)
+    .map((p, i) => Math.hypot(p[0] - points[i]![0], p[1] - points[i]![1]))
+  let left =
+    Math.min(Math.max(fraction, 0), 1) * lengths.reduce((a, b) => a + b, 0)
+  for (let i = 0; i < lengths.length; i++) {
+    const length = lengths[i] as number
+    if (left <= length || i === lengths.length - 1) {
+      const [x1, y1] = points[i] as Point
+      const [x2, y2] = points[i + 1] as Point
+      const f = length ? left / length : 0
+      return { x: x1 + (x2 - x1) * f, y: y1 + (y2 - y1) * f }
+    }
+    left -= length
+  }
+  return { x: points[0]![0], y: points[0]![1] }
+}
+
+// Timeline, in seconds
+const ENCODE = 2.6 // the sentence rises through the encoder once
+const STEP = 3.8 // one decoder run per output word
+const HOLD = 2.5 // show the finished translation before starting over
+const CYCLE = ENCODE + STEP * TARGET.length + HOLD
+
+// Up through the encoder, then over to where its output leaves
+const ENCODER_PATH: Point[] = [
+  [130, 772],
+  [130, 466],
+  [202, 466],
+]
+// Into the middle of the cross-attention block, where the two meet
+const CROSS_PATH: Point[] = [
+  [202, 466],
+  [240, 466],
+  [240, 514],
+  [370, 514],
+]
+const DECODER_PATH: Point[] = [
+  [370, 772],
+  [370, 214],
+]
+const time = ref(0)
+const finished = ref(false) // reduced motion: show the result, no movement
+
+const run = computed(() => {
+  if (finished.value) return { step: TARGET.length, phase: 0 }
+  const t = time.value - ENCODE
+  if (t < 0) return { step: -1, phase: time.value / ENCODE }
+  const step = Math.floor(t / STEP)
+  return step >= TARGET.length
+    ? { step: TARGET.length, phase: 0 }
+    : { step, phase: (t - step * STEP) / STEP }
+})
+
+// Within one decoder run (fractions of STEP):
+const TO_CROSS = 0.25 // Italian rises to cross-attention
+const MERGE = 0.38 // the English copy has arrived; the two are combined
+const RISE = 0.6 // the combined dot rises to the output
+const SHOW = 0.75 // the chosen word is shown, then loops back down
+const COPY_LEAVES = 0.08 // the English copy sets off from the encoder
+
+const inputChips = layoutChips(SOURCE, 130)
+const outputChips = computed(() => {
+  const { step, phase } = run.value
+  const done = step < 0 ? 0 : step + (phase >= 1 - 1e-9 ? 1 : 0)
+  return layoutChips(['[SOS]', ...TARGET.slice(0, done)], 370)
+})
+
+const prediction = computed(() => {
+  const { step, phase } = run.value
+  return step >= 0 && step < TARGET.length && phase >= RISE ? TARGET[step] : ''
+})
+
+const loopEnd = computed(() => {
+  const last = outputChips.value[outputChips.value.length - 1]!
+  return last.x + last.width + 4
+})
+const loopPath = computed(
+  () => `M 446 206 H 574 V 786.5 H ${(loopEnd.value + 8).toFixed(1)}`
+)
+
+const isMeeting = computed(() => {
+  const { step, phase } = run.value
+  return (
+    step >= 0 &&
+    step < TARGET.length &&
+    phase >= TO_CROSS - 0.02 &&
+    phase < MERGE
+  )
+})
+
+const packets = computed(() => {
+  const { step, phase } = run.value
+  if (step < 0) return [{ kind: 'source', ...along(ENCODER_PATH, phase) }]
+  if (step >= TARGET.length) return []
+  // The encoded English waits at the top of the encoder for every run
+  const list: Array<{ kind: string; x: number; y: number; r?: number }> = [
+    { kind: 'source', x: 202, y: 466 },
+  ]
+  if (phase < TO_CROSS) {
+    list.push({
+      kind: 'target',
+      ...along(DECODER_PATH.slice(0, 1).concat([[370, 514]]), phase / TO_CROSS),
+    })
+  } else if (phase < MERGE) {
+    // Both sit in the block, then become one dot carrying both
+    const f = (phase - TO_CROSS) / (MERGE - TO_CROSS)
+    list.push(
+      f < 0.45
+        ? { kind: 'target', x: 370, y: 514 }
+        : {
+            kind: 'mixed',
+            x: 370,
+            y: 514,
+            r: 4 + 3 * Math.sin(Math.PI * Math.min((f - 0.45) / 0.55, 1)) + 1,
+          }
+    )
+  } else if (phase < RISE) {
+    list.push({
+      kind: 'mixed',
+      r: 5,
+      ...along(
+        [
+          [370, 514],
+          [370, 214],
+        ],
+        (phase - MERGE) / (RISE - MERGE)
+      ),
+    })
+  } else if (phase >= SHOW) {
+    const back: Point[] = [
+      [446, 206],
+      [574, 206],
+      [574, 786.5],
+      [loopEnd.value + 8, 786.5],
+    ]
+    list.push({ kind: 'target', ...along(back, (phase - SHOW) / (1 - SHOW)) })
+  }
+  // The copy of the English leaves in time to arrive with the Italian
+  if (phase >= COPY_LEAVES && phase < TO_CROSS + 0.05) {
+    const f = (phase - COPY_LEAVES) / (TO_CROSS - COPY_LEAVES)
+    if (f <= 1) list.push({ kind: 'memory', ...along(CROSS_PATH, f) })
+    else list.push({ kind: 'memory', x: 370, y: 514 })
+  }
+  return list
+})
+
+let frame = 0
+let start = 0
+let lastPaint = 0
+const tick = (now: number) => {
+  if (!start) start = now
+  // About 30 frames a second is plenty for a few dots
+  if (now - lastPaint > 33) {
+    time.value = ((now - start) / 1000) % CYCLE
+    lastPaint = now
+  }
+  frame = requestAnimationFrame(tick)
+}
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    finished.value = true
+    return
+  }
+  frame = requestAnimationFrame(tick)
+})
+
+onUnmounted(() => cancelAnimationFrame(frame))
 
 const activeStepId = ref<number | null>(null)
 
@@ -705,12 +943,12 @@ if (typeof window !== 'undefined') {
 }
 
 // Calculate the percentage styles for the tooltip absolute placement
-// viewBox dimensions: minX=-30, minY=170, width=600, height=600
+// viewBox dimensions: minX=-30, minY=180, width=620, height=620
 const getTooltipStyle = (step: Step) => {
   const minX = -30
-  const minY = 170
-  const width = 600
-  const height = 600
+  const minY = 180
+  const width = 620
+  const height = 620
 
   const xPercent = ((step.cx - minX) / width) * 100
   const yPercent = ((step.cy - minY) / height) * 100
@@ -783,6 +1021,15 @@ const onStepClick = (id: number) => {
 
 .darkmode .svg-label-sm {
   fill: #888;
+}
+
+.flow-line {
+  stroke: #555;
+  transition: stroke 0.3s ease;
+}
+
+.darkmode .flow-line {
+  stroke: #b4bec9;
 }
 
 .dashed-boundary {
@@ -901,6 +1148,76 @@ const onStepClick = (id: number) => {
   fill: #888;
 }
 
+.loop-line {
+  fill: none;
+  stroke: #ff8008;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+  opacity: 0.7;
+}
+
+.prediction {
+  fill: #b35900;
+  font-size: 11px;
+  font-weight: 700;
+}
+.darkmode .prediction {
+  fill: #ffc837;
+}
+
+.chip {
+  fill: var(--background-color, #fff);
+  stroke: #9aa5b1;
+  stroke-width: 1;
+}
+.chip.newest {
+  stroke: #ff8008;
+  stroke-width: 1.5;
+}
+.chip-txt {
+  fill: var(--text-color, #1f2937);
+  font-size: 9.5px;
+}
+
+.packet {
+  stroke: #fff;
+  stroke-width: 1;
+}
+.packet.source {
+  fill: #ffc837;
+}
+.packet.memory {
+  fill: #ffc837;
+}
+.packet.mixed {
+  fill: #ff8008;
+  stroke: #ffc837;
+  stroke-width: 2.5;
+}
+
+.blk.meeting {
+  stroke: #ff8008;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 6px rgba(255, 128, 8, 0.6));
+}
+
+.key text {
+  fill: var(--text-color, #1f2937);
+  font-size: 11.5px;
+}
+
+.loop-label {
+  fill: #b35900;
+  font-size: 11px;
+  font-weight: 600;
+}
+.darkmode .loop-label {
+  fill: #ffb366;
+}
+.packet.target {
+  fill: #ff8008;
+}
+
 .cross-path {
   animation: crossDash 1.5s linear infinite;
 }
@@ -912,12 +1229,12 @@ const onStepClick = (id: number) => {
 }
 
 /* Tooltip overlay styling */
+/* Covers exactly the svg (inside the wrapper's padding), so percentages line up */
 .tooltip-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 1rem 0;
+  max-width: 540px;
+  margin: 0 auto;
   pointer-events: none;
   z-index: 10;
 }
@@ -1030,6 +1347,10 @@ const onStepClick = (id: number) => {
 .card-header h4 {
   margin: 0;
   font-size: 1.05rem;
+  color: #b35900;
+}
+
+.darkmode .card-header h4 {
   color: #ffc837;
 }
 

@@ -117,7 +117,7 @@
           <UNetDiagram />
         </template>
         <template #description>
-          An exploration into generative AI. This project covers the mathematics and implementation of diffusion models, starting from adding Gaussian noise to an image and training a U-Net to predict and subtract that noise, eventually creating novel images from pure noise.
+          An exploration into generative AI. This project covers the mathematics and implementation of diffusion models, starting from adding random noise to an image and training a U-Net to predict the clean original, then repeating that in small steps to create new images from pure noise.
         </template>
         <template #actions>
           <a href="https://github.com/sethbr11/DiffusionModel" target="_blank" class="btn btn-primary">GitHub Repository</a>
