@@ -13,7 +13,7 @@
 
       <div class="container hero-content-wrapper">
         <!-- Back Link -->
-        <NuxtLink to="/resume" class="back-link glass-panel">
+        <NuxtLink to="/resume#uvu-english-education" class="back-link glass-panel">
           <ArrowLeftIcon class="icon" /> Back to Resume
         </NuxtLink>
 

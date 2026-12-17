@@ -170,6 +170,8 @@ export default defineComponent({
 }
 
 .edu-card {
+  /* linked to from the BYU and UVU pages: leave room above */
+  scroll-margin-top: 20vh;
   padding: 1.5rem;
   text-align: left;
   text-decoration: none;
