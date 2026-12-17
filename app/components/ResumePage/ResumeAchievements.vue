@@ -159,11 +159,10 @@
 <script lang="ts">
 import { AwardIcon } from 'lucide-vue-next'
 
-import { defineComponent, computed } from 'vue'
+import { defineComponent } from 'vue'
 import type { PropType } from 'vue'
 import type { Interest } from '../../assets/data/resumeData'
 
-// @ts-ignore
 import bsaPng from '@/assets/icons/bsa.webp'
 import htbPng from '@/assets/icons/htb.webp'
 

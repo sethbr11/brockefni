@@ -1,7 +1,9 @@
 <template>
-  <DefaultHeader />
-  <slot />
-  <DefaultFooter />
+  <div>
+    <DefaultHeader />
+    <slot />
+    <DefaultFooter />
+  </div>
 </template>
 
 <script lang="ts">

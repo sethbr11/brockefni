@@ -147,7 +147,6 @@ import {
   getPartColorByIndex,
   adjustColorBrightness,
   isColorDark,
-  parseImperialLength,
 } from './scripts/utils.js'
 import { solve1DCuttingStock } from './scripts/solver.js'
 import { exportActiveLayoutsToPDF } from './scripts/pdfExporter.js'
@@ -640,10 +639,7 @@ export default defineComponent({
       return `finish-${mat.finish}`
     }
 
-    const getMaterialStyle = (
-      materialId: string,
-      partId?: string
-    ): Record<string, string> => {
+    const getMaterialStyle = (materialId: string): Record<string, string> => {
       const mat = materials.value.find((m) => m.id === materialId)
       if (!mat) return {}
 

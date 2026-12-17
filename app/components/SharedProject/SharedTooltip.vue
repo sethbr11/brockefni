@@ -35,9 +35,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { useState } from '#imports'
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     active: boolean
     title?: string
@@ -53,8 +53,6 @@ const props = withDefaults(
     themeColor: '#844fba',
   }
 )
-
-import { useState } from '#imports'
 
 const isDark = useState<boolean>('isDark', () => false)
 </script>

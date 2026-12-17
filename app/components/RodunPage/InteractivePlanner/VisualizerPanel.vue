@@ -94,7 +94,7 @@
               :style="[
                 { width: (seg.length / group.stockLength) * 100 + '%' },
                 !seg.isWaste && !seg.isKerf
-                  ? getMaterialStyle(group.materialId, seg.partId)
+                  ? getMaterialStyle(group.materialId)
                   : {},
               ]"
               @mouseenter="
@@ -159,7 +159,7 @@
 
 <script lang="ts">
 import { defineComponent, type PropType } from 'vue'
-import type { DimensionGroup, MaterialType } from './scripts/types'
+import type { CutSegment, DimensionGroup, MaterialType } from './scripts/types'
 
 export default defineComponent({
   name: 'VisualizerPanel',
@@ -193,13 +193,11 @@ export default defineComponent({
       required: true,
     },
     getMaterialStyle: {
-      type: Function as PropType<
-        (id: string, partId?: string) => Record<string, string>
-      >,
+      type: Function as PropType<(id: string) => Record<string, string>>,
       required: true,
     },
     getSegmentTooltipHtml: {
-      type: Function as PropType<(seg: any, materialId: string) => string>,
+      type: Function as PropType<(seg: CutSegment, materialId: string) => string>,
       required: true,
     },
   },

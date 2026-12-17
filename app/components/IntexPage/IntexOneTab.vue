@@ -163,7 +163,6 @@ import {
   DatabaseIcon,
   CodeIcon,
   TrendingUpIcon,
-  FileTextIcon,
   GithubIcon,
 } from 'lucide-vue-next'
 import IntexOneDiagram from './IntexOneDiagram.vue'
@@ -175,7 +174,6 @@ export default defineComponent({
     DatabaseIcon,
     CodeIcon,
     TrendingUpIcon,
-    FileTextIcon,
     GithubIcon,
     IntexOneDiagram,
   },
