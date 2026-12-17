@@ -24,6 +24,14 @@
 
     <LibraryCollections v-if="view === 'collections'" />
     <LibraryThemes v-else-if="view === 'themes'" />
+    <section
+      v-else-if="view === 'essays'"
+      id="cp-panel-essays"
+      role="tabpanel"
+      aria-labelledby="cp-tab-essays"
+    >
+      <EssayList :essays="essays" show-course />
+    </section>
     <LibraryIndex v-else />
   </div>
 </template>
@@ -36,6 +44,8 @@ import {
 } from '#imports'
 import { usePageSeo } from '@/composables/usePageSeo'
 import { themeLink, themes } from '@/assets/data/commonplace'
+import { essays } from '@/assets/data/commonplace/essays'
+import EssayList from '@/components/Commonplace/essays/EssayList.vue'
 import LibraryCollections from '@/components/Commonplace/library/LibraryCollections.vue'
 import LibraryIndex from '@/components/Commonplace/library/LibraryIndex.vue'
 import LibraryThemes from '@/components/Commonplace/library/LibraryThemes.vue'
@@ -49,10 +59,11 @@ usePageSeo({
 // the Themes tab is a ?view= the static export never renders: list each theme's page
 prerenderRoutes(themes.map((t) => themeLink(t.id)))
 
-type View = 'collections' | 'themes' | 'index'
+type View = 'collections' | 'themes' | 'essays' | 'index'
 const views: { id: View; label: string }[] = [
   { id: 'collections', label: 'Collections' },
   { id: 'themes', label: 'Themes' },
+  { id: 'essays', label: 'Essays' },
   { id: 'index', label: 'Index' },
 ]
 
@@ -61,7 +72,7 @@ const router = useRouter()
 
 const view = computed<View>(() => {
   const q = route.query.view
-  return q === 'themes' || q === 'index' ? q : 'collections'
+  return views.find((v) => v.id === q)?.id ?? 'collections'
 })
 
 function setView(v: View) {
@@ -146,6 +157,9 @@ function step(d: number) {
 @media (max-width: 640px) {
   .cp-lib {
     padding: 1.75rem 1rem 3rem;
+  }
+  .cp-seg__btn {
+    padding-inline: 0.8rem;
   }
 }
 </style>

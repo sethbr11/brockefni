@@ -56,6 +56,20 @@
       @continue="linkRevealed = true"
     />
 
+    <div v-if="essays.length" class="cp-app__group">
+      <h2 class="cp-label">Essays</h2>
+      <ul class="cp-app__essays">
+        <li v-for="e in essays" :key="e.id">
+          <NuxtLink :to="e.link"
+            ><EssayText :inlines="e.title" /><span
+              v-if="e.subtitle"
+              class="cp-app__essaysub"
+              ><EssayText :inlines="e.subtitle" /></span
+          ></NuxtLink>
+        </li>
+      </ul>
+    </div>
+
     <div v-if="tagChips.length" class="cp-app__group">
       <h2 class="cp-label">Themes</h2>
       <ul class="cp-chips">
@@ -99,10 +113,12 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import type { Entry, TextLink } from '@/assets/data/commonplace'
+import { essaysOnWork } from '@/assets/data/commonplace/essays'
 import { findDevice } from '@/assets/data/commonplace/devices'
 import DeviceModal from './DeviceModal.vue'
 import ContentWarningModal from './ContentWarningModal.vue'
 import RichText from '../shared/RichText.vue'
+import EssayText from '../essays/EssayText'
 import './reader-shared.css'
 
 type DeviceMatch = NonNullable<ReturnType<typeof findDevice>>
@@ -127,6 +143,9 @@ const props = defineProps<{
   devices: string[] // the work's devices plus those of the passage on show
   link?: TextLink // the passage on show's link, or the work's
 }>()
+
+/** essays that discuss this work */
+const essays = computed(() => essaysOnWork(props.entry.id))
 
 /** every device opens a card: its glossary entry, or a placeholder until one is added */
 const deviceChips = computed(() =>
@@ -289,6 +308,32 @@ watch(
 
 .cp-app__group {
   margin-top: 1.5rem;
+}
+.cp-app__essays {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.cp-app__essays a {
+  color: var(--cp-accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.cp-app__essaysub {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: var(--cp-text-muted);
+}
+@media (hover: hover) {
+  .cp-app__essays a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 .cp-app__notes {
   margin: 0;

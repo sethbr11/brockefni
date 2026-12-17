@@ -5,6 +5,7 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "TMPDIR=/tmp nuxt dev",
+    "essays": "node scripts/essays/build-pdfs.mjs",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "test": "node --test tests/site.test.mjs",

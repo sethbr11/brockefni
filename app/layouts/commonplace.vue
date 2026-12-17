@@ -43,6 +43,7 @@
           </svg>
         </button>
         <button
+          v-if="!isEssay"
           type="button"
           class="cp-bar__btn"
           :aria-pressed="scenes.enabled.value"
@@ -59,6 +60,7 @@
           >
         </button>
         <button
+          v-if="!isEssay"
           type="button"
           class="cp-bar__btn"
           :aria-pressed="comments.enabled.value"
@@ -97,6 +99,8 @@ import { useCommentPref } from '@/components/Commonplace/composables/useCommentP
 import {
   getCollection,  getEntry,  getTheme,  parseFrom,  themeLink,
 } from '@/assets/data/commonplace'
+import { getEssay } from '@/assets/data/commonplace/essays'
+import { plain } from '@/assets/data/commonplace/essays/markdown'
 import '@/components/Commonplace/commonplace-tokens.css'
 
 // iOS Safari turns date ranges like "650–1066" into tappable phone numbers
@@ -111,6 +115,9 @@ const isReader = computed(() =>
   String(route.name ?? '').startsWith('commonplace-read')
 )
 
+/** scenes and passage comments have nothing to do on an essay's page */
+const isEssay = computed(() => route.name === 'commonplace-essays-essay')
+
 type Crumb = { label: string; to?: string }
 const crumbs = computed<Crumb[]>(() => {
   const out: Crumb[] = [{ label: 'Library', to: '/commonplace/library' }]
@@ -122,6 +129,11 @@ const crumbs = computed<Crumb[]>(() => {
     out.push({ label: 'Themes', to: '/commonplace/library?view=themes' })
     const t = getTheme(String(route.params.theme))
     if (t) out.push({ label: t.label })
+  } else if (isEssay.value) {
+    const essay = getEssay(String(route.params.essay))
+    const c = essay && getCollection(essay.course)
+    if (c) out.push({ label: c.title, to: `/commonplace/library/${c.id}` })
+    if (essay) out.push({ label: plain(essay.title) })
   } else if (isReader.value) {
     const found = getEntry(String(route.params.entry))
     if (!found) return out
@@ -142,7 +154,7 @@ const crumbs = computed<Crumb[]>(() => {
   return out
 })
 
-/** one level up: work → its contents (or theme), contents or theme → library, library → landing */
+/** one level up: work or essay → its contents (or theme), contents or theme → library, library → landing */
 const back = computed<{ label: string; to: string }>(() => {
   const parent = crumbs.value[crumbs.value.length - 2]
   if (parent?.to) return { label: parent.label, to: parent.to }

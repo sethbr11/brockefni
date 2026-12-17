@@ -156,6 +156,15 @@
                       >
                         <LinkIcon class="link-icon" /> View Collection
                       </NuxtLink>
+                      <NuxtLink
+                        v-if="col.essay"
+                        :to="col.essay.url"
+                        class="project-link essay-link"
+                        @click.stop
+                      >
+                        <FileTextIcon class="link-icon" /> Final Essay:
+                        {{ col.essay.title }}
+                      </NuxtLink>
                     </div>
                   </div>
                 </div>
@@ -248,6 +257,7 @@ import {
   SparklesIcon,
   GraduationCapIcon,
   LinkIcon,
+  FileTextIcon,
 } from 'lucide-vue-next'
 
 import { defineComponent, ref } from 'vue'
@@ -262,6 +272,7 @@ interface CollectionLink {
   name: string
   description: string
   url: string
+  essay?: { title: string; url: string }
 }
 
 interface Semester {
@@ -286,6 +297,7 @@ export default defineComponent({
     SparklesIcon,
     GraduationCapIcon,
     LinkIcon,
+    FileTextIcon,
   },
   setup() {
     usePageSeo({
@@ -335,6 +347,10 @@ export default defineComponent({
             description:
               'British and American literature from the Revolutionary era through the twentieth century: Whitman, Hawthorne, Hemingway, Frost, Hughes, Brooks, and Morrison.',
             url: '/commonplace/library/engl-2870',
+            essay: {
+              title: 'Evidence, Verdict, and the Gap in “The Road Not Taken”',
+              url: '/commonplace/essays/evidence-verdict-and-the-gap',
+            },
           },
           {
             name: 'ENGL 3090 — Academic Writing for English Majors',
@@ -944,6 +960,11 @@ export default defineComponent({
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+}
+
+.essay-link {
+  display: flex;
+  margin-top: 0.4rem;
 }
 
 .project-link:hover {

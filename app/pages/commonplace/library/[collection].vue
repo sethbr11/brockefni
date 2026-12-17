@@ -57,6 +57,18 @@
       </div>
     </header>
 
+    <section
+      v-if="essays.length"
+      class="cp-contents__essays"
+      aria-labelledby="cp-class-essays"
+    >
+      <h2 id="cp-class-essays" class="cp-contents__essayshead">
+        Essays
+        <span>written for this class</span>
+      </h2>
+      <EssayList :essays="essays" />
+    </section>
+
     <ContentsRows :rows="rows" :grouping="collection.grouping" />
   </div>
 </template>
@@ -71,7 +83,9 @@ import {
 import {
   entryAssigned,  getCollection,  isFilled,  passageInCollection,
 } from '@/assets/data/commonplace'
+import { essaysForCourse } from '@/assets/data/commonplace/essays'
 import { usePageSeo } from '@/composables/usePageSeo'
+import EssayList from '@/components/Commonplace/essays/EssayList.vue'
 import CollectionCover from '@/components/Commonplace/shared/CollectionCover.vue'
 import CoverGallery from '@/components/Commonplace/shared/CoverGallery.vue'
 import ContentsRows, {
@@ -91,6 +105,7 @@ if (!found) {
   })
 }
 const collection = found
+const essays = essaysForCourse(collection.id)
 
 // reader links carry ?from=, which the static export skips: list each work
 // so every reader page gets its own HTML (for refreshes and shared links)
@@ -163,6 +178,26 @@ const rows = computed<ContentsRow[]>(() =>
   .cp-contents__coverbtn:focus-visible .cp-contents__covercount {
     opacity: 1;
   }
+}
+.cp-contents__essays {
+  margin-top: 2.5rem;
+}
+.cp-contents__essayshead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  margin: 0 0 0.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--cp-accent-ink);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--cp-accent-ink);
+}
+.cp-contents__essayshead span {
+  font-size: 0.75rem;
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  color: var(--cp-text-muted);
 }
 .cp-contents__cover {
   box-shadow: var(--cp-shadow);

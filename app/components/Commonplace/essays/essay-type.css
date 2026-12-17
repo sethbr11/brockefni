@@ -1,0 +1,26 @@
+/* The essays' typeface: STIX Two Text, drawn for scholarly journals, and the
+   face of their PDFs too. Under the SIL Open Font License, with the characters
+   cut down to Latin ones. */
+@font-face {
+  font-family: 'STIX Two Text Web';
+  src: url('@/assets/fonts/stix-two-text.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'STIX Two Text Web';
+  src: url('@/assets/fonts/stix-two-text-italic.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+/* loaded only by an essay that marks stressed syllables */
+@font-face {
+  font-family: 'STIX Two Text Web';
+  src: url('@/assets/fonts/stix-two-text-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+.cp-root {
+  --cp-journal:
+    'STIX Two Text Web', 'Iowan Old Style', 'Palatino Linotype', Palatino,
+    Georgia, serif;
+}

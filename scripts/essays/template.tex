@@ -1,0 +1,83 @@
+% Journal-style layout for the essays (see build-pdfs.mjs). Needs only the
+% packages in BasicTeX, and STIX Two Text, which comes with macOS. XeLaTeX
+% cannot reach the bold of that copy, so bold is the regular, thickened.
+\documentclass{article}
+\usepackage[paperwidth=7in, paperheight=10in, top=1.05in, bottom=1in,
+  left=1.05in, right=1.05in, headheight=14pt, headsep=0.3in]{geometry}
+\usepackage{fontspec}
+\setmainfont{STIX Two Text}[Numbers=OldStyle, Ligatures=Common,
+  BoldFont={STIX Two Text}, BoldFeatures={FakeBold=2.5}]
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdfauthor={Seth Brock}, pdftitle={$plaintitle$},
+  pdfsubject={$description$}}
+
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{10.5}{14.5}}
+\normalsize
+\newcommand\caps[1]{{\addfontfeatures{Letters=SmallCaps, LetterSpace=4}#1}}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.1\baselineskip \@plus -4pt \@minus -2pt}{0.9\baselineskip}%
+  {\normalfont\large\centering \leftskip=3em plus 1fil \rightskip=\leftskip
+   \addfontfeatures{Letters=SmallCaps, LetterSpace=3}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.3\baselineskip \@plus -3pt \@minus -1pt}{0.5\baselineskip}%
+  {\normalfont\normalsize\itshape}}
+\makeatother
+\setcounter{secnumdepth}{0}
+
+\setlength\parindent{1.4em}
+\setlength\parskip{0pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\emergencystretch=2em
+\frenchspacing
+
+\renewenvironment{quote}
+  {\list{}{\leftmargin=1.8em \rightmargin=1.8em \topsep=0.7\baselineskip}%
+   \item\relax\small}
+  {\endlist}
+
+% hanging indents for the works cited
+\makeatletter
+\newcommand\workscited{\small\raggedright\setlength\parindent{-1.6em}%
+  \setlength\leftskip{1.6em}\setlength\parskip{0.35\baselineskip}%
+  \@afterindenttrue}
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand\headrulewidth{0pt}
+\fancyhead[L]{\small\caps{Seth Brock}}
+\fancyhead[R]{\small\itshape $maintitle$}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+  \vspace*{0.35in}
+  {\LARGE \leftskip=2.5em plus 1fil \rightskip=\leftskip $maintitle$\par}
+$if(subtitle)$
+  \vspace{6pt}
+  {\large\itshape $subtitle$\par}
+$endif$
+  \vspace{20pt}
+  {\caps{Seth Brock}\par}
+  \vspace{3pt}
+  {\small\itshape Utah Valley University\par}
+\end{center}
+$if(abstract)$
+\vspace{12pt}
+\begin{list}{}{\leftmargin=1.8em \rightmargin=1.8em}\item\relax
+  \small \caps{Abstract.}\enspace $abstract$
+\end{list}
+\vspace{2pt}
+$endif$
+\begingroup\renewcommand\thefootnote{}%
+\footnotetext{\hspace*{-1.8em}Written for $coursename$ at Utah Valley
+University, $date$.\\\href{$url$}{$urltext$}}\endgroup
+
+$body$
+\end{document}
