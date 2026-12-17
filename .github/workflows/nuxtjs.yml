@@ -34,7 +34,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version-file: .nvmrc
           cache: npm
       # No static_site_generator here: that option only understands
       # nuxt.config.js and would write a blank one that overrides nuxt.config.ts.
