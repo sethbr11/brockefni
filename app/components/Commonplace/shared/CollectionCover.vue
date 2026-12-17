@@ -10,6 +10,7 @@
   >
     <template v-if="cover">
       <img
+        loading="lazy"
         :src="cover.src"
         :alt="describeCover(cover)"
         :title="coverTooltip(cover)"

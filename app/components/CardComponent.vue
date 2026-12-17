@@ -82,7 +82,7 @@
               @click.stop="handleActionClick(action)"
             >
               <span v-if="action.icon" class="action-icon">
-                <img :src="action.icon" :alt="action.text" />
+                <img loading="lazy" :src="action.icon" :alt="action.text" />
               </span>
               <span class="action-text">{{ action.text }}</span>
             </button>

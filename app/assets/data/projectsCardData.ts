@@ -1,14 +1,14 @@
 import type { Badge } from './badges'
 import { b } from './badges'
-import chromeWebStoreIcon from '@/assets/icons/chrome-web-store.png'
-import githubIcon from '@/assets/icons/github.png'
-import youtubeIcon from '@/assets/icons/youtube.png'
+import chromeWebStoreIcon from '@/assets/icons/chrome-web-store.webp'
+import githubIcon from '@/assets/icons/github.webp'
+import youtubeIcon from '@/assets/icons/youtube.webp'
 import downloadIcon from '@/assets/icons/download.png'
-import colabIcon from '@/assets/icons/colab.png'
+import colabIcon from '@/assets/icons/colab.webp'
 import huggingfaceIcon from '@/assets/icons/huggingface.svg'
 import pytorchIcon from '@/assets/icons/pytorch.png'
 import nodejsIcon from '@/assets/icons/nodejs.svg'
-import pencilIcon from '@/assets/icons/pencil.png'
+import pencilIcon from '@/assets/icons/pencil.webp'
 
 export interface CardData {
   title: string

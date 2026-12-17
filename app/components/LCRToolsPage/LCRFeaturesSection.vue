@@ -16,7 +16,7 @@
           :style="{ animationDelay: `${index * 0.1}s` }"
         >
           <div class="feature-icon">
-            <img :src="feature.icon" :alt="feature.title" />
+            <img loading="lazy" :src="feature.icon" :alt="feature.title" />
           </div>
           <h3 class="feature-title">{{ feature.title }}</h3>
           <p class="feature-description">{{ feature.description }}</p>
@@ -28,12 +28,12 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue'
-import wand from '@/assets/icons/wand.png'
-import pencil from '@/assets/icons/pencil.png'
-import camera from '@/assets/icons/camera.png'
-import upload from '@/assets/icons/upload.png'
-import exportIcon from '@/assets/icons/export.png'
-import loading from '@/assets/icons/loading.png'
+import wand from '@/assets/icons/wand.webp'
+import pencil from '@/assets/icons/pencil.webp'
+import camera from '@/assets/icons/camera.webp'
+import upload from '@/assets/icons/upload.webp'
+import exportIcon from '@/assets/icons/export.webp'
+import loading from '@/assets/icons/loading.webp'
 
 export default defineComponent({
   name: 'LCRFeaturesSection',

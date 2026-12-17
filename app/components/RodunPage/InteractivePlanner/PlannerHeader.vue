@@ -2,7 +2,7 @@
   <div class="app-header-block">
     <div class="header-logo-title">
       <img
-        src="@/assets/images/rodunLogo.png"
+        src="@/assets/images/rodunLogo.webp"
         class="app-logo"
         alt="Rodun Logo"
       />

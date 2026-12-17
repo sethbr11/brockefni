@@ -7,7 +7,8 @@
           <div class="portfolio-item">
             <div class="portfolio-image">
               <img
-                src="@/assets/images/lcrToolsThumbnail.jpg"
+                loading="lazy"
+                src="@/assets/images/lcrToolsThumbnail.webp"
                 alt="LCR Tools"
                 class="portfolio-img"
               />
@@ -25,7 +26,8 @@
           <div class="portfolio-item">
             <div class="portfolio-image">
               <img
-                src="@/assets/images/rodunThumbnail.jpg"
+                loading="lazy"
+                src="@/assets/images/rodunThumbnail.webp"
                 alt="Rodun"
                 class="portfolio-img"
               />
@@ -43,7 +45,8 @@
           <div class="portfolio-item">
             <div class="portfolio-image">
               <img
-                src="@/assets/images/phishing_thumbnail.jpg"
+                loading="lazy"
+                src="@/assets/images/phishing_thumbnail.webp"
                 alt="Phishing Demo"
                 class="portfolio-img"
               />

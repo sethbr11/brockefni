@@ -1,11 +1,11 @@
 import type { Collection, Entry } from '../index'
-import saussure from '@/assets/images/commonplace/engl2600/saussure-jullien.jpg'
-import mansfield from '@/assets/images/commonplace/engl2600/mansfield-jekyll-hyde.jpg'
-import moreau from '@/assets/images/commonplace/engl2600/moreau-ashbee.jpg'
-import traumdeutung from '@/assets/images/commonplace/engl2600/traumdeutung-title.jpg'
-import manifesto from '@/assets/images/commonplace/engl2600/marx-manifesto.jpg'
-import panopticon from '@/assets/images/commonplace/engl2600/panopticon-reveley.jpg'
-import kaaterskill from '@/assets/images/commonplace/engl2600/cole-kaaterskill.jpg'
+import saussure from '@/assets/images/commonplace/engl2600/saussure-jullien.webp'
+import mansfield from '@/assets/images/commonplace/engl2600/mansfield-jekyll-hyde.webp'
+import moreau from '@/assets/images/commonplace/engl2600/moreau-ashbee.webp'
+import traumdeutung from '@/assets/images/commonplace/engl2600/traumdeutung-title.webp'
+import manifesto from '@/assets/images/commonplace/engl2600/marx-manifesto.webp'
+import panopticon from '@/assets/images/commonplace/engl2600/panopticon-reveley.webp'
+import kaaterskill from '@/assets/images/commonplace/engl2600/cole-kaaterskill.webp'
 import { orderedEntries } from '../entries'
 
 // Each work lives in its own file in this folder (e.g. deathOfTheAuthor.ts) and

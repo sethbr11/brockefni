@@ -3,7 +3,7 @@
     <a href="/">
       <div class="logo">
         <img
-          src="@/assets/brockefni_logo.png"
+          src="@/assets/brockefni_logo.webp"
           alt="Brockefni Logo"
           height="38"
         />

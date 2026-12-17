@@ -4,7 +4,7 @@
     <section class="hero-section">
       <div class="hero-bg-container">
         <img
-          src="~/assets/images/clark-building.png"
+          src="~/assets/images/clark-building.webp"
           alt="UVU Clark Building"
           class="hero-bg-image"
         />
@@ -21,7 +21,7 @@
         <div class="school-card glass-panel animate-fade-in">
           <div class="school-logo-container">
             <img
-              src="~/assets/icons/uvu.png"
+              src="~/assets/icons/uvu.webp"
               alt="UVU Logo"
               class="school-logo"
             />

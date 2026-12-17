@@ -12,7 +12,7 @@
     <div class="hero-content">
       <div class="logo-container">
         <img
-          src="@/assets/images/lcrToolsLogo.jpg"
+          src="@/assets/images/lcrToolsLogo.webp"
           alt="LCR Tools Logo"
           class="lcr-logo"
         />
@@ -32,7 +32,7 @@
           class="chrome-store-button"
         >
           <img
-            src="@/assets/icons/chrome-web-store.png"
+            src="@/assets/icons/chrome-web-store.webp"
             alt="Chrome Web Store"
             class="chrome-icon"
           />
@@ -45,7 +45,7 @@
           class="github-button"
         >
           <img
-            src="@/assets/icons/github.png"
+            src="@/assets/icons/github.webp"
             alt="GitHub Repository"
             class="github-icon"
           />

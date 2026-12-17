@@ -3,11 +3,11 @@ import { orderedEntries } from '../entries'
 import husbandStitch from '../engl2600/husbandStitch'
 import jekyllAndHyde from '../engl2600/jekyllAndHyde'
 import howToReadLiterature from '../engl3090/howToReadLiterature'
-import jekyllDoor from '@/assets/images/commonplace/engl2800/jekyll-story-of-the-door.jpg'
-import pauloFreireMural from '@/assets/images/commonplace/engl2800/paulo-freire-mural.jpg'
-import bellHooks from '@/assets/images/commonplace/engl2800/bell-hooks-2014.jpg'
-import antiguaHearne from '@/assets/images/commonplace/engl2800/antigua-hearne.jpg'
-import rayBradbury from '@/assets/images/commonplace/engl2800/ray-bradbury.jpg'
+import jekyllDoor from '@/assets/images/commonplace/engl2800/jekyll-story-of-the-door.webp'
+import pauloFreireMural from '@/assets/images/commonplace/engl2800/paulo-freire-mural.webp'
+import bellHooks from '@/assets/images/commonplace/engl2800/bell-hooks-2014.webp'
+import antiguaHearne from '@/assets/images/commonplace/engl2800/antigua-hearne.webp'
+import rayBradbury from '@/assets/images/commonplace/engl2800/ray-bradbury.webp'
 
 // Each work lives in its own file in this folder (e.g. bestiary.ts) and is picked
 // up automatically; see ../engl2850/index.ts for how to fill one in.

@@ -9,7 +9,7 @@
     <div class="block-body">
       <code class="command">{{ command }}</code>
       <div class="copy-icon desktop-only">
-        <img src="@/assets/icons/copy.png" alt="Copy" />
+        <img src="@/assets/icons/copy.webp" alt="Copy" />
       </div>
     </div>
   </div>

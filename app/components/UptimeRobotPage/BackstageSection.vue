@@ -8,8 +8,11 @@
       <div class="visual-content">
         <div class="image-frame">
           <img
-            src="@/assets/images/uptimerobot-backstage-preview.png"
+            loading="lazy"
+            src="@/assets/images/uptimerobot-backstage-preview.webp"
             alt="Backstage UptimeRobot Plugin Preview"
+            width="746"
+            height="739"
             class="preview-img"
           />
           <div class="caption">UptimeRobot Entity Card in Backstage</div>
@@ -22,6 +25,7 @@
         <h3 class="product-name">Enterprise Integration</h3>
         <div class="backstage-branding">
           <img
+            loading="lazy"
             src="@/assets/icons/backstage.svg"
             alt="Backstage Logo"
             class="backstage-logo"

@@ -4,7 +4,8 @@
       <div class="about-content">
         <div class="about-image">
           <img
-            src="@/assets/images/SethBrockLight.jpeg"
+            loading="lazy"
+            src="@/assets/images/SethBrockLight.webp"
             alt="Seth Brock"
             class="profile-image"
           />

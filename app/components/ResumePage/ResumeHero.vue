@@ -3,7 +3,7 @@
     <div class="hero-content">
       <div class="profile-image-container">
         <img
-          src="~/assets/images/SethBrockLight.jpeg"
+          src="~/assets/images/SethBrockLight.webp"
           alt="Seth Brock"
           class="profile-image"
         />

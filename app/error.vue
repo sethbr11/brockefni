@@ -63,7 +63,7 @@ onMounted(() => {
       <div class="error-content">
         <div class="logo-container">
           <img
-            src="@/assets/brockefni_logo.png"
+            src="@/assets/brockefni_logo.webp"
             alt="Brockefni Logo"
             class="error-logo"
           />

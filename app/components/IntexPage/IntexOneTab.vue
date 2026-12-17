@@ -35,8 +35,11 @@
         </div>
         <div class="browser-content no-scroll">
           <img
-            src="~/assets/images/intex1-screenshot.png"
+            loading="lazy"
+            src="~/assets/images/intex1-screenshot.webp"
             alt="INTEX I Website Screenshot"
+            width="1600"
+            height="825"
             class="screenshot-img"
           />
         </div>

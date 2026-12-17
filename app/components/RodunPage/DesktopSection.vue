@@ -51,7 +51,7 @@
             <div class="terminal-body">
               <code id="terminal-code">sudo xattr -r -d com.apple.quarantine /Applications/Rodun.app</code>
               <button class="copy-btn" @click="copyCommand" title="Copy to clipboard">
-                <img src="@/assets/icons/copy.png" class="copy-img" alt="Copy" />
+                <img src="@/assets/icons/copy.webp" class="copy-img" alt="Copy" />
                 <span class="copy-text">{{ copied ? 'Copied!' : 'Copy' }}</span>
               </button>
             </div>

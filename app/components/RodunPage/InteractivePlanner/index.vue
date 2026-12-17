@@ -6,7 +6,7 @@
     <!-- Mobile Portrait Hero Section -->
     <div class="mobile-portrait-hero">
       <img
-        src="@/assets/images/rodunLogo.png"
+        src="@/assets/images/rodunLogo.webp"
         class="mobile-hero-logo"
         alt="Rodun Logo"
       />

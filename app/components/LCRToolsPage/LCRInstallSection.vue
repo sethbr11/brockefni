@@ -25,7 +25,8 @@
                 class="step-button"
               >
                 <img
-                  src="@/assets/icons/chrome-web-store.png"
+                  loading="lazy"
+                  src="@/assets/icons/chrome-web-store.webp"
                   alt="Chrome Web Store"
                   class="step-icon"
                 />
@@ -42,7 +43,8 @@
               <div class="step-visual">
                 <div class="chrome-button-demo-disabled">
                   <img
-                    src="@/assets/icons/chrome-web-store.png"
+                    loading="lazy"
+                    src="@/assets/icons/chrome-web-store.webp"
                     alt="Chrome"
                     class="chrome-icon"
                   />
@@ -102,7 +104,8 @@
                       <div class="extension-menu-header">
                         <div class="extension-icon">
                           <img
-                            src="@/assets/images/lcrToolsLogo.jpg"
+                            loading="lazy"
+                            src="@/assets/images/lcrToolsLogo.webp"
                             alt="LCR Tools"
                           />
                         </div>
@@ -158,7 +161,8 @@
             class="install-button"
           >
             <img
-              src="@/assets/icons/chrome-web-store.png"
+              loading="lazy"
+              src="@/assets/icons/chrome-web-store.webp"
               alt="Chrome Web Store"
               class="button-icon"
             />

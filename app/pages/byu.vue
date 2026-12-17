@@ -4,7 +4,7 @@
     <section class="hero-section">
       <div class="hero-bg-container">
         <img
-          src="~/assets/images/tanner-building.png"
+          src="~/assets/images/tanner-building.webp"
           alt="BYU Tanner Building"
           class="hero-bg-image"
         />
@@ -21,7 +21,7 @@
         <div class="school-card glass-panel animate-fade-in">
           <div class="school-logo-container">
             <img
-              src="~/assets/icons/byu.png"
+              src="~/assets/icons/byu.webp"
               alt="BYU Logo"
               class="school-logo"
             />

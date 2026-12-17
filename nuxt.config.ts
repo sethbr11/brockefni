@@ -15,11 +15,26 @@ export default defineNuxtConfig({
     optimizeDeps: {
       include: ['@vue/devtools-core', '@vue/devtools-kit', 'gsap'],
     },
+    build: {
+      // keep small icons as files: inlined, each one is repeated in the HTML
+      // everywhere it appears (undefined = Vite's default for the rest)
+      assetsInlineLimit: (file) =>
+        /\.(webp|png|jpe?g)$/.test(file) ? false : undefined,
+    },
   },
   nitro: {
     prerender: {
       // dev-only scene preview (404s in production), not part of the static site
       ignore: ['/commonplace/_scenes'],
+    },
+  },
+  hooks: {
+    // don't prefetch images: a page would fetch every image its code mentions
+    // (all the Commonplace covers), not just the ones it shows
+    'build:manifest': (manifest) => {
+      for (const file of Object.values(manifest)) {
+        if (file.resourceType === 'image') file.prefetch = false
+      }
     },
   },
   features: {

@@ -87,6 +87,7 @@
               @click="toggleBadge(badge.name)"
             >
               <img
+                loading="lazy"
                 v-if="badge.icon"
                 :src="badge.icon"
                 :alt="badge.name"

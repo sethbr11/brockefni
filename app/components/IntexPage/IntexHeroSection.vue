@@ -2,7 +2,7 @@
   <section class="hero-section">
     <div class="hero-bg-container">
       <img
-        src="~/assets/images/tanner-building.png"
+        src="~/assets/images/tanner-building.webp"
         alt="BYU Tanner Building"
         class="hero-bg-image"
       />

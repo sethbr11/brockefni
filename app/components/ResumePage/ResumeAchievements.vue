@@ -14,6 +14,7 @@
         >
           <div class="icon-glow-wrapper">
             <img
+              loading="lazy"
               src="@/assets/icons/six-sigma-white-belt.svg"
               alt="Lean Six Sigma White Belt"
               class="credential-icon"
@@ -35,6 +36,7 @@
           <div class="icon-glow-wrapper">
             <div class="cropped-badge-container">
               <img
+                loading="lazy"
                 src="https://images.credly.com/images/08a5010a-0c0a-448c-981e-c116fedd380c/image.png"
                 alt="FinOps Certified Practitioner"
                 class="credential-icon cropped-badge-icon"
@@ -57,6 +59,7 @@
           <div class="icon-glow-wrapper">
             <div class="cropped-badge-container">
               <img
+                loading="lazy"
                 src="https://images.credly.com/images/7b3f119b-ada8-4ff6-817a-f2a8bbb7fe97/twitter_thumb_201604_blob"
                 alt="AWS Academy Graduate - Cloud Web Application Builder"
                 class="credential-icon cropped-badge-icon"
@@ -81,6 +84,7 @@
           <div class="icon-glow-wrapper">
             <div class="cropped-badge-container">
               <img
+                loading="lazy"
                 src="https://images.credly.com/images/727c2754-d727-4e27-a1aa-3de2425ce239/twitter_thumb_201604_blob"
                 alt="AWS Academy Graduate - Machine Learning Foundations"
                 class="credential-icon cropped-badge-icon"
@@ -99,6 +103,7 @@
         <div class="credential-item">
           <div class="icon-glow-wrapper">
             <img
+              loading="lazy"
               :src="bsaPng"
               alt="Eagle Scout"
               class="credential-icon bsa-icon"
@@ -112,7 +117,7 @@
 
         <div class="credential-item">
           <div class="icon-glow-wrapper">
-            <img :src="htbPng" alt="Hack the Box" class="credential-icon" />
+            <img loading="lazy" :src="htbPng" alt="Hack the Box" class="credential-icon" />
           </div>
           <div class="credential-text">
             <strong>10 HTB Badges</strong>
@@ -159,8 +164,8 @@ import type { PropType } from 'vue'
 import type { Interest } from '../../assets/data/resumeData'
 
 // @ts-ignore
-import bsaPng from '@/assets/icons/bsa.png'
-import htbPng from '@/assets/icons/htb.png'
+import bsaPng from '@/assets/icons/bsa.webp'
+import htbPng from '@/assets/icons/htb.webp'
 
 export default defineComponent({
   components: { AwardIcon },
