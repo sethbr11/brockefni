@@ -13,13 +13,7 @@ export default defineNuxtConfig({
   },
   vite: {
     optimizeDeps: {
-      include: [
-        '@vue/devtools-core',
-        '@vue/devtools-kit',
-        'gsap',
-        'jspdf',
-        'lucide-vue-next',
-      ],
+      include: ['@vue/devtools-kit', 'gsap', 'jspdf', 'lucide-vue-next'],
     },
     build: {
       // only needed by browsers from before 2023, which still work without it;
