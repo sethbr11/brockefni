@@ -1,12 +1,14 @@
 <template>
-  <section class="hero" ref="heroRef">
+  <section class="hero">
     <div class="hero-content">
       <div class="logo-container">
         <img
           src="@/assets/brockefni_logo.webp"
           alt="Brockefni Logo"
           class="animated-logo"
-          ref="logoRef"
+          width="540"
+          height="540"
+          fetchpriority="high"
         />
       </div>
 
@@ -44,43 +46,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted, ref } from 'vue'
+import { defineComponent } from 'vue'
 
 export default defineComponent({
   name: 'HeroSection',
   emits: ['scroll-to-section'],
-  setup() {
-    const logoRef = ref<HTMLElement | null>(null)
-    const heroRef = ref<HTMLElement | null>(null)
-
-    onMounted(() => {
-      // Logo entrance animation sequence
-      setTimeout(() => {
-        if (logoRef.value) {
-          logoRef.value.classList.add('logo-entered')
-        }
-      }, 300)
-
-      // Logo drift up animation
-      setTimeout(() => {
-        if (logoRef.value) {
-          logoRef.value.classList.add('logo-drifted')
-        }
-      }, 2500)
-
-      // Reduce hero padding after all animations finish
-      setTimeout(() => {
-        if (heroRef.value) {
-          heroRef.value.classList.add('animation-complete')
-        }
-      }, 4500)
-    })
-
-    return {
-      logoRef,
-      heroRef,
-    }
-  },
 })
 </script>
 
@@ -100,11 +70,14 @@ export default defineComponent({
     var(--background-color, #fff) 0%,
     var(--background-variant, #f8f9fa) 100%
   );
-  transition: padding-top 1s ease-out;
+  /* last step: close up the padding once everything is on show */
+  animation: hero-settle 1s ease-out 4.5s forwards;
 }
 
-.hero.animation-complete {
-  padding-top: 5px;
+@keyframes hero-settle {
+  to {
+    padding-top: 5px;
+  }
 }
 
 .hero-content {
@@ -120,26 +93,39 @@ export default defineComponent({
   z-index: 2000;
 }
 
+/* The whole intro is CSS, so it starts with the first paint (not once the
+   JavaScript has loaded) and stays in step with the headline below */
 .animated-logo {
   width: 225px;
-  opacity: 0;
-  transform: scale(0) rotate(720deg);
-  transition: all 2.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  height: auto;
   filter: drop-shadow(0 10px 30px rgba(216, 118, 40, 0.3));
   position: relative;
   z-index: 2000;
+  animation:
+    logo-enter 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both,
+    logo-drift 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 2.5s forwards;
 }
 
-.animated-logo.logo-entered {
-  opacity: 1;
-  transform: scale(1.2) rotate(0deg);
-  transition: all 2.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+@keyframes logo-enter {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(720deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2) rotate(0deg);
+  }
 }
 
-.animated-logo.logo-drifted {
-  width: 150px;
-  transform: scale(1) rotate(0deg) translateY(-20px);
-  transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+@keyframes logo-drift {
+  from {
+    width: 225px;
+    transform: scale(1.2) rotate(0deg);
+  }
+  to {
+    width: 150px;
+    transform: scale(1) rotate(0deg) translateY(-20px);
+  }
 }
 
 .hero-title {
@@ -303,6 +289,30 @@ export default defineComponent({
 
   .btn {
     width: 150px;
+  }
+}
+
+/* visitors who ask their device for less motion get the finished hero at once */
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .animated-logo,
+  .word,
+  .hero-subtitle,
+  .hero-buttons,
+  .scroll-indicator,
+  .scroll-arrow {
+    animation: none;
+    opacity: 1;
+  }
+  .hero {
+    padding-top: 5px;
+  }
+  .animated-logo {
+    width: 150px;
+    transform: translateY(-20px);
+  }
+  .word {
+    transform: none;
   }
 }
 </style>

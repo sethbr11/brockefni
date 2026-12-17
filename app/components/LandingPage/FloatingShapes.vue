@@ -56,6 +56,12 @@ export default defineComponent({
   will-change: transform;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .shape {
+    animation: none;
+  }
+}
+
 @keyframes float {
   0%,
   100% {
