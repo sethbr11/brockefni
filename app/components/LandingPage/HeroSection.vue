@@ -14,8 +14,8 @@
 
       <div class="hero-text">
         <h1 class="hero-title">
-          <span class="word word-1">CREATIVE</span>
-          <span class="word word-2">DEVELOPER</span>
+          <span class="word word-1">CREATIVE</span>{{ ' ' }}
+          <span class="word word-2">DEVELOPER</span>{{ ' ' }}
           <span class="word word-3">& DESIGNER</span>
         </h1>
         <p class="hero-subtitle">

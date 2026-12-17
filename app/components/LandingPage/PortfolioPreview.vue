@@ -169,6 +169,21 @@ export default defineComponent({
   margin-bottom: 0.5rem;
 }
 
+/* touch screens can't hover: keep the titles on show, clear of the picture */
+@media (hover: none) {
+  .portfolio-overlay {
+    transform: none;
+    padding: 2rem 1rem 0.75rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.75) 45%);
+  }
+  .portfolio-overlay h3 {
+    margin: 0;
+  }
+  .portfolio-overlay p {
+    display: none;
+  }
+}
+
 .portfolio-cta {
   text-align: center;
 }

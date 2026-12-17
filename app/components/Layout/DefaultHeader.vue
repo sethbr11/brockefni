@@ -15,13 +15,16 @@
       class="mobile-menu-toggle"
       @click="toggleMobileMenu"
       :class="{ active: isMobileMenuOpen }"
+      aria-label="Menu"
+      :aria-expanded="isMobileMenuOpen"
+      aria-controls="site-nav"
     >
       <span></span>
       <span></span>
       <span></span>
     </button>
 
-    <nav :class="{ 'mobile-open': isMobileMenuOpen }">
+    <nav id="site-nav" :class="{ 'mobile-open': isMobileMenuOpen }">
       <ul>
         <li><a href="/projects" @click="closeMobileMenu">Projects</a></li>
         <li><a href="/resume" @click="closeMobileMenu">Resume</a></li>
