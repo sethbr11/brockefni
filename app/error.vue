@@ -56,7 +56,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="error-page">
+  <main class="error-page">
     <FloatingShapes :shapes="floatingShapes" />
 
     <div ref="errorRef" class="error-container">
@@ -127,7 +127,7 @@ onMounted(() => {
         </div>
       </div>
     </div>
-  </div>
+  </main>
 </template>
 
 <style scoped>
@@ -184,7 +184,7 @@ onMounted(() => {
 .error-code {
   font-size: 6rem;
   font-weight: 900;
-  color: var(--primary-color);
+  color: var(--primary-text);
   line-height: 1;
   margin-bottom: 1rem;
   text-shadow: 0 4px 20px rgba(216, 118, 40, 0.3);

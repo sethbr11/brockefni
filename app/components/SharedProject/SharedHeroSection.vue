@@ -1,14 +1,18 @@
 <template>
-  <section class="hero-section" :class="{ 'is-visible': isVisible }">
+  <section
+    class="hero-section"
+    :class="{ 'is-visible': isVisible }"
+    :style="textVars"
+  >
     <div class="bg-animation-container">
       <slot name="background-animation" />
     </div>
     <div ref="container" class="hero-container">
       <h1 class="hero-title">
-        <span class="demo-label" :style="{ color: themeColor }">{{ label }}</span>
+        <span class="demo-label theme-text">{{ label }}</span>
         <span class="main-title">
           {{ title }}
-          <span class="highlight" :style="{ color: themeColor }">{{ highlightText }}</span>
+          <span class="highlight theme-text">{{ highlightText }}</span>
         </span>
       </h1>
       <p class="hero-subtitle">
@@ -40,7 +44,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, onMounted, onUnmounted } from 'vue'
+import { defineComponent, ref, computed, onMounted, onUnmounted } from 'vue'
+import { readableTextVars } from '../../assets/scripts/readableColor'
 
 export default defineComponent({
   name: 'SharedHeroSection',
@@ -51,7 +56,9 @@ export default defineComponent({
     subtitle: { type: String, default: '' },
     themeColor: { type: String, default: '#3bd671' }
   },
-  setup() {
+  setup(props) {
+    // the theme colour, adjusted where needed so its text stays readable
+    const textVars = computed(() => readableTextVars(props.themeColor))
     const isVisible = ref(false)
     const isMobile = ref(false)
     const container = ref<HTMLElement | null>(null)
@@ -74,6 +81,7 @@ export default defineComponent({
     })
 
     return {
+      textVars,
       isVisible,
       isMobile,
       container,
@@ -83,6 +91,13 @@ export default defineComponent({
 </script>
 
 <style scoped>
+.theme-text {
+  color: var(--theme-text-light);
+}
+.darkmode .theme-text {
+  color: var(--theme-text-dark);
+}
+
 .hero-section {
   min-height: calc(100vh - 75px);
   display: flex;

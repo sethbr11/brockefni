@@ -9,7 +9,7 @@
     <ResumeHero />
 
     <!-- Main Content Layout -->
-    <main class="interactive-layout container">
+    <div class="interactive-layout container">
       <!-- Intro Hook -->
       <section class="intro-card glass-panel">
         <p>
@@ -71,7 +71,7 @@
           @skill-click="handleSkillClick"
         />
       </div>
-    </main>
+    </div>
   </div>
 </template>
 
@@ -239,10 +239,15 @@ export default defineComponent({
   background: var(--background-color);
   color: var(--text-color);
   padding-bottom: 5rem;
-  --page-accent: #d87628;
+  --page-accent: #a75b1e; /* text: the brand orange, darkened to read */
+  --page-accent-fill: #b26120; /* behind white text */
   --page-accent-hover: #f2a05e;
   --page-accent-glow: rgba(216, 118, 40, 0.18);
   --page-accent-light: rgba(216, 118, 40, 0.1);
+}
+
+.darkmode .resume-page {
+  --page-accent: #f2a05e;
 }
 
 .container {
@@ -264,7 +269,7 @@ export default defineComponent({
 
 .scroll-bar {
   height: 100%;
-  background: var(--page-accent);
+  background: var(--page-accent-fill);
   transition: width 0.1s ease-out;
 }
 

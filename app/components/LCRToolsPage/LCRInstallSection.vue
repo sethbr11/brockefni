@@ -25,7 +25,7 @@
                   <img
                     loading="lazy"
                     src="@/assets/icons/chrome-web-store.webp"
-                    alt="Chrome Web Store"
+                    alt=""
                     class="step-icon"
                   />
                   Chrome Web Store
@@ -39,7 +39,7 @@
                   <img
                     loading="lazy"
                     src="@/assets/icons/firefox.svg"
-                    alt="Firefox"
+                    alt=""
                     class="step-icon"
                   />
                   Firefox Add-ons
@@ -90,7 +90,13 @@
                     <div class="extension-toolbar">
                       <div
                         class="puzzle-piece-icon"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Extensions"
+                        :aria-expanded="showExtensionMenu"
                         @click="toggleExtensionMenu"
+                        @keydown.enter.prevent="toggleExtensionMenu"
+                        @keydown.space.prevent="toggleExtensionMenu"
                       >
                         <svg
                           width="16"
@@ -180,7 +186,7 @@
               <img
                 loading="lazy"
                 src="@/assets/icons/chrome-web-store.webp"
-                alt="Chrome Web Store"
+                alt=""
                 class="button-icon"
               />
               Add to Chrome
@@ -194,7 +200,7 @@
               <img
                 loading="lazy"
                 src="@/assets/icons/firefox.svg"
-                alt="Firefox Add-ons"
+                alt=""
                 class="button-icon"
               />
               Add to Firefox

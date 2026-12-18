@@ -117,12 +117,12 @@ export default defineComponent({
 }
 
 .btn-primary {
-  background: #ff3b3b;
+  background: #d42a2a;
   color: white;
 }
 
 .btn-primary:hover {
-  background: #e02424;
+  background: #b81f1f;
   transform: translateY(-2px);
   box-shadow: 0 10px 20px rgba(255, 59, 59, 0.2);
 }

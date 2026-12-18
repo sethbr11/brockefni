@@ -299,11 +299,10 @@ defineExpose({
 }
 .cp-pv__dots {
   display: inline-flex;
-  gap: 0.15rem;
 }
 .cp-pv__dot {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -313,7 +312,7 @@ defineExpose({
 .cp-pv__dot::after {
   content: '';
   position: absolute;
-  inset: 6px;
+  inset: 9px;
   border-radius: 50%;
   border: 1px solid var(--cp-text-faint);
   transition:
@@ -410,7 +409,7 @@ defineExpose({
 
 /* the lines around the quote, there only to set it in place */
 .cp-pv__context {
-  color: var(--cp-text-faint);
+  color: var(--cp-text-muted);
 }
 
 /* ── emphasized phrases: an illuminator laying gold leaf ── */
@@ -581,9 +580,8 @@ defineExpose({
   font-family: var(--cp-sans);
   font-size: 0.68em;
   font-variant-numeric: tabular-nums;
-  color: var(--cp-text-faint);
+  color: var(--cp-text-muted);
   user-select: none;
-  opacity: 0.7;
   line-height: inherit;
 }
 

@@ -190,8 +190,12 @@ export default defineComponent({
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: #3bd671;
+  color: #1a7f3d;
   margin-bottom: 0.5rem; /* Reduced space from main title */
+}
+
+.darkmode .suite-label {
+  color: #3bd671;
 }
 
 .main-title {
@@ -207,6 +211,10 @@ export default defineComponent({
 }
 
 .highlight {
+  color: #1a7f3d;
+}
+
+.darkmode .highlight {
   color: #3bd671;
 }
 
@@ -235,7 +243,7 @@ export default defineComponent({
 }
 
 .hero-section.is-visible .hero-scroll-indicator {
-  opacity: 0.6;
+  opacity: 1;
 }
 
 .mouse {

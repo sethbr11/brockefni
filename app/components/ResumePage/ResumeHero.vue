@@ -150,7 +150,7 @@ export default defineComponent({
   align-items: center;
   gap: 0.5rem;
   padding: 0.8rem 1.8rem;
-  background: var(--page-accent);
+  background: var(--page-accent-fill);
   color: white !important;
   border-radius: 50px;
   text-decoration: none;
@@ -161,7 +161,7 @@ export default defineComponent({
 }
 
 .download-pdf-btn:hover {
-  background: var(--page-accent-hover);
+  background: #8f4e19;
   transform: translateY(-1px);
   box-shadow: 0 6px 18px var(--page-accent-glow);
 }

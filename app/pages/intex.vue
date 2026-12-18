@@ -4,7 +4,7 @@
     <IntexHeroSection />
 
     <!-- Tab Control & Content Area -->
-    <main class="container page-content">
+    <div class="container page-content">
       <!-- Tabs Navigation -->
       <div ref="tabsNav" class="tabs-nav glass-panel">
         <button
@@ -49,7 +49,7 @@
           <IntexTwoTab v-else-if="activeTab === 'intex2'" key="intex2" />
         </transition>
       </div>
-    </main>
+    </div>
   </div>
 </template>
 
@@ -178,17 +178,26 @@ export default defineComponent({
     })
 
     const cssVars = computed(() => {
+      // Each accent has a darker shade for text on light backgrounds and a
+      // lighter one for dark mode, so text in it stays readable on both.
       let accent = '#d87628' // default orange
+      let accentLight = '#a75b1e'
+      let accentDark = '#f2a05e'
       let glow = 'rgba(216, 118, 40, 0.15)'
       if (activeTab.value === 'intex1') {
         accent = '#76a03f' // Sage Green for INTEX 1
+        accentLight = '#52702c'
+        accentDark = '#8fbc55'
         glow = 'rgba(118, 160, 63, 0.15)'
       } else if (activeTab.value === 'intex2') {
         accent = '#e2b112' // Lego Yellow/Gold for INTEX 2
+        accentLight = '#886b0b'
+        accentDark = accent
         glow = 'rgba(226, 177, 18, 0.15)'
       }
       return {
-        '--theme-accent': accent,
+        '--theme-accent-on-light': accentLight,
+        '--theme-accent-on-dark': accentDark,
         '--theme-accent-glow': glow,
       }
     })
@@ -210,7 +219,9 @@ export default defineComponent({
   background: var(--background-color);
   color: var(--text-color);
   padding-bottom: 6rem;
-  --theme-accent: #d87628;
+  --theme-accent-on-light: #a75b1e;
+  --theme-accent-on-dark: #f2a05e;
+  --theme-accent: var(--theme-accent-on-light);
   --theme-accent-glow: rgba(216, 118, 40, 0.15);
   --theme-dark: #002e5d;
   --theme-light-blue: rgba(0, 46, 93, 0.08);
@@ -274,12 +285,20 @@ export default defineComponent({
 }
 
 .tab-btn.active.active-intex1 {
-  background: #76a03f;
+  background: var(--theme-accent);
   box-shadow: 0 4px 15px rgba(118, 160, 63, 0.3);
 }
 
 .tab-btn.active.active-intex2 {
   background: #e2b112;
+  color: #111;
+}
+
+.darkmode .intex-page {
+  --theme-accent: var(--theme-accent-on-dark);
+}
+
+.darkmode .tab-btn.active {
   color: #111;
   box-shadow: 0 4px 15px rgba(226, 177, 18, 0.3);
 }

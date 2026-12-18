@@ -120,7 +120,7 @@ defineProps<{
   padding: 0.05rem 0.35rem;
   border: 1px solid var(--cp-rule-strong);
   border-radius: 3px;
-  color: var(--cp-text-faint);
+  color: var(--cp-text-muted);
 }
 
 /* narrow or short (landscape phone) screens */

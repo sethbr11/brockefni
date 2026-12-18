@@ -25,7 +25,7 @@
       </template>
     </SharedHeroSection>
 
-    <main class="page-content">
+    <div class="page-content">
 
       <!-- ═══════════ 1. TRANSFORMER ═══════════ -->
       <SharedProjectSection 
@@ -124,7 +124,7 @@
           <a href="https://arxiv.org/abs/2006.11239" target="_blank" class="btn btn-secondary">Read Paper</a>
         </template>
       </SharedProjectSection>
-    </main>
+    </div>
   </div>
 </template>
 
@@ -236,13 +236,13 @@ export default defineComponent({
 }
 
 .btn-primary {
-  background: #ff8008;
+  background: #ae5400;
   color: #fff;
-  border: 1px solid #ff8008;
+  border: 1px solid #ae5400;
 }
 
 .btn-primary:hover {
-  background: #e06d00;
+  background: #8f4500;
   transform: translateY(-2px);
 }
 

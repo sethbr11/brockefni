@@ -76,7 +76,7 @@ export default defineComponent({
 
 .btn-primary {
   background: white;
-  color: #d87628;
+  color: #a75b1e;
 }
 
 .btn-outline {

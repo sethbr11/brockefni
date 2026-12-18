@@ -294,7 +294,7 @@
       <div class="simulation-features">
         <div class="feature-card">
           <div class="icon">📧</div>
-          <h4>Real-World Tactics</h4>
+          <h3>Real-World Tactics</h3>
           <p>
             Demonstrates how urgency and fear are used to bypass critical
             thinking.
@@ -302,7 +302,7 @@
         </div>
         <div class="feature-card">
           <div class="icon">🖥️</div>
-          <h4>Live Feedback</h4>
+          <h3>Live Feedback</h3>
           <p>
             Instant visualization of how data travels from a fake site to a
             hacker's terminal.
@@ -310,7 +310,7 @@
         </div>
         <div class="feature-card">
           <div class="icon">🎓</div>
-          <h4>Educational Impact</h4>
+          <h3>Educational Impact</h3>
           <p>
             Proven to engage students and spark meaningful discussions about
             online safety.
@@ -809,7 +809,7 @@ export default defineComponent({
 }
 
 .secure-btn {
-  background: #fe2c55;
+  background: #d81b43;
   color: white;
   border: none;
   padding: 0.7rem 1.8rem;
@@ -1110,6 +1110,12 @@ export default defineComponent({
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
+}
+
+/* sized as the h4s they were, now h3s to follow the section's h2 */
+.feature-card h3 {
+  font-size: 1em;
+  margin: 1.33em 0;
 }
 
 .feature-card {

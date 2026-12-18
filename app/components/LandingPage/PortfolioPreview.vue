@@ -9,7 +9,7 @@
               <img
                 loading="lazy"
                 src="@/assets/images/lcrToolsThumbnail.webp"
-                alt="LCR Tools"
+                alt=""
                 class="portfolio-img"
               />
             </div>
@@ -28,7 +28,7 @@
               <img
                 loading="lazy"
                 src="@/assets/images/rodunThumbnail.webp"
-                alt="Rodun"
+                alt=""
                 class="portfolio-img"
               />
             </div>
@@ -47,7 +47,7 @@
               <img
                 loading="lazy"
                 src="@/assets/images/phishing_thumbnail.webp"
-                alt="Phishing Demo"
+                alt=""
                 class="portfolio-img"
               />
             </div>

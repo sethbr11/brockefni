@@ -1,6 +1,7 @@
 <template>
   <section class="featured">
     <h1>PORTFOLIO PROJECTS</h1>
+    <h2 class="visually-hidden">Browse and filter projects</h2>
     <div class="filters-container">
       <div class="search-bar">
         <svg

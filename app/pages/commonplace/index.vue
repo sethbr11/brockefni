@@ -112,7 +112,7 @@ useHead({
   margin-top: 2rem;
   padding: 0.8rem 1.5rem;
   border-radius: 4px;
-  background: var(--cp-accent);
+  background: var(--primary-fill);
   color: var(--cp-on-accent);
   font-weight: 600;
   letter-spacing: 0.02em;

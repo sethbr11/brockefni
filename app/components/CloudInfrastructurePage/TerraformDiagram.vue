@@ -410,9 +410,17 @@
           :key="step.id"
           class="step-trigger"
           :class="{ active: activeStepId === step.id }"
+          tabindex="0"
+          role="button"
+          :aria-label="`Step ${step.id}: ${step.title}`"
+          :aria-pressed="activeStepId === step.id"
           @mouseenter="onStepHover(step.id)"
           @mouseleave="onStepLeave"
+          @focus="onStepHover(step.id)"
+          @blur="onStepLeave"
           @click="onStepClick(step.id)"
+          @keydown.enter.prevent="onStepClick(step.id)"
+          @keydown.space.prevent="onStepClick(step.id)"
         >
           <!-- Invisible larger touch target for easier tapping on mobile -->
           <circle
@@ -826,6 +834,7 @@ const onStepClick = (id: number) => {
 }
 
 .step-trigger:hover .tooltip-circle,
+.step-trigger:focus-visible .tooltip-circle,
 .step-trigger.active .tooltip-circle {
   fill: #844fba;
   stroke: #844fba;
@@ -845,6 +854,7 @@ const onStepClick = (id: number) => {
 }
 
 .step-trigger:hover .tooltip-num,
+.step-trigger:focus-visible .tooltip-num,
 .step-trigger.active .tooltip-num {
   fill: #fff;
   font-weight: 800;
@@ -998,5 +1008,12 @@ const onStepClick = (id: number) => {
   .terraform-svg {
     max-width: 360px;
   }
+}
+
+.step-trigger:focus {
+  outline: none;
+}
+.step-trigger:focus-visible .tooltip-circle {
+  stroke-width: 3;
 }
 </style>

@@ -78,11 +78,11 @@
               v-for="(action, actionIndex) in card.actions"
               :key="actionIndex"
               class="action-button"
-              :style="{ backgroundColor: action.color || '#6366f1' }"
+              :style="{ backgroundColor: buttonColor(action.color) }"
               @click.stop="handleActionClick(action)"
             >
               <span v-if="action.icon" class="action-icon">
-                <img loading="lazy" :src="action.icon" :alt="action.text" />
+                <img loading="lazy" :src="action.icon" alt="" />
               </span>
               <span class="action-text">{{ action.text }}</span>
             </button>
@@ -101,6 +101,7 @@
 
 <script>
 import CardBadge from './CardBadge.vue'
+import { readableOn } from '../assets/scripts/readableColor'
 
 export default {
   name: 'CardComponent',
@@ -131,6 +132,10 @@ export default {
   },
   emits: ['toggle-badges', 'action-click'],
   methods: {
+    // the brand colour, darkened if needed so the white label stays readable
+    buttonColor(color) {
+      return readableOn(color || '#6366f1', '#ffffff')
+    },
     handleCardClick(event) {
       if (
         event.target.closest('.action-button') ||

@@ -23,7 +23,8 @@
           :key="idx"
           class="t5-dot"
           :class="{ active: activeExample === idx }"
-          aria-label="Select translation example"
+          :aria-label="`Translation example ${idx + 1}`"
+          :aria-pressed="activeExample === idx"
           @click="selectExample(idx)"
         />
       </div>
@@ -148,7 +149,7 @@ onUnmounted(() => {
 
 .output-bubble {
   background: rgba(255, 128, 8, 0.06);
-  color: #bf6922; /* Highly legible dark orange in light mode */
+  color: #a75b1e; /* dark orange, readable in light mode */
   border: 1.5px solid rgba(255, 128, 8, 0.35);
   font-style: italic;
 }
@@ -211,18 +212,26 @@ onUnmounted(() => {
 
 .t5-dots {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 1rem;
+  margin: 0.25rem -8px -8px;
 }
 
+/* a 24px button, big enough to tap, around the 8px dot that shows */
 .t5-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 1px solid #ff8008;
-  background: transparent;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: none;
   cursor: pointer;
   padding: 0;
+}
+
+.t5-dot::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px solid #ff8008;
   transition: all 0.2s;
 }
 
@@ -232,7 +241,7 @@ onUnmounted(() => {
   color: var(--secondary-text-color, #4b5563);
 }
 
-.t5-dot.active {
+.t5-dot.active::after {
   background: #ff8008;
   transform: scale(1.3);
 }

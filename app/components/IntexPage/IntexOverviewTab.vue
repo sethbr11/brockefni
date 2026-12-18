@@ -2,7 +2,7 @@
   <div class="tab-pane overview-pane">
     <div class="pane-grid">
       <div class="text-block glass-panel">
-        <h3>The Junior Core Academic Journey</h3>
+        <h2>The Junior Core Academic Journey</h2>
         <p>
           The BYU MISM and Bachelor of IS curriculums structure the first-year
           Junior Core around deep technical integration. Rather than studying
@@ -25,7 +25,7 @@
 
       <!-- Visual Progression Card -->
       <div class="timeline-visual glass-panel">
-        <h3>Progression Timeline</h3>
+        <h2>Progression Timeline</h2>
         <div class="visual-timeline-nodes">
           <div class="timeline-step">
             <div class="timeline-badge-col">
@@ -33,7 +33,7 @@
             </div>
             <div class="step-line" />
             <div class="step-details">
-              <h4>First Semester Courses</h4>
+              <h3>First Semester Courses</h3>
               <p>
                 IS 402 (SQL/Postgres) • IS 403 (Node/JS) • IS 404 (Networks) •
                 IS 415 (EDA Python)
@@ -48,7 +48,7 @@
             </div>
             <div class="step-line" />
             <div class="step-details">
-              <h4>Provo Mental Health Survey</h4>
+              <h3>Provo Mental Health Survey</h3>
               <p>
                 Node.js, PostgreSQL, AWS Beanstalk deployment, and Tableau
                 dashboards.
@@ -64,7 +64,7 @@
             </div>
             <div class="step-line" />
             <div class="step-details">
-              <h4>Second Semester Courses</h4>
+              <h3>Second Semester Courses</h3>
               <p>
                 IS 401 (Scrum/PM) • IS 413 (.NET/C#) • IS 414 (Security) • IS
                 455 (Machine Learning)
@@ -78,7 +78,7 @@
               </div>
             </div>
             <div class="step-details">
-              <h4>Aurora Bricks Store &amp; Fraud Detection</h4>
+              <h3>Aurora Bricks Store &amp; Fraud Detection</h3>
               <p>
                 ASP.NET Core MVC, ONNX Runtime, MFA logins, and similarity
                 recommendation engine.
@@ -125,7 +125,7 @@ export default defineComponent({
   text-align: left;
 }
 
-.text-block h3 {
+.text-block h2 {
   font-size: 1.4rem;
   font-weight: 800;
   margin-top: 0;
@@ -149,7 +149,7 @@ export default defineComponent({
   text-align: left;
 }
 
-.timeline-visual h3 {
+.timeline-visual h2 {
   font-size: 1.4rem;
   font-weight: 800;
   margin-top: 0;
@@ -223,14 +223,22 @@ export default defineComponent({
 
 .step-num.highlight-1 {
   border-color: #76a03f;
-  color: #76a03f;
+  color: #58782f;
   background: var(--background-lighter-variant);
 }
 
 .step-num.highlight-2 {
   border-color: #e2b112;
-  color: #e2b112;
+  color: #886b0b;
   background: var(--background-lighter-variant);
+}
+
+.darkmode .step-num.highlight-1 {
+  color: #76a03f;
+}
+
+.darkmode .step-num.highlight-2 {
+  color: #e2b112;
 }
 
 .step-label {
@@ -248,7 +256,7 @@ export default defineComponent({
   flex: 1;
 }
 
-.step-details h4 {
+.step-details h3 {
   font-size: 1.05rem;
   font-weight: 800;
   margin: 0 0 0.25rem 0;

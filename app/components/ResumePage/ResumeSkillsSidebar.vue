@@ -1,6 +1,11 @@
 <template>
   <aside class="sidebar-column">
-    <div class="skills-card glass-panel sticky-sidebar">
+    <div
+      class="skills-card glass-panel sticky-sidebar"
+      tabindex="0"
+      role="region"
+      aria-label="Skills directory"
+    >
       <h2 class="section-title">
         <Code2Icon class="section-icon" /> Skills Directory
       </h2>
@@ -13,9 +18,10 @@
       >
         <h3 class="category-title">{{ catName }}</h3>
         <div class="skills-grid">
-          <span
+          <button
             v-for="skill in category"
             :key="skill"
+            type="button"
             class="skill-pill"
             :class="{
               'highlighted-skill': isSkillHighlighted(skill),
@@ -23,10 +29,12 @@
             }"
             @mouseenter="$emit('update-hovered-skill', skill)"
             @mouseleave="$emit('update-hovered-skill', null)"
+            @focus="$emit('update-hovered-skill', skill)"
+            @blur="$emit('update-hovered-skill', null)"
             @click="$emit('skill-click', skill)"
           >
             {{ skill }}
-          </span>
+          </button>
         </div>
       </div>
     </div>
@@ -146,7 +154,7 @@ export default defineComponent({
   border-radius: 2px;
 }
 .sticky-sidebar::-webkit-scrollbar-thumb:hover {
-  background: var(--page-accent);
+  background: var(--page-accent-fill);
 }
 
 .skills-tip {
@@ -183,6 +191,7 @@ export default defineComponent({
 }
 
 .skill-pill {
+  font-family: inherit;
   font-size: 0.76rem;
   font-weight: 600;
   padding: 0.3rem 0.65rem;
@@ -202,7 +211,7 @@ export default defineComponent({
 }
 
 .skill-pill.highlighted-skill {
-  background: var(--page-accent);
+  background: var(--page-accent-fill);
   border-color: var(--page-accent);
   color: white !important;
   box-shadow: 0 4px 12px var(--page-accent-glow);

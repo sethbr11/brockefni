@@ -148,7 +148,7 @@ export default defineComponent({
   display: block;
   font-size: 2.5rem;
   font-weight: 800;
-  color: #d87628;
+  color: var(--primary-text);
 }
 
 .stat-label {

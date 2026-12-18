@@ -49,7 +49,7 @@
     </section>
 
     <!-- Main Content Section -->
-    <main class="container page-content">
+    <div class="container page-content">
       <!-- Program Overview -->
       <section class="overview-section glass-panel">
         <h2 class="section-title">
@@ -120,7 +120,12 @@
                 <span v-if="sem.credits" class="credits-indicator"
                   >{{ sem.credits }} Credits</span
                 >
-                <button class="expand-btn">
+                <button
+                  type="button"
+                  class="expand-btn"
+                  :aria-expanded="expandedSemesters.includes(index)"
+                  :aria-label="`${expandedSemesters.includes(index) ? 'Hide' : 'Show'} courses: ${sem.term}`"
+                >
                   <ChevronDownIcon class="chevron-icon" />
                 </button>
               </div>
@@ -223,7 +228,7 @@
           </div>
         </div>
       </section>
-    </main>
+    </div>
   </div>
 </template>
 
@@ -557,10 +562,14 @@ export default defineComponent({
   color: var(--text-color);
   padding-bottom: 5rem;
   --school-primary: #002e5d;
-  --school-accent: #d87628;
+  --school-accent: #a75b1e; /* the brand orange, darkened to read */
   --school-glow: rgba(0, 46, 93, 0.15);
   --school-accent-glow: rgba(216, 118, 40, 0.18);
   --school-light: rgba(0, 46, 93, 0.08);
+}
+
+.darkmode .byu-page {
+  --school-accent: #f2a05e;
 }
 
 .container {

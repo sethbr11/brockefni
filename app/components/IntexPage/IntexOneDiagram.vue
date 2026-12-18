@@ -5,7 +5,12 @@
 <template>
   <div class="diagram-section glass-panel">
     <h3>System &amp; Data Pipeline Architecture</h3>
-    <div class="svg-container">
+    <div
+      class="svg-container"
+      tabindex="0"
+      role="region"
+      aria-label="INTEX I architecture diagram"
+    >
       <svg viewBox="0 0 860 440" class="architecture-svg">
         <defs>
           <marker

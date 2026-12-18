@@ -51,7 +51,7 @@
     </section>
 
     <!-- Main Content Section -->
-    <main class="container page-content">
+    <div class="container page-content">
       <!-- Chapter 1: Bachelor of Arts in English (Literature Emphasis) -->
       <section class="overview-section glass-panel">
         <div class="program-badge current-badge">In Progress (Paused)</div>
@@ -93,7 +93,12 @@
               </div>
               <div class="header-action">
                 <span class="status-indicator">{{ sem.status }}</span>
-                <button class="expand-btn">
+                <button
+                  type="button"
+                  class="expand-btn"
+                  :aria-expanded="expandedSemesters.includes('ba-' + index)"
+                  :aria-label="`${expandedSemesters.includes('ba-' + index) ? 'Hide' : 'Show'} courses: ${sem.term}`"
+                >
                   <ChevronDownIcon class="chevron-icon" />
                 </button>
               </div>
@@ -205,7 +210,12 @@
                 <h3 class="semester-focus">{{ sem.focus }}</h3>
               </div>
               <div class="header-action">
-                <button class="expand-btn">
+                <button
+                  type="button"
+                  class="expand-btn"
+                  :aria-expanded="expandedSemesters.includes('as-' + index)"
+                  :aria-label="`${expandedSemesters.includes('as-' + index) ? 'Hide' : 'Show'} courses: ${sem.term}`"
+                >
                   <ChevronDownIcon class="chevron-icon" />
                 </button>
               </div>
@@ -241,7 +251,7 @@
           </div>
         </div>
       </section>
-    </main>
+    </div>
   </div>
 </template>
 
@@ -667,7 +677,7 @@ export default defineComponent({
 }
 
 .darkmode .current-badge {
-  color: #4fb992;
+  color: #6fd3ad;
   border-color: rgba(79, 185, 146, 0.4);
 }
 

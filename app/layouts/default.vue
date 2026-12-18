@@ -1,7 +1,10 @@
 <template>
   <div>
+    <a href="#main" class="skip-link">Skip to content</a>
     <DefaultHeader />
-    <slot />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
     <DefaultFooter />
   </div>
 </template>

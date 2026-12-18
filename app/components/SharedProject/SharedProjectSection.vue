@@ -22,7 +22,7 @@
         <slot name="visual" />
       </div>
       <div class="text-content">
-        <h2 class="section-subtitle" :style="{ color: themeColor }">{{ subtitle }}</h2>
+        <h2 class="section-subtitle theme-text" :style="textVars">{{ subtitle }}</h2>
         <h3 class="section-title">{{ title }}</h3>
         <div class="description">
           <slot name="description" />
@@ -45,7 +45,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, onMounted } from 'vue'
+import { defineComponent, ref, computed, onMounted } from 'vue'
+import { readableTextVars } from '../../assets/scripts/readableColor'
 
 export default defineComponent({
   name: 'SharedProjectSection',
@@ -56,7 +57,9 @@ export default defineComponent({
     reverse: { type: Boolean, default: false },
     features: { type: Array as () => string[], default: () => [] }
   },
-  setup() {
+  setup(props) {
+    // the theme colour, adjusted where needed so its text stays readable
+    const textVars = computed(() => readableTextVars(props.themeColor))
     const isVisible = ref(false)
     const section = ref<HTMLElement | null>(null)
     const isHovered = ref(false)
@@ -88,6 +91,7 @@ export default defineComponent({
     })
 
     return {
+      textVars,
       isVisible,
       section,
       isHovered,
@@ -100,6 +104,13 @@ export default defineComponent({
 </script>
 
 <style scoped>
+.theme-text {
+  color: var(--theme-text-light);
+}
+.darkmode .theme-text {
+  color: var(--theme-text-dark);
+}
+
 .shared-project-section {
   padding: 6rem 2rem;
   background: var(--background-variant);

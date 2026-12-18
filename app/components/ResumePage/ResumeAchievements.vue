@@ -136,9 +136,10 @@
       <div class="interests-list">
         <h3 class="category-title">Hobbies &amp; Talents</h3>
         <div class="interests-grid">
-          <span
+          <button
             v-for="interest in interests"
             :key="interest.name"
+            type="button"
             class="interest-chip"
             @click="$emit('trigger-interest-note', interest.name)"
           >
@@ -149,7 +150,7 @@
                 {{ getInterestCateredNote(interest.name) }}
               </span>
             </Transition>
-          </span>
+          </button>
         </div>
       </div>
     </div>
@@ -346,7 +347,7 @@ export default defineComponent({
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--page-accent);
+  background: var(--page-accent-fill);
   filter: blur(14px);
   opacity: 0.18;
   z-index: 0;
@@ -435,6 +436,8 @@ export default defineComponent({
 }
 
 .interest-chip {
+  font-family: inherit;
+  color: inherit;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;

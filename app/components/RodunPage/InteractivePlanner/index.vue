@@ -21,9 +21,9 @@
     <div class="rotate-prompt">
       <div v-if="isMobileDevice" class="phone-icon" />
       <div v-else class="resize-icon" />
-      <h3>
+      <h2>
         {{ isMobileDevice ? 'Rotate Your Device' : 'Expand Your Window' }}
-      </h3>
+      </h2>
       <p>
         {{
           isMobileDevice

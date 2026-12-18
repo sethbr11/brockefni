@@ -142,9 +142,13 @@ export default defineComponent({
 .section-title {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #3bd671;
+  color: #1a7f3d;
   text-transform: uppercase;
   margin-bottom: 0.25rem;
+}
+
+.darkmode .section-title {
+  color: #3bd671;
 }
 
 .product-name {

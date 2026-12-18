@@ -1,7 +1,7 @@
 <template>
   <div class="panel">
     <div class="panel-header">
-      <h3 class="panel-title">2. Required Parts</h3>
+      <h2 class="panel-title">2. Required Parts</h2>
       <button class="btn-text text-danger" @click="$emit('clear-parts')">
         Clear All
       </button>
@@ -41,7 +41,9 @@
                 >Qty</span
               >
             </th>
-            <th style="width: 5%" />
+            <th style="width: 5%">
+              <span class="visually-hidden">Remove</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -51,12 +53,14 @@
                 v-model="part.name"
                 type="text"
                 class="table-input"
+                aria-label="Part label"
                 placeholder="e.g. Leg"
               />
             </td>
             <td>
               <select
                 v-model="part.materialId"
+                aria-label="Material"
                 class="table-select"
                 @change="$emit('trigger-recalculate-flash')"
               >
@@ -70,6 +74,7 @@
                 v-model="part.length"
                 type="text"
                 class="table-input num"
+                aria-label="Length"
                 placeholder="e.g. 34-1/2"
                 @input="$emit('trigger-recalculate-flash')"
               />
@@ -77,6 +82,7 @@
             <td>
               <input
                 v-model.number="part.qty"
+                aria-label="Quantity"
                 type="number"
                 min="1"
                 class="table-input num"

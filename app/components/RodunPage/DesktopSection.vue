@@ -51,7 +51,7 @@
             <div class="terminal-body">
               <code id="terminal-code">sudo xattr -r -d com.apple.quarantine /Applications/Rodun.app</code>
               <button class="copy-btn" title="Copy to clipboard" @click="copyCommand">
-                <img src="@/assets/icons/copy.webp" class="copy-img" alt="Copy" />
+                <img src="@/assets/icons/copy.webp" class="copy-img" alt="" />
                 <span class="copy-text">{{ copied ? 'Copied!' : 'Copy' }}</span>
               </button>
             </div>
@@ -184,11 +184,15 @@ export default defineComponent({
   margin: 0 auto 3rem;
 }
 
+.darkmode .section-badge {
+  color: var(--primary-text);
+}
+
 .section-badge {
   display: inline-block;
   padding: 0.25rem 0.75rem;
   background: rgba(216, 118, 40, 0.08);
-  color: var(--primary-color);
+  color: #985219;
   font-weight: 700;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -233,7 +237,7 @@ export default defineComponent({
 }
 
 .btn-primary {
-  background: var(--primary-color);
+  background: var(--primary-fill);
   color: white;
   box-shadow: 0 4px 15px rgba(216, 118, 40, 0.25);
 }
@@ -310,7 +314,7 @@ export default defineComponent({
 .green { background: #27c93f; }
 
 .terminal-title {
-  color: #666;
+  color: #9a9a9a;
   font-size: 0.7rem;
   font-family: monospace;
   margin-left: 0.5rem;
@@ -395,8 +399,7 @@ export default defineComponent({
   font-family: monospace;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--primary-color);
-  opacity: 0.6;
+  color: var(--primary-text);
 }
 
 .spec-title {

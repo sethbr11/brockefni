@@ -33,7 +33,7 @@
         >
           <img
             src="@/assets/icons/chrome-web-store.webp"
-            alt="Chrome Web Store"
+            alt=""
             class="chrome-icon"
           />
           Add to Chrome
@@ -44,11 +44,7 @@
           rel="noopener noreferrer"
           class="firefox-button"
         >
-          <img
-            src="@/assets/icons/firefox.svg"
-            alt="Firefox Add-ons"
-            class="chrome-icon"
-          />
+          <img src="@/assets/icons/firefox.svg" alt="" class="chrome-icon" />
           Add to Firefox
         </a>
         <a
@@ -57,11 +53,7 @@
           rel="noopener noreferrer"
           class="github-button"
         >
-          <img
-            src="@/assets/icons/github.webp"
-            alt="GitHub Repository"
-            class="github-icon"
-          />
+          <img src="@/assets/icons/github.webp" alt="" class="github-icon" />
           View on GitHub
         </a>
       </div>

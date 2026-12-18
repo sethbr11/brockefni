@@ -1,15 +1,22 @@
 <template>
-  <div class="install-block" @click="copyCommand">
+  <div
+    class="install-block"
+    role="button"
+    tabindex="0"
+    @click="copyCommand"
+    @keydown.enter.prevent="copyCommand"
+    @keydown.space.prevent="copyCommand"
+  >
     <div class="block-header">
       <span class="label">INSTALL</span>
-      <div class="copy-hint" :class="{ copied }">
+      <div class="copy-hint" :class="{ copied }" aria-live="polite">
         {{ copied ? 'Copied!' : 'Click to copy' }}
       </div>
     </div>
     <div class="block-body">
       <code class="command">{{ command }}</code>
       <div class="copy-icon desktop-only">
-        <img src="@/assets/icons/copy.webp" alt="Copy" />
+        <img src="@/assets/icons/copy.webp" alt="" />
       </div>
     </div>
   </div>
@@ -74,7 +81,7 @@ export default defineComponent({
 .label {
   font-size: 0.65rem;
   font-weight: 800;
-  color: #888;
+  color: #b0b0b0;
   letter-spacing: 0.1em;
 }
 

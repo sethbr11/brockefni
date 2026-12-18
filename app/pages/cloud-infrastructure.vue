@@ -50,7 +50,7 @@
       </template>
     </SharedHeroSection>
 
-    <main class="page-content">
+    <div class="page-content">
       <!-- ═══════════ 1. AWS CDK SERVERLESS APP ═══════════ -->
       <SharedProjectSection
         title="Serverless AWS CDK App"
@@ -131,7 +131,7 @@
           >
         </template>
       </SharedProjectSection>
-    </main>
+    </div>
   </div>
 </template>
 

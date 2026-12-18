@@ -136,6 +136,10 @@ useHead({
   --primary-variant: #bf6922;
   --primary-darker-variant: #ad5e1d;
   --primary-lighter-variant: #f2a05e;
+  /* the brand orange darkened for small text (--primary-text) and for
+     backgrounds behind white text (--primary-fill), to pass WCAG AA */
+  --primary-text: #a75b1e;
+  --primary-fill: #b26120;
   --secondary-color: #2c3e50;
   --secondary-variant: #23303e;
   --secondary-lighter-variant: #294563;
@@ -147,10 +151,10 @@ useHead({
   --outline-color: #e5e7eb;
   --text-color: #2c3e50;
   --text-color-muted: #666;
-  --secondary-text-color: #6b7280;
+  --secondary-text-color: #686e7c;
   --shadow: rgba(0, 0, 0, 0.1);
   --heavy-shadow: rgba(0, 0, 0, 0.12);
-  --link-text: #6366f1;
+  --link-text: #575bf0;
   --link-text-hover: #4f46e5;
 }
 
@@ -170,10 +174,45 @@ body, html {
   --text-color: white;
   --text-color-muted: rgb(215, 215, 215);
   --secondary-text-color: #e2e2e2;
+  --primary-text: #f2a05e;
   --shadow: rgba(169, 175, 227, 0.427);
   --heavy-shadow: rgba(169, 175, 227, 0.45);
-  --link-text: #7a7cff;
+  --link-text: #b0b2ff;
   --link-text-hover: #a09bff;
+}
+
+/* hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 3000;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background: var(--text-color);
+  color: var(--background-color);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+#main:focus {
+  outline: none;
+}
+
+/* read out by screen readers, but not shown */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 #__nuxt {

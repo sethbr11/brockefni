@@ -6,15 +6,16 @@
         type="button"
         class="cp-contents__figure cp-contents__coverbtn"
         aria-haspopup="dialog"
-        :aria-label="`See all ${coverCount} covers`"
         @click="galleryOpen = true"
       >
         <CollectionCover
           :collection="collection"
           size="lg"
+          priority
           class="cp-contents__cover"
         />
-        <span class="cp-contents__covercount" aria-hidden="true"
+        <span class="cp-contents__covercount"
+          ><span class="visually-hidden">See all </span
           >{{ coverCount }} covers</span
         >
       </button>
@@ -22,6 +23,7 @@
         v-else
         :collection="collection"
         size="lg"
+        priority
         class="cp-contents__figure cp-contents__cover"
       />
       <CoverGallery

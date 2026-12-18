@@ -1,7 +1,7 @@
 <template>
   <div class="panel">
     <div class="panel-header">
-      <h3 class="panel-title">1. Materials</h3>
+      <h2 class="panel-title">1. Materials</h2>
       <div class="panel-header-actions">
         <button class="btn-text-action" @click="$emit('add-material-type')">
           🎨 Add Material Type
@@ -46,7 +46,9 @@
               >
             </th>
             <th style="width: 23%">Material Type</th>
-            <th style="width: 5%" />
+            <th style="width: 5%">
+              <span class="visually-hidden">Remove</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -58,11 +60,13 @@
                     v-model="dim.dim1"
                     type="text"
                     class="table-input dim-part-input combobox-input"
+                    aria-label="Width"
                     placeholder="W"
                     @input="$emit('trigger-recalculate-flash')"
                   />
                   <select
                     class="combobox-select"
+                    aria-label="Common widths"
                     @change="onDim1Change(dim, $event)"
                   >
                     <option value="" disabled selected />
@@ -77,11 +81,13 @@
                     v-model="dim.dim2"
                     type="text"
                     class="table-input dim-part-input combobox-input"
+                    aria-label="Height"
                     placeholder="H"
                     @input="$emit('trigger-recalculate-flash')"
                   />
                   <select
                     class="combobox-select"
+                    aria-label="Common heights"
                     @change="onDim2Change(dim, $event)"
                   >
                     <option value="" disabled selected />
@@ -97,6 +103,7 @@
                 v-model="dim.stockLength"
                 type="text"
                 class="table-input num"
+                aria-label="Stock length"
                 placeholder="e.g. 8' or 96"
                 @input="$emit('trigger-recalculate-flash')"
               />
@@ -106,6 +113,7 @@
                 v-model="dim.kerf"
                 type="text"
                 class="table-input num"
+                aria-label="Kerf"
                 placeholder="e.g. 1/8"
                 @input="$emit('trigger-recalculate-flash')"
               />
@@ -115,6 +123,7 @@
                 <select
                   v-model="dim.materialId"
                   class="table-select"
+                  aria-label="Material type"
                   @change="$emit('trigger-recalculate-flash')"
                 >
                   <option
@@ -130,6 +139,7 @@
                   v-model="getMaterialRef(dim.materialId).color"
                   type="color"
                   class="color-picker-input"
+                  aria-label="Custom material colour"
                   title="Click to tweak custom material color"
                   @input="$emit('trigger-recalculate-flash')"
                 />

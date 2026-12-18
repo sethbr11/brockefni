@@ -158,7 +158,7 @@
       <div class="ml-pipeline-specs">
         <div class="spec-grid">
           <div class="spec-card">
-            <h5>Data Wrangling &amp; Leakage Control</h5>
+            <h4>Data Wrangling &amp; Leakage Control</h4>
             <p>
               Dropped high-cardinality fields like
               <code>transaction_ID</code> to prevent model leakage, handled
@@ -168,7 +168,7 @@
             </p>
           </div>
           <div class="spec-card">
-            <h5>Low-Frequency Category Binning</h5>
+            <h4>Low-Frequency Category Binning</h4>
             <p>
               Grouped high-cardinality categorical attributes (e.g., banks, card
               types, entry mode, transaction countries) with less than 5%
@@ -177,7 +177,7 @@
             </p>
           </div>
           <div class="spec-card">
-            <h5>Gradient Boosting Classifier</h5>
+            <h4>Gradient Boosting Classifier</h4>
             <p>
               Trained a Scikit-Learn
               <code>GradientBoostingClassifier</code> (100 estimators, max depth
@@ -237,7 +237,7 @@
       <div class="ml-pipeline-specs">
         <div class="spec-grid">
           <div class="spec-card">
-            <h5>User-Based Collaborative Filtering</h5>
+            <h4>User-Based Collaborative Filtering</h4>
             <p>
               Personalized sets are generated for authenticated users. The
               <code>YourRecommendation</code> controller resolves customer
@@ -247,7 +247,7 @@
             </p>
           </div>
           <div class="spec-card">
-            <h5>Item-Based Product Similarity</h5>
+            <h4>Item-Based Product Similarity</h4>
             <p>
               Suggested related sets are shown on details pages. The
               <code>ProductDetail</code> action queries pre-calculated
@@ -257,7 +257,7 @@
             </p>
           </div>
           <div class="spec-card">
-            <h5>Pre-Calculated Relational Caching</h5>
+            <h4>Pre-Calculated Relational Caching</h4>
             <p>
               Rather than executing intensive sparse matrix operations
               dynamically at request time (which increases server CPU loads and
@@ -382,8 +382,12 @@ export default defineComponent({
   text-transform: uppercase;
 }
 
+.darkmode .azure-badge {
+  color: #5aaef0;
+}
+
 .azure-badge {
-  color: #0078d4;
+  color: #005a9e;
   background: rgba(0, 120, 212, 0.1);
   border: 1px solid rgba(0, 120, 212, 0.35);
 }
@@ -715,7 +719,7 @@ export default defineComponent({
   text-align: left;
 }
 
-.spec-card h5 {
+.spec-card h4 {
   font-size: 0.9rem;
   font-weight: 800;
   margin-top: 0;

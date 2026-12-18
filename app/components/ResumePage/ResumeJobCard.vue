@@ -24,10 +24,19 @@
             {{ job.location }}
           </span>
         </div>
-        <ChevronDownIcon
-          class="expand-chevron"
-          :class="{ rotated: isExpanded }"
-        />
+        <button
+          type="button"
+          class="expand-toggle"
+          :aria-expanded="isExpanded"
+          :aria-label="`${isExpanded ? 'Hide' : 'Show'} details: ${job.role}, ${job.company}`"
+          @click.stop="$emit('toggle-expand', idx)"
+        >
+          <ChevronDownIcon
+            class="expand-chevron"
+            :class="{ rotated: isExpanded }"
+            aria-hidden="true"
+          />
+        </button>
       </div>
     </div>
 
@@ -218,7 +227,7 @@ export default defineComponent({
 .job-card.active-job::before,
 .job-card.highlighted-job::before {
   border-color: var(--page-accent);
-  background: var(--page-accent);
+  background: var(--page-accent-fill);
   box-shadow: 0 0 8px var(--page-accent);
 }
 
@@ -289,6 +298,17 @@ export default defineComponent({
 
 .job-card:hover .expand-chevron {
   color: var(--page-accent);
+}
+
+.expand-toggle {
+  display: flex;
+  padding: 0.25rem;
+  margin: -0.25rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
 }
 
 .expand-chevron.rotated {
@@ -376,6 +396,10 @@ export default defineComponent({
 }
 .clickable-kpi.uptimerobot .kpi-icon-svg-ur,
 .clickable-kpi.uptimerobot .kpi-value {
+  color: #1a7f3d;
+}
+.darkmode .clickable-kpi.uptimerobot .kpi-icon-svg-ur,
+.darkmode .clickable-kpi.uptimerobot .kpi-value {
   color: #3bd671;
 }
 .clickable-kpi.uptimerobot:hover {
@@ -394,7 +418,11 @@ export default defineComponent({
 }
 .clickable-kpi.github .kpi-icon,
 .clickable-kpi.github .kpi-value {
-  color: #a074f0;
+  color: #7c4dcc;
+}
+.darkmode .clickable-kpi.github .kpi-icon,
+.darkmode .clickable-kpi.github .kpi-value {
+  color: #bfa3f7;
 }
 .clickable-kpi.github:hover {
   background: #6e40c9 !important;
@@ -413,6 +441,10 @@ export default defineComponent({
 }
 .clickable-kpi.titancraft .kpi-icon-svg-tc,
 .clickable-kpi.titancraft .kpi-value {
+  color: #8a6a10;
+}
+.darkmode .clickable-kpi.titancraft .kpi-icon-svg-tc,
+.darkmode .clickable-kpi.titancraft .kpi-value {
   color: #e5c158;
 }
 .clickable-kpi.titancraft:hover {
@@ -507,7 +539,7 @@ export default defineComponent({
 }
 
 .glowing-tag {
-  background: var(--page-accent);
+  background: var(--page-accent-fill);
   border-color: var(--page-accent);
   color: white !important;
   box-shadow: 0 0 10px var(--page-accent-glow);

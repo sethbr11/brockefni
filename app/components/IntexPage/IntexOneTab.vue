@@ -240,8 +240,12 @@ export default defineComponent({
   text-transform: uppercase;
 }
 
-.aws-badge {
+.darkmode .aws-badge {
   color: #ff9900;
+}
+
+.aws-badge {
+  color: #a35c00;
   background: rgba(255, 153, 0, 0.1);
   border: 1px solid rgba(255, 153, 0, 0.35);
 }
