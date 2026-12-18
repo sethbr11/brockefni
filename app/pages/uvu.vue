@@ -13,7 +13,10 @@
 
       <div class="container hero-content-wrapper">
         <!-- Back Link -->
-        <NuxtLink to="/resume#uvu-english-education" class="back-link glass-panel">
+        <NuxtLink
+          to="/resume#uvu-english-education"
+          class="back-link glass-panel"
+        >
           <ArrowLeftIcon class="icon" /> Back to Resume
         </NuxtLink>
 
@@ -154,11 +157,7 @@
                         {{ col.name }}
                       </h6>
                       <p class="project-desc">{{ col.description }}</p>
-                      <NuxtLink
-                        :to="col.url"
-                        class="project-link"
-                        @click.stop
-                      >
+                      <NuxtLink :to="col.url" class="project-link" @click.stop>
                         <LinkIcon class="link-icon" /> View Collection
                       </NuxtLink>
                       <NuxtLink

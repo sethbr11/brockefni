@@ -129,8 +129,7 @@ export const engl2800: Collection = {
       date: '1975',
       note: 'For “The Flying Machine” and “All Summer in a Day”: two short stories by Bradbury examining invention, memory, and cruelty.',
       license: 'CC BY 2.0',
-      source:
-        'https://commons.wikimedia.org/wiki/File:Ray_Bradbury_(1975).jpg',
+      source: 'https://commons.wikimedia.org/wiki/File:Ray_Bradbury_(1975).jpg',
     },
   ],
   description:

@@ -158,7 +158,8 @@ useHead({
   --link-text-hover: #4f46e5;
 }
 
-body, html {
+body,
+html {
   margin: 0;
   padding: 0;
   border: none !important;

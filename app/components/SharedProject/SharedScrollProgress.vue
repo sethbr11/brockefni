@@ -1,8 +1,12 @@
 <template>
   <div class="scroll-progress">
-    <div 
-      class="progress-bar" 
-      :style="{ width: progress + '%', background: `linear-gradient(to right, ${color1}, ${color2})`, boxShadow: `0 0 10px ${color2}80` }"
+    <div
+      class="progress-bar"
+      :style="{
+        width: progress + '%',
+        background: `linear-gradient(to right, ${color1}, ${color2})`,
+        boxShadow: `0 0 10px ${color2}80`,
+      }"
     />
   </div>
 </template>
@@ -15,18 +19,19 @@ export default defineComponent({
   props: {
     color1: {
       type: String,
-      default: '#7df3e1'
+      default: '#7df3e1',
     },
     color2: {
       type: String,
-      default: '#3bd671'
-    }
+      default: '#3bd671',
+    },
   },
   setup() {
     const progress = ref(0)
 
     const updateProgress = () => {
-      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight
+      const scrollHeight =
+        document.documentElement.scrollHeight - window.innerHeight
       const scrolled = (window.scrollY / scrollHeight) * 100
       progress.value = scrolled
     }

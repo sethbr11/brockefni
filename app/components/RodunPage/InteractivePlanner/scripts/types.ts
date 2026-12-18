@@ -2,13 +2,7 @@ export interface MaterialType {
   id: string
   name: string
   finish:
-    | 'wood'
-    | 'steel'
-    | 'aluminum'
-    | 'copper'
-    | 'acrylic'
-    | 'pvc'
-    | 'custom'
+    'wood' | 'steel' | 'aluminum' | 'copper' | 'acrylic' | 'pvc' | 'custom'
   color: string
 }
 

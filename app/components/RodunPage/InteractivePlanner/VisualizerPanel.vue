@@ -197,7 +197,9 @@ export default defineComponent({
       required: true,
     },
     getSegmentTooltipHtml: {
-      type: Function as PropType<(seg: CutSegment, materialId: string) => string>,
+      type: Function as PropType<
+        (seg: CutSegment, materialId: string) => string
+      >,
       required: true,
     },
   },

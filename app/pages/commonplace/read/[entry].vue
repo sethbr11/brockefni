@@ -34,10 +34,7 @@
               <h2 class="cp-label cp-page__label">Commentary</h2>
               <RichText :text="shownCommentary" />
             </section>
-            <p
-              v-if="!shownSummary && !shownCommentary"
-              class="cp-page__tocome"
-            >
+            <p v-if="!shownSummary && !shownCommentary" class="cp-page__tocome">
               Summary and commentary to come.
             </p>
           </template>

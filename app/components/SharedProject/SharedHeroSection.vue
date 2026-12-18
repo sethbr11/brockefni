@@ -21,7 +21,11 @@
     </div>
 
     <div class="hero-scroll-indicator">
-      <div v-if="!isMobile" class="mouse" :style="{ borderColor: 'var(--outline-color)' }">
+      <div
+        v-if="!isMobile"
+        class="mouse"
+        :style="{ borderColor: 'var(--outline-color)' }"
+      >
         <div class="mouse-wheel" :style="{ background: themeColor }" />
       </div>
       <div v-else class="hand-swipe">
@@ -54,7 +58,7 @@ export default defineComponent({
     title: { type: String, required: true },
     highlightText: { type: String, default: '' },
     subtitle: { type: String, default: '' },
-    themeColor: { type: String, default: '#3bd671' }
+    themeColor: { type: String, default: '#3bd671' },
   },
   setup(props) {
     // the theme colour, adjusted where needed so its text stays readable

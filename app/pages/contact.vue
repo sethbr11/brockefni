@@ -4,7 +4,9 @@
       <div class="container">
         <h1 class="page-title">Let's Work Together</h1>
         <p class="page-subtitle">
-          I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Reach out through any of the channels below.
+          I'm always open to discussing new projects, creative ideas, or
+          opportunities to be part of your vision. Reach out through any of the
+          channels below.
         </p>
       </div>
     </section>
@@ -13,22 +15,35 @@
       <div class="container">
         <div class="cards-grid">
           <!-- Email Card -->
-          <a href="mailto:seth@brockefni.com" class="contact-card glass-panel email-card">
+          <a
+            href="mailto:seth@brockefni.com"
+            class="contact-card glass-panel email-card"
+          >
             <div class="card-icon-wrapper">
               <MailIcon class="icon" />
             </div>
             <h2 class="card-title">Email Me</h2>
-            <p class="card-desc">Reach out directly to my inbox. I typically respond within 24 hours.</p>
+            <p class="card-desc">
+              Reach out directly to my inbox. I typically respond within 24
+              hours.
+            </p>
             <span class="card-link">seth@brockefni.com &rarr;</span>
           </a>
 
           <!-- LinkedIn Card -->
-          <a href="https://www.linkedin.com/in/sethbrock11/" target="_blank" rel="noopener" class="contact-card glass-panel linkedin-card">
+          <a
+            href="https://www.linkedin.com/in/sethbrock11/"
+            target="_blank"
+            rel="noopener"
+            class="contact-card glass-panel linkedin-card"
+          >
             <div class="card-icon-wrapper">
               <LinkedinIcon class="icon" />
             </div>
             <h2 class="card-title">Connect on LinkedIn</h2>
-            <p class="card-desc">Check out my professional background and send me a direct message.</p>
+            <p class="card-desc">
+              Check out my professional background and send me a direct message.
+            </p>
             <span class="card-link">linkedin.com/in/sethbrock11 &rarr;</span>
           </a>
         </div>
@@ -137,7 +152,11 @@ export default defineComponent({
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
   opacity: 0;
   transition: opacity 0.3s ease;
   z-index: 0;
@@ -250,12 +269,12 @@ export default defineComponent({
   .contact-hero {
     padding: 3rem 0 2rem;
   }
-  
+
   .cards-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
-  
+
   .contact-card {
     padding: 2rem 1.5rem;
   }

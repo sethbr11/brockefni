@@ -1,9 +1,6 @@
 <template>
   <div class="scroll-progress">
-    <div 
-      class="progress-bar" 
-      :style="{ width: progress + '%' }"
-    />
+    <div class="progress-bar" :style="{ width: progress + '%' }" />
   </div>
 </template>
 
@@ -16,7 +13,8 @@ export default defineComponent({
     const progress = ref(0)
 
     const updateProgress = () => {
-      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight
+      const scrollHeight =
+        document.documentElement.scrollHeight - window.innerHeight
       const scrolled = (window.scrollY / scrollHeight) * 100
       progress.value = scrolled
     }

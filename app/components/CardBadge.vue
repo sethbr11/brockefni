@@ -24,7 +24,12 @@
           : ''
       "
     >
-      <img v-if="badge.icon" loading="lazy" :src="badge.icon" :alt="badge.name" />
+      <img
+        v-if="badge.icon"
+        loading="lazy"
+        :src="badge.icon"
+        :alt="badge.name"
+      />
       <span v-else class="badge-text">{{ badge.name }}</span>
     </span>
 

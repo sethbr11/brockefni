@@ -67,7 +67,8 @@ const theme = found
 usePageSeo({
   title: `${theme.label} | Commonplace Book`,
   description:
-    theme.description ?? `Works on ${theme.label} in Seth Brock's commonplace book.`,
+    theme.description ??
+    `Works on ${theme.label} in Seth Brock's commonplace book.`,
 })
 
 /** works under this theme, in the order the reader steps through them */

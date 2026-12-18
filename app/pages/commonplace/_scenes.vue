@@ -23,7 +23,7 @@
       <button type="button" @click="toggleDark">
         {{ isDark ? 'Light' : 'Dark' }}
       </button>
-      <label>hold <input v-model="hold" type="checkbox"></label>
+      <label>hold <input v-model="hold" type="checkbox" /></label>
       <label v-if="id !== 'kit'"
         >t
         <input
@@ -33,7 +33,7 @@
           max="6"
           step="0.05"
           @change="seekTo"
-        >
+        />
         {{ seek ?? '—' }}</label
       >
       <button v-if="seek != null" type="button" @click="clearSeek">play</button>
@@ -638,13 +638,7 @@ const backdrops = [
 ] as const
 const modernBackdrops: {
   variant:
-    | 'city'
-    | 'river'
-    | 'mountains'
-    | 'savanna'
-    | 'parlor'
-    | 'forest'
-    | 'hills'
+    'city' | 'river' | 'mountains' | 'savanna' | 'parlor' | 'forest' | 'hills'
   season?: 'autumn' | 'winter'
   wall?: string
 }[] = [

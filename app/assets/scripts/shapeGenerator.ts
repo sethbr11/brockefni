@@ -1,7 +1,7 @@
-import type { FloatingShape } from "./FloatingShape";
+import type { FloatingShape } from './FloatingShape'
 
 export const generateFloatingShapes = (count: number): FloatingShape[] => {
-  const shapes: FloatingShape[] = [];
+  const shapes: FloatingShape[] = []
 
   for (let i = 0; i < count; i++) {
     shapes.push({
@@ -11,8 +11,8 @@ export const generateFloatingShapes = (count: number): FloatingShape[] => {
       left: Math.random() * 100, // Left position 0-100%
       delay: Math.random() * 6, // Animation delay 0-6s
       duration: Math.random() * 4 + 4, // Animation duration 4-8s
-    });
+    })
   }
 
-  return shapes;
-};
+  return shapes
+}

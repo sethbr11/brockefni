@@ -36,8 +36,7 @@ interface Seg {
   strong?: boolean
 }
 type Block =
-  | { type: 'h' | 'p'; segs: Seg[] }
-  | { type: 'ol' | 'ul'; items: Seg[][] }
+  { type: 'h' | 'p'; segs: Seg[] } | { type: 'ol' | 'ul'; items: Seg[][] }
 
 const props = defineProps<{ text: string }>()
 

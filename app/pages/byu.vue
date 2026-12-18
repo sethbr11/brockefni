@@ -178,9 +178,7 @@
                         @click.stop
                       >
                         <LinkIcon class="link-icon" /> View
-                        {{
-                          proj.name === 'LCR Tools' ? 'Product' : 'Project'
-                        }}
+                        {{ proj.name === 'LCR Tools' ? 'Product' : 'Project' }}
                         Page
                       </NuxtLink>
                       <a

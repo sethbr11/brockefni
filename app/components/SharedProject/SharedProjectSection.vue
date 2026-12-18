@@ -8,9 +8,9 @@
     @mouseleave="isHovered = false"
   >
     <!-- Background Code Reveal Layer -->
-    <div 
+    <div
       v-if="$slots['background-code']"
-      class="section-bg-code" 
+      class="section-bg-code"
       :class="{ 'is-hovered': isHovered }"
       :style="{ '--x': mouseX + 'px', '--y': mouseY + 'px' }"
     >
@@ -22,12 +22,14 @@
         <slot name="visual" />
       </div>
       <div class="text-content">
-        <h2 class="section-subtitle theme-text" :style="textVars">{{ subtitle }}</h2>
+        <h2 class="section-subtitle theme-text" :style="textVars">
+          {{ subtitle }}
+        </h2>
         <h3 class="section-title">{{ title }}</h3>
         <div class="description">
           <slot name="description" />
         </div>
-        
+
         <ul v-if="features && features.length > 0" class="features-list">
           <li v-for="(feature, idx) in features" :key="idx">{{ feature }}</li>
         </ul>
@@ -35,7 +37,7 @@
         <div v-if="$slots.actions" class="actions">
           <slot name="actions" />
         </div>
-        
+
         <div v-if="$slots.install" class="install-wrapper">
           <slot name="install" />
         </div>
@@ -55,7 +57,7 @@ export default defineComponent({
     subtitle: { type: String, default: '' },
     themeColor: { type: String, default: '#3bd671' },
     reverse: { type: Boolean, default: false },
-    features: { type: Array as () => string[], default: () => [] }
+    features: { type: Array as () => string[], default: () => [] },
   },
   setup(props) {
     // the theme colour, adjusted where needed so its text stays readable
@@ -97,7 +99,7 @@ export default defineComponent({
       isHovered,
       mouseX,
       mouseY,
-      onMouseMove
+      onMouseMove,
     }
   },
 })
@@ -135,10 +137,18 @@ export default defineComponent({
   opacity: 0;
   transition: opacity 0.3s ease;
   z-index: 0;
-  
+
   /* Circular mask centered at --x and --y */
-  mask-image: radial-gradient(circle 250px at var(--x) var(--y), black 20%, transparent 80%);
-  -webkit-mask-image: radial-gradient(circle 250px at var(--x) var(--y), black 20%, transparent 80%);
+  mask-image: radial-gradient(
+    circle 250px at var(--x) var(--y),
+    black 20%,
+    transparent 80%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle 250px at var(--x) var(--y),
+    black 20%,
+    transparent 80%
+  );
 }
 
 .section-bg-code.is-hovered {
@@ -309,14 +319,14 @@ export default defineComponent({
   .section-title {
     font-size: 2rem;
   }
-  
+
   .features-list li::before {
     display: none;
   }
   .features-list li {
     padding-left: 0;
   }
-  
+
   .actions {
     justify-content: center;
   }

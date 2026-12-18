@@ -114,8 +114,7 @@
             <li v-for="w in works" :key="w.id">
               <NuxtLink :to="`/commonplace/read/${w.id}`">{{
                 w.title
-              }}</NuxtLink
-              >, {{ w.author }}
+              }}</NuxtLink>, {{ w.author }}
             </li>
           </ul>
         </template>

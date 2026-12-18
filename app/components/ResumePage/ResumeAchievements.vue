@@ -117,7 +117,12 @@
 
         <div class="credential-item">
           <div class="icon-glow-wrapper">
-            <img loading="lazy" :src="htbPng" alt="Hack the Box" class="credential-icon" />
+            <img
+              loading="lazy"
+              :src="htbPng"
+              alt="Hack the Box"
+              class="credential-icon"
+            />
           </div>
           <div class="credential-text">
             <strong>10 HTB Badges</strong>

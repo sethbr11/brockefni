@@ -17,18 +17,18 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType } from "vue";
-import type { FloatingShape } from "@/assets/scripts/FloatingShape";
+import { defineComponent, type PropType } from 'vue'
+import type { FloatingShape } from '@/assets/scripts/FloatingShape'
 
 export default defineComponent({
-  name: "FloatingShapes",
+  name: 'FloatingShapes',
   props: {
     shapes: {
       type: Array as PropType<FloatingShape[]>,
       required: true,
     },
   },
-});
+})
 </script>
 
 <style scoped>

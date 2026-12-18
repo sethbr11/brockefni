@@ -156,7 +156,9 @@ export default defineComponent({
     /** from the links further down the overview: start at the top of the tab */
     const exploreTab = (tabName: string) => {
       setTab(tabName)
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const reduce = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
       tabsNav.value?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
     }
 

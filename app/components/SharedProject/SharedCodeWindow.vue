@@ -20,9 +20,9 @@ export default defineComponent({
   props: {
     filename: {
       type: String,
-      default: 'example.ts'
-    }
-  }
+      default: 'example.ts',
+    },
+  },
 })
 </script>
 
@@ -51,9 +51,15 @@ export default defineComponent({
   border-radius: 50%;
 }
 
-.red { background: #ff5f56; }
-.yellow { background: #ffbd2e; }
-.green { background: #27c93f; }
+.red {
+  background: #ff5f56;
+}
+.yellow {
+  background: #ffbd2e;
+}
+.green {
+  background: #27c93f;
+}
 
 .file-name {
   color: #999;
@@ -77,12 +83,24 @@ export default defineComponent({
   width: max-content;
 }
 
-:deep(.keyword) { color: #569cd6; }
-:deep(.string) { color: #ce9178; }
-:deep(.comment) { color: #6a9955; }
-:deep(.function) { color: #dcdcaa; }
-:deep(.class) { color: #4ec9b0; }
-:deep(.variable) { color: #9cdcfe; }
+:deep(.keyword) {
+  color: #569cd6;
+}
+:deep(.string) {
+  color: #ce9178;
+}
+:deep(.comment) {
+  color: #6a9955;
+}
+:deep(.function) {
+  color: #dcdcaa;
+}
+:deep(.class) {
+  color: #4ec9b0;
+}
+:deep(.variable) {
+  color: #9cdcfe;
+}
 
 @media (max-width: 992px) {
   .code-body {

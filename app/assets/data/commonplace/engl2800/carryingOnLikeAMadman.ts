@@ -15,7 +15,8 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
-  notes: 'Published in Nineteenth-Century Literature, Vol. 70, No. 3 (Dec. 2015), pp. 363–397.',
+  notes:
+    'Published in Nineteenth-Century Literature, Vol. 70, No. 3 (Dec. 2015), pp. 363–397.',
   link: {
     url: 'https://epublications.marquette.edu/english_fac/326/',
     label: 'ePublications@Marquette',

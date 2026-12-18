@@ -53,7 +53,10 @@
             </div>
             <div class="portfolio-overlay">
               <h3>Phishing Simulation</h3>
-              <p>An interactive, Python-based email phishing simulation environment for academic demonstrations</p>
+              <p>
+                An interactive, Python-based email phishing simulation
+                environment for academic demonstrations
+              </p>
             </div>
           </div>
         </a>
@@ -68,11 +71,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
+import { defineComponent } from 'vue'
 
 export default defineComponent({
-  name: "PortfolioPreview",
-});
+  name: 'PortfolioPreview',
+})
 </script>
 
 <style scoped>

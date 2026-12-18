@@ -14,5 +14,6 @@ export default {
   passages: [],
   summary: '',
   commentary: '',
-  contentNote: 'Explicit sexual content, strong language, racial slurs, and violence.',
+  contentNote:
+    'Explicit sexual content, strong language, racial slurs, and violence.',
 } satisfies Entry

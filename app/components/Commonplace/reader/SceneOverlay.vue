@@ -41,7 +41,10 @@ import type { gsap } from 'gsap'
 import type { PeriodId } from '@/assets/data/commonplace'
 import { clearScenePending } from '../composables/useScenePref'
 import { sceneLoader } from '@/commonplace/scenes'
-import { SCENE_CONTROLLER, SCENE_DEBUG } from '@/commonplace/scenes/kit/useSceneTimeline'
+import {
+  SCENE_CONTROLLER,
+  SCENE_DEBUG,
+} from '@/commonplace/scenes/kit/useSceneTimeline'
 import '@/commonplace/scenes/kit/scene-tokens.css'
 
 const props = defineProps<{

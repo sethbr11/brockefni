@@ -1,58 +1,58 @@
 <script setup lang="ts">
-import type { NuxtError } from "#app";
-import { onMounted, ref } from "vue";
-import FloatingShapes from "./components/LandingPage/FloatingShapes.vue";
-import { generateFloatingShapes } from "./assets/scripts/shapeGenerator";
-import type { FloatingShape } from "./assets/scripts/FloatingShape";
+import type { NuxtError } from '#app'
+import { onMounted, ref } from 'vue'
+import FloatingShapes from './components/LandingPage/FloatingShapes.vue'
+import { generateFloatingShapes } from './assets/scripts/shapeGenerator'
+import type { FloatingShape } from './assets/scripts/FloatingShape'
 
 const props = defineProps({
   error: Object as () => NuxtError,
-});
+})
 
 definePageMeta({
-  layout: "default",
-});
+  layout: 'default',
+})
 
-const floatingShapes = ref<FloatingShape[]>([]);
-const errorRef = ref<HTMLElement | null>(null);
+const floatingShapes = ref<FloatingShape[]>([])
+const errorRef = ref<HTMLElement | null>(null)
 
 const getErrorMessage = () => {
-  const status = props.error?.statusCode;
+  const status = props.error?.statusCode
   switch (status) {
     case 404:
-      return "Page Not Found";
+      return 'Page Not Found'
     case 500:
-      return "Internal Server Error";
+      return 'Internal Server Error'
     case 403:
-      return "Access Forbidden";
+      return 'Access Forbidden'
     default:
-      return "Something Went Wrong";
+      return 'Something Went Wrong'
   }
-};
+}
 
 const getErrorDescription = () => {
-  const status = props.error?.statusCode;
+  const status = props.error?.statusCode
   switch (status) {
     case 404:
-      return "The page you're looking for seems to have wandered off into the digital void.";
+      return "The page you're looking for seems to have wandered off into the digital void."
     case 500:
-      return "Our servers are having a moment. We're working to fix this issue.";
+      return "Our servers are having a moment. We're working to fix this issue."
     case 403:
-      return "You don't have permission to access this resource.";
+      return "You don't have permission to access this resource."
     default:
-      return "An unexpected error occurred. Let's get you back on track.";
+      return "An unexpected error occurred. Let's get you back on track."
   }
-};
+}
 
 onMounted(() => {
-  floatingShapes.value = generateFloatingShapes(15);
+  floatingShapes.value = generateFloatingShapes(15)
 
   setTimeout(() => {
     if (errorRef.value) {
-      errorRef.value.classList.add("animate-in");
+      errorRef.value.classList.add('animate-in')
     }
-  }, 100);
-});
+  }, 100)
+})
 </script>
 
 <template>
@@ -70,7 +70,7 @@ onMounted(() => {
         </div>
 
         <div class="error-code">
-          {{ error?.statusCode || "ERROR" }}
+          {{ error?.statusCode || 'ERROR' }}
         </div>
 
         <h1 class="error-title">
