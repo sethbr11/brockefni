@@ -24,5 +24,9 @@
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.111",
     "prettier": "^3.6.2"
+  },
+  "overrides": {
+    "tar": "^8.1.9",
+    "readdir-glob": "^4.0.0"
   }
 }
