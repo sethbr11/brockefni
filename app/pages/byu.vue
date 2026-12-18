@@ -254,6 +254,7 @@ import {
 
 import { defineComponent, ref } from 'vue'
 import { usePageSeo } from '@/composables/usePageSeo'
+import { useHistoryList } from '@/composables/useHistoryList'
 
 interface Course {
   code: string
@@ -303,7 +304,8 @@ export default defineComponent({
         "Detailed breakdown of Seth Brock's courses, projects, and semesters at Brigham Young University Marriott School of Business.",
     })
 
-    const expandedSemesters = ref<number[]>([]) // All semesters start collapsed
+    // All semesters start collapsed; Back to this page reopens the ones left open
+    const expandedSemesters = useHistoryList<number>('byuOpenSemesters')
 
     const semesters = ref<Semester[]>([
       {
