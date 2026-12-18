@@ -1,0 +1,8 @@
+# Hand-drawn Commonplace scenes: compact coordinate arrays and path data
+# read better as written than one value per line
+app/commonplace/scenes/
+
+# Generated output
+.output/
+.nuxt/
+dist/

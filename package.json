@@ -8,6 +8,8 @@
     "essays": "node scripts/essays/build-pdfs.mjs",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "format": "prettier --write \"app/**/*.{vue,ts,css}\" \"modules/**/*.ts\" \"tests/**/*.mjs\" nuxt.config.ts",
+    "format:check": "prettier --check \"app/**/*.{vue,ts,css}\" \"modules/**/*.ts\" \"tests/**/*.mjs\" nuxt.config.ts",
     "test": "node --test tests/site.test.mjs",
     "postinstall": "nuxt prepare"
   },
