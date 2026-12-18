@@ -17,7 +17,12 @@ export default {
     return new Promise((resolve) => {
       nuxtApp.hooks.hookOnce('page:loading:end', () => {
         requestAnimationFrame(() => {
-          const target = to.hash && document.getElementById(to.hash.slice(1))
+          // On the first load Nuxt holds the #hash back from the route while
+          // the page hydrates, so read it from the address bar instead
+          const hash =
+            to.hash || (from.matched.length ? '' : window.location.hash)
+          const target =
+            hash && document.getElementById(decodeURIComponent(hash.slice(1)))
           if (savedPosition) resolve(savedPosition)
           else if (target) {
             const margin = getComputedStyle(target).scrollMarginTop
