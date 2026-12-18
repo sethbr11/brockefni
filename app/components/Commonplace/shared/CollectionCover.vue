@@ -10,7 +10,8 @@
   >
     <template v-if="cover">
       <img
-        loading="lazy"
+        :loading="priority ? 'eager' : 'lazy'"
+        :fetchpriority="priority ? 'high' : undefined"
         :src="cover.src"
         :alt="describeCover(cover)"
         :title="coverTooltip(cover)"
@@ -50,8 +51,16 @@ const props = withDefaults(
     showBand?: boolean
     /** print black-ink covers in their tint colour (off shows the original) */
     showTint?: boolean
+    /** load now, ahead of other images: for covers on screen when the page opens */
+    priority?: boolean
   }>(),
-  { size: 'md', coverIndex: undefined, showBand: true, showTint: true }
+  {
+    size: 'md',
+    coverIndex: undefined,
+    showBand: true,
+    showTint: true,
+    priority: false,
+  }
 )
 
 const picked = useCollectionCover(props.collection)

@@ -6,9 +6,10 @@
     class="cp-lib__panel"
   >
     <ul class="cp-shelf">
-      <li v-for="c in collections" :key="c.id">
+      <li v-for="(c, i) in collections" :key="c.id">
         <NuxtLink :to="`/commonplace/library/${c.id}`" class="cp-card">
-          <CollectionCover :collection="c" />
+          <!-- the first row is on screen when the page opens -->
+          <CollectionCover :collection="c" :priority="i < 4" />
           <span class="cp-card__body">
             <span class="cp-card__title">{{ c.title }}</span>
             <span class="cp-card__sub">{{ c.subtitle }}</span>
