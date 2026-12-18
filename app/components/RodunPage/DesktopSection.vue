@@ -13,7 +13,7 @@
       <div class="cta-actions">
         <a
           v-if="isMacOS && !isMobile"
-          href="https://pub-ec1ffa573fea49e58c444331188ff39c.r2.dev/Rodun-v.1.0.0-Installer-MacOS.dmg"
+          href="https://files.brockefni.com/Rodun-v.1.0.0-Installer-MacOS.dmg"
           class="btn btn-primary"
         >
           Download Desktop App (macOS)

@@ -131,7 +131,7 @@ const cardData: CardData[] = [
         'Download (MacOS)',
         '#3d8f42',
         downloadIcon,
-        'https://pub-ec1ffa573fea49e58c444331188ff39c.r2.dev/Rodun-v.1.0.0-Installer-MacOS.dmg'
+        'https://files.brockefni.com/Rodun-v.1.0.0-Installer-MacOS.dmg'
       ),
     ],
   },
